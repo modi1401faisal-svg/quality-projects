@@ -3399,6 +3399,51 @@ function setScanStatus(msg) {
   st.classList.remove("hidden");
 }
 
+// رسالة إرشادية دقيقة حسب سبب فشل الكاميرا — كل سبب له حلّ مختلف
+// أهم حالة: الموقع مفتوح داخل متصفح مدمج (واتساب/فيسبوك/إنستغرام) كاميرته معطلة أصلاً
+function licCameraErrorHelp(e) {
+  const name = (e && e.name) || "";
+  const ua = navigator.userAgent || "";
+  const inApp = /WhatsApp|FBAN|FBAV|FBSV|Instagram|Line\/|Telegram|Snapchat|LinkedIn/i.test(ua) ||
+    (/Android/i.test(ua) && /;\s*wv\)/i.test(ua));
+  if (inApp) {
+    return "الكاميرا معطلة في المتصفح المدمج داخل التطبيق (واتساب أو غيره).<br><b>الحل:</b> انسخ رابط الموقع وافتحه في Chrome (أندرويد) أو Safari (آيفون) ثم سجّل الدخول وأعد المسح.";
+  }
+  if (!window.isSecureContext) {
+    return "الكاميرا لا تعمل إلا في رابط آمن https.<br><b>الحل:</b> افتح الموقع بالرابط https ثم أعد المحاولة.";
+  }
+  if (name === "NotAllowedError" || name === "SecurityError") {
+    return "صلاحية الكاميرا محجوبة من إعدادات المتصفح لهذا الموقع.<br>" +
+      "<b>آيفون (Safari):</b> الإعدادات ← Safari ← الكاميرا ← السماح، ثم أعد فتح الموقع.<br>" +
+      "<b>أندرويد (Chrome):</b> اضغط أيقونة القفل بجانب رابط الموقع ← أذونات ← الكاميرا ← السماح، ثم أعد تحميل الصفحة.<br>" +
+      "أو استخدم زر «قراءة الباركود من صورة بالجهاز» بالأسفل.";
+  }
+  if (name === "NotReadableError" || name === "TrackStartError") {
+    return "الكاميرا مشغولة من تطبيق آخر (كاميرا أو مكالمة فيديو).<br><b>الحل:</b> أغلق التطبيقات الأخرى ثم اضغط «إعادة محاولة تشغيل الكاميرا».";
+  }
+  if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+    return "لم يُعثر على كاميرا في هذا الجهاز.<br>استخدم زر «قراءة الباركود من صورة بالجهاز» بالأسفل.";
+  }
+  return "تعذر تشغيل الكاميرا" + (name ? " (" + name + ")" : "") + ".<br>اضغط «إعادة محاولة تشغيل الكاميرا» أو استخدم زر «قراءة الباركود من صورة بالجهاز» بالأسفل.";
+}
+
+// عرض الإرشاد داخل نافذة المسح مع زر إعادة المحاولة
+function showLicScanHelp(html) {
+  const st = $("lic-scan-status");
+  if (!st) return;
+  st.innerHTML = html;
+  st.classList.remove("hidden");
+  const rb = $("lic-scan-retry");
+  if (rb) rb.classList.remove("hidden");
+}
+
+function hideLicScanHelp() {
+  const st = $("lic-scan-status");
+  if (st) st.classList.add("hidden");
+  const rb = $("lic-scan-retry");
+  if (rb) rb.classList.add("hidden");
+}
+
 function openLicScanModal() {
   $("lic-scan-overlay").classList.remove("hidden");
   setScanStatus("");
@@ -3415,19 +3460,39 @@ function closeLicScanModal() {
 // تشغيل الكاميرا الخلفية وبدء حلقة القراءة — وإن تعذّر ذلك تبقى أزرار الرفع بديلاً جاهزاً
 async function startLicCamera() {
   stopLicCamera();
+  hideLicScanHelp();
   const run = ++licScanRun;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     setScanStatus("هذا المتصفح لا يدعم الكاميرا المباشرة — استخدم زر «قراءة الباركود من صورة بالجهاز» بالأسفل");
     return;
   }
+  // صلاحية محجوبة مسبقاً → الإرشاد فوراً دون محاولة فاشلة صامتة
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      const pst = await navigator.permissions.query({ name: "camera" });
+      if (pst && pst.state === "denied") {
+        showLicScanHelp(licCameraErrorHelp({ name: "NotAllowedError" }));
+        return;
+      }
+    }
+  } catch (ignore) {}
   setScanStatus("جارٍ تشغيل الكاميرا — اسمح للمتصفح باستخدامها إن ظهر تنبيه بالسماح...");
   try {
-    licScanStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
-      audio: false,
-    });
+    try {
+      licScanStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false,
+      });
+    } catch (eFirst) {
+      // بعض الأجهزة القديمة ترفض القيود المحددة — محاولة مبسطة قبل الإعلان عن الفشل
+      if (eFirst && (eFirst.name === "OverconstrainedError" || eFirst.name === "NotFoundError")) {
+        licScanStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      } else {
+        throw eFirst;
+      }
+    }
   } catch (e) {
-    setScanStatus("لم تُمنح صلاحية الكاميرا أو لا توجد كاميرا متاحة — استخدم زر «قراءة الباركود من صورة بالجهاز» أو أعد المحاولة بعد السماح بالكاميرا");
+    showLicScanHelp(licCameraErrorHelp(e));
     return;
   }
   if (run !== licScanRun) { stopLicCamera(); return; }
@@ -4664,6 +4729,7 @@ function bindEvents() {
   $("lic-scan-cancel").addEventListener("click", closeLicScanModal);
   $("lic-scan-upload").addEventListener("click", () => $("lic-qr-file").click());
   $("lic-scan-torch").addEventListener("click", toggleLicTorch);
+  $("lic-scan-retry").addEventListener("click", startLicCamera);
   $("lic-scan-overlay").addEventListener("click", (e) => {
     if (e.target === $("lic-scan-overlay")) closeLicScanModal();
   });

@@ -129,7 +129,7 @@ function translateError(err) {
     user_unauthorized: "لا تملك صلاحية تنفيذ هذا الإجراء",
     general_rate_limit_exceeded: "محاولات كثيرة — انتظر لحظة ثم أعد المحاولة",
     storage_file_not_found: "الملف غير موجود في السحابة",
-    document_missing_attributes: "تأكد من تعبئة الحقول الإلزامية (اسم المشروع)",
+    document_missing_attributes: "تعذر الحفظ في السحابة — تحقق من الاتصال وأعد المحاولة",
     general_argument_invalid: "بيانات غير صحيحة — راجع الحقول المدخلة",
   };
   if (map[code]) return map[code];
@@ -1383,6 +1383,9 @@ function openModal(mode, p) {
   $("f-licenseNum").value = lic ? lic.number : "";
   $("f-licenseType").value = lic ? lic.type : "";
   $("f-recipient").value = lic ? lic.recipient : "";
+  // عند تعديل مشروع له رخصة محفوظة نفتح قسم بيانات الرخصة لعرضها؛ عند الإضافة يبقى مطوياً
+  const lfBox = $("lic-fields");
+  if (lfBox) lfBox.open = !!(lic && (lic.consultant || lic.owner || lic.number || lic.type || lic.recipient));
   $("f-location").value = p ? p.location : "";
   $("f-date").value = p ? p.projectDate : "";
   $("f-notes").value = p ? p.notes : "";
@@ -1512,11 +1515,12 @@ async function saveProject(ev) {
   ev.preventDefault();
   const errBox = $("f-error");
   errBox.classList.add("hidden");
-  const projectName = $("f-projectName").value.trim();
+  // اسم المشروع لم يعد إلزامياً — يُشتق تلقائياً من بيانات الرخصة عند المسح أو من التاريخ
+  // المراقب يكتفي بمسح الباركود وإضافة الصور والملاحظات دون تعبئة أي حقل يدوياً
+  let projectName = $("f-projectName").value.trim();
   if (!projectName) {
-    errBox.textContent = "اسم المشروع إلزامي";
-    errBox.classList.remove("hidden");
-    return;
+    projectName = deriveProjectName($("f-licenseNum").value, $("f-licenseType").value);
+    $("f-projectName").value = projectName;
   }
   const editing = editingId ? projects.find((p) => p.id === editingId) : null;
   const totalImages = editImages.length + newFiles.length;
@@ -3577,6 +3581,15 @@ function onQrDecoded(text, previewUrl) {
   };
   renderLicResult();
   applyLicenseFields(parsed.fields);
+  // اسم المشروع يُشتق تلقائياً من رقم الرخصة في الباركود — المراقب لا يكتبه يدوياً
+  const pnEl = $("f-projectName");
+  if (pnEl && !pnEl.value.trim() && (parsed.fields.number || parsed.fields.type)) {
+    pnEl.value = deriveProjectName(parsed.fields.number, parsed.fields.type);
+    pnEl.classList.add("lic-touched");
+  }
+  // بعد المسح تفتح خانة بيانات الرخصة مباشرة — المراقب يرى الحقول المعبأة ويعدّلها بحرية قبل الحفظ
+  const lfOpen = $("lic-fields");
+  if (lfOpen) lfOpen.open = true;
   const filled = LIC_FIELDS.filter((d) => parsed.fields[d.key]).length;
   // باركود يحمل إحداثيات موقع العمل (إن وجدت) → تحديد موقع المشروع في النموذج تلقائياً
   if (parsed.lat && parsed.lng && isFinite(parsed.lat) && isFinite(parsed.lng) && !pendingGeo) {
@@ -3720,7 +3733,7 @@ const LIC_FIELDS = [
 // تسميات البحث عن كل حقل في نص الرخصة (المطابقة من الأطول إلى الأقصر مع حدود الكلمة)
 const LIC_LABELS = {
   contractor: ["مقاول التنفيذ", "اسم المقاول", "شركة المقاول", "الجهة المنفذة", "المنفذ للمشروع", "المقاول"],
-  consultant: ["المكتب الاستشاري", "الجهة الاستشارية", "الاستشارية", "الاستشاري", "الاستشارى"],
+  consultant: ["اسم الاستشاري", "المكتب الاستشاري", "الجهة الاستشارية", "الاستشارية", "الاستشاري", "الاستشارى"],
   owner: ["الجهة المالكة", "الجهة الطالبة", "صاحب العمل", "الجهة صاحبة المشروع", "المالك"],
   number: ["رقم الرخصة", "رقم الترخيص", "رقم التصريح", "رخصة رقم", "رقم الوثيقة"],
   type: ["نوع الرخصة", "نوع الترخيص", "نوع التصريح"],
@@ -3737,6 +3750,20 @@ const LIC_FLAT_LABELS = [];
   all.sort((a, b) => b.lab.length - a.lab.length);
   all.forEach((x) => LIC_FLAT_LABELS.push(x));
 })();
+
+// اشتقاق اسم المشروع تلقائياً من بيانات الرخصة — المراقب لا يكتبه يدوياً
+// لا يتضاعف فيه «رخصة» إذا كان نوع الرخصة يحملها أصلاً (رخصة بناء ← رخصة بناء رقم … لا رخصة رخصة بناء رقم…)
+function deriveProjectName(ln, lt) {
+  ln = String(ln || "").trim();
+  lt = String(lt || "").trim();
+  const hasRakhs = /^رخص/.test(lt);
+  if (ln && lt) return (hasRakhs ? lt : "رخصة " + lt) + " رقم " + ln;
+  if (ln) return "رخصة رقم " + ln;
+  if (lt) return hasRakhs ? lt : "رخصة " + lt;
+  const nd = new Date();
+  const p2 = (x) => String(x).padStart(2, "0");
+  return "مشروع " + nd.getFullYear() + "/" + p2(nd.getMonth() + 1) + "/" + p2(nd.getDate()) + " " + p2(nd.getHours()) + ":" + p2(nd.getMinutes());
+}
 
 // حالة المسح داخل النافذة: licScanBusy يمنع التزامن — licState يحمي نتيجة آخر مسح
 let licScanBusy = false;
@@ -4013,16 +4040,25 @@ async function onLicenseFile(file) {
     const filled = LIC_FIELDS.filter((d) => fields[d.key]).length;
     if (filled) {
       applyLicenseFields(fields);
-      toast("تمت قراءة الرخصة — استُخرجت " + filled + " من 6 حقول وتمت تعبئتها للمراجعة والتعديل");
+      // اسم المشروع يُشتق تلقائياً من رقم الرخصة المقروءة — المراقب لا يكتبه يدوياً
+      const pnEl2 = $("f-projectName");
+      if (pnEl2 && !pnEl2.value.trim() && (fields.number || fields.type)) {
+        pnEl2.value = deriveProjectName(fields.number, fields.type);
+        pnEl2.classList.add("lic-touched");
+      }
+      // بعد القراءة تفتح خانة بيانات الرخصة مباشرة — المراقب يرى الحقول المعبأة ويعدّلها بحرية قبل الحفظ
+      const lfOpen2 = $("lic-fields");
+      if (lfOpen2) lfOpen2.open = true;
+      toast("تمت قراءة الرخصة — استُخرجت " + filled + " من 6 حقول وعُبّئت تلقائياً");
     } else {
       licState.failed = true;
       renderLicResult();
-      toast("لم تُقرأ بيانات واضحة من الرخصة — اضبط الإضاءة أو أدخل البيانات يدوياً (لا يُخترع أي بيان)", true);
+      toast("لم تُقرأ بيانات واضحة من الرخصة — اضبط الإضاءة وأعد المحاولة، أو أكمل مباشرة بإضافة الصور والملاحظات وحفظ المشروع", true);
     }
   } catch (e) {
     licState = null;
     renderLicResult();
-    toast((e && e.message) || "تعذر قراءة الرخصة — أدخل البيانات يدوياً", true);
+    toast((e && e.message) || "تعذر قراءة الرخصة — أعد المحاولة أو أكمل بإضافة الصور والملاحظات وحفظ المشروع", true);
   } finally {
     licScanBusy = false;
     hideLicProgress();
@@ -4052,7 +4088,7 @@ function renderLicResult() {
   const rows = LIC_FIELDS.map((d) => {
     const v = f[d.key];
     return '<div class="lic-res-row' + (v ? "" : " empty") + '"><b>' + d.label + "</b><span>" +
-      (v ? esc(v) : (isQr ? "غير موجود في الباركود — يُدخل يدوياً" : "لم تُقرأ — تُترك فارغة للإدخال اليدوي")) + "</span></div>";
+      (v ? esc(v) : "غير موجود في الباركود — يُترك فارغاً تلقائياً") + "</span></div>";
   }).join("");
   const qrRows = isQr
     ? (licState.refId ? '<div class="lic-res-row"><b>الرقم المرجعي:</b><span>' + esc(licState.refId) + "</span></div>" : "") +
@@ -4079,8 +4115,8 @@ function renderLicResult() {
       '<button type="button" id="btn-lic-redo" class="btn-ghost">' + (isQr ? "مسح باركود آخر" : "مسح رخصة أخرى") + "</button>" +
     "</div>";
   const hint = isQr
-    ? '<div class="lic-res-hint">رخص بلدي تحمل في الباركود الرابط الرقمي للرخصة ورقمها المرجعي — الرابط محفوظ مع المشروع ويُفتح من بطاقته بعد الحفظ. افتحه الآن لعرض بيانات الرخصة كاملة في بوابة بلدي وأكمل الحقول الباقية من النموذج أدناه، ثم أضف صور المشروع وملاحظاته واضغط «حفظ». لا يُخترع أي بيان غير موجود في الباركود.</div>'
-    : '<div class="lic-res-hint">الحقول المعبأة تلقائياً تظهر بإطار ذهبي في النموذج أدناه — راجعها وعدّلها إن لزم ثم أضف صور المشروع واضغط «حفظ»</div>';
+    ? '<div class="lic-res-hint">رخص بلدي تحمل في الباركود الرابط الرقمي للرخصة ورقمها المرجعي — الرابط محفوظ مع المشروع ويُفتح من بطاقته لعرض بيانات الرخصة كاملة في بوابة بلدي. تظهر بيانات الرخصة في الجدول أدناه لمراجعتها وتعديلها بحرية، وما لا يحتويه الباركود يُترك فارغاً تلقائياً (لا يُخترع أي بيان). أضف صور المشروع وملاحظاته ثم اضغط «حفظ».</div>'
+    : '<div class="lic-res-hint">الحقول المعبأة تلقائياً تظهر بإطار ذهبي في جدول بيانات الرخصة أدناه — راجعها وعدّلها بحرية؛ أضف صور المشروع وملاحظاته واضغط «حفظ»</div>';
   const raw = isQr
     ? '<details class="lic-raw lic-raw-inline"><summary>محتوى الباركود الخام — للنسخ عند الحاجة</summary><pre dir="ltr">' + esc(licState.qrText || "") + "</pre></details>"
     : "";
@@ -4107,7 +4143,7 @@ function openLicView() {
   const f = licState.fields || {};
   const rows = LIC_FIELDS.map((d) =>
     '<div class="lv-row' + (f[d.key] ? "" : " empty") + '"><b>' + d.label + "</b><span>" +
-    (f[d.key] ? esc(f[d.key]) : "لم تُقرأ — تُدخل يدوياً في النموذج") + "</span></div>"
+    (f[d.key] ? esc(f[d.key]) : "لم تُقرأ — تُترك فارغة") + "</span></div>"
   ).join("");
   const body = $("lic-view-body");
   if (!body) return;

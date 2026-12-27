@@ -3399,22 +3399,30 @@ function setScanStatus(msg) {
   st.classList.remove("hidden");
 }
 
+// هل الموقع مفتوح داخل متصفح مدمج داخل تطبيق (واتساب/فيسبوك/تيليجرام...)؟ كاميرته معطلة أصلاً
+function licInAppBrowser() {
+  const ua = navigator.userAgent || "";
+  return /WhatsApp|FBAN|FBAV|FBSV|Instagram|Line\/|Telegram|Snapchat|LinkedIn/i.test(ua) ||
+    (/Android/i.test(ua) && /;\s*wv\)/i.test(ua));
+}
+
 // رسالة إرشادية دقيقة حسب سبب فشل الكاميرا — كل سبب له حلّ مختلف
 // أهم حالة: الموقع مفتوح داخل متصفح مدمج (واتساب/فيسبوك/إنستغرام) كاميرته معطلة أصلاً
 function licCameraErrorHelp(e) {
   const name = (e && e.name) || "";
-  const ua = navigator.userAgent || "";
-  const inApp = /WhatsApp|FBAN|FBAV|FBSV|Instagram|Line\/|Telegram|Snapchat|LinkedIn/i.test(ua) ||
-    (/Android/i.test(ua) && /;\s*wv\)/i.test(ua));
-  if (inApp) {
-    return "الكاميرا معطلة في المتصفح المدمج داخل التطبيق (واتساب أو غيره).<br><b>الحل:</b> انسخ رابط الموقع وافتحه في Chrome (أندرويد) أو Safari (آيفون) ثم سجّل الدخول وأعد المسح.";
+  if (licInAppBrowser()) {
+    return "الكاميرا معطلة داخل متصفح التطبيق (واتساب أو غيره) بلا استثناء.<br>" +
+      "<b>الحل بضغطة واحدة:</b> اضغط زر «نسخ رابط الموقع» بالأسفل ثم افتح Safari (آيفون) أو Chrome (أندرويد)، الصق الرابط وسجّل الدخول وأعد المسح — يعمل من أول مرة.";
   }
   if (!window.isSecureContext) {
     return "الكاميرا لا تعمل إلا في رابط آمن https.<br><b>الحل:</b> افتح الموقع بالرابط https ثم أعد المحاولة.";
   }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    return "هذا المتصفح لا يدعم الكاميرا المباشرة.<br>استخدم زر «قراءة الباركود من صورة بالجهاز» بالأسفل.";
+  }
   if (name === "NotAllowedError" || name === "SecurityError") {
     return "صلاحية الكاميرا محجوبة من إعدادات المتصفح لهذا الموقع.<br>" +
-      "<b>آيفون (Safari):</b> الإعدادات ← Safari ← الكاميرا ← السماح، ثم أعد فتح الموقع.<br>" +
+      "<b>آيفون (Safari):</b> اضغط «AA» في شريط العنوان ← إعدادات الموقع ← الكاميرا ← السماح، ثم اضغط «إعادة محاولة تشغيل الكاميرا». (أو من تطبيق الإعدادات ← Safari ← الكاميرا ← السماح)<br>" +
       "<b>أندرويد (Chrome):</b> اضغط أيقونة القفل بجانب رابط الموقع ← أذونات ← الكاميرا ← السماح، ثم أعد تحميل الصفحة.<br>" +
       "أو استخدم زر «قراءة الباركود من صورة بالجهاز» بالأسفل.";
   }
@@ -3442,6 +3450,41 @@ function hideLicScanHelp() {
   if (st) st.classList.add("hidden");
   const rb = $("lic-scan-retry");
   if (rb) rb.classList.add("hidden");
+  const cp = $("lic-copy-link");
+  if (cp) cp.classList.add("hidden");
+}
+
+// إرشاد فشل الكاميرا — يُظهر زر نسخ الرابط فقط داخل المتصفحات المدمجة (واتساب وغيره)
+function licShowCameraHelp(e) {
+  showLicScanHelp(licCameraErrorHelp(e));
+  const cp = $("lic-copy-link");
+  if (cp) cp.classList.toggle("hidden", !licInAppBrowser());
+}
+
+// نسخ رابط الموقع بضغطة لفتحه في Safari/Chrome عندما يكون مفتوحاً داخل واتساب أو غيره
+async function copyLicSiteLink() {
+  const url = location.href;
+  const okMsg = "تم نسخ رابط الموقع — افتح Safari (آيفون) أو Chrome (أندرويد)، الصق الرابط وسجّل الدخول ثم أعد المسح";
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(url);
+      toast(okMsg);
+      return;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = url;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    toast(okMsg);
+  } catch (e) {
+    toast("انسخ الرابط من شريط العنوان ثم افتحه في Safari أو Chrome", true);
+  }
 }
 
 function openLicScanModal() {
@@ -3458,25 +3501,22 @@ function closeLicScanModal() {
 }
 
 // تشغيل الكاميرا الخلفية وبدء حلقة القراءة — وإن تعذّر ذلك تبقى أزرار الرفع بديلاً جاهزاً
-async function startLicCamera() {
+// قاعدة حرجة لأجهزة آيفون: استدعاء getUserMedia يجب أن يقع فوراً مع لمسة الزر ودون أي انتظار قبله،
+// وإلا يمنع iOS تنبيه الصلاحية ويحسبها رفضاً (سبب رسالة «لم تُمنح صلاحية الكاميرا» سابقاً).
+// كما أن فحص permissions.query قبل المحاولة أُزيل كلياً لأن Safari يعيد «denied» خطأً حتى لم يُرفض شيء
+async function startLicCamera(retried) {
   stopLicCamera();
   hideLicScanHelp();
   const run = ++licScanRun;
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    setScanStatus("هذا المتصفح لا يدعم الكاميرا المباشرة — استخدم زر «قراءة الباركود من صورة بالجهاز» بالأسفل");
+  if (licInAppBrowser() || !window.isSecureContext) {
+    licShowCameraHelp({ name: "InApp" });
     return;
   }
-  // صلاحية محجوبة مسبقاً → الإرشاد فوراً دون محاولة فاشلة صامتة
-  try {
-    if (navigator.permissions && navigator.permissions.query) {
-      const pst = await navigator.permissions.query({ name: "camera" });
-      if (pst && pst.state === "denied") {
-        showLicScanHelp(licCameraErrorHelp({ name: "NotAllowedError" }));
-        return;
-      }
-    }
-  } catch (ignore) {}
-  setScanStatus("جارٍ تشغيل الكاميرا — اسمح للمتصفح باستخدامها إن ظهر تنبيه بالسماح...");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    licShowCameraHelp({ name: "NoMediaDevices" });
+    return;
+  }
+  setScanStatus("جارٍ تشغيل الكاميرا — اضغط «السماح» فور ظهور تنبيه الصلاحية...");
   try {
     try {
       licScanStream = await navigator.mediaDevices.getUserMedia({
@@ -3492,7 +3532,13 @@ async function startLicCamera() {
       }
     }
   } catch (e) {
-    showLicScanHelp(licCameraErrorHelp(e));
+    // الكاميرا مشغولة بتطبيق آخر → إعادة محاولة واحدة تلقائية بعد لحظات دون أي ضغطة
+    if (!retried && (e && (e.name === "NotReadableError" || e.name === "TrackStartError"))) {
+      setScanStatus("الكاميرا مشغولة بتطبيق آخر — جارٍ إعادة المحاولة تلقائياً...");
+      setTimeout(() => { if (run === licScanRun) startLicCamera(true); }, 1600);
+      return;
+    }
+    licShowCameraHelp(e);
     return;
   }
   if (run !== licScanRun) { stopLicCamera(); return; }
@@ -3511,6 +3557,11 @@ async function startLicCamera() {
   const tb = $("lic-scan-torch");
   if (tb) { tb.classList.toggle("hidden", !hasTorch); tb.textContent = "تشغيل إضاءة الفلاش"; }
   licScanLoop(run);
+  // لم يُقرأ شيء خلال 8 ثوانٍ؟ تلميح هادئ يشرح المسافة الصحيحة — بلا أي ضغطة إضافية
+  setTimeout(() => {
+    if (run !== licScanRun) return;
+    setScanStatus("قرّب الجوال من الباركود (15–30 سم) في ضوء جيد وثبّت يديك — سيُقرأ تلقائياً");
+  }, 8000);
 }
 
 function stopLicCamera() {
@@ -4728,8 +4779,9 @@ function bindEvents() {
   $("lic-scan-close").addEventListener("click", closeLicScanModal);
   $("lic-scan-cancel").addEventListener("click", closeLicScanModal);
   $("lic-scan-upload").addEventListener("click", () => $("lic-qr-file").click());
+  $("lic-copy-link").addEventListener("click", copyLicSiteLink);
   $("lic-scan-torch").addEventListener("click", toggleLicTorch);
-  $("lic-scan-retry").addEventListener("click", startLicCamera);
+  $("lic-scan-retry").addEventListener("click", () => startLicCamera());
   $("lic-scan-overlay").addEventListener("click", (e) => {
     if (e.target === $("lic-scan-overlay")) closeLicScanModal();
   });

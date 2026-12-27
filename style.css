@@ -4,180 +4,180 @@
    ============================================================ */
 
 :root {
-  --navy: #1B2A4E;
-  --navy-dark: #12233F;
-  --navy-light: #2A3C66;
-  --gold: #C9A961;
-  --gold-light: #E7D9B4;
-  --earth: #8B6F47;
-  --earth-dark: #5C4A30;
-  --earth-pale: #F4ECD8;
-  --cream: #FAF5E9;
-  --burgundy: #7B2D26;
-  --muted: #6B7280;
-  --white: #FFFFFF;
+  --البحرية: #1B2A4E؛
+  --داكن-كالفي: #12233F;
+  --البحرية-الخفيفة: #2A3C66؛
+  --ذهبي: #C9A961;
+  --ضوء ذهبي: #E7D9B4;
+  --الأرض: #8B6F47؛
+  --مظلمة الأرض: #5C4A30;
+  --شاحب الأرض: #F4ECD8؛
+  --الكريم: #FAF5E9;
+  --البورغندي: #7B2D26؛
+  --مكتوم: #6B7280;
+  --أبيض: #FFFFFF;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { الهامش: 0; الحشوة: 0; حجم الصناديق: صندوق-حدود؛ }
 
-html { scroll-behavior: smooth; }
+html { سلوك التمرير: سلس; }
 
-body {
-  font-family: 'Noto Naskh Arabic', serif;
-  background: var(--cream);
-  color: var(--navy-dark);
-  min-height: 100vh;
-  line-height: 1.7;
+الجسم {
+  عائلة الخط: 'نوتو نسخ العربية'، سيريف؛
+  الخلفية: VAR(--كريم);
+  اللون: VAR(--كحلي داكن);
+  الحد الأدنى للارتفاع: 100 فولت ساعة;
+  ارتفاع الخط: 1.7;
 }
 
-h1, h2, h3, h4, label, button, input, select, textarea, strong {
-  font-family: 'Noto Sans Arabic', sans-serif;
+H1، H2، H3، H4، تسمية، زر، إدخال، اختيار، مساحة نصية، قوي {
+  عائلة الخط: 'نوتو بدون عربية'، سان-سيريف؛
 }
 
-img { max-width: 100%; }
+IMG { أقصى عرض: 100%; }
 
 .hidden { display: none !important; }
 
 /* شعار الأمانة في كل مكان */
 .logo-img {
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-  background: var(--white);
-  border-radius: 10px;
-  padding: 4px;
-  border: 2px solid var(--gold);
+  العرض: 54 بكسل;
+  الارتفاع: 54 بكسل;
+  ملاءمة الكائن: احتواء;
+  الخلفية: VAR(--أبيض);
+  نصف قطر الحدود: 10 بكسل;
+  الحشو: 4 بكسل;
+  الحواف: 2px متغير صلب (--ذهبي);
 }
 
 /* ============================================================
    الأزرار
    ============================================================ */
-button { cursor: pointer; font-size: 14px; border-radius: 8px; transition: all .18s ease; }
+زر { المؤشر: المؤشر; حجم الخط: 14 بكسل؛ نصف قطر الحدود: 8 بكسل; الانتقال: الكل . سهولة 18 ثانية؛ }
 
 .btn-primary {
-  background: var(--navy);
-  color: var(--cream);
-  border: none;
-  border-bottom: 3px solid var(--gold);
-  padding: 10px 22px;
-  font-weight: 700;
+  الخلفية: VAR(--Navy);
+  اللون: VAR(--كريم);
+  الحدود: لا شيء؛
+  الإطار السفلي: 3px صلب var(--ذهبي);
+  الحشوة: 10 بكسل في 22 بكسل;
+  وزن الخط: 700;
 }
-.btn-primary:hover { background: var(--navy-light); }
+.btn-primary:hover { خلفية: var(--navy-light); }
 
 .btn-gold {
-  background: var(--gold);
-  color: var(--navy-dark);
-  border: none;
-  padding: 10px 22px;
-  font-weight: 700;
+  الخلفية: VAR(--ذهبي);
+  اللون: VAR(--كحلي داكن);
+  الحدود: لا شيء؛
+  الحشوة: 10 بكسل في 22 بكسل;
+  وزن الخط: 700;
 }
-.btn-gold:hover { background: var(--gold-light); }
+.btn-gold:hover { خلفية: var(--gold-light); }
 
 .btn-ghost {
-  background: transparent;
-  color: var(--navy);
-  border: 1.5px solid var(--earth);
-  padding: 8px 18px;
-  font-weight: 700;
+  الخلفية: شفافة؛
+  اللون: VAR(--كحلي);
+  الإطار: 1.5 بكسل من نوع صلب (--أرض);
+  الحشوة: 8 بكسل 18 بكسل;
+  وزن الخط: 700;
 }
-.btn-ghost:hover { border-color: var(--gold); background: var(--earth-pale); }
+.btn-ghost:hover { لون الحدود: var(--ذهبي); الخلفية: VAR(--earth-pale); }
 
 .btn-danger {
-  background: var(--burgundy);
-  color: var(--white);
-  border: none;
-  padding: 8px 18px;
-  font-weight: 700;
+  الخلفية: VAR(--بورغندي);
+  اللون: VAR(--أبيض);
+  الحدود: لا شيء؛
+  الحشوة: 8 بكسل 18 بكسل;
+  وزن الخط: 700;
 }
-.btn-danger:hover { filter: brightness(1.12); }
+.btn-danger:hover { الفلتر: السطوع (1.12)); }
 
-.btn-block { width: 100%; padding: 12px; font-size: 16px; }
+.btn-block { العرض: 100٪; الحشوة: 12 بكسل; حجم الخط: 16 بكسل; }
 
-button:disabled { opacity: .6; cursor: not-allowed; }
+button:معطل { الشفافية: .6; المؤشر: غير مسموح; }
 
 /* ============================================================
    الشاشة الافتتاحية
    ============================================================ */
 #splash {
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 60%, #24365E 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  الموقع: ثابت;
+  الإدخال الداخلي: 0;
+  الخلفية: تدرج خطي (160 درجة، VAR(--داكن) 0٪، var(--بحري) 60٪، #24365E 100%);
+  الشاشة: مرنة;
+  اتجاه مرن: عمود;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  gap: 10px;
-  z-index: 100;
+  الفجوة: 10 بكسل;
+  مؤشر Z: 100;
 }
-#splash .logo-img { width: 96px; height: 96px; border-radius: 16px; }
+#splash .logo-img { العرض: 96 بكسل; الارتفاع: 96 بكسل; نصف قطر الحدود: 16 بكسل; }
 #splash h1 {
-  color: var(--cream);
-  font-size: 42px;
-  letter-spacing: 1px;
-  margin-top: 6px;
+  اللون: VAR(--كريم);
+  حجم الخط: 42 بكسل;
+  تباعد الحروف: 1 بكسل;
+  الهامش الأعلى: 6 بكسل;
 }
-#splash p { color: var(--gold); font-size: 15px; }
-.splash-bar {
-  width: 210px;
-  height: 4px;
-  background: rgba(255,255,255,.15);
-  border-radius: 4px;
-  overflow: hidden;
-  margin-top: 18px;
+#splash p { اللون: var(--ذهبي)؛ حجم الخط: 15 بكسل; }
+.شريط رشاش {
+  العرض: 210 بكسل;
+  الارتفاع: 4 بكسل;
+  الخلفية: RGBA(255,255,255,.15);
+  نصف قطر الحدود: 4 بكسل;
+  الفائض: مخفي;
+  الهامش الأعلى: 18 بكسل;
 }
-.splash-bar span {
-  display: block;
-  height: 100%;
-  width: 40%;
-  background: var(--gold);
-  border-radius: 4px;
-  animation: splashMove 1.4s ease-in-out infinite;
+.span شريط الرش {
+  العرض: كتلة;
+  الارتفاع: 100%;
+  العرض: 40%;
+  الخلفية: VAR(--ذهبي);
+  نصف قطر الحدود: 4 بكسل;
+  الرسوم المتحركة: splash Move 1.4s سهولة الدخول إلى الخروج إلى ما لا نهائي;
 }
 @keyframes splashMove {
-  0%   { transform: translateX(160%); }
-  100% { transform: translateX(-260%); }
+  0٪ { تحويل: translateX(160)%); }
+  100٪ { تحويل: translateX(-260)%); }
 }
 
 /* ============================================================
    شاشة تسجيل الدخول
    ============================================================ */
-#login-screen {
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 55%, #24365E 100%);
-  display: flex;
-  align-items: center;
+شاشة #login {
+  الموقع: ثابت;
+  الإدخال الداخلي: 0;
+  الخلفية: تدرج خطي (160 درجة، VAR(--داكن) 0٪، var(--بحري) 55٪، #24365E 100%);
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  padding: 20px;
-  z-index: 90;
+  الحشوة: 20 بكسل;
+  مؤشر Z: 90;
 }
-.login-card {
-  background: var(--cream);
-  border-radius: 16px;
-  border-top: 5px solid var(--gold);
-  padding: 34px 30px;
-  width: 100%;
-  max-width: 420px;
-  box-shadow: 0 24px 60px rgba(0,0,0,.35);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: center;
+.بطاقة تسجيل الدخول {
+  الخلفية: VAR(--كريم);
+  نصف قطر الحدود: 16 بكسل;
+  الحافة العلوية: 5 بكسل صلب (--ذهبي);
+  الحشوة: 34 بكسل × 30 بكسل;
+  العرض: 100%;
+  أقصى عرض: 420 بكسل;
+  ظل الصندوق: 0 24 بكسل 60 بكسل RGB (0,0,0,.35);
+  الشاشة: مرنة;
+  اتجاه مرن: عمود;
+  الفجوة: 6 بكسل;
+  محاذاة النص: في الوسط؛
 }
-.login-card .logo-img { width: 72px; height: 72px; margin: 0 auto 4px; }
-.login-card h1 { color: var(--navy); font-size: 30px; }
-.login-sub { color: var(--earth-dark); font-size: 13px; margin-bottom: 14px; }
+.login-card .logo-img { العرض: 72 بكسل; الارتفاع: 72 بكسل; الهامش: 0 أوتوماتيكي 4px; }
+.بطاقة تسجيل الدخول H1 { اللون: var(--كالفي); حجم الخط: 30 بكسل; }
+.login-sub { اللون: var(--earth-dark); حجم الخط: 13 بكسل؛ الهامش السفلي: 14 بكسل; }
 .login-note {
-  color: var(--muted);
-  font-size: 11.5px;
-  margin-top: 14px;
-  border-top: 1px dashed var(--gold);
-  padding-top: 10px;
+  اللون: var(--مكتوم));
+  حجم الخط: 11.5 بكسل;
+  الهامش الأعلى: 14 بكسل;
+  الحافة العلوية: 1 بكسل مربع متقطع (--ذهبي);
+  سطح الحشو: 10 بكسل;
 }
 
 /* الحقول العامة */
-label {
-  display: block;
+الملصق {
+  العرض: كتلة;
   font-size: 13px;
   font-weight: 700;
   color: var(--navy);
@@ -237,443 +237,443 @@ textarea { resize: vertical; }
 #topbar .btn-ghost:hover { background: var(--navy-light); }
 
 .sync {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--gold);
-  display: inline-block;
+  العرض: 10 بكسل;
+  الارتفاع: 10 بكسل;
+  نصف قطر الحدود: 50%;
+  الخلفية: VAR(--ذهبي);
+  العرض: كتلة متداخلة؛
 }
-.sync.loading { animation: pulse .9s ease-in-out infinite; }
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: .35; transform: scale(.75); }
+.sync.loading { الرسوم المتحركة: نبضة .9s لسهولة الدخول إلى الخروج اللانهائي؛ }
+@keyframes نبض {
+  0٪، 100٪ { الشفافية: 1; تحويل: مقياس (1)); }
+  50٪ { شفافية: .35; تحويل: مقياس(.75); }
 }
 
 /* ============================================================
    التبويبات
    ============================================================ */
 #tabs {
-  display: flex;
-  gap: 4px;
-  background: var(--navy-dark);
-  padding: 0 18px;
-  flex-wrap: wrap;
+  الشاشة: مرنة;
+  الفجوة: 4 بكسل;
+  الخلفية: VAR(--كحل-داكن);
+  الحشوة: 0 18 بكسل;
+  لف مرن: لف؛
 }
 .tab {
-  background: transparent;
-  border: none;
-  color: #B9C2D8;
-  padding: 13px 20px;
-  font-size: 15px;
-  font-weight: 700;
-  border-bottom: 3px solid transparent;
-  border-radius: 0;
+  الخلفية: شفافة؛
+  الحدود: لا شيء؛
+  اللون: #B9C2D8;
+  الحشوة: 13 بكسل في 20 بكسل;
+  حجم الخط: 15 بكسل;
+  وزن الخط: 700;
+  الإطار السفلي: شفاف صلب 3 بكسل;
+  نصف قطر الحدود: 0;
 }
-.tab:hover { color: var(--cream); }
+.tab:hover { اللون: var(--cream); }
 .tab.active {
-  color: var(--cream);
-  border-bottom-color: var(--gold);
+  اللون: VAR(--كريم);
+  الإطار السفلي اللون: var(--ذهبي);
 }
 
 /* ============================================================
    المحتوى العام
    ============================================================ */
-#main { max-width: 1200px; margin: 0 auto; padding: 22px 18px 60px; }
+#main { أقصى عرض: 1200 بكسل; الهامش: 0 أوتوماتيكي; الحشوة: 22 بكسل 18 بكسل 60 بكسل; }
 
-.section-title {
-  color: var(--navy);
-  font-size: 19px;
-  margin: 26px 0 12px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--gold);
+.عنوان القسم {
+  اللون: VAR(--كحلي);
+  حجم الخط: 19 بكسل;
+  الهامش: 26 بكسل 0 12 بكسل;
+  الحشوة القاعية: 8 بكسل;
+  الحافة القاعية: 2px var صلب (--ذهبي);
 }
 
 /* بطاقات الإحصائيات */
 .stats-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
-  margin-top: 18px;
+  العرض: شبكة;
+  أعمدة القالب الشبكية: تكرار(6، 1fr);
+  الفجوة: 14 بكسل;
+  الهامش الأعلى: 18 بكسل;
 }
 .stat-card {
-  background: var(--white);
-  border-radius: 12px;
-  padding: 18px 12px;
-  text-align: center;
-  border: 1px solid var(--earth-pale);
-  border-top: 4px solid var(--navy);
-  box-shadow: 0 4px 14px rgba(27,42,78,.06);
+  الخلفية: VAR(--أبيض);
+  نصف قطر الحدود: 12 بكسل;
+  الحشوة: 18 بكسل × 12 بكسل;
+  محاذاة النص: في الوسط؛
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  حافة العلوية: 4 بكسل صلب VAR (--كحلي);
+  ظل الصندوق: 0 4 بكسل 14 بكسل RGB (27,42,78,.06);
 }
-.stat-card.stat-total { border-top-color: var(--navy); }
+.stat-card.stat-total { border-top-color: var(--Navy); }
 .stat-card.cat-electricity { border-top-color: #D9A441; }
 .stat-card.cat-water { border-top-color: #3E7CB1; }
 .stat-card.cat-telecom { border-top-color: #3E8E6E; }
 .stat-card.cat-other { border-top-color: var(--earth); }
-.stat-num { display: block; font-size: 30px; font-weight: 700; color: var(--navy); font-family: 'Noto Sans Arabic'; }
-.stat-label { display: block; font-size: 12.5px; color: var(--earth-dark); margin-top: 2px; }
+.stat-num { display: block; حجم الخط: 30 بكسل؛ وزن الخط: 700; اللون: VAR(--كحلي)؛ font-family: 'Noto Sans Arabic'; }
+.stat-label { display: block; حجم الخط: 12.5 بكسل; اللون: var(--تراب-داكن); الهامش الأعلى: 2 بكسل; }
 
 /* شريط أدوات المشاريع */
-.toolbar {
-  display: flex;
-  gap: 10px;
-  margin: 18px 0;
-  flex-wrap: wrap;
+.شريط أدوات {
+  الشاشة: مرنة;
+  الفجوة: 10 بكسل;
+  الهامش: 18px 0;
+  لف مرن: لف؛
 }
-.toolbar #search-input { flex: 1 1 260px; }
-.toolbar #filter-select { flex: 0 1 230px; }
+.شريط الأدوات #search إدخال { مرن: 1 1 260 بكسل; }
+.toolbar #filter select { flex: 0 1 230px; }
 .toolbar .btn-primary { flex-shrink: 0; }
 
 /* شبكة بطاقات المشاريع */
 .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
+  العرض: شبكة;
+  الشبكة-قالب-الأعمدة: تكرار (تعبئة تلقائية، الحد الأدنى (250 بكسل، 1 فر));
+  الفجوة: 16 بكسل;
 }
 .card {
-  background: var(--white);
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--earth-pale);
-  box-shadow: 0 4px 14px rgba(27,42,78,.07);
-  display: flex;
-  flex-direction: column;
-  transition: transform .15s ease, box-shadow .15s ease;
+  الخلفية: VAR(--أبيض);
+  نصف قطر الحدود: 12 بكسل;
+  الفائض: مخفي;
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  ظل الصندوق: 0 4 بكسل 14 بكسل RGB (27,42,78,.07);
+  الشاشة: مرنة;
+  اتجاه مرن: عمود;
+  الانتقال: تحويل . 15 ثانية إسعاج، صندوق-ظل. 15 ثانية سهلة؛
 }
-.card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(27,42,78,.13); }
+.card:hover { transform: translateY(-3px); ظل الصندوق: 0 10 بكسل 22 بكسل RGB (27,42,78,.13); }
 .card-media {
-  height: 150px;
-  background: var(--navy);
-  border-bottom: 2px solid var(--gold);
-  overflow: hidden;
+  الارتفاع: 150 بكسل;
+  الخلفية: VAR(--Navy);
+  الحافة القاعية: 2px var صلب (--ذهبي);
+  الفائض: مخفي;
 }
-.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-media img { العرض: 100٪; الارتفاع: 100٪; تناسب الجسم: غطاء; العرض: كتلة; }
 .card-media .no-img {
-  height: 100%;
-  display: flex;
-  align-items: center;
+  الارتفاع: 100%;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  color: var(--gold-light);
-  font-size: 13px;
+  اللون: var(--ذهبي-ضوء);
+  حجم الخط: 13 بكسل;
   font-family: 'Noto Sans Arabic';
 }
-.card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.جسم البطاقة { الحشو: 12 بكسل 14 بكسل; الشاشة: مرنة; اتجاه مرن: عمود; الفجوة: 8 بكسل; مرن: 1; }
 .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .card-title { font-size: 15px; color: var(--navy); line-height: 1.4; }
 .card-meta { font-size: 12.5px; color: var(--earth-dark); display: flex; flex-direction: column; gap: 3px; }
-.card-meta .meta-row { display: flex; justify-content: space-between; gap: 6px; }
-.meta-k { color: var(--muted); flex-shrink: 0; }
-.meta-v { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+.card-meta .meta-row { display: flex; justify-content: المسافة بين; الفجوة: 6 بكسل; }
+.meta-k { اللون: var(--مكتوم); مرن-انكماش: 0; }
+.meta-v { محاذاة النص: يسار; الفائض: مخفي; تجاوز النص: النقاط النقطية؛ الفراغات البيضاء: nowrap; أقصى عرض: 60%; }
 .card-actions {
-  margin-top: auto;
-  display: flex;
-  gap: 8px;
-  border-top: 1px dashed var(--earth-pale);
-  padding-top: 9px;
+  الهامش العلوي: تلقائي;
+  الشاشة: مرنة;
+  الفجوة: 8 بكسل;
+  حافة علوية: 1 بكسل متقطع متقطع (--أرضي فاتح);
+  سطح الحشو: 9 بكسل;
 }
 .icon-btn {
-  flex: 1;
-  background: var(--earth-pale);
-  color: var(--navy);
-  border: 1px solid transparent;
-  padding: 6px 10px;
-  font-size: 13px;
-  font-weight: 700;
+  مرن: 1;
+  الخلفية: VAR(--earth-pale);
+  اللون: VAR(--كحلي);
+  الإطار: 1 بكسل شفاف صلب;
+  الحشوة: 6 بكسل 10 بكسل;
+  حجم الخط: 13 بكسل;
+  وزن الخط: 700;
 }
-.icon-btn:hover { border-color: var(--gold); }
-.icon-btn.danger { background: #FBEAE9; color: var(--burgundy); }
-.icon-btn.danger:hover { border-color: var(--burgundy); }
+.icon-btn:hover { لون الحدود: var(--ذهبي); }
+.icon-btn.danger { خلفية: #FBEAE9; اللون: VAR(--بورغندي); }
+.icon-btn.danger:hover { لون الحدود: var(--Burgundy); }
 
 /* شارة التصنيف */
-.badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
+.شارة {
+  العرض: كتلة متداخلة؛
+  حجم الخط: 11 بكسل;
+  وزن الخط: 700;
+  الحشوة: 3 بكسل 10 بكسل;
+  نصف قطر الحدود: 999 بكسل;
+  الفراغات البيضاء: nowrap;
   font-family: 'Noto Sans Arabic';
 }
-.badge.cat-electricity { background: #FBF0DA; color: #8A5B12; }
-.badge.cat-water       { background: #E3EEF7; color: #275D86; }
-.badge.cat-telecom     { background: #E5F2EC; color: #2C6B50; }
-.badge.cat-other       { background: #F4ECD8; color: var(--earth-dark); }
+.badge.cat-electricity { خلفية: #FBF0DA; اللون: #8A5B12; }
+.badge.cat-water { خلفية: #E3EEF7; اللون: #275D86; }
+.badge.cat-telecom { خلفية: #E5F2EC; اللون: #2C6B50; }
+.badge.cat-other { background: #F4ECD8; اللون: VAR(--تراب-داكن); }
 
-.empty {
-  text-align: center;
-  color: var(--earth-dark);
-  background: var(--earth-pale);
-  border: 1.5px dashed var(--gold);
-  border-radius: 12px;
-  padding: 40px 16px;
-  font-size: 15px;
-  margin-top: 12px;
+.فارغ {
+  محاذاة النص: في الوسط؛
+  اللون: VAR(--تراب-داكن);
+  الخلفية: VAR(--earth-pale);
+  الإطار: 1.5 بكسل متقطع متقطع (--ذهبي);
+  نصف قطر الحدود: 12 بكسل;
+  الحشو: 40 بكسل 16 بكسل;
+  حجم الخط: 15 بكسل;
+  الهامش الأعلى: 12 بكسل;
 }
 
 /* ============================================================
    التقارير
    ============================================================ */
 .report-tools {
-  background: var(--white);
-  border-radius: 12px;
-  border: 1px solid var(--earth-pale);
-  border-top: 4px solid var(--gold);
-  padding: 18px 20px;
-  max-width: 640px;
-  box-shadow: 0 4px 14px rgba(27,42,78,.06);
+  الخلفية: VAR(--أبيض);
+  نصف قطر الحدود: 12 بكسل;
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  حافة العلوية: 4 بكسل متضار صلب (--ذهبي);
+  الحشوة: 18 بكسل في 20 بكسل;
+  أقصى عرض: 640 بكسل;
+  ظل الصندوق: 0 4 بكسل 14 بكسل RGB (27,42,78,.06);
 }
 .report-tools .section-title { margin-top: 0; }
-.report-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.report-actions { display: flex; الفجوة: 10 بكسل; الهامش الأعلى: 18 بكسل; لف مرن: لف؛ }
 .check-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  color: var(--navy);
-  margin-top: 12px;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
+  الفجوة: 8 بكسل;
+  حجم الخط: 14 بكسل;
+  اللون: VAR(--كحلي);
+  الهامش الأعلى: 12 بكسل;
 }
 .check-line input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--gold);
+  العرض: 18 بكسل;
+  الارتفاع: 18 بكسل;
+  لون اللمسة: VAR(--ذهبي);
 }
 
 /* صفحات التقرير قبل الطباعة */
 .report-pages { margin-top: 26px; }
 .report-page {
-  background: var(--white);
-  width: 100%;
-  max-width: 794px;
-  min-height: 1100px;
-  margin: 0 auto 26px;
-  position: relative;
-  box-shadow: 0 8px 26px rgba(27,42,78,.16);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  الخلفية: VAR(--أبيض);
+  العرض: 100%;
+  أقصى عرض: 794 بكسل;
+  الحد الأدنى للارتفاع: 1100 بكسل;
+  الهامش: 0 أوتوماتيكي 26 بكسل;
+  الموقع: قريب؛
+  ظل الصندوق: 0 8 بكسل 26 بكسل RGB (27,42,78,.16);
+  الفائض: مخفي;
+  الشاشة: مرنة;
+  اتجاه مرن: عمود;
 }
 .rp-header {
-  background: var(--navy);
-  border-bottom: 4px solid var(--gold);
-  color: var(--cream);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 24px;
+  الخلفية: VAR(--Navy);
+  الحافة السفلية: 4 بكسل صلب var(--ذهبي);
+  اللون: VAR(--كريم);
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
+  الفجوة: 12 بكسل;
+  الحشو: 12 بكسل 24 بكسل;
 }
-.rp-header .rp-logo { width: 46px; height: 46px; object-fit: contain; background: var(--white); border-radius: 6px; padding: 3px; border: none; }
-.rp-head-title { flex: 1; font-size: 15px; font-weight: 700; font-family: 'Noto Sans Arabic'; }
-.rp-head-title span { display: block; font-size: 10px; color: var(--gold); font-weight: 400; margin-top: 2px; }
-.rp-page-num { font-size: 11px; color: var(--gold); font-family: 'Noto Sans Arabic'; }
-.rp-body { padding: 20px 26px; flex: 1; }
+.rp-header .rp-logo { العرض: 46 بكسل; الارتفاع: 46 بكسل; ملاءمة الكائن: احتواء; الخلفية: var(--بيضاء)؛ نصف قطر الحدود: 6 بكسل; الحشوة: 3 بكسل; الحدود: لا شيء؛ }
+.rp-head-title { flex: 1; حجم الخط: 15 بكسل; وزن الخط: 700; font-family: 'Noto Sans Arabic'; }
+.rp-head-title span { display: block; حجم الخط: 10 بكسل; اللون: var(--ذهبي)؛ وزن الخط: 400; الهامش الأعلى: 2 بكسل; }
+.rp-page-num { حجم الخط: 11 بكسل; اللون: var(--ذهبي)؛ font-family: 'Noto Sans Arabic'; }
+.rp-body { الحشوة: 20px 26px; مرن: 1; }
 .rp-footer {
-  background: var(--earth-pale);
-  border-top: 2px solid var(--gold);
-  color: var(--earth-dark);
-  font-size: 11px;
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 24px;
+  الخلفية: VAR(--earth-pale);
+  الحافة العلوية: 2px صلب var(--ذهبي);
+  اللون: VAR(--تراب-داكن);
+  حجم الخط: 11 بكسل;
+  الشاشة: مرنة;
+  justify-content: المسافة بين;
+  الحشوة: 8 بكسل و24 بكسل;
 }
 /* غلاف التقرير */
-.report-page.cover { background: var(--cream); text-align: center; }
+.report-page.cover { background: var(--cream); محاذاة النص: في الوسط؛ }
 .rp-band {
-  background: var(--navy);
-  border-bottom: 5px solid var(--gold);
-  padding: 26px 16px 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  الخلفية: VAR(--Navy);
+  الحافة السفلية: 5 بكسل صلب var(--ذهبي);
+  الحشوة: 26 بكسل 16 بكسل 30 بكسل;
+  الشاشة: مرنة;
+  اتجاه مرن: عمود;
+  محاذاة العناصر: في الوسط;
+  الفجوة: 4 بكسل;
 }
-.rp-band .rp-logo { width: 84px; height: 84px; border-radius: 12px; padding: 5px; border: none; }
-.rp-band .rp-m { color: var(--cream); font-size: 22px; font-weight: 700; font-family: 'Noto Sans Arabic'; }
-.rp-band .rp-m2 { color: var(--gold); font-size: 12px; font-family: 'Noto Sans Arabic'; }
-.rp-band .rp-m3 { color: var(--earth-pale); font-size: 11px; }
-.rp-cover-title { color: var(--navy); font-size: 27px; font-weight: 700; margin-top: 60px; font-family: 'Noto Sans Arabic'; }
-.rp-cover-sub { color: var(--earth-dark); font-size: 14px; margin-top: 8px; }
+.rp-band .rp-logo { العرض: 84px; الارتفاع: 84 بكسل; نصف قطر الحدود: 12 بكسل؛ الحشو: 5 بكسل; الحدود: لا شيء؛ }
+.rp-band .rp-m { اللون: var(--cream); حجم الخط: 22 بكسل; وزن الخط: 700; font-family: 'Noto Sans Arabic'; }
+.rp-band .rp-m2 { اللون: var(--ذهبي); حجم الخط: 12 بكسل; font-family: 'Noto Sans Arabic'; }
+.rp-band .rp-m3 { اللون: var(--earth-pale); حجم الخط: 11 بكسل; }
+.rp-cover-title { اللون: var(--كالفي); حجم الخط: 27 بكسل؛ وزن الخط: 700; الهامش الأعلى: 60 بكسل؛ font-family: 'Noto Sans Arabic'; }
+.rp-cover-sub { اللون: var(--earth-dark); حجم الخط: 14 بكسل؛ الهامش الأعلى: 8 بكسل; }
 .rp-info-box {
-  width: 78%;
-  max-width: 560px;
-  margin: 30px auto 0;
-  background: var(--white);
-  border: 1.5px solid var(--gold);
-  border-radius: 10px;
-  padding: 14px 18px;
-  text-align: right;
-  font-size: 13.5px;
+  العرض: 78%;
+  أقصى عرض: 560 بكسل;
+  الهامش: 30 بكسل أوتوماتيكي 0;
+  الخلفية: VAR(--أبيض);
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  نصف قطر الحدود: 10 بكسل;
+  الحشوة: 14 بكسل 18 بكسل;
+  محاذاة النص: يمين؛
+  حجم الخط: 13.5 بكسل;
 }
-.rp-info-row { display: flex; justify-content: space-between; padding: 4px 0; }
-.rp-info-row b { color: var(--navy); font-family: 'Noto Sans Arabic'; }
-.rp-info-sep { height: 1px; background: var(--gold); opacity: .5; margin: 7px 0; }
+.rp-info-row { display: flex; justify-content: المسافة بين; الحشو: 4 بكسل × 0; }
+.rp-info-row b { اللون: var(--كالفي); font-family: 'Noto Sans Arabic'; }
+.rp-info-sep { الارتفاع: 1px; الخلفية: var(--ذهبي)؛ الشفافية: . 5; الهامش: 7px 0; }
 .rp-cover-foot {
-  margin-top: auto;
-  background: var(--navy);
-  border-top: 4px solid var(--gold);
-  color: var(--cream);
-  font-size: 12px;
-  text-align: center;
-  padding: 12px;
+  الهامش العلوي: تلقائي;
+  الخلفية: VAR(--Navy);
+  حافة العلوية: 4 بكسل متضار صلب (--ذهبي);
+  اللون: VAR(--كريم);
+  حجم الخط: 12 بكسل;
+  محاذاة النص: في الوسط؛
+  الحشوة: 12 بكسل;
 }
 /* جدول التقرير */
-.rp-sec-title { color: var(--navy); font-size: 18px; font-weight: 700; border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 14px; font-family: 'Noto Sans Arabic'; }
-.rp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.rp-sec-title { اللون: var(--بحري)؛ حجم الخط: 18 بكسل; وزن الخط: 700; الإطار السفلي: 2px var صلب (--ذهبي); الحشو القاعي: 8 بكسل; الهامش السفلي: 14 بكسل؛ font-family: 'Noto Sans Arabic'; }
+.rp-table { العرض: 100٪; انهيار الحدود: انهيار؛ حجم الخط: 12 بكسل; }
 .rp-table th {
-  background: var(--navy);
-  color: var(--cream);
-  padding: 8px 6px;
-  font-size: 12px;
+  الخلفية: VAR(--Navy);
+  اللون: VAR(--كريم);
+  الحشوة: 8 بكسل 6 بكسل;
+  حجم الخط: 12 بكسل;
   font-family: 'Noto Sans Arabic';
-  border: 1px solid var(--navy-light);
+  الحدود: 1px solid var(--كحلية-خفيفة);
 }
 .rp-table td {
-  border: 1px solid var(--earth-pale);
-  padding: 7px 6px;
-  text-align: center;
-  color: var(--navy-dark);
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  الحشوة: 7 بكسل 6 بكسل;
+  محاذاة النص: في الوسط؛
+  اللون: VAR(--كحلي داكن);
 }
-.rp-table tr:nth-child(even) td { background: var(--cream); }
+.rp-table tr:nth-child(even) td { خلفية: var(--cream); }
 /* صفحة صورة المشروع */
-.rp-project-head { color: var(--navy); font-size: 16px; font-weight: 700; font-family: 'Noto Sans Arabic'; }
-.rp-project-head span { color: var(--gold); }
+.rp-project-head { اللون: var(--كحلية); حجم الخط: 16 بكسل; وزن الخط: 700; font-family: 'Noto Sans Arabic'; }
+.rp-project-head-span { اللون: var(--ذهبي); }
 .rp-photo {
-  margin: 16px auto;
-  width: 92%;
-  height: 430px;
-  background: var(--navy);
-  border: 2px solid var(--gold);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
+  الهامش: 16 بكسل أوتوماتيكي;
+  العرض: 92%;
+  الارتفاع: 430 بكسل;
+  الخلفية: VAR(--Navy);
+  الحواف: 2px متغير صلب (--ذهبي);
+  نصف قطر الحدود: 8 بكسل;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  overflow: hidden;
+  الفائض: مخفي;
 }
-.rp-photo img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.rp-photo .no-img { color: var(--gold-light); font-size: 14px; }
+.rp-photo img { أقصى عرض: 100٪; أقصى ارتفاع: 100٪; ملاءمة الكائن: احتواء; }
+.rp-photo .no-img { اللون: var(--gold-light); حجم الخط: 14 بكسل; }
 .rp-info-card {
-  width: 92%;
-  margin: 0 auto;
-  background: var(--earth-pale);
-  border: 1.5px solid var(--gold);
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 13px;
+  العرض: 92%;
+  الهامش: 0 أوتوماتيكي;
+  الخلفية: VAR(--earth-pale);
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  نصف قطر الحدود: 10 بكسل;
+  الحشوة: 12 بكسل 16 بكسل;
+  حجم الخط: 13 بكسل;
 }
-.rp-info-card .rp-info-row { border-bottom: 1px dashed rgba(139,111,71,.25); }
+.rp-info-card .rp-info-row { border-bottom: 1px متقطع rgba(139,111,71,.25); }
 .rp-info-card .rp-info-row:last-child { border-bottom: none; }
 
 /* ============================================================
    النوافذ المنبثقة
    ============================================================ */
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(18,35,63,.55);
-  backdrop-filter: blur(2px);
-  display: flex;
-  align-items: center;
+.تراكب {
+  الموقع: ثابت;
+  الإدخال الداخلي: 0;
+  الخلفية: RGBA(18، 35، 63،55);
+  فلتر الخلفية: ضبابية (2 بكسل);
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  padding: 18px;
-  z-index: 80;
+  الحشوة: 18 بكسل;
+  مؤشر Z: 80;
 }
 .modal {
-  background: var(--white);
-  border-radius: 14px;
-  border-top: 5px solid var(--gold);
-  width: 100%;
-  max-width: 520px;
-  max-height: 92vh;
-  overflow-y: auto;
-  padding: 22px 24px;
-  box-shadow: 0 30px 70px rgba(0,0,0,.4);
+  الخلفية: VAR(--أبيض);
+  نصف قطر الحدود: 14 بكسل;
+  الحافة العلوية: 5 بكسل صلب (--ذهبي);
+  العرض: 100%;
+  أقصى عرض: 520 بكسل;
+  أقصى ارتفاع: 92 فولت ساعة;
+  الفائض Y: تلقائي;
+  الحشوة: 22 بكسل في 24 بكسل;
+  ظل الصندوق: 0 30 بكسل 70 بكسل RGB (0,0,0,.4);
 }
-.modal-small { max-width: 400px; }
-.modal h3 { color: var(--navy); font-size: 19px; margin-bottom: 6px; }
-.modal p { color: var(--earth-dark); font-size: 14.5px; }
+.modal-small { أقصى عرض: 400px; }
+.modal h3 { اللون: var(--كحلي); حجم الخط: 19px; الهامش السفلي: 6 بكسل; }
+.modal p { اللون: var(--earth-dark); حجم الخط: 14.5 بكسل; }
 .modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 18px;
+  الشاشة: مرنة;
+  justify-content: طرف مرن;
+  الفجوة: 10 بكسل;
+  الهامش الأعلى: 18 بكسل;
 }
 .form-preview {
-  width: 100%;
-  max-height: 200px;
-  object-fit: contain;
-  border: 1.5px solid var(--gold);
-  border-radius: 10px;
-  background: var(--earth-pale);
-  padding: 6px;
-  margin-top: 8px;
+  العرض: 100%;
+  أقصى ارتفاع: 200 بكسل;
+  ملاءمة الكائن: احتواء;
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  نصف قطر الحدود: 10 بكسل;
+  الخلفية: VAR(--earth-pale);
+  الحشوة: 6 بكسل;
+  الهامش الأعلى: 8 بكسل;
 }
 
 /* ============================================================
    الإشعار العائم
    ============================================================ */
 #toast {
-  position: fixed;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--navy);
-  color: var(--cream);
-  border: 1.5px solid var(--gold);
-  border-radius: 10px;
-  padding: 12px 22px;
-  font-size: 14px;
+  الموقع: ثابت;
+  الأسفل: 26 بكسل;
+  اليسار: 50%;
+  تحويل: translateX(-50)%);
+  الخلفية: VAR(--Navy);
+  اللون: VAR(--كريم);
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  نصف قطر الحدود: 10 بكسل;
+  الحشوة: 12 بكسل في 22 بكسل;
+  حجم الخط: 14 بكسل;
   font-family: 'Noto Sans Arabic';
-  z-index: 120;
-  box-shadow: 0 10px 30px rgba(0,0,0,.3);
-  max-width: 90vw;
-  text-align: center;
+  مؤشر Z: 120;
+  ظل الصندوق: 0 10 بكسل x 30 بكسل RGB (0,0,0,.3);
+  أقصى عرض: 90 فولت واط;
+  محاذاة النص: في الوسط؛
 }
 
 /* ============================================================
    شريط التمرير الذهبي
    ============================================================ */
-::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar { العرض: 10px; الارتفاع: 10 بكسل; }
 ::-webkit-scrollbar-track { background: var(--earth-pale); }
-::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover { background: var(--earth); }
+::-webkit-scrollbar-thumb { خلفية: var(--ذهبي); نصف قطر الحدود: 6 بكسل; }
+::-webkit-scrollbar-thumb:hover { الخلفية: var(--earth); }
 
 /* ============================================================
    الجوال
    ============================================================ */
-@media (max-width: 900px) {
-  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+@media (أقصى عرض: 900 بكسل) {
+  .stats-grid { grid-template-columns: تكرار(3, 1fr); }
 }
-@media (max-width: 640px) {
-  #topbar { padding: 10px 14px; }
-  .brand-text strong { font-size: 17px; }
-  .brand-text span { font-size: 10.5px; }
-  #user-name { display: none; }
+@media (أقصى عرض: 640 بكسل) {
+  #topbar { الحشو: 10 بكسل 14 بكسل; }
+  .brand-text قوي { حجم الخط: 17px; }
+  .نطاق نص العلامة التجارية { حجم الخط: 10.5px; }
+  #user-اسم { display: none; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  #tabs { padding: 0 10px; }
-  .tab { padding: 12px 13px; font-size: 13.5px; }
+  #tabs { الحشو: 0 10 بكسل; }
+  .tab { الحشوة: 12px 13px; حجم الخط: 13.5 بكسل; }
   .toolbar { flex-direction: column; }
-  .toolbar .btn-primary { width: 100%; }
-  #main { padding: 14px 12px 50px; }
+  .toolbar .btn-primary { العرض: 100%; }
+  #main { الحشو: 14 بكسل 12 بكسل 50 بكسل; }
 }
 
 /* ============================================================
    الطباعة — تقرير PDF نظيف
    ============================================================ */
-@media print {
-  @page { size: A4; margin: 0; }
-  body { background: var(--white); }
-  #splash, #login-screen, #topbar, #tabs, .report-tools, .toolbar,
-  #toast, #modal-overlay, #confirm-overlay { display: none !important; }
-  #app, #main, #view-reports, .report-pages { display: block !important; }
+@media طباعة {
+  @page { الحجم: A4; الهامش: 0; }
+  الجسم { خلفية: var(--white); }
+ #splash، #login الشاشة، #topbar، #tabs، .report-tools، .toolbar,
+  #toast، #modal-تراكم، #confirm-تراكب { display: none !important; }
+  #app، #main، #view-reports، .report-pages { display: block !important; }
   .report-pages { margin: 0; }
   .report-page {
-    box-shadow: none !important;
-    margin: 0 !important;
-    max-width: 100% !important;
-    width: 100% !important;
-    min-height: 100vh !important;
-    page-break-after: always;
-    break-after: page;
+    ظل الصندوق: لا شيء! مهم؛
+    الهامش: 0 !مهم;
+    أقصى عرض: 100٪!مهم;
+    العرض: 100٪! مهم;
+    الحد الأدنى للارتفاع: 100 فولت ساعة !مهم;
+    فاصل صفحات بعد ذلك: دائما؛
+    فاصل بعد ذلك: الصفحة؛
   }
-  .report-page:last-child { page-break-after: auto; break-after: auto; }
+  .report-page:last-child { فاصل صفحة: تلقائي; التوقف اللاحق: تلقائي; }
 }
 
 /* ============================================================
@@ -681,178 +681,178 @@ textarea { resize: vertical; }
    ============================================================ */
 
 /* حقول رفع الصور المخفية (تُفتح بأزرار المعرض والكاميرا) */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+.مخفي بصريا {
+  الموقع: مطلق؛
+  العرض: 1 بكسل;
+  الارتفاع: 1 بكسل;
+  الهامش: -1 بكسل;
+  الحشوة: 0;
+  الفائض: مخفي;
+  المقطع: مستطيل (0 0 0 0 0);
+  الفراغات البيضاء: nowrap;
+  الحدود: 0;
 }
 
 /* صف أزرار الرفع داخل نافذة المشروع */
-.upload-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-.upload-row .btn-ghost { flex: 1 1 140px; padding: 9px 14px; }
-.upload-hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.upload-row { display: flex; الفجوة: 10 بكسل; لف مرن: لف؛ الهامش الأعلى: 4 بكسل; }
+.upload-row .btn-ghost { flex: 1 1 140px; الحشوة: 9 بكسل 14 بكسل; }
+.upload-hint { font-size: 12px; اللون: var(--مكتوم)؛ الهامش الأعلى: 8 بكسل; }
 .upload-empty {
-  font-size: 12.5px;
-  color: var(--muted);
-  background: var(--earth-pale);
-  border: 1.5px dashed var(--gold);
-  border-radius: 8px;
-  padding: 10px 12px;
-  text-align: center;
+  حجم الخط: 12.5 بكسل;
+  اللون: var(--مكتوم));
+  الخلفية: VAR(--earth-pale);
+  الإطار: 1.5 بكسل متقطع متقطع (--ذهبي);
+  نصف قطر الحدود: 8 بكسل;
+  الحشوة: 10 بكسل x 12 بكسل;
+  محاذاة النص: في الوسط؛
 }
 
 /* قائمة صور المشروع داخل النافذة: مصغّرة + خانة تصنيف + إزالة */
-#f-images-list { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+#f-image-list { margin-top: 10px; الشاشة: مرنة; اتجاه مرن: عمود; الفجوة: 10 بكسل; }
 .img-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--earth-pale);
-  border: 1px solid var(--gold);
-  border-radius: 10px;
-  padding: 8px;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
+  الفجوة: 10 بكسل;
+  الخلفية: VAR(--earth-pale);
+  الإطار: 1px صلب var(--ذهبي);
+  نصف قطر الحدود: 10 بكسل;
+  الحشو: 8 بكسل;
 }
 .img-thumb {
-  width: 64px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1.5px solid var(--gold);
-  background: var(--white);
-  flex-shrink: 0;
+  العرض: 64 بكسل;
+  الارتفاع: 64 بكسل;
+  تناسب الجسم: غطاء;
+  نصف قطر الحدود: 8 بكسل;
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  الخلفية: VAR(--أبيض);
+  مرن-انكماش: 0;
 }
-.img-row-body { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.img-row-body .img-label { padding: 8px 10px; font-size: 13px; }
-.img-row-body .icon-btn { flex: 0 0 auto; font-size: 12px; padding: 5px 10px; }
+.img-row-body { flex: 1; الشاشة: مرنة; اتجاه مرن: عمود; الفجوة: 6 بكسل; الحد الأدنى للعرض: 0; }
+.img-row-body .img-label { الحشو: 8px 10px; حجم الخط: 13 بكسل; }
+.img-row-body .icon-btn { flex: 0 0 auto; حجم الخط: 12 بكسل; الحشوة: 5 بكسل 10 بكسل; }
 
 /* بطاقات إحصائيات الاختبارات (ناجحة/راسبة) */
-.stat-card.stat-gold { border-top-color: var(--gold); }
+.stat-card.stat-gold { الحافة العلوية-اللون: var(--ذهبي); }
 .stat-card.stat-pass { border-top-color: #3E8E6E; }
-.stat-card.stat-fail { border-top-color: var(--burgundy); }
+.stat-card.stat-fail { border-top-color: var(--Burgundy); }
 
 /* زرا «تعديل» و«حذف» بجانب بعضهما في جدول الاختبارات */
-.tests-table .row-actions { white-space: nowrap; }
-.tests-table .row-actions .icon-btn { margin-inline-start: 6px; padding: 5px 12px; font-size: 12px; }
-.badge.res-pass { background: #E5F2EC; color: #2C6B50; }
-.badge.res-fail { background: #FBEAE9; color: var(--burgundy); }
+.tests-table .row-actions { مساحة بيضاء: nowrap; }
+.tests-table .row-actions .icon-btn { margin-inline-start: 6px; الحشوة: 5 بكسل 12 بكسل; حجم الخط: 12 بكسل; }
+.badge.res-pass { background: #E5F2EC; اللون: #2C6B50; }
+.badge.res-fail { background: #FBEAE9; اللون: VAR(--بورغندي); }
 
 /* تبويب الاختبارات */
 .tests-toolbar {
-  display: flex;
-  gap: 12px;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  margin: 16px 0;
+  الشاشة: مرنة;
+  الفجوة: 12 بكسل;
+  محاذاة العناصر: طرف مرن؛
+  لف مرن: لف؛
+  الهامش: 16px 0;
 }
-.tests-toolbar .tests-input { flex: 1 1 240px; }
+.tests-toolbar .tests-input { flex: 1  1 240px; }
 .tests-toolbar .tests-input label { margin-top: 0; }
 .tests-toolbar .btn-primary { flex-shrink: 0; }
-.tests-stats { margin-top: 4px; grid-template-columns: repeat(3, 1fr); }
+.tests-stats { margin-top: 4px; أعمدة الشبكة القالب: تكرار (3، 1fr); }
 .test-form-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr) auto;
-  gap: 10px;
-  align-items: end;
-  margin-top: 6px;
+  العرض: شبكة;
+  أعمدة الشبكة القالب: تكرار (4، 1fr) تلقائي;
+  الفجوة: 10 بكسل;
+  محاذاة-العناصر: نهاية;
+  الهامش الأعلى: 6 بكسل;
 }
-.test-form-grid input,
-.test-form-grid select { margin: 0; }
-@media (max-width: 900px) {
+.إدخال شبكة اختبار الشكل،
+.test-form-grid اختر { margin: 0; }
+@media (أقصى عرض: 900 بكسل) {
   .test-form-grid { grid-template-columns: 1fr 1fr; }
   .tests-stats { grid-template-columns: repeat(3, 1fr); }
 }
 
-#tests-table-wrap { overflow-x: auto; margin-top: 16px; }
+#tests-table-wrap { overflow-x: auto; الهامش الأعلى: 16 بكسل; }
 .tests-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  background: var(--white);
-  box-shadow: 0 4px 14px rgba(27,42,78,.06);
+  العرض: 100%;
+  انهيار الحدود: انهيار؛
+  حجم الخط: 13 بكسل;
+  الخلفية: VAR(--أبيض);
+  ظل الصندوق: 0 4 بكسل 14 بكسل RGB (27,42,78,.06);
 }
 .tests-table th {
-  background: var(--navy);
-  color: var(--cream);
-  padding: 9px 8px;
-  font-size: 12.5px;
+  الخلفية: VAR(--Navy);
+  اللون: VAR(--كريم);
+  الحشوة: 9 بكسل 8 بكسل;
+  حجم الخط: 12.5 بكسل;
   font-family: 'Noto Sans Arabic';
 }
 .tests-table td {
-  border: 1px solid var(--earth-pale);
-  padding: 8px;
-  text-align: center;
-  color: var(--navy-dark);
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  الحشو: 8 بكسل;
+  محاذاة النص: في الوسط؛
+  اللون: VAR(--كحلي داكن);
 }
-.tests-table tr:nth-child(even) td { background: var(--cream); }
-.tests-table .icon-btn { padding: 4px 10px; font-size: 12px; }
+.tests-table tr:nth-child(even even) td { background: var(--cream); }
+.tests-table .icon-btn { الحشو: 4px 10px; حجم الخط: 12 بكسل; }
 /* توهج ذهبي هادئ للصف المضاف أو المعدّل حديثاً — تأكيد بصري لحظي دون أي اهتزاز للجدول */
 @keyframes wathaqRowFlash {
-  from { background-color: rgba(201, 169, 97, .38); }
-  to   { background-color: transparent; }
+  من { لون الخلفية: rgba(201, 169, 97, .38); }
+  إلى { background-color: شفاف; }
 }
-.tests-table tr.row-flash td { animation: wathaqRowFlash 2.4s ease-out 1; }
+.tests-table tr.row-flash td { الرسوم المتحركة: wathaqRowFlash 2.4s ease-out 1; }
 
 /* جدول إحصائيات المقاولين في لوحة المعلومات */
 #contractors-stats { overflow-x: auto; }
-.cs-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  background: var(--white);
-  box-shadow: 0 4px 14px rgba(27,42,78,.06);
+.cs الطاولة {
+  العرض: 100%;
+  انهيار الحدود: انهيار؛
+  حجم الخط: 13 بكسل;
+  الخلفية: VAR(--أبيض);
+  ظل الصندوق: 0 4 بكسل 14 بكسل RGB (27,42,78,.06);
 }
-.cs-table th {
-  background: var(--navy);
-  color: var(--cream);
-  padding: 9px 8px;
-  font-size: 12.5px;
+.cs الطاولة {
+  الخلفية: VAR(--Navy);
+  اللون: VAR(--كريم);
+  الحشوة: 9 بكسل 8 بكسل;
+  حجم الخط: 12.5 بكسل;
   font-family: 'Noto Sans Arabic';
 }
-.cs-table td {
-  border: 1px solid var(--earth-pale);
-  padding: 8px;
-  text-align: center;
-  color: var(--navy-dark);
+.cs طاولة TD {
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  الحشو: 8 بكسل;
+  محاذاة النص: في الوسط؛
+  اللون: VAR(--كحلي داكن);
 }
-.cs-table tr:nth-child(even) td { background: var(--cream); }
-.cs-table td.cs-name { text-align: right; font-weight: 700; color: var(--navy); }
+.cs-جدول tr:nth-child(even) td { خلفية: var(--cream); }
+.cs-جدول td.cs-اسم { محاذاة نصية: يمين; وزن الخط: 700; اللون: VAR(--كحلي); }
 
 /* حقلتا نطاق التاريخ في أدوات التقرير */
-.date-range { display: flex; gap: 10px; }
+.نطاق التاريخ { display: flex; الفجوة: 10 بكسل; }
 .date-range > div { flex: 1; }
 
 /* شبكة صور المشروع داخل صفحة المقاول في التقرير (تصنيف تحت كل صورة) */
-.rp-imgs { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 10px; }
-.rp-imgbox { width: 150px; margin: 0; }
+.rp-imgs { display: flex; لف مرن: لف؛ الفجوة: 10 بكسل; الهامش: 8 بكسل 0 10 بكسل; }
+.rp-imgbox { العرض: 150 بكسل; الهامش: 0; }
 .rp-imgframe {
-  display: block;
-  height: 150px;
-  background: var(--earth-pale);
-  border: 1.5px solid var(--gold);
-  border-radius: 8px;
-  overflow: hidden;
-  position: relative;
+  العرض: كتلة;
+  الارتفاع: 150 بكسل;
+  الخلفية: VAR(--earth-pale);
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  نصف قطر الحدود: 8 بكسل;
+  الفائض: مخفي;
+  الموقع: قريب؛
 }
-.rp-imgframe img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rp-imgframe img { العرض: 100٪; الارتفاع: 100٪; تناسب الجسم: غطاء; العرض: كتلة; }
 .rp-imgframe .no-img {
-  height: 100%;
-  display: flex;
-  align-items: center;
+  الارتفاع: 100%;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  color: var(--earth-dark);
-  font-size: 12px;
+  اللون: VAR(--تراب-داكن);
+  حجم الخط: 12 بكسل;
 }
 .rp-imgbox figcaption {
-  font-size: 10.5px;
-  color: var(--earth-dark);
-  text-align: center;
-  padding-top: 3px;
+  حجم الخط: 10.5 بكسل;
+  اللون: VAR(--تراب-داكن);
+  محاذاة النص: في الوسط؛
+  سطح الحشو: 3 بكسل;
   font-family: 'Noto Sans Arabic';
 }
 
@@ -860,172 +860,172 @@ textarea { resize: vertical; }
    شريط صور البطاقة — يعرض جميع صور المشروع مع تصنيف كل صورة
    ============================================================ */
 .img-strip {
-  display: flex;
-  gap: 6px;
-  height: 100%;
-  padding: 7px;
-  overflow-x: auto;
-  box-sizing: border-box;
-  align-items: stretch;
+  الشاشة: مرنة;
+  الفجوة: 6 بكسل;
+  الارتفاع: 100%;
+  الحشو: 7 بكسل;
+  Overflow-x: تلقائي;
+  حجم الصناديق: صندوق-حدود؛
+  محاذاة العناصر: تمديد;
 }
-.img-strip::-webkit-scrollbar { height: 6px; }
-.img-strip::-webkit-scrollbar-track { background: var(--navy-dark); border-radius: 3px; }
-.img-strip::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
-.strip-item {
-  flex: 0 0 auto;
-  height: 100%;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
+.img-strip::-webkit-scrollbar { الارتفاع: 6px; }
+.img-strip::-webkit-scrollbar-track { background: var(--كالفي-داكن); نصف قطر الحدود: 3 بكسل; }
+.img-strip::-webkit-scrollbar-thumb { background: var(--gold); نصف قطر الحدود: 3 بكسل; }
+.item-strip {
+  مرن: 0 0 أوتوماتيكي;
+  الارتفاع: 100%;
+  الهامش: 0;
+  الشاشة: مرنة;
+  اتجاه مرن: عمود;
 }
-.strip-item img {
-  height: 118px;
-  width: 118px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1.5px solid var(--gold);
-  cursor: zoom-in;
-  display: block;
-  background: var(--navy-dark);
+.item-item img {
+  الارتفاع: 118 بكسل;
+  العرض: 118 بكسل;
+  تناسب الجسم: غطاء;
+  نصف قطر الحدود: 8 بكسل;
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  المؤشر: التكبير;
+  العرض: كتلة;
+  الخلفية: VAR(--كحل-داكن);
 }
 .strip-item.single { flex: 1 1 auto; }
-.strip-item.single img { width: 100%; height: 100%; }
-.strip-item figcaption {
-  font-size: 10px;
-  color: var(--gold-light);
-  text-align: center;
-  margin-top: 4px;
-  max-width: 118px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.ript-item.single img { العرض: 100٪; الارتفاع: 100%; }
+.شريط عنصر figcaption {
+  حجم الخط: 10 بكسل;
+  اللون: var(--ذهبي-ضوء);
+  محاذاة النص: في الوسط؛
+  الهامش الأعلى: 4 بكسل;
+  أقصى عرض: 118 بكسل;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  الفراغات البيضاء: nowrap;
   font-family: 'Noto Sans Arabic';
 }
 .strip-noimg {
-  width: 118px;
-  height: 118px;
-  font-size: 11px;
-  border-radius: 8px;
-  border: 1px dashed var(--gold);
+  العرض: 118 بكسل;
+  الارتفاع: 118 بكسل;
+  حجم الخط: 11 بكسل;
+  نصف قطر الحدود: 8 بكسل;
+  الحافة: 1 بكسل متقطع متقطع (--ذهبي);
 }
 
 /* ============================================================
    عارض الصور بالحجم الكامل (يُفتح بالضغط على أي صورة بالبطاقات)
    ============================================================ */
-#lightbox-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  background: rgba(18, 35, 63, .93);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+طبقة #lightbox {
+  الموقع: ثابت;
+  الإدخال الداخلي: 0;
+  مؤشر Z: 1200;
+  الخلفية: RGBA(18، 35، 63، .93);
+  الشاشة: مرنة;
+  اتجاه مرن: عمود;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  gap: 12px;
-  padding: 24px;
+  الفجوة: 12 بكسل;
+  الحشو: 24 بكسل;
 }
-#lightbox-overlay img {
-  max-width: 94%;
-  max-height: 76vh;
-  border-radius: 10px;
-  border: 2px solid var(--gold);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
-  background: var(--white);
+#lightbox التراكب img {
+  أقصى عرض: 94%;
+  أقصى ارتفاع: 76 فولت ساعة;
+  نصف قطر الحدود: 10 بكسل;
+  الحواف: 2px متغير صلب (--ذهبي);
+  ظل الصندوق: 0 12 بكسل 40 بكسل RGB (0، 0، 0، .45);
+  الخلفية: VAR(--أبيض);
 }
 .lb-label {
-  color: var(--gold-light);
-  font-size: 14px;
-  font-weight: 700;
-  text-align: center;
+  اللون: var(--ذهبي-ضوء);
+  حجم الخط: 14 بكسل;
+  وزن الخط: 700;
+  محاذاة النص: في الوسط؛
   font-family: 'Noto Sans Arabic';
 }
 .lb-close {
-  background: var(--gold);
-  color: var(--navy-dark);
-  border: none;
-  border-radius: 999px;
-  padding: 8px 28px;
-  font-weight: 800;
-  font-size: 13px;
-  cursor: pointer;
+  الخلفية: VAR(--ذهبي);
+  اللون: VAR(--كحلي داكن);
+  الحدود: لا شيء؛
+  نصف قطر الحدود: 999 بكسل;
+  الحشوة: 8 بكسل 28 بكسل;
+  وزن الخط: 800;
+  حجم الخط: 13 بكسل;
+  المؤشر: المؤشر؛
   font-family: inherit;
 }
-.lb-close:hover { background: var(--gold-light); }
+.lb-close:hover { خلفية: var(--gold-light); }
 
 /* ============================================================
    المخططات الدائرية (دونات) — توزيع المشاريع على المقاولين
    ============================================================ */
-.donut-board {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin: 4px 0 16px;
+.لوحة دونات {
+  الشاشة: مرنة;
+  الفجوة: 18 بكسل;
+  محاذاة العناصر: في الوسط;
+  لف مرن: لف؛
+  الهامش: 4 بكسل 0 16 بكسل;
 }
 .donut-main {
-  position: relative;
-  width: 180px;
-  height: 180px;
-  flex: 0 0 auto;
-  margin-inline-start: 4px;
+  الموقع: قريب؛
+  العرض: 180 بكسل;
+  الارتفاع: 180 بكسل;
+  مرن: 0 0 أوتوماتيكي;
+  الهامش المضمن-الانطلاق: 4 بكسل;
 }
 .donut-main svg { display: block; }
-.donut-center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.مركز الدونا {
+  الموقع: مطلق؛
+  الإدخال الداخلي: 0;
+  الشاشة: مرنة;
+  اتجاه مرن: عمود;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  pointer-events: none;
+  أحداث المؤشر: لا شيء؛
 }
-.donut-center b { font-size: 30px; color: var(--navy); line-height: 1.1; }
-.donut-center span { font-size: 11.5px; color: var(--earth-dark); font-weight: 700; }
+.donut-center b { حجم الخط: 30 بكسل; اللون: VAR(--كحلي)؛ ارتفاع الخط: 1.1; }
+.نطاق وسط الدونات: 11.5 بكسل؛  اللون: var(--تراب-داكن); وزن الخط: 700; }
 .donut-legend {
-  flex: 1;
-  min-width: 230px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  مرن: 1;
+  الحد الأدنى للعرض: 230 بكسل;
+  الشاشة: مرنة;
+  اتجاه مرن: عمود;
+  الفجوة: 6 بكسل;
 }
 .dl-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--cream);
-  border: 1px solid var(--earth-pale);
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 12.5px;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
+  الفجوة: 8 بكسل;
+  الخلفية: VAR(--كريم);
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  نصف قطر الحدود: 8 بكسل;
+  الحشوة: 6 بكسل 10 بكسل;
+  حجم الخط: 12.5 بكسل;
 }
-.dl-dot { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; }
+.dl-dot { العرض: 12px; الارتفاع: 12 بكسل; نصف قطر الحدود: 50٪; مرن: 0 0 أوتوماتيكي; }
 .dl-name {
-  font-weight: 700;
-  color: var(--navy);
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  وزن الخط: 700;
+  اللون: VAR(--كحلي);
+  مرن: 1;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  الفراغات البيضاء: nowrap;
 }
-.dl-count { color: var(--earth-dark); font-weight: 700; white-space: nowrap; }
-.dl-pct { color: var(--earth); font-weight: 800; min-width: 44px; text-align: left; }
+.dl-count { اللون: var(--earth-dark ); وزن الخط: 700; الفراغات البيضاء: nowrap; }
+.dl-pct { اللون: var(--الأرض); وزن الخط: 800; الحد الأدنى للعرض: 44 بكسل; محاذاة النص: يسار; }
 
-.donut-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
+.دونات-كاردز {
+  العرض: شبكة;
+  الشبكة-قالب-الأعمدة: تكرار (تعبئة تلقائية، الحد الأدنى (195 بكسل، 1 فر));
+  الفجوة: 12 بكسل;
+  الهامش السفلي: 16 بكسل;
 }
-.donut-card {
-  background: var(--white);
-  border: 1px solid var(--earth-pale);
-  border-radius: 12px;
-  padding: 14px 10px 12px;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(27, 42, 78, .05);
-  transition: transform .15s ease, box-shadow .15s ease;
+.دونات-كارد {
+  الخلفية: VAR(--أبيض);
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  نصف قطر الحدود: 12 بكسل;
+  الحشوة: 14 بكسل 10 بكسل 12 بكسل;
+  محاذاة النص: في الوسط؛
+  ظل: 0 2 بكسل 8 بكسل RGBA(27، 42، 78، .05);
+  الانتقال: تحويل . 15 ثانية إسعاج، صندوق-ظل. 15 ثانية سهلة؛
 }
-.donut-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(27, 42, 78, .12); }
+.دونات-كارد:يحوم { تحويل: translateY(-3px); ظل الصندوق: 0 8 بكسل 18 بكسل RGB (27، 42، 78، .12); }
 .donut-ring { position: relative; width: 96px; height: 96px; margin: 0 auto 8px; }
 .donut-ring svg { display: block; }
 .ring-center {
@@ -1080,172 +1080,172 @@ textarea { resize: vertical; }
 #map-search-row #map-search { flex: 1; margin: 0; }
 #map-results {
   border: 1px solid var(--earth-pale);
-  border-radius: 10px;
-  background: var(--white);
-  margin-bottom: 8px;
-  overflow: hidden;
+  نصف قطر الحدود: 10 بكسل;
+  الخلفية: VAR(--أبيض);
+  الهامش السفلي: 8 بكسل;
+  الفائض: مخفي;
 }
 .map-result-item {
-  display: block;
-  width: 100%;
-  text-align: start;
-  padding: 10px 12px;
-  background: var(--white);
-  border: 0;
-  border-bottom: 1px solid var(--earth-pale);
-  cursor: pointer;
+  العرض: كتلة;
+  العرض: 100%;
+  محاذاة النص: ابدأ;
+  الحشوة: 10 بكسل x 12 بكسل;
+  الخلفية: VAR(--أبيض);
+  الحدود: 0;
+  الحافة السفلية: 1px var صلب (--شاحب أرضي));
+  المؤشر: المؤشر؛
   font-family: inherit;
-  font-size: 13.5px;
-  color: var(--navy-dark);
-  line-height: 1.5;
+  حجم الخط: 13.5 بكسل;
+  اللون: VAR(--كحلي داكن);
+  ارتفاع الخط: 1.5;
 }
 .map-result-item:last-child { border-bottom: 0; }
 .map-result-item:hover { background: var(--cream); }
-.map-searching { padding: 10px 12px; font-size: 13px; color: var(--earth-dark); }
+.map-searching { الحشو: 10px 12px; حجم الخط: 13 بكسل؛ اللون: VAR(--تراب-داكن); }
 
-#map-picker {
-  height: 42vh;
-  min-height: 250px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--earth-pale);
-  background: #E9E4D8;
+أداة اختيار #map {
+  الارتفاع: 42 فولت ساعة;
+  الحد الأدنى للارتفاع: 250 بكسل;
+  نصف قطر الحدود: 12 بكسل;
+  الفائض: مخفي;
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  الخلفية: #E9E4D8؛
 }
-.map-tools { display: flex; gap: 10px; margin: 10px 0 0; flex-wrap: wrap; }
-.map-tools .btn-ghost { flex: 1 1 160px; }
+.map-tools { display: flex; الفجوة: 10 بكسل; الهامش: 10px 0 0; لف مرن: لف؛ }
+.map-tools .btn-ghost { flex: 1  1 160px; }
 
 /* سطر حالة الإحداثيات (في النافذة ونموذج المشروع) */
-.geo-status {
-  font-size: 12.5px;
-  color: #8B6F47;
-  background: #F6F0E2;
-  border: 1px dashed #D8C79B;
-  border-radius: 8px;
-  padding: 7px 10px;
-  margin-top: 10px;
-  word-break: break-all;
-  line-height: 1.6;
+.حالة جغرافية {
+  حجم الخط: 12.5 بكسل;
+  اللون: #8B6F47;
+  الخلفية: #F6F0E2؛
+  الحدود: 1 بكسل متقطع #D8C79B;
+  نصف قطر الحدود: 8 بكسل;
+  الحشوة: 7 بكسل 10 بكسل;
+  الهامش العلوي: 10 بكسل;
+  فاصل الكلمات: break-all;
+  ارتفاع الخط: 1.6;
 }
 
 /* قسم الموقع داخل نموذج المشروع */
-.geo-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
-.geo-row .btn-gold { flex: 1 1 220px; padding: 9px 16px; font-size: 13.5px; }
+.geo-row { display: flex; الفجوة: 8 بكسل; محاذاة العناصر: في الوسط; الهامش العلوي: 8px; لف مرن: لف؛ }
+.geo-row .btn-gold { مرن: 1  1 220 بكسل; الحشوة: 9 بكسل 16 بكسل؛ حجم الخط: 13.5 بكسل; }
 .geo-preview {
-  margin-top: 10px;
-  border: 1px solid var(--earth-pale);
-  border-radius: 10px;
-  overflow: hidden;
-  height: 190px;
-  background: #E9E4D8;
+  الهامش العلوي: 10 بكسل;
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  نصف قطر الحدود: 10 بكسل;
+  الفائض: مخفي;
+  الارتفاع: 190 بكسل;
+  الخلفية: #E9E4D8؛
 }
-.geo-preview iframe { width: 100%; height: 100%; border: 0; display: block; }
+.geo-preview iframe { العرض: 100٪; الارتفاع: 100٪; الحدود: 0؛ العرض: كتلة; }
 
 /* الدبوس الذهبي على الخريطة (هوية الأمانة) */
 .wa-pin .wa-pin-dot {
-  display: block;
-  width: 20px;
-  height: 20px;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  background: var(--gold);
-  border: 2.5px solid var(--navy);
-  box-shadow: 0 3px 8px rgba(27, 42, 78, .45);
+  العرض: كتلة;
+  العرض: 20 بكسل;
+  الارتفاع: 20 بكسل;
+  نصف قطر الحد: 50٪ 50٪ 50٪ 0;
+  تحويل: دوران (-45 درجة);
+  الخلفية: VAR(--ذهبي);
+  الإطار: 2.5 بكسل صلب var(--كحلي);
+  ظل الصندوق: 0 3 بكسل 8 بكسل RGB (27، 42، 78، .45);
 }
 
 /* زر واتساب الأخضر (بطاقة المشروع ونافذة الخريطة) */
 .icon-btn.wa-btn {
-  background: #25D366;
-  color: #FFFFFF;
-  border-color: #1DA851;
-  display: inline-flex;
-  align-items: center;
+  الخلفية: #25D366؛
+  اللون: #FFFFFF;
+  لون الحافة: #1DA851;
+  العرض: مرن في الخط;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  gap: 5px;
+  الفجوة: 5 بكسل;
 }
 .icon-btn.wa-btn:hover { border-color: #128C7E; }
 .btn-wa {
-  background: #25D366;
-  color: #FFFFFF;
-  border: none;
-  padding: 10px 22px;
-  font-weight: 700;
-  flex: 1 1 200px;
-  cursor: pointer;
+  الخلفية: #25D366؛
+  اللون: #FFFFFF;
+  الحدود: لا شيء؛
+  الحشوة: 10 بكسل في 22 بكسل;
+  وزن الخط: 700;
+  مرن: 1 1 200 بكسل;
+  المؤشر: المؤشر؛
   font-family: 'Noto Sans Arabic';
-  border-radius: 8px;
+  نصف قطر الحدود: 8 بكسل;
 }
 .btn-wa:hover { background: #1DA851; }
 .card-actions.geo-actions { margin-top: 8px; }
 
 /* ========================= التعبئة التلقائية المخصصة (قائمة الاقتراحات — تعمل على الجوال) ========================= */
 .ac-list {
-  position: fixed;
-  z-index: 1500;
-  background: var(--white);
-  border: 1px solid var(--earth-pale);
-  border-radius: 10px;
-  box-shadow: 0 14px 34px rgba(27, 42, 78, .22);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  الموقع: ثابت;
+  مؤشر Z: 1500;
+  الخلفية: VAR(--أبيض);
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  نصف قطر الحدود: 10 بكسل;
+  ظل الصندوق: 0 14 بكسل 34 بكسل RGB (27، 42، 78، .22);
+  الفائض Y: تلقائي;
+  سلوك التمرير فوق التمرير: احتواء;
 }
 .ac-item {
-  display: block;
-  width: 100%;
-  text-align: start;
-  padding: 11px 14px;
-  background: var(--white);
-  border: 0;
-  border-bottom: 1px solid #EFE7D2;
-  cursor: pointer;
+  العرض: كتلة;
+  العرض: 100%;
+  محاذاة النص: ابدأ;
+  الحشوة: 11 بكسل 14 بكسل;
+  الخلفية: VAR(--أبيض);
+  الحدود: 0;
+  الحافة السفلية: 1 بكسل #EFE7D2 صلب؛
+  المؤشر: المؤشر؛
   font-family: 'Noto Sans Arabic';
-  font-size: 14px;
-  color: var(--navy-dark);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-height: 42px;
+  حجم الخط: 14 بكسل;
+  اللون: VAR(--كحلي داكن);
+  الفراغات البيضاء: nowrap;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  الحد الأدنى للارتفاع: 42 بكسل;
 }
 .ac-item:last-child { border-bottom: 0; }
-.ac-item.active, .ac-item:hover { background: #F6F0E2; color: var(--navy); }
-.ac-none { padding: 10px 14px; font-size: 13px; color: var(--earth-dark); }
+.ac-item.active، .ac-item:hover { background: #F6F0E2; اللون: VAR(--كحلي); }
+.ac-none { الحشو: 10 بكسل 14 بكسل; حجم الخط: 13 بكسل؛ اللون: VAR(--تراب-داكن); }
 
 /* ================= لوحة إرشاد تفعيل حقول الإحداثيات في Appwrite ================= */
 .geo-banner {
-  background: #FFF9EC;
-  border: 1px solid #E3D9BF;
-  border-right: 5px solid #C9A961;
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
-  box-shadow: 0 2px 10px rgba(27, 42, 78, 0.05);
+  الخلفية: #FFF9EC؛
+  الحدود: 1 بكسل #E3D9BF صلب؛
+  الحافة اليمنى: 5 بكسل #C9A961 صلبة؛
+  نصف قطر الحدود: 12 بكسل;
+  الحشوة: 14 بكسل في 16 بكسل;
+  الهامش السفلي: 14 بكسل;
+  ظل الصندوق: 0 2 بكسل 10 بكسل RGBA(27، 42، 78، 0.05);
 }
-.geo-banner b { color: #1B2A4E; font-size: 14.5px; }
-.geo-banner p { margin: 7px 0 4px; font-size: 13.5px; color: #5A4632; line-height: 1.7; }
-.geo-banner ol { margin: 4px 0 2px; padding-right: 22px; font-size: 13px; color: #5A4632; line-height: 2; }
-.geo-banner ol li::marker { color: #C9A961; font-weight: 700; }
+.geo-banner b { اللون: #1B2A4E; حجم الخط: 14.5 بكسل; }
+.geo-banner p { الهامش: 7px 0 4px; حجم الخط: 13.5 بكسل; اللون: #5A4632; ارتفاع الخط: 1.7; }
+.geo-banner ol { الهامش: 4px 0 2px; الحشو الأيمن: 22 بكسل; حجم الخط: 13 بكسل؛ اللون: #5A4632; ارتفاع الخط: 2; }
+.geo-banner ol li::marker { اللون: #C9A961; وزن الخط: 700; }
 .geo-banner-actions { margin-top: 10px; }
 #btn-geo-recheck {
-  background: #1B2A4E;
-  color: #FAF5E9;
-  border: 0;
-  border-radius: 8px;
-  padding: 9px 16px;
+  الخلفية: #1B2A4E؛
+  اللون: #FAF5E9;
+  الحدود: 0;
+  نصف قطر الحدود: 8 بكسل;
+  الحشوة: 9 بكسل 16 بكسل;
   font-family: 'Noto Sans Arabic';
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
+  حجم الخط: 13.5 بكسل;
+  وزن الخط: 700;
+  المؤشر: المؤشر؛
 }
 #btn-geo-recheck:hover { background: #2A3D66; }
-#btn-geo-recheck:disabled { opacity: .6; cursor: default; }
+#btn-geo-recheck:disabled { شفافية: .6; المؤشر: الافتراضي; }
 
 /* عمود المقاول في العرض الشامل لجدول الاختبارات */
 .tests-table td.tc-contractor {
-  font-weight: 700;
-  color: #5A4632;
-  max-width: 180px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  وزن الخط: 700;
+  اللون: #5A4632;
+  أقصى عرض: 180 بكسل;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  الفراغات البيضاء: nowrap;
 }
 
 /* ============================================================
@@ -1253,30 +1253,30 @@ textarea { resize: vertical; }
    يظهر في كل بطاقة (لوحة المعلومات + صفحة المشاريع) ويحفظ فواصل الأسطر
    ============================================================ */
 .card-notes {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  margin-top: 9px;
-  padding: 8px 10px;
-  background: var(--cream);
-  border: 1px solid var(--gold-light);
-  border-right: 3px solid var(--gold);
-  border-radius: 9px;
-  font-size: 12.5px;
-  line-height: 1.7;
+  الشاشة: مرنة;
+  الفجوة: 8 بكسل;
+  محاذاة العناصر: مرن-الانطلاق;
+  الهامش الأعلى: 9px;
+  الحشوة: 8 بكسل 10 بكسل;
+  الخلفية: VAR(--كريم);
+  الإطار: 1px solid var(--ذهبي-فاتح);
+  الحدود اليمنى: 3px solid var(--ذهبي);
+  نصف قطر الحدود: 9 بكسل;
+  حجم الخط: 12.5 بكسل;
+  ارتفاع الخط: 1.7;
 }
-.card-notes .cn-icon { color: var(--gold); display: flex; flex-shrink: 0; margin-top: 3px; }
-.card-notes .cn-body { color: var(--earth-dark); min-width: 0; flex: 1; word-break: break-word; }
+.card-notes .cn-icon { اللون: var(--ذهبي); الشاشة: مرنة; مرن-انكماش: 0; الهامش الأعلى: 3px; }
+.card-notes .cn-body { اللون: var(--earth-dark); الحد الأدنى للعرض: 0; مرن: 1; فاصل الكلمة: كلمة فاصلة؛ }
 .card-notes .cn-body b {
-  color: var(--navy);
-  font-family: 'Noto Sans Arabic', sans-serif;
-  font-size: 11.5px;
-  margin-left: 5px;
+  اللون: VAR(--كحلي);
+  عائلة الخط: 'نوتو بدون عربية'، سان-سيريف؛
+  حجم الخط: 11.5 بكسل;
+  الهامش إلى اليسار: 5 بكسل;
 }
-.card-notes .cn-text { white-space: pre-line; }
-.card-notes.cn-empty { background: transparent; border-style: dashed; border-right-style: solid; }
-.card-notes.cn-empty .cn-icon { opacity: .55; }
-.card-notes.cn-empty .cn-body { color: var(--muted); font-size: 12px; }
+.card-notes .cn-text { المسافة البيضاء: قبل السطر; }
+.card-notes.cn-empty { background: شفاف; نمط الحواف: متقطع؛ نمط الحدود اليمنى: صلب؛ }
+.card-notes.cn-empty .cn-icon { الشفافية: .55; }
+.card-notes.cn-empty .cn-body { اللون: var(--مكتوم); حجم الخط: 12 بكسل; }
 
 /* ============================================================
    تحليلات الملاحظات في صفحة التقارير
@@ -1284,175 +1284,175 @@ textarea { resize: vertical; }
    ============================================================ */
 .reports-analytics { margin-top: 18px; }
 .na-card {
-  background: var(--white);
-  border: 1px solid #E3D9BF;
-  border-radius: 14px;
-  padding: 16px 18px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 10px rgba(27, 42, 78, 0.06);
+  الخلفية: VAR(--أبيض);
+  الحدود: 1 بكسل #E3D9BF صلب؛
+  نصف قطر الحدود: 14 بكسل;
+  الحشوة: 16 بكسل 18 بكسل;
+  الهامش السفلي: 16 بكسل;
+  ظل الصندوق: 0 2 بكسل 10 بكسل RGB (27، 42، 78، 0.06);
 }
-.na-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.na-head { display: flex; محاذاة العناصر: في الوسط; الفجوة: 12 بكسل; لف مرن: لف؛ }
 .na-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  flex-shrink: 0;
-  background: linear-gradient(135deg, var(--navy), var(--navy-light));
-  color: var(--gold);
-  display: flex;
-  align-items: center;
+  العرض: 44 بكسل;
+  الارتفاع: 44 بكسل;
+  نصف قطر الحدود: 12 بكسل;
+  مرن-انكماش: 0;
+  الخلفية: تدرج خطي (135 درجة، var(--بحري)، var(--كحل-أضواء));
+  اللون: VAR(--ذهبي);
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  box-shadow: 0 3px 8px rgba(27, 42, 78, 0.25);
+  ظل الصندوق: 0 3 بكسل 8 بكسل RGB (27، 42، 78، 0.25);
 }
-.na-title { font-size: 16.5px; color: var(--navy); margin: 0; line-height: 1.5; }
-.na-sub { font-size: 12px; color: var(--earth); }
+.na-title { حجم الخط: 16.5 بكسل; اللون: VAR(--كحلي)؛ الهامش: 0; ارتفاع الخط: 1.5; }
+.na-sub { حجم الخط: 12px; اللون: VAR(--earth); }
 .na-total {
-  margin-right: auto;
-  text-align: center;
-  min-width: 76px;
-  background: var(--cream);
-  border: 1.5px solid var(--gold);
-  border-radius: 12px;
-  padding: 5px 14px 7px;
+  الهامش إلى اليمين: تلقائي;
+  محاذاة النص: في الوسط؛
+  الحد الأدنى للعرض: 76 بكسل;
+  الخلفية: VAR(--كريم);
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  نصف قطر الحدود: 12 بكسل;
+  الحشوة: 5 بكسل 14 بكسل 7 بكسل;
 }
-.na-total b { display: block; font-size: 21px; color: var(--navy); line-height: 1.2; }
-.na-total span { font-size: 10.5px; color: var(--earth); white-space: nowrap; }
-.na-chart { margin-top: 12px; }
-.na-row { padding: 11px 0 9px; border-bottom: 1px dashed var(--gold-light); }
+.na-total b { display: block; حجم الخط: 21 بكسل; اللون: VAR(--كحلي)؛ ارتفاع الخط: 1.2; }
+.na-total span { font-size: 10.5px; اللون: var(--الأرض); الفراغات البيضاء: nowrap; }
+.na-chart { الهامش الأعلى: 12 بكسل; }
+.na-row { الحشو: 11 بكسل 0 9 بكسل; الإطار السفلي: 1px متقطع متقطع (--ذهبي-فاتح); }
 .na-row:last-of-type { border-bottom: 0; }
-.na-row-head { display: flex; align-items: center; gap: 10px; }
+.na-row-head { display: flex; محاذاة العناصر: في الوسط; الفجوة: 10 بكسل; }
 .na-rank {
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: var(--navy);
-  color: var(--gold);
-  border: 1.5px solid var(--gold);
-  font-weight: 800;
-  font-size: 13px;
-  font-family: 'Noto Sans Arabic', sans-serif;
-  display: flex;
-  align-items: center;
+  العرض: 27 بكسل;
+  الارتفاع: 27 بكسل;
+  نصف قطر الحدود: 50%;
+  مرن-انكماش: 0;
+  الخلفية: VAR(--Navy);
+  اللون: VAR(--ذهبي);
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  وزن الخط: 800;
+  حجم الخط: 13 بكسل;
+  عائلة الخط: 'نوتو بدون عربية'، سان-سيريف؛
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
 }
-.na-rank.r1 { background: var(--gold); color: var(--navy); box-shadow: 0 2px 6px rgba(201, 169, 97, 0.45); }
+.na-rank.r1 { خلفية: var(--ذهبي); اللون: VAR(--كحلي)؛ ظل الصندوق: 0 2 بكسل 6 بكسل RGB (201، 169، 97، 0.45); }
 .na-loc {
-  min-width: 110px;
-  max-width: 32%;
-  font-weight: 700;
-  color: var(--navy);
-  font-size: 13.5px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  الحد الأدنى للعرض: 110 بكسل;
+  أقصى عرض: 32%;
+  وزن الخط: 700;
+  اللون: VAR(--كحلي);
+  حجم الخط: 13.5 بكسل;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  الفراغات البيضاء: nowrap;
 }
 .na-track {
-  flex: 1;
-  height: 16px;
-  min-width: 60px;
-  background: var(--earth-pale);
-  border: 1px solid #DCD1B5;
-  border-radius: 9px;
-  overflow: hidden;
+  مرن: 1;
+  الارتفاع: 16 بكسل;
+  الحد الأدنى للعرض: 60 بكسل;
+  الخلفية: VAR(--earth-pale);
+  الإطار: 1 بكسل #DCD1B5 صلب؛
+  نصف قطر الحدود: 9 بكسل;
+  الفائض: مخفي;
 }
 .na-fill {
-  display: block;
-  height: 100%;
-  border-radius: 9px;
-  background: linear-gradient(to left, var(--gold), var(--earth));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  العرض: كتلة;
+  الارتفاع: 100%;
+  نصف قطر الحدود: 9 بكسل;
+  الخلفية: تدرج خطي (إلى اليسار، var(--ذهبي)، var(--الأرض));
+  ظل الصندوق: الدرج 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.na-count { min-width: 88px; flex-shrink: 0; text-align: left; color: var(--earth); font-size: 12.5px; }
-.na-count span { font-weight: 500; font-size: 11px; }
-.na-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-right: 37px; }
+.na-count { الحد الأدنى للعرض: 88px; مرن-انكماش: 0; محاذاة النص: يسار; اللون: var(--الأرض); حجم الخط: 12.5 بكسل; }
+.na-count span { font-weight: 500; حجم الخط: 11 بكسل; }
+.na-chips { display: flex; لف مرن: لف؛ الفجوة: 6 بكسل; الهامش العلوي: 8px; الحشو على اليمين: 37 بكسل; }
 .na-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  max-width: 100%;
-  background: var(--cream);
-  border: 1px solid #E3D9BF;
-  border-radius: 8px;
-  padding: 3px 10px;
-  font-size: 11.5px;
-  color: var(--earth-dark);
+  العرض: مرن في الخط;
+  محاذاة العناصر: في الوسط;
+  الفجوة: 7 بكسل;
+  أقصى عرض: 100%;
+  الخلفية: VAR(--كريم);
+  الحدود: 1 بكسل #E3D9BF صلب؛
+  نصف قطر الحدود: 8 بكسل;
+  الحشوة: 3 بكسل 10 بكسل;
+  حجم الخط: 11.5 بكسل;
+  اللون: VAR(--تراب-داكن);
 }
 .na-chip b {
-  color: var(--navy);
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 220px;
+  اللون: VAR(--كحلي);
+  وزن الخط: 700;
+  الفراغات البيضاء: nowrap;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  أقصى عرض: 220 بكسل;
 }
 .na-chip i {
-  font-style: normal;
-  color: var(--earth);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 180px;
+  نمط الخط: عادي؛
+  اللون: VAR(--earth);
+  الفراغات البيضاء: nowrap;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  أقصى عرض: 180 بكسل;
 }
-.na-chip.more { background: var(--navy); border-color: var(--navy); color: var(--gold); font-weight: 700; }
-.na-foot { margin-top: 10px; font-size: 11.5px; color: var(--earth); text-align: left; }
+.na-chip.more { خلفية: var(--navy); لون الحواط: var(--كحلي)؛ اللون: var(--ذهبي)؛ وزن الخط: 700; }
+.na-foot { الهامش الأعلى: 10px; حجم الخط: 11.5 بكسل; اللون: var(--الأرض); محاذاة النص: يسار; }
 .na-empty {
-  border: 1.5px dashed var(--gold);
-  background: var(--earth-pale);
-  border-radius: 12px;
-  padding: 16px 14px;
-  font-size: 13px;
-  color: var(--earth);
-  text-align: center;
-  line-height: 1.9;
+  الإطار: 1.5 بكسل متقطع متقطع (--ذهبي);
+  الخلفية: VAR(--earth-pale);
+  نصف قطر الحدود: 12 بكسل;
+  الحشو: 16 بكسل في 14 بكسل;
+  حجم الخط: 13 بكسل;
+  اللون: VAR(--earth);
+  محاذاة النص: في الوسط؛
+  ارتفاع الخط: 1.9;
 }
-.na-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.na-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 12px; }
+.na-table-wrap { العرض: 100٪; Overflow-x: تلقائي; -webkit-overflowing: لمس; }
+.na-table { العرض: 100٪; انهيار الحدود: انهيار؛ حجم الخط: 12.5 بكسل; الهامش الأعلى: 12 بكسل; }
 .na-table th {
-  background: var(--navy);
-  color: var(--cream);
-  padding: 8px 10px;
-  font-size: 12px;
-  text-align: right;
-  border: 1px solid var(--navy-light);
-  font-family: 'Noto Sans Arabic', sans-serif;
+  الخلفية: VAR(--Navy);
+  اللون: VAR(--كريم);
+  الحشوة: 8 بكسل 10 بكسل;
+  حجم الخط: 12 بكسل;
+  محاذاة النص: يمين؛
+  الحدود: 1px solid var(--كحلية-خفيفة);
+  عائلة الخط: 'نوتو بدون عربية'، سان-سيريف؛
 }
 .na-table td {
-  border: 1px solid #E3D9BF;
-  padding: 7px 10px;
-  color: var(--earth-dark);
-  vertical-align: top;
-  background: var(--white);
+  الحدود: 1 بكسل #E3D9BF صلب؛
+  الحشوة: 7 بكسل 10 بكسل;
+  اللون: VAR(--تراب-داكن);
+  محاذاة عمودية: علوية؛
+  الخلفية: VAR(--أبيض);
 }
 .na-table tr:nth-child(even) td { background: var(--cream); }
-.na-note-text { white-space: pre-line; min-width: 180px; }
+.na-note-text { المسافة البيضاء: قبل السطر; الحد الأدنى للعرض: 180 بكسل; }
 
 /* نسخة الرسم البياني داخل التقرير المطبوع — بلا ظلال وهامش أصغر */
-.na-print { box-shadow: none; margin-bottom: 4px; padding: 10px 12px; }
+.na-print { box-shadow: لا شيء; الهامش السفلي: 4 بكسل; الحشوة: 10 بكسل x 12 بكسل; }
 
-@media (max-width: 640px) {
-  .na-card { padding: 13px 12px; }
-  .na-badge { width: 38px; height: 38px; }
-  .na-title { font-size: 14.5px; }
-  .na-loc { max-width: 38%; min-width: 84px; font-size: 12.5px; }
-  .na-count { min-width: 74px; font-size: 11.5px; }
-  .na-chips { padding-right: 0; }
-  .na-chip b { max-width: 150px; }
-  .na-chip i { max-width: 120px; }
-  .na-total { margin-right: 0; }
-  .na-table { font-size: 11.5px; }
-  .na-table th { padding: 6px 7px; }
-  .na-table td { padding: 6px 7px; }
-  .na-note-text { min-width: 130px; }
+@media (أقصى عرض: 640 بكسل) {
+  .na-card { الحشو: 13 بكسل 12 بكسل; }
+  .na-badge { العرض: 38 بكسل; الارتفاع: 38 بكسل; }
+  .na-title { حجم الخط: 14.5 بكسل; }
+  .na-loc { أقصى عرض: 38٪; الحد الأدنى للعرض: 84 بكسل; حجم الخط: 12.5 بكسل; }
+  .na-count { الحد الأدنى للعرض: 74 بكسل; حجم الخط: 11.5 بكسل; }
+  .na-chips { الحشوة اليمنى: 0; }
+  .na-chip b { أقصى عرض: 150px; }
+  .na-chip i { أقصى عرض: 120 بكسل; }
+  .na-total { الهامش على اليمين: 0; }
+  .na-table { حجم الخط: 11.5px; }
+  .na-table th { الحشو: 6px 7px; }
+  .na-table td { الحشو: 6px 7px; }
+  .na-note-text { الحد الأدنى للعرض: 130 بكسل; }
 }
 
 /* عند الطباعة/PDF: بطاقات التحليلات الحية مخفية (الرسم يدخل التقرير من داخل صفحاته)
    وتثبيت ألوان أعمدة الرسم البياني داخل النسخة المطبوعة */
-@media print {
+@media طباعة {
   #reports-analytics { display: none !important; }
-  .na-fill, .na-rank, .na-table th, .na-badge, .na-total, .na-chip.more {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  .na-fill، .na-rank، .na-table th، .na-badge، .na-total، .na-chip.more {
+    -webkit-print-color-adjust: دقيق;
+    تعديل لون الطباعة: دقيق;
   }
 }
 
@@ -1462,249 +1462,488 @@ textarea { resize: vertical; }
    ============================================================ */
 .meta-map { align-items: flex-start; }
 .meta-map .meta-v {
-  white-space: normal;
-  word-break: break-all;
-  overflow: visible;
-  text-overflow: clip;
-  max-width: 72%;
-  text-align: left;
+  الفراغ الأبيض: عادي؛
+  فاصل الكلمات: break-all;
+  الفائض: مرئي;
+  تجاوز النص: clip;
+  أقصى عرض: 72%;
+  محاذاة النص: يسار;
 }
 .map-link {
-  color: #2C6B50;
-  font-size: 11.5px;
-  font-weight: 700;
-  text-decoration: underline;
-  word-break: break-all;
-  line-height: 1.6;
-  display: inline-block;
-  max-width: 100%;
+  اللون: #2C6B50;
+  حجم الخط: 11.5 بكسل;
+  وزن الخط: 700;
+  زخرفة النص: خط تحت؛
+  فاصل الكلمات: break-all;
+  ارتفاع الخط: 1.6;
+  العرض: كتلة متداخلة؛
+  أقصى عرض: 100%;
 }
-.map-link:hover { color: var(--gold); }
-.rp-map-row { flex-wrap: wrap; gap: 4px; }
+.map-link:hover { اللون: var(--ذهبي); }
+.rp-map-row { flex-wrap: wrap; الفجوة: 4 بكسل; }
 .rp-map-row .rp-maplink {
-  color: #2C6B50;
-  font-size: 11px;
-  font-weight: 700;
-  text-decoration: underline;
+  اللون: #2C6B50;
+  حجم الخط: 11 بكسل;
+  وزن الخط: 700;
+  زخرفة النص: خط تحت؛
   word-break: break-all;
   flex: 1;
   min-width: 0;
   text-align: left;
 }
 .rp-loc-url {
-  color: #2C6B50;
-  font-size: 9.5px;
-  font-weight: 700;
-  text-decoration: underline;
-  word-break: break-all;
-  display: inline-block;
-  line-height: 1.5;
+  اللون: #2C6B50;
+  حجم الخط: 9.5 بكسل;
+  وزن الخط: 700;
+  زخرفة النص: خط تحت؛
+  فاصل الكلمات: break-all;
+  العرض: كتلة متداخلة؛
+  ارتفاع الخط: 1.5;
 }
 
 /* ============================================================
    لوحة التحليلات الاحترافية (داش بورد كحلي داكن بهوية الأمانة)
    ============================================================ */
-.dash-board {
-  background: linear-gradient(165deg, #14213C 0%, #1B2A4E 55%, #223354 100%);
-  border: 1px solid rgba(201, 169, 97, .38);
-  border-radius: 18px;
-  padding: 16px 16px 18px;
-  margin: 16px 0 18px;
-  box-shadow: 0 12px 32px rgba(18, 35, 63, .28);
+.لوحة عدادات {
+  خلفية: تدرج خطي (165 درجة، #14213C 0٪، #1B2A4E 55٪، #223354 100%);
+  الحواف: 1px RGB صلبة (201، 169، 97، .38);
+  نصف قطر الحد: 18 بكسل;
+  الحشوة: 16 بكسل 16 بكسل 18 بكسل;
+  الهامش: 16 بكسل 0 18 بكسل;
+  ظل الصندوق: 0 12 بكسل 32 بكسل RGB (18، 35، 63، .28);
 }
 .dash-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid rgba(201, 169, 97, .28);
-  padding-bottom: 12px;
-  margin-bottom: 14px;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
+  الفجوة: 12 بكسل;
+  لف مرن: لف؛
+  الحافة السفلية: 1px RGB صلبة (201، 169، 97، .28);
+  الحشوة القاعية: 12 بكسل;
+  الهامش السفلي: 14 بكسل;
 }
 .dash-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(201, 169, 97, .14);
-  border: 1px solid rgba(201, 169, 97, .5);
-  color: var(--gold);
-  display: flex;
-  align-items: center;
+  العرض: 44 بكسل;
+  الارتفاع: 44 بكسل;
+  نصف قطر الحدود: 12 بكسل;
+  الخلفية: RGBA(201، 169، 97، .14);
+  الحواف: 1px RGB صلبة (201، 169، 97، .5);
+  اللون: VAR(--ذهبي);
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  flex-shrink: 0;
+  مرن-انكماش: 0;
 }
-.dash-title { color: var(--cream); font-size: 17px; font-weight: 800; margin: 0; line-height: 1.4; }
-.dash-sub { color: #9FB0D0; font-size: 12px; margin-top: 2px; }
+.dash-title { اللون: var(--cream); حجم الخط: 17 بكسل; وزن الخط: 800; الهامش: 0; ارتفاع الخط: 1.4; }
+.dash-sub { اللون: #9FB0D0; حجم الخط: 12 بكسل; الهامش الأعلى: 2 بكسل; }
 .dash-date {
-  margin-inline-start: auto;
-  background: rgba(201, 169, 97, .12);
-  border: 1px solid rgba(201, 169, 97, .42);
-  color: var(--gold);
-  border-radius: 999px;
-  padding: 5px 14px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  font-family: 'Noto Sans Arabic', sans-serif;
+  البدء الهامشي-الخطي: تلقائي;
+  الخلفية: RGBA(201، 169، 97، .12);
+  الحواف: 1px RGB صلبة (201، 169، 97، .42);
+  اللون: VAR(--ذهبي);
+  نصف قطر الحدود: 999 بكسل;
+  الحشوة: 5 بكسل 14 بكسل;
+  حجم الخط: 12 بكسل;
+  وزن الخط: 700;
+  الفراغات البيضاء: nowrap;
+  عائلة الخط: 'نوتو بدون عربية'، سان-سيريف؛
 }
 .dash-kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
+  العرض: شبكة;
+  الشبكة-قالب-الأعمدة: تكرار (ملاءمة تلقائية، الحد الأدنى (180 بكسل، 1fr));
+  الفجوة: 10 بكسل;
+  الهامش السفلي: 14 بكسل;
 }
 .dash-kpi {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(250, 245, 233, .06);
-  border: 1px solid rgba(201, 169, 97, .24);
-  border-radius: 13px;
-  padding: 10px 12px;
-  min-width: 0;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
+  الفجوة: 10 بكسل;
+  الخلفية: RGBA(250، 245، 233، .06);
+  الحواف: 1px RGB صلبة (201، 169، 97، .24);
+  نصف قطر الحدود: 13 بكسل;
+  الحشوة: 10 بكسل x 12 بكسل;
+  الحد الأدنى للعرض: 0;
 }
 .dk-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
+  العرض: 36 بكسل;
+  الارتفاع: 36 بكسل;
+  نصف قطر الحدود: 10 بكسل;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  flex-shrink: 0;
+  مرن-انكماش: 0;
 }
-.dk-gold { background: rgba(201, 169, 97, .18); color: var(--gold); }
-.dk-earth { background: rgba(139, 111, 71, .30); color: #D8BE94; }
-.dk-green { background: rgba(62, 142, 110, .24); color: #5DBB95; }
-.dk-blue { background: rgba(96, 132, 190, .24); color: #8FB3E8; }
-.dk-body { min-width: 0; display: flex; flex-direction: column; }
+.dk-gold { خلفية: RGBA(201، 169، 97، .18); اللون: VAR(--ذهبي); }
+.dk-earth { خلفية: rgba(139، 111، 71، .30); اللون: #D8BE94; }
+.dk-green { الخلفية: rgba(62, 142, 110, .24); اللون: #5DBB95; }
+.dk-blue { الخلفية: rgba(96, 132, 190, .24); اللون: #8FB3E8; }
+.dk-body { الحد الأدنى للعرض: 0; الشاشة: مرنة; اتجاه مرن: عمود; }
 .dk-num {
-  color: var(--cream);
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.25;
-  font-family: 'Noto Sans Arabic', sans-serif;
+  اللون: VAR(--كريم);
+  حجم الخط: 18 بكسل;
+  وزن الخط: 800;
+  ارتفاع الخط: 1.25;
+  عائلة الخط: 'نوتو بدون عربية'، سان-سيريف؛
 }
-.dk-label { color: #9FB0D0; font-size: 11.5px; line-height: 1.5; }
-.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-.dash-card {
-  background: rgba(250, 245, 233, .05);
-  border: 1px solid rgba(201, 169, 97, .2);
-  border-radius: 14px;
-  padding: 13px 14px;
-  min-width: 0;
+.dk-label { اللون: #9FB0D0; حجم الخط: 11.5 بكسل; ارتفاع الخط: 1.5; }
+.dash-grid { display: grid; أعمدة قالب الشبكة: 1fr 1fr; الفجوة: 13 بكسل; }
+.داش كارد {
+  الخلفية: RGBA(250، 245، 233، .05);
+  الحواف: 1px RGB صلبة (201، 169، 97، .2);
+  نصف قطر الحدود: 14 بكسل;
+  الحشوة: 13 بكسل 14 بكسل;
+  الحد الأدنى للعرض: 0;
 }
-.dash-card.wide { grid-column: 1 / -1; }
-.dash-card h4 { color: var(--cream); font-size: 14.5px; font-weight: 800; margin: 0 0 2px; }
-.dash-card .dc-sub2 { color: #9FB0D0; font-size: 11.5px; margin-bottom: 10px; line-height: 1.7; }
-.dash-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
-.lg-item { display: inline-flex; align-items: center; gap: 6px; color: #C8D2E8; font-size: 12px; }
-.lg-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+.dash-card.wide { عمود الشبكة: 1 / -1; }
+.dash-card h4 { اللون: var(--كريم); حجم الخط: 14.5 بكسل; وزن الخط: 800; الهامش: 0 0 2px; }
+.dash-card .dc-sub2 { اللون: #9FB0D0; حجم الخط: 11.5 بكسل; الهامش السفلي: 10px; ارتفاع الخط: 1.7; }
+.dash-legend { display: flex; الفجوة: 14 بكسل; لف مرن: لف؛ الهامش الأعلى: 8 بكسل; }
+.lg-item { display: inline-flex; محاذاة العناصر: في الوسط; الفجوة: 6 بكسل; اللون: #C8D2E8; حجم الخط: 12 بكسل; }
+.lg-dot { العرض: 11 بكسل; الارتفاع: 11 بكسل; نصف قطر الحدود: 3 بكسل; العرض: كتلة متداخلة؛ مرن-انكماش: 0; }
 .lg-dot.lg-line {
-  border-radius: 999px;
-  background: transparent;
-  border-top: 3px solid #8FB3E8;
-  height: 0;
-  width: 14px;
+  نصف قطر الحدود: 999 بكسل;
+  الخلفية: شفافة؛
+  الحافة العلوية: 3 بكسل #8FB3E8 صلبة؛
+  الارتفاع: 0;
+  العرض: 14 بكسل;
 }
-.db-empty {
-  color: #9FB0D0;
-  font-size: 12.5px;
-  background: rgba(250, 245, 233, .05);
-  border: 1px dashed rgba(201, 169, 97, .35);
-  border-radius: 10px;
-  padding: 14px 12px;
-  text-align: center;
-  line-height: 1.9;
+.db فارغ {
+  اللون: #9FB0D0;
+  حجم الخط: 12.5 بكسل;
+  الخلفية: RGBA(250، 245، 233، .05);
+  الحدود: 1px RGBA متقطع متقطع (201، 169، 97، .35);
+  نصف قطر الحدود: 10 بكسل;
+  الحشوة: 14 بكسل × 12 بكسل;
+  محاذاة النص: في الوسط؛
+  ارتفاع الخط: 1.9;
 }
-.db-ring-wrap { display: flex; justify-content: center; }
-.db-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-width: 0; }
-.db-rank {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(201, 169, 97, .16);
-  border: 1px solid rgba(201, 169, 97, .45);
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
+تغليف .db حلقة { عرض: مرن; justify-content: center; }
+.db الصف { العرض: مرن؛ محاذاة العناصر: في الوسط; الفجوة: 8 بكسل; الهامش الأعلى: 10 بكسل؛ الحد الأدنى للعرض: 0; }
+.db رتبة {
+  العرض: 22 بكسل;
+  الارتفاع: 22 بكسل;
+  نصف قطر الحدود: 50%;
+  الخلفية: RGBA(201، 169، 97، .16);
+  الحواف: 1px RGB صلبة (201، 169، 97، .45);
+  اللون: VAR(--ذهبي);
+  حجم الخط: 11 بكسل;
+  وزن الخط: 800;
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
   justify-content: center;
-  flex-shrink: 0;
-  font-family: 'Noto Sans Arabic', sans-serif;
+  مرن-انكماش: 0;
+  عائلة الخط: 'نوتو بدون عربية'، سان-سيريف؛
 }
-.db-rank.r1 { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+.db-rank.r1 { خلفية: var(--ذهبي)؛ اللون: var(--داكن-كحلي)؛ لون الحافة: var(--ذهبي); }
 .db-loc {
-  color: var(--cream);
-  font-size: 12.5px;
-  font-weight: 700;
-  min-width: 74px;
-  max-width: 34%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  flex-shrink: 0;
+  اللون: VAR(--كريم);
+  حجم الخط: 12.5 بكسل;
+  وزن الخط: 700;
+  الحد الأدنى للعرض: 74 بكسل;
+  أقصى عرض: 34%;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  الفراغات البيضاء: nowrap;
+  مرن-انكماش: 0;
 }
-.db-track {
-  flex: 1;
-  height: 13px;
-  background: rgba(250, 245, 233, .09);
-  border-radius: 8px;
-  overflow: hidden;
-  min-width: 40px;
+.db مسار {
+  مرن: 1;
+  الارتفاع: 13 بكسل;
+  الخلفية: RGBA(250، 245، 233، .09);
+  نصف قطر الحدود: 8 بكسل;
+  الفائض: مخفي;
+  الحد الأدنى للعرض: 40 بكسل;
 }
-.db-track i {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #E7D9B4, #C9A961);
-  border-radius: 8px;
+.db مسار i {
+  العرض: كتلة;
+  الارتفاع: 100%;
+  الخلفية: تدرج خطي (90 درجة، #E7D9B4، #C9A961);
+  نصف قطر الحدود: 8 بكسل;
 }
-.db-count {
-  color: var(--gold);
-  font-size: 13px;
-  font-weight: 800;
-  min-width: 22px;
-  text-align: center;
-  font-family: 'Noto Sans Arabic', sans-serif;
+.db العد {
+  اللون: VAR(--ذهبي);
+  حجم الخط: 13 بكسل;
+  وزن الخط: 800;
+  الحد الأدنى للعرض: 22 بكسل;
+  محاذاة النص: في الوسط؛
+  عائلة الخط: 'نوتو بدون عربية'، سان-سيريف؛
 }
-.db-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 30px 0 0; }
-.db-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(201, 169, 97, .10);
-  border: 1px solid rgba(201, 169, 97, .28);
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 11px;
-  color: #C8D2E8;
-  min-width: 0;
+.db-chips { display: flex; لف مرن: لف؛ الفجوة: 6 بكسل; الهامش: 6 بكسل 30 بكسل 0 0; }
+شريحة .db {
+  العرض: مرن في الخط;
+  محاذاة العناصر: في الوسط;
+  الفجوة: 6 بكسل;
+  الخلفية: RGBA(201، 169، 97، .10);
+  الحواف: 1px RGB صلبة (201، 169، 97، .28);
+  نصف قطر الحدود: 999 بكسل;
+  الحشوة: 3 بكسل 10 بكسل;
+  حجم الخط: 11 بكسل;
+  اللون: #C8D2E8;
+  الحد الأدنى للعرض: 0;
 }
-.db-chip b {
-  color: var(--cream);
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 150px;
+.db شريحة b {
+  اللون: VAR(--كريم);
+  وزن الخط: 700;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  الفراغات البيضاء: nowrap;
+  أقصى عرض: 150 بكسل;
 }
 .db-chip i {
-  font-style: normal;
-  color: #9FB0D0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 120px;
+  نمط الخط: عادي؛
+  اللون: #9FB0D0;
+  الفائض: مخفي;
+  تجاوز النص: النقاط النقطية؛
+  الفراغات البيضاء: nowrap;
+  أقصى عرض: 120 بكسل;
 }
-.db-chip.more { color: var(--gold); border-style: dashed; }
-.db-foot {
-  color: #7E90B6;
-  font-size: 11px;
-  margin-top: 12px;
-  border-top: 1px dashed rgba(201, 169, 97, .25);
-  padding-top: 8px;
+.db-chip.more { اللون: var(--ذهبي); نمط الحواف: متقطع؛ }
+.db قدم {
+  اللون: #7E90B6;
+  حجم الخط: 11 بكسل;
+  الهامش الأعلى: 12 بكسل;
+  الحافة العلوية: 1 بكسل RGBA متقطع (201، 169، 97، .25);
+  غطاء الحشو: 8 بكسل;
 }
-@media (max-width: 920px) {
+@media (أقصى عرض: 920 بكسل) {
   .dash-grid { grid-template-columns: 1fr; }
   .dash-date { display: none; }
+}
+
+/* ============================================================
+   مسح رخصة المشروع (OCR عربي داخل المتصفح) + إدارة الصور المستقلة
+   ============================================================ */
+
+/* صندوق مسح الرخصة أعلى نموذج المشروع */
+.lic-scan {
+  الإطار: 1.5 بكسل متقطع متقطع (--ذهبي);
+  الخلفية: #FFFDF6؛
+  نصف قطر الحدود: 12 بكسل;
+  الحشوة: 12 بكسل;
+  الهامش السفلي: 12 بكسل;
+}
+.lic-head { display: flex; الفجوة: 10 بكسل; محاذاة العناصر: مرن-الانطلاق; }
+.lic-icon {
+  العرض: 40 بكسل; الارتفاع: 40 بكسل; مرن-انكماش: 0;
+  نصف قطر الحدود: 10 بكسل;
+  الخلفية: VAR(--Navy);
+  اللون: VAR(--ذهبي);
+  الشاشة: مرنة; محاذاة العناصر: في الوسط; justify-content: center;
+}
+.lic-head b { display: block; اللون: VAR(--كحلي)؛ حجم الخط: 14 بكسل؛ ارتفاع الخط: 1.5; }
+.lic-head .lic-sub {
+  العرض: كتلة;
+  اللون: VAR(--تراب-داكن);
+  حجم الخط: 11.5 بكسل;
+  ارتفاع الخط: 1.7;
+  الهامش الأعلى: 2 بكسل;
+}
+.lic-scan .upload-row { margin-top: 10px; }
+.lic-scan .upload-row .btn-gold { flex: 1 1 160px; الحشوة: 9 بكسل 14 بكسل; حجم الخط: 13.5 بكسل; }
+
+/* شريط تقدم القراءة الضوئية */
+.lic-progress { margin-top: 12px; }
+.lic-bar {
+  الارتفاع: 9 بكسل;
+  الخلفية: VAR(--earth-pale);
+  الإطار: 1px صلب var(--ذهبي);
+  نصف قطر الحدود: 7 بكسل;
+  الفائض: مخفي;
+}
+.lic-bar i { display: block; الارتفاع: 100٪; العرض: 0٪; الخلفية: تدرج خطي (90 درجة، var(--ذهبي)، #D9A441); الانتقال: العرض . 35 ثانية; }
+حالة #lic { display: block; حجم الخط: 12 بكسل; اللون: var(--تراب-داكن); الهامش الأعلى: 6 بكسل; }
+
+/* لوحة نتيجة المسح: مصغّر الرخصة + الحقول + الأزرار */
+.lic-result {
+  الشاشة: مرنة;
+  الفجوة: 12 بكسل;
+  الهامش الأعلى: 12 بكسل;
+  الخلفية: VAR(--كريم);
+  الإطار: 1px صلب var(--ذهبي);
+  نصف قطر الحدود: 10 بكسل;
+  الحشو: 10 بكسل;
+}
+.lic-res-thumb { flex: 0  0 96px; }
+.lic-res-thumb img {
+  العرض: 96 بكسل; الارتفاع: 96 بكسل;
+  ملاءمة الكائن: احتواء;
+  الخلفية: VAR(--أبيض);
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  نصف قطر الحدود: 8 بكسل;
+  العرض: كتلة;
+}
+.lic-res-body { flex: 1; الحد الأدنى للعرض: 0; }
+.lic-res-title { font-weight: 700; اللون: VAR(--كحلي)؛ حجم الخط: 13 بكسل؛ font-family: 'Noto Sans Arabic'; الهامش السفلي: 4 بكسل; }
+.lic-res-row { display: flex; الفجوة: 6 بكسل; حجم الخط: 12.5 بكسل; الحشوة: 1 بكسل × 0; محاذاة العناصر: خط الأساس; }
+.lic-res-row b { اللون: var(--مكتوم); الحد الأدنى للعرض: 92 بكسل; وزن الخط: 700; font-family: 'Noto Sans Arabic'; حجم الخط: 11.5 بكسل; }
+.lic-res-row span { اللون: var(--داكن كحلي)؛ فاصل الكلمة: كلمة فاصلة؛ الحد الأدنى للعرض: 0; }
+.lic-res-row.empty span { color: var(--muted); حجم الخط: 11.5 بكسل; }
+.lic-res-btns { display: flex; الفجوة: 8 بكسل; لف مرن: لف؛ الهامش الأعلى: 8 بكسل; }
+.lic-res-btns .btn-gold، .lic-res-btns .btn-ghost { حشو: 7px 13px; حجم الخط: 12.5 بكسل; }
+.lic-res-hint { حجم الخط: 11 بكسل; اللون: var(--مكتوم)؛ الهامش الأعلى: 7 بكسل; ارتفاع الخط: 1.7; }
+@media (أقصى عرض: 560 بكسل) {
+  .lic-result { flex-direction: عمود; }
+  .lic-res-thumb img { العرض: 100٪; الارتفاع: 150 بكسل; }
+}
+
+/* الحقول المعبأة تلقائياً من الرخصة (لمسة ذهبية حتى أول تعديل يدوي) */
+input.lic-touched، textarea.lic-touched {
+  لون الحافة: var(--ذهبي);
+  الخلفية: #FBF4DC؛
+}
+
+/* مجموعة حقول بيانات الرخصة داخل النموذج */
+.lic-fields {
+  الحدود: 1px Solid Var(--ترابي-شاحب));
+  نصف قطر الحدود: 10 بكسل;
+  الحشوة: 2 بكسل 12 بكسل 12 بكسل;
+  الهامش الأعلى: 12 بكسل;
+  الخلفية: #FCFAF3؛
+}
+.lic-fields-title {
+  حجم الخط: 12 بكسل;
+  اللون: VAR(--تراب-داكن);
+  font-family: 'Noto Sans Arabic';
+  الهامش: 8 بكسل 0 2 بكسل;
+  الحشو القاعي: 6 بكسل;
+  الإطار السفلي: 1px متقطع متقطع (--ذهبي-فاتح);
+}
+
+/* نافذة مطابقة الرخصة بالبيانات المستخرجة */
+.modal-license { أقصى عرض: 880 بكسل; }
+.lic-compare { display: flex; الفجوة: 16 بكسل; محاذاة العناصر: مرن-الانطلاق; }
+.lv-img { flex: 0 0 42%; }
+.lv-img img { العرض: 100٪; الإطار: 1.5px نسخة صلبة (--ذهبي)؛ نصف قطر الحد: 10 بكسل; الخلفية: var(--بيضاء)؛ العرض: كتلة; }
+.lv-img span { display: block; محاذاة النص: في الوسط؛ حجم الخط: 11.5 بكسل; اللون: var(--مكتوم)؛ الهامش الأعلى: 5px; فاصل الكلمات: break-all; }
+.lv-fields { flex: 1; الحد الأدنى للعرض: 0; الشاشة: مرنة; اتجاه مرن: عمود; الفجوة: 2 بكسل; }
+.lv-row {
+  الشاشة: مرنة; الفجوة: 8 بكسل; محاذاة العناصر: مرن-الانطلاق;
+  الحافة السفلية: 1px متقطع متقطع var(--شاحب أرضي);
+  الحشوة: 6 بكسل × 0;
+  حجم الخط: 13.5 بكسل;
+}
+.lv-row b { الحد الأدنى للعرض: 112 بكسل; اللون: VAR(--كحلي)؛ font-family: 'Noto Sans Arabic'; حجم الخط: 12.5 بكسل; }
+.lv-row span { flex: 1; فاصل الكلمة: كلمة فاصلة؛ اللون: VAR(--كحلي داكن); }
+.lv-row.empty span { اللون: var(--بورغندي); نمط الخط: مائل؛ حجم الخط: 11.5 بكسل; }
+.lic-raw { الهامش الأعلى: 14 بكسل; }
+.lic-raw ملخص { المؤشر: المؤشر; حجم الخط: 12.5 بكسل; اللون: var(--تراب-داكن); font-family: 'Noto Sans Arabic'; }
+.lic-raw pre {
+  الاتجاه: RTL; محاذاة النص: يمين؛
+  الفراغات البيضاء: التغليف المسبق؛
+  الخلفية: VAR(--كريم);
+  الحافة: 1 بكسل متقطع متقطع (--ذهبي);
+  نصف قطر الحدود: 8 بكسل;
+  الحشو: 10 بكسل;
+  حجم الخط: 12 بكسل;
+  أقصى ارتفاع: 230 بكسل;
+  فائض: تلقائي;
+  اللون: VAR(--كحلي داكن);
+  الهامش الأعلى: 8 بكسل;
+}
+@media (أقصى عرض: 720 بكسل) {
+  .lic-compare { عمود الاتجاه-المرن: }
+  .lv-img { flex: 1 1 auto; }
+}
+
+/* أزرار إدارة كل صورة داخل شريط صور البطاقة (تصنيف / استبدال / حذف) */
+.شريط-بند { الموقع: نسبي; }
+.si-ops {
+  الموقع: مطلق؛
+  الأعلى: 5 بكسل؛ اليسار: 5 بكسل;
+  الشاشة: مرنة;
+  الفجوة: 3 بكسل;
+  مؤشر Z: 3;
+}
+.si-op {
+  العرض: 26 بكسل; الارتفاع: 26 بكسل;
+  الحشوة: 0;
+  الحدود: 0;
+  نصف قطر الحدود: 7 بكسل;
+  الخلفية: RGBA(18، 35، 63، .84);
+  اللون: var(--ذهبي-ضوء);
+  الشاشة: مرنة;
+  محاذاة العناصر: في الوسط;
+  justify-content: center;
+  ظل الصندوق: 0 2 بكسل 6 بكسل RGB (0، 0، 0، .35);
+}
+.si-op svg { العرض: 14px; الارتفاع: 14 بكسل; }
+.si-op:hover { خلفية: var(--ذهبي); اللون: VAR(--كحلي داكن); }
+.si-op.si-del:hover { خلفية: var(--Burgundy); اللون: VAR(--أبيض); }
+
+/* إخفاء أزرار إدارة الصور عند طباعة أي شيء */
+@media طباعة { .si-ops { display: none !important; } }
+
+/* ============================================================
+   مسح باركود رخصة المشروع (QR) بالكاميرا — الطريقة الأساسية
+   ============================================================ */
+
+/* سطر القراءة الضوئية الكاملة (OCR) الثانوي داخل صندوق المسح */
+.lic-ocr-details { margin-top: 10px; الحافة العلوية: 1 بكسل فاريتور متقطع (--ذهبي-خفيف)؛ غطاء الحشو: 8 بكسل; }
+.lic-ocr-details ملخص { المؤشر: المؤشر; حجم الخط: 11.5 بكسل; اللون: var(--تراب-داكن); font-family: 'Noto Sans Arabic'; }
+.lic-ocr-details .upload-row { margin-top: 10px; }
+
+/* نافذة مسح الباركود بالكاميرا: مسرح داكن كحلي بمستطيل قراءة ذهبي متحرك */
+.modal-scan { أقصى عرض: 560 بكسل; }
+.scan-stage {
+  الموقع: قريب؛
+  الخلفية: #0E1A33؛
+  نصف قطر الحدود: 12 بكسل;
+  الفائض: مخفي;
+  نسبة الارتفاع: 4 / 3;
+  الحد الأدنى للارتفاع: 280 بكسل;
+  الهامش العلوي: 10 بكسل;
+}
+.video-stage { العرض: 100٪; الارتفاع: 100٪; تناسب الجسم: غطاء; العرض: كتلة; الخلفية: #0E1A33؛ }
+.scan-frame { الموقع: المطلق; الأعلى: 50٪؛ اليسار: 50٪؛ تحويل: ترجمة (-50٪، -50٪); العرض: 230 بكسل; الارتفاع: 230 بكسل; }
+.sf-c { الموقع: مطلق; العرض: 34 بكسل; الارتفاع: 34 بكسل; الحدود: 4px متغير صلب (--ذهبي); }
+.c-tl { الأعلى: 0; اليمين: 0; الحدود إلى اليسار: 0؛ الحدود السفلية: 0؛ نصف قطر الحدود العلوية اليمنى: 12 بكسل; }
+.c-tr { top: 0; اليسار: 0; الحدود اليمنى: 0; الحدود السفلية: 0؛ نصف قطر الحدود العلوية اليسرى: 12 بكسل; }
+.c-bl { الأسفل: 0; اليمين: 0; الحدود إلى اليسار: 0؛ حافة العلوية: 0; نصف قطر الحدود في الأسفل-الأيمن: 12 بكسل; }
+.c-br { الأسفل: 0; اليسار: 0; الحدود اليمنى: 0; حافة العلوية: 0; نصف القطر من الحدود في الأسفل-اليسار: 12 بكسل; }
+.scan-line {
+  الموقع: مطلق؛ اليمين: 8 بكسل؛ يسار: 8px; الارتفاع: 3 بكسل; الأعلى: 8%;
+  خلفية: تدرج خطي (90 درجة، شفاف، var(--ذهبي)، شفاف);
+  ظل الصندوق: 0 0 12 بكسل RGBA(201، 169، 97، .75);
+  نصف قطر الحدود: 3 بكسل;
+  الرسوم المتحركة: scanSweep 2.4s سهولة الدخول إلى الخروج اللانهائية؛
+}
+@keyframes مسح المسح { 0٪ { الأعلى: 7٪; } 50٪ { الأعلى: 91٪; } 100٪ { الأعلى: 7%; } }
+.scan-hint {
+  الموقع: مطلق؛ الأسفل: 10 بكسل؛ اليمين: 0; يسار: 0;
+  محاذاة النص: في الوسط؛ اللون: #FAF5E9; حجم الخط: 12 بكسل;
+  الخلفية: RGBA(14، 26، 51، .78); الحشوة: 7 بكسل 10 بكسل;
+}
+
+/* أيقونة الباركود في لوحة النتيجة عند المسح المباشر بلا صورة */
+.lic-res-qricon {
+  العرض: 96 بكسل; الارتفاع: 96 بكسل;
+  الخلفية: VAR(--أبيض);
+  الإطار: 1.5 بكسل نسخة صلبة (--ذهبي);
+  نصف قطر الحدود: 8 بكسل;
+  الشاشة: مرنة; محاذاة العناصر: في الوسط; justify-content: center;
+  اللون: VAR(--كحلي);
+}
+
+/* الرابط الرقمي داخل صفوف لوحة النتيجة (نص إنجليزي باتجاه يسار) */
+.lic-res-row span.ltr-url { الاتجاه: ltr; يونيكود-بيدي: تضمين؛ محاذاة النص: يسار; فاصل الكلمات: break-all; حجم الخط: 11 بكسل; }
+
+/* محتوى الباركود الخام داخل لوحة النتيجة */
+.lic-raw-inline { الهامش الأعلى: 10 بكسل; }
+.lic-raw-inline pre { أقصى ارتفاع: 130 بكسل; }
+
+/* رابط الرخصة الرقمية داخل بطاقة المشروع (نفس روابط الخريطة الخضراء) */
+.lic-link { حجم الخط: 11.5px; }
+
+/* نبضة ذهبية على خانة الصور والملاحظات بعد نجاح مسح الباركود */
+@keyframes fPulse {
+  0٪ { ظل الصندوق: 0  0 0 0 rgba(201, 169, 97, .55); }
+  70٪ { ظل: 0 0 0 14 بكسل rgba(201, 169, 97, 0); }
+  100٪ { صندوق-ظل: 0 0  0 0 rgba(201, 169, 97, 0); }
+}
+#f-images-area.f-pulse { الرسوم المتحركة: fPulse 1.2s ease-out 2; نصف قطر الحد: 10 بكسل; المخطط الخارجي: متقطع 2 بكسل (--ذهبي); }
+
+/* ملاءمة الجوال الصغير */
+@media (أقصى عرض: 560 بكسل) {
+  .scan-frame { العرض: 175px; الارتفاع: 175 بكسل; }
+  .sf-c { العرض: 28 بكسل; الارتفاع: 28 بكسل; }
+  .scan-stage { الحد الأدنى للارتفاع: 240 بكسل; }
 }

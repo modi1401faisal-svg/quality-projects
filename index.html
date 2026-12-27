@@ -233,7 +233,7 @@
             </span>
             <div>
               <b>مسح باركود رخصة المشروع (اختياري — يُعبّئ النموذج تلقائياً)</b>
-              <span class="lic-sub">وجّه كاميرا الجهاز إلى الباركود المطبوع في ورقة الرخصة فيُقرأ فوراً وتظهر بيانات الرخصة المتاحة، ثم تنفتح خانة إضافة الصور والملاحظات بالأسفل. ما لا يحتويه الباركود يُترك فارغاً ليُكتب يدوياً (لا يُخترع أي بيان).</span>
+              <span class="lic-sub">وجّه كاميرا الجهاز إلى الباركود المطبوع في ورقة الرخصة فيُقرأ فوراً وتفتح خانة بيانات الرخصة معبأة تلقائياً لمراجعتها وتعديلها، ثم تنفتح خانة إضافة الصور والملاحظات بالأسفل. ما لا يحتويه الباركود يُترك فارغاً تلقائياً (لا يُخترع أي بيان).</span>
             </div>
           </div>
           <div class="upload-row">
@@ -267,14 +267,15 @@
         <p class="upload-hint">بعد الاختيار أو التصوير تظهر الصور أدناه — اختر تصنيف كل صورة من قائمتها (يمكن تعديله لاحقاً من بطاقة المشروع)</p>
         <div id="f-images-list"></div>
         </div>
-        <label for="f-projectName">اسم المشروع *</label>
-        <input type="text" id="f-projectName" autocomplete="off" required>
+        <label for="f-projectName">اسم المشروع</label>
+        <input type="text" id="f-projectName" autocomplete="off">
+        <p class="upload-hint">لا حاجة لكتابته — يُشتق تلقائياً من رقم الرخصة عند المسح، ويُشتق من التاريخ إن تُرك فارغاً</p>
         <label for="f-contractor">المقاول</label>
         <input type="text" id="f-contractor" autocomplete="off">
         <datalist id="project-names-dl"></datalist>
         <!-- بيانات الرخصة: تُستخرج تلقائياً عند مسح الرخصة — قابلة للمراجعة والتعديل قبل الحفظ -->
-        <div class="lic-fields" id="lic-fields">
-          <div class="lic-fields-title">بيانات الرخصة — تُعبّأ تلقائياً عند مسح الرخصة (اختيارية وقابلة للتعديل)</div>
+        <details class="lic-fields" id="lic-fields">
+          <summary class="lic-fields-title">بيانات الرخصة — تُعبّأ تلقائياً من الباركود (تظهر بعد المسح للمراجعة والتعديل)</summary>
           <label for="f-consultant">اسم الاستشاري</label>
           <input type="text" id="f-consultant" autocomplete="off">
           <label for="f-owner">الجهة المالكة</label>
@@ -285,7 +286,7 @@
           <input type="text" id="f-licenseType" autocomplete="off">
           <label for="f-recipient">اسم المستلم</label>
           <input type="text" id="f-recipient" autocomplete="off">
-        </div>
+        </details>
         <label for="f-location">الموقع (وصف مختصر)</label>
         <input type="text" id="f-location">
         <!-- الموقع الجغرافي: تحديد على الخريطة + حفظ الإحداثيات + مشاركة واتساب -->

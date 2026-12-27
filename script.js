@@ -1402,6 +1402,11 @@ function openModal(mode, p) {
   resetLicenseScan();
   // رابط رخصة الباركود المحفوظ مع المشروع يُستعاد عند التعديل (يُحفظ مجدداً مع الحفظ)
   licQrUrl = lic && lic.qr ? lic.qr : "";
+  // تثبيت صفحة الرخصة من بلدي عند تعديل مشروع له رخصة ممسوحة + استعادة الملخص الرسمي المحفوظ إن وجد
+  licBaladySummary = lic && lic.balady ? lic.balady : null;
+  showLicBalady(licQrUrl, false);
+  renderLicBaladySummary(licBaladySummary);
+  if (licBaladySummary) setBaladyStatus("");
   $("f-error").classList.add("hidden");
   $("modal-overlay").classList.remove("hidden");
 }
@@ -1563,6 +1568,8 @@ async function saveProject(ev) {
       recipient: $("f-recipient").value.trim(),
       // رابط الرخصة الرقمي المستخرج من مسح الباركود — يُحفظ مع بيانات الرخصة نفسها
       qr: licQrUrl,
+      // ملخص البيانات الرسمية المقروءة من صفحة بلدي (صاحب الرخصة، الحي، الشبكة...) — يُستعاد عند التعديل
+      balady: licBaladySummary || undefined,
     };
     const hasLicData = !!(licObj.consultant || licObj.owner || licObj.number || licObj.type || licObj.recipient || licObj.qr);
     const data = {
@@ -3341,6 +3348,12 @@ let licScanStream = null;   // بث الكاميرا المفتوح داخل ن�
 let licScanRun = 0;         // مفتح تشغيل: يوقف أي حلقة قراءة قديمة بعد الإغلاق أو النجاح
 let licScanTorchOn = false; // حالة إضاءة الفلاش
 let licQrUrl = "";          // رابط الرخصة الرقمي من آخر مسح (يُحفظ مع بيانات الرخصة)
+let licBaladyUrl = "";      // رابط صفحة الرخصة على منصة بلدي المثبتة داخل التطبيق
+let licBaladyRun = 0;       // مفتاح عمليات جلب بيانات بلدي — يُبطل أي جلب قديم بعد إعادة التهيئة
+let licBaladySummary = null; // ملخص البيانات الرسمية المقروءة من صفحة بلدي (يُحفظ مع المشروع)
+// معرف دالة Appwrite التي تجلب بيانات الرخصة من منصة بلدي — تُنشأ من ملف balady-proxy-function.js
+// بعد نشرها انسخ معرفها من لوحة Appwrite وضعه هنا بين علامتي التنصيص ثم أعد رفع script.js
+const BALADY_FN_ID = "";
 
 // أيقونة باركود داخل لوحة النتيجة (مسح مباشر بلا صورة مرفوعة)
 const LIC_QR_ICON =
@@ -3675,6 +3688,210 @@ async function licDecodeImageUrl(dataUrl) {
   return null;
 }
 
+// ===== صفحة الرخصة من منصة بلدي المثبتة داخل التطبيق + الجلب التلقائي لبياناتها =====
+// الباركود الرقمي لرخص بلدي يحمل رابط الصفحة الرسمية للرخصة. بعد المسح:
+// 1) تُثبَّت الصفحة نفسها داخل النموذج بإطار حي (بلدي لا يمنع التضمين — مُتحقق منه)
+// 2) يُحاول التطبيق جلب بيانات الرخصة الرسمية من الصفحة وتعبئة الحقول تلقائياً
+//    عبر دالة Appwrite (BALADY_FN_ID) أو الجلب المباشر أو الوكلاء العموميين
+// 3) عند نجاح الجلب تُعبّأ الخانات الفارغة دون أي كتابة، وعند تعذره يُفتح جدول
+//    بيانات الرخصة للمراجعة اليدوية كما كان — لا يُخترع أي بيان في الحالتين
+
+function licFetchWithTimeout(url, ms, opts) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => { try { ctl.abort(); } catch (e) {} }, ms);
+  return fetch(url, Object.assign({}, opts || {}, { signal: ctl.signal })).finally(() => clearTimeout(t));
+}
+
+// تجميع بيانات الرخصة من مسارات الحفر كما تعيدها صفحة بلدي (متغير drawablePaths داخل HTML الصفحة)
+// من كل مسار: صاحب الرخصة (description)، الحي/الشارع/نوع الشبكة/الأطوال/الرسوم (details)،
+// فترة العمل (startDate/endDate)، وإحداثيات موقع الحفر (startPoint: x=خط الطول y=خط العرض)
+function licBaladyAggregateFromPaths(paths, pageUrl) {
+  if (!Array.isArray(paths) || !paths.length) return null;
+  const num = (s) => { const v = parseFloat(String(s == null ? "" : s).replace(/[^\d.\-]/g, "")); return isFinite(v) ? v : 0; };
+  const agg = { holders: [], details: {}, start: "", end: "", fees: 0, length: 0, lat: 0, lng: 0, paths: paths.length };
+  paths.forEach((p) => {
+    if (p && p.description && agg.holders.indexOf(p.description) < 0) agg.holders.push(p.description);
+    (p.details || []).forEach((d) => {
+      if (d && d.key && d.value !== null && d.value !== undefined && String(d.value).trim()) {
+        const k = String(d.key).trim();
+        if (!agg.details[k]) agg.details[k] = String(d.value).trim();
+      }
+    });
+    if (p.startDate && (!agg.start || String(p.startDate) < agg.start)) agg.start = String(p.startDate);
+    if (p.endDate && (!agg.end || String(p.endDate) > agg.end)) agg.end = String(p.endDate);
+    (p.details || []).forEach((d) => {
+      if (!d) return;
+      if (d.key === "الرسوم") agg.fees += num(d.value);
+      if (d.key === "طول المسار بالمتر") agg.length += num(d.value);
+    });
+    const sp = p.startPoint || {};
+    const la = num(sp.y), ln = num(sp.x);
+    if (!agg.lat && la && Math.abs(la) <= 90 && ln && Math.abs(ln) <= 180) { agg.lat = la; agg.lng = ln; }
+  });
+  let ref = "";
+  try { const u = new URL(pageUrl); const segs = u.pathname.split("/").filter(Boolean); ref = segs[segs.length - 1] || ""; } catch (e) {}
+  return {
+    fields: { contractor: agg.holders[0] || "", type: "رخصة حفر", number: ref },
+    geo: agg.lat ? { lat: agg.lat, lng: agg.lng } : null,
+    summary: {
+      holder: agg.holders.join("، "),
+      neighborhood: agg.details["الحي"] || "",
+      street: agg.details["الشارع"] || "",
+      network: agg.details["نوع الشبكة"] || "",
+      length: agg.length ? String(Math.round(agg.length * 100) / 100) : "",
+      fees: agg.fees ? String(Math.round(agg.fees * 100) / 100) : "",
+      start: agg.start, end: agg.end, paths: agg.paths,
+    },
+  };
+}
+
+// قراءة بيانات الرخصة من نص HTML لصفحة بلدي (للجلب المباشر أو عبر الوكلاء)
+function licBaladyFromHtml(html, pageUrl) {
+  const m = String(html || "").match(/var\s+drawablePaths\s*=\s*(\[[\s\S]*?\]);/);
+  if (!m) return null;
+  let paths = null;
+  try { paths = JSON.parse(m[1]); } catch (e) { return null; }
+  return licBaladyAggregateFromPaths(paths, pageUrl);
+}
+
+// جلب بيانات الرخصة من منصة بلدي — بالترتيب: دالة Appwrite إن ضُبطت ثم الجلب المباشر ثم الوكلاء العموميون
+async function licFetchBaladyData(pageUrl) {
+  if (BALADY_FN_ID) {
+    try {
+      const r = await licFetchWithTimeout(ENDPOINT + "/functions/" + BALADY_FN_ID + "/executions", 22000, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Appwrite-Project": PROJECT_ID },
+        body: JSON.stringify({ data: JSON.stringify({ url: pageUrl }) }),
+      });
+      const ex = await r.json();
+      if (ex && ex.status === "completed" && ex.responseBody) {
+        const out = JSON.parse(ex.responseBody);
+        if (out && out.ok) return out;
+      }
+    } catch (e) {}
+  }
+  const targets = [
+    pageUrl,
+    "https://api.allorigins.win/raw?url=" + encodeURIComponent(pageUrl),
+    "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(pageUrl),
+  ];
+  for (let i = 0; i < targets.length; i++) {
+    try {
+      const r = await licFetchWithTimeout(targets[i], 12000, {});
+      if (!r.ok) continue;
+      const html = await r.text();
+      const res = licBaladyFromHtml(html, pageUrl);
+      if (res) return res;
+    } catch (e) {}
+  }
+  return null;
+}
+
+// حالة الجلب داخل قسم صفحة بلدي
+function setBaladyStatus(msg) {
+  const st = $("lic-balady-status");
+  if (!st) return;
+  if (!msg) { st.classList.add("hidden"); st.textContent = ""; return; }
+  st.textContent = msg;
+  st.classList.remove("hidden");
+}
+
+// عرض ملخص البيانات الرسمية المقروءة من بلدي (صاحب الرخصة، الحي، الشبكة، فترة العمل...)
+function renderLicBaladySummary(s) {
+  const box = $("lic-balady-summary");
+  if (!box) return;
+  if (!s || (!s.holder && !s.neighborhood && !s.network && !s.start)) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  const row = (lbl, val) => (val ? '<div class="bs-row"><b>' + lbl + "</b><span>" + esc(val) + "</span></div>" : "");
+  box.innerHTML =
+    row("صاحب الرخصة", s.holder) +
+    row("الحي", s.neighborhood) +
+    row("الشارع", s.street) +
+    row("نوع الشبكة", s.network) +
+    row("طول المسارات", s.length ? s.length + " م" : "") +
+    row("الرسوم", s.fees ? s.fees + " ريال" : "") +
+    row("فترة العمل", s.start ? String(s.start).slice(0, 10) + (s.end ? " ← " + String(s.end).slice(0, 10) : "") : "") +
+    row("عدد المسارات", s.paths ? String(s.paths) : "");
+  box.classList.remove("hidden");
+}
+
+// تثبيت صفحة الرخصة داخل النموذج — open=true لفتحها فوراً بعد المسح، وfalse للعرض البطيء (وضع التعديل)
+function showLicBalady(url, open) {
+  licBaladyUrl = url || "";
+  const d = $("lic-balady");
+  if (!d) return;
+  if (!licBaladyUrl) { d.classList.add("hidden"); d.open = false; return; }
+  d.classList.remove("hidden");
+  d.open = !!open;
+  if (open) licBaladyLoadFrame();
+}
+
+// تحميل الإطار عند أول فتح فقط (عرض بطيء لا يحمّل صفحة بلدي إلا عند طلبها)
+function licBaladyLoadFrame() {
+  const fr = $("lic-balady-frame");
+  if (fr && licBaladyUrl && !fr.getAttribute("src")) fr.src = licBaladyUrl;
+}
+
+// تطبيق بيانات بلدي على النموذج — تُعبّأ الخانات الفارغة فقط ولا تمس بيانات مقروءة أو مدخلة يدوياً
+function licApplyBaladyData(res) {
+  if (!res || !res.fields) return;
+  const setIfEmpty = (id, val) => {
+    const el = $(id);
+    if (!el || !val) return;
+    if (!el.value.trim()) {
+      el.value = val;
+      el.classList.add("lic-touched");
+    }
+  };
+  setIfEmpty("f-contractor", res.fields.contractor);
+  setIfEmpty("f-licenseType", res.fields.type);
+  setIfEmpty("f-licenseNum", res.fields.number);
+  // تحديث بطاقة نتيجة الباركود لتعرض البيانات المجلوبة أيضاً
+  if (licState && licState.fields) {
+    if (res.fields.contractor && !licState.fields.contractor) licState.fields.contractor = res.fields.contractor;
+    if (res.fields.type && !licState.fields.type) licState.fields.type = res.fields.type;
+    if (res.fields.number && !licState.fields.number) licState.fields.number = res.fields.number;
+    renderLicResult();
+  }
+  // إحداثيات موقع الحفر من صفحة بلدي → تحديد موقع المشروع على الخريطة تلقائياً إن لم يُحدد
+  if (res.geo && res.geo.lat && res.geo.lng && !pendingGeo) {
+    pendingGeo = { lat: res.geo.lat, lng: res.geo.lng };
+    renderGeoUI();
+  }
+  // اسم المشروع: يُحسّن من بيانات بلدي إن كان مشتقاً تلقائياً (ولا يمس اسماً مدخلاً يدوياً)
+  const pn = $("f-projectName");
+  const s = res.summary || {};
+  if (pn && (!pn.value.trim() || /^رخصة رقم /.test(pn.value.trim()))) {
+    let name = "رخصة حفر";
+    if (s.neighborhood) name += " — " + s.neighborhood;
+    if (s.street) name += " · " + s.street;
+    if (licState && licState.refId) name += " · " + licState.refId.slice(0, 8);
+    pn.value = name;
+  }
+}
+
+// الجلب التلقائي في الخلفية بعد المسح — لا يعطل إضافة الصور والملاحظات أبداً
+async function licBaladyAutoFetch(pageUrl) {
+  const run = ++licBaladyRun;
+  setBaladyStatus("جارٍ جلب بيانات الرخصة من منصة بلدي تلقائياً...");
+  const res = await licFetchBaladyData(pageUrl);
+  if (run !== licBaladyRun) return;            // أُعيدت تهيئة القسم أثناء الجلب
+  if (licQrUrl !== pageUrl) return;            // مُسح باركود آخر أثناء الجلب
+  if (!res) {
+    setBaladyStatus("تعذر الجلب التلقائي الآن — صفحة الرخصة مثبتة أعلاه للمراجعة المباشرة، وبيانات الرخصة تُراجَع وتُكمل من الجدول أدناه عند الحاجة");
+    const lf = $("lic-fields");
+    if (lf) lf.open = true;
+    toast("صفحة الرخصة مثبتة في التطبيق — تعذر جلب بياناتها تلقائياً حالياً وفقُئت جدول بيانات الرخصة للمراجعة", true);
+    return;
+  }
+  setBaladyStatus("");
+  licBaladySummary = res.summary || null;
+  renderLicBaladySummary(licBaladySummary);
+  licApplyBaladyData(res);
+  toast("تم جلب بيانات الرخصة من منصة بلدي تلقائياً" + (res.summary && res.summary.holder ? " — صاحب الرخصة: " + res.summary.holder : "") +
+    (res.summary && res.summary.neighborhood ? " — الحي: " + res.summary.neighborhood : "") +
+    (res.geo ? " — وحدّد موقع الحفر على الخريطة تلقائياً" : ""));
+}
+
 // نجاح المسح: إيقاف الكاميرا + تحليل المحتوى + تعبئة النموذج + فتح خانة الصور والملاحظات
 function onQrDecoded(text, previewUrl) {
   const val = String(text || "").trim();
@@ -3703,9 +3920,15 @@ function onQrDecoded(text, previewUrl) {
     pnEl.value = deriveProjectName(parsed.fields.number, parsed.fields.type);
     pnEl.classList.add("lic-touched");
   }
-  // بعد المسح تفتح خانة بيانات الرخصة مباشرة — المراقب يرى الحقول المعبأة ويعدّلها بحرية قبل الحفظ
-  const lfOpen = $("lic-fields");
-  if (lfOpen) lfOpen.open = true;
+  // باركود رخصة رقمية من بلدي؟ تُثبَّت صفحة الرخصة داخل التطبيق فوراً ويُجلب بياناتها تلقائياً
+  // (بلا تعبئة يدوية — عند نجاح الجلب يكتمل كل شيء تلقائياً، وعند تعذره يُفتح جدول بيانات الرخصة للمراجعة)
+  if (parsed.qrUrl) {
+    showLicBalady(parsed.qrUrl, true);
+    licBaladyAutoFetch(parsed.qrUrl);
+  } else {
+    const lfOpen = $("lic-fields");
+    if (lfOpen) lfOpen.open = true;
+  }
   const filled = LIC_FIELDS.filter((d) => parsed.fields[d.key]).length;
   // باركود يحمل إحداثيات موقع العمل (إن وجدت) → تحديد موقع المشروع في النموذج تلقائياً
   if (parsed.lat && parsed.lng && isFinite(parsed.lat) && isFinite(parsed.lng) && !pendingGeo) {
@@ -4225,13 +4448,16 @@ function renderLicResult() {
       (licState.qrUrl
         ? '<a id="btn-lic-open" class="btn-gold" href="' + esc(licState.qrUrl) + '" target="_blank" rel="noopener">فتح بيانات الرخصة في بوابة بلدي ↗</a>'
         : "") +
+      (licState.qrUrl
+        ? '<button type="button" id="btn-lic-embed" class="btn-ghost">صفحة الرخصة داخل التطبيق ↕</button>'
+        : "") +
       (licState.dataUrl
         ? '<button type="button" id="btn-lic-view" class="btn-ghost">عرض الرخصة ومطابقة البيانات</button>'
         : "") +
       '<button type="button" id="btn-lic-redo" class="btn-ghost">' + (isQr ? "مسح باركود آخر" : "مسح رخصة أخرى") + "</button>" +
     "</div>";
   const hint = isQr
-    ? '<div class="lic-res-hint">رخص بلدي تحمل في الباركود الرابط الرقمي للرخصة ورقمها المرجعي — الرابط محفوظ مع المشروع ويُفتح من بطاقته لعرض بيانات الرخصة كاملة في بوابة بلدي. تظهر بيانات الرخصة في الجدول أدناه لمراجعتها وتعديلها بحرية، وما لا يحتويه الباركود يُترك فارغاً تلقائياً (لا يُخترع أي بيان). أضف صور المشروع وملاحظاته ثم اضغط «حفظ».</div>'
+    ? '<div class="lic-res-hint">صفحة الرخصة الرسمية من منصة بلدي مثبتة داخل النموذج أدناه وتُجلب بياناتها تلقائياً (صاحب الرخصة، الحي، نوع الشبكة، موقع الحفر) فتُعبّأ الخانات الفارغة دون أي كتابة — بقي فقط إضافة الصور والملاحظات ثم «حفظ». وعند تعذر الجلب يُفتح جدول بيانات الرخصة للمراجعة، وما لا يحتويه الباركود يُترك فارغاً (لا يُخترع أي بيان).</div>'
     : '<div class="lic-res-hint">الحقول المعبأة تلقائياً تظهر بإطار ذهبي في جدول بيانات الرخصة أدناه — راجعها وعدّلها بحرية؛ أضف صور المشروع وملاحظاته واضغط «حفظ»</div>';
   const raw = isQr
     ? '<details class="lic-raw lic-raw-inline"><summary>محتوى الباركود الخام — للنسخ عند الحاجة</summary><pre dir="ltr">' + esc(licState.qrText || "") + "</pre></details>"
@@ -4249,6 +4475,12 @@ function renderLicResult() {
     "</div>";
   const vb = $("btn-lic-view");
   if (vb) vb.addEventListener("click", openLicView);
+  const eb = $("btn-lic-embed");
+  if (eb) eb.addEventListener("click", () => {
+    showLicBalady(licState ? licState.qrUrl : "", true);
+    const d = $("lic-balady");
+    if (d) try { d.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  });
   const rb = $("btn-lic-redo");
   if (rb) rb.addEventListener("click", resetLicenseScan);
 }
@@ -4284,6 +4516,15 @@ function closeLicView() {
 function resetLicenseScan() {
   licState = null;
   licQrUrl = "";
+  licBaladyRun++;
+  licBaladyUrl = "";
+  licBaladySummary = null;
+  const bd = $("lic-balady");
+  if (bd) { bd.classList.add("hidden"); bd.open = false; }
+  const bf = $("lic-balady-frame");
+  if (bf) { try { bf.removeAttribute("src"); } catch (e) {} bf.src = ""; }
+  renderLicBaladySummary(null);
+  setBaladyStatus("");
   const box = $("lic-result");
   if (box) { box.className = "hidden"; box.innerHTML = ""; }
   hideLicProgress();
@@ -4784,6 +5025,13 @@ function bindEvents() {
   $("lic-scan-retry").addEventListener("click", () => startLicCamera());
   $("lic-scan-overlay").addEventListener("click", (e) => {
     if (e.target === $("lic-scan-overlay")) closeLicScanModal();
+  });
+  // قسم صفحة بلدي المثبتة: تحميل الإطار عند أول فتح + فتح بنافذة جديدة + تحديث
+  $("lic-balady").addEventListener("toggle", () => { if ($("lic-balady").open) licBaladyLoadFrame(); });
+  $("lic-balady-open").addEventListener("click", () => { if (licBaladyUrl) window.open(licBaladyUrl, "_blank", "noopener"); });
+  $("lic-balady-refresh").addEventListener("click", () => {
+    const fr = $("lic-balady-frame");
+    if (fr && licBaladyUrl) { try { fr.removeAttribute("src"); } catch (e) {} fr.src = ""; setTimeout(() => { fr.src = licBaladyUrl; }, 60); }
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !$("lic-scan-overlay").classList.contains("hidden")) closeLicScanModal();

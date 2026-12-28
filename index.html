@@ -2318,17 +2318,11 @@ input.lic-locked, textarea.lic-locked {
         <datalist id="project-names-dl"></datalist>
         <!-- بيانات الرخصة: تُستخرج تلقائياً عند مسح الرخصة — قابلة للمراجعة والتعديل قبل الحفظ -->
         <details class="lic-fields" id="lic-fields">
-          <summary class="lic-fields-title">بيانات الرخصة — تُعبّأ وتُثبَّت تلقائياً من منصة بلدي بعد المسح (تُفتح للإكمال عند تعذر الجلب)</summary>
-          <label for="f-consultant">اسم الاستشاري</label>
-          <input type="text" id="f-consultant" autocomplete="off">
-          <label for="f-owner">الجهة المالكة</label>
-          <input type="text" id="f-owner" autocomplete="off">
+          <summary class="lic-fields-title">بيانات الرخصة — تُعبّأ وتُثبَّت تلقائياً من منصة بلدي بعد المسح مباشرة</summary>
           <label for="f-licenseNum">رقم الرخصة</label>
           <input type="text" id="f-licenseNum" inputmode="numeric" autocomplete="off">
           <label for="f-licenseType">نوع الرخصة</label>
           <input type="text" id="f-licenseType" autocomplete="off">
-          <label for="f-recipient">اسم المستلم</label>
-          <input type="text" id="f-recipient" autocomplete="off">
         </details>
         <!-- صفحة الرخصة الرقمية من منصة بلدي: تُثبَّت داخل التطبيق بعد المسح مباشرة
              وتعرض بيانات الحفر الرسمية (الموقع والمسارات وفترة العمل) دون مغادرة النموذج -->
@@ -3908,11 +3902,8 @@ function openModal(mode, p) {
   $("f-contractor").value = p ? p.contractorName : "";
   // بيانات الرخصة المحفوظة عند التعديل (أو فراغ عند الإضافة) — حقل المقاول نفسه يمثل مقاول الرخصة
   const lic = p && p.license ? p.license : null;
-  $("f-consultant").value = lic ? lic.consultant : "";
-  $("f-owner").value = lic ? lic.owner : "";
   $("f-licenseNum").value = lic ? lic.number : "";
   $("f-licenseType").value = lic ? lic.type : "";
-  $("f-recipient").value = lic ? lic.recipient : "";
   // عند تعديل مشروع له رخصة محفوظة نفتح قسم بيانات الرخصة لعرضها؛ عند الإضافة يبقى مطوياً
   const lfBox = $("lic-fields");
   if (lfBox) lfBox.open = !!(lic && (lic.consultant || lic.owner || lic.number || lic.type || lic.recipient));
@@ -4115,12 +4106,14 @@ async function saveProject(ev) {
     const locationText = stripGeoSuffix($("f-location").value.trim());
     // بيانات الرخصة (المسح الضوئي أو الإدخال اليدوي) — تُحفظ نصاً واحداً JSON في حقل license
     // حقل المقاول يمثل مقاول الرخصة ويُحفظ في حقل contractorName الموجود كما هو
+    // حقول الاستشاري/الجهة المالكة/المستلم حُذفت من النموذج — قيم المشاريع القديمة المحفوظة تبقى كما هي
+    const prevLic = editing && editing.license ? editing.license : null;
     const licObj = {
-      consultant: $("f-consultant").value.trim(),
-      owner: $("f-owner").value.trim(),
+      consultant: prevLic ? prevLic.consultant : "",
+      owner: prevLic ? prevLic.owner : "",
       number: $("f-licenseNum").value.trim(),
       type: $("f-licenseType").value.trim(),
-      recipient: $("f-recipient").value.trim(),
+      recipient: prevLic ? prevLic.recipient : "",
       // رابط الرخصة الرقمي المستخرج من مسح الباركود — يُحفظ مع بيانات الرخصة نفسها
       qr: licQrUrl,
       // ملخص البيانات الرسمية المقروءة من صفحة بلدي (صاحب الرخصة، الحي، الشبكة...) — يُستعاد عند التعديل
@@ -6026,6 +6019,7 @@ const BALADY_FN_ID = "";
 // ويعيد بياناتها JSON — بذلك يعمل الجلب التلقائي فوراً دون أي خطوة إضافية.
 // إن تعذر الوصول إليه يجرب التطبيق تلقائياً دالة Appwrite ثم الجلب المباشر ثم الوكلاء.
 const BALADY_PROXY_URL = "https://balady-proxy-3qdz.zai-ai.site";
+const BALADY_PROXY_URL2 = "https://balady-proxy-b-gmsq.zai-ai.site";
 
 // أيقونة باركود داخل لوحة النتيجة (مسح مباشر بلا صورة مرفوعة)
 const LIC_QR_ICON =
@@ -6432,13 +6426,21 @@ function licBaladyFromHtml(html, pageUrl) {
 // جلب بيانات الرخصة من منصة بلدي — بالترتيب: الوسيط المنشور ثم دالة Appwrite إن ضُبطت
 // ثم الجلب المباشر ثم الوكلاء العموميون (كل مسار مستقل، وأول ناجح يُعتمد)
 async function licFetchBaladyData(pageUrl) {
-  // 1) الوسيط الجاهز: يقرأ صفحة بلدي من الخادم ويعيد JSON مع ترويسات CORS — يعمل فوراً
-  if (BALADY_PROXY_URL) {
-    try {
-      const r = await licFetchWithTimeout(BALADY_PROXY_URL + "/api/balady?url=" + encodeURIComponent(pageUrl), 20000, {});
-      const out = await r.json();
-      if (out && out.ok) return out;
-    } catch (e) {}
+  // 1) الوسيطان الجاهزان — محاولات متتالية لكل وسيط: أول جلب لرخصة جديدة قد يتأخر
+  // في الخادم وتنتهي مهلة المحاولة الأولى، ثم يكتمل الجلب ويُخزَّن فتنجح المحاولة التالية فوراً.
+  // وسيطان مستقلان: تعطل أحدهما لا يوقف الجلب أبداً.
+  const proxies = [BALADY_PROXY_URL, BALADY_PROXY_URL2].filter(Boolean);
+  for (let pi = 0; pi < proxies.length; pi++) {
+    const tries = [15000, 15000];
+    for (let i = 0; i < tries.length; i++) {
+      try {
+        const r = await licFetchWithTimeout(proxies[pi] + "/api/balady?url=" + encodeURIComponent(pageUrl), tries[i], {});
+        const out = await r.json();
+        if (out && out.ok) return out;
+        if (out && out.ok === false) break;   // رد واضح بلا بيانات — ننتقل للوسيط التالي
+      } catch (e) {}
+      if (i < tries.length - 1) await new Promise((ok) => setTimeout(ok, 900));
+    }
   }
   if (BALADY_FN_ID) {
     try {
@@ -6787,11 +6789,8 @@ const PDFJS_WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174
 // حقول الرخصة الستة وموضع كل منها في النموذج (حقل المقاول يستخدم حقل النموذج الأساسي نفسه)
 const LIC_FIELDS = [
   { key: "contractor", label: "اسم المقاول", input: "f-contractor" },
-  { key: "consultant", label: "اسم الاستشاري", input: "f-consultant" },
-  { key: "owner", label: "الجهة المالكة", input: "f-owner" },
   { key: "number", label: "رقم الرخصة", input: "f-licenseNum" },
   { key: "type", label: "نوع الرخصة", input: "f-licenseType" },
-  { key: "recipient", label: "اسم المستلم", input: "f-recipient" },
 ];
 
 // تسميات البحث عن كل حقل في نص الرخصة (المطابقة من الأطول إلى الأقصر مع حدود الكلمة)
@@ -7261,7 +7260,7 @@ function resetLicenseScan() {
   if (fl) fl.value = "";
   const qf = $("lic-qr-file");
   if (qf) qf.value = "";
-  ["f-contractor", "f-consultant", "f-owner", "f-licenseNum", "f-licenseType", "f-recipient"].forEach((id) => {
+  ["f-contractor", "f-licenseNum", "f-licenseType"].forEach((id) => {
     const el = $(id);
     if (el) el.classList.remove("lic-touched");
   });
@@ -7767,7 +7766,7 @@ function bindEvents() {
     if (e.key === "Escape" && ov && !ov.classList.contains("hidden")) closeLicScanModal();
   });
   // لمسة «من الرخصة» الذهبية تُزال عند أول كتابة يدوية في الحقل
-  ["f-contractor", "f-consultant", "f-owner", "f-licenseNum", "f-licenseType", "f-recipient"].forEach((id) => {
+  ["f-contractor", "f-licenseNum", "f-licenseType"].forEach((id) => {
     const el = $(id);
     if (el) el.addEventListener("input", () => el.classList.remove("lic-touched"));
   });

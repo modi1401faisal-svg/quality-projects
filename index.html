@@ -1848,6 +1848,67 @@ input.lic-locked, textarea.lic-locked {
 .lic-fields summary.lic-fields-title::marker { color: var(--gold); }
 .lic-fields[open] summary.lic-fields-title { margin-bottom: 8px; }
 
+/* لوحة مراجعة بيانات الرخصة قبل الحفظ — نفس لغة التصميم واللوحة اللونية */
+.lic-review {
+  border: 1.5px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 12px 12px;
+  margin: 12px 0 14px;
+  background: #FCFAF3;
+}
+.lic-review .lr-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-size: 13px;
+  font-family: 'Noto Sans Arabic';
+}
+.lic-review .lr-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--cream);
+  white-space: nowrap;
+}
+.lic-review .lr-badge.incomplete { background: var(--burgundy); }
+.lic-review .lr-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(139,111,71,.22);
+  font-size: 12.5px;
+}
+.lic-review .lr-row:last-child { border-bottom: none; }
+.lic-review .lr-row b { color: var(--navy); min-width: 108px; font-size: 11.5px; font-family: 'Noto Sans Arabic'; }
+.lic-review .lr-row span { color: var(--navy-dark); word-break: break-word; min-width: 0; text-align: left; }
+.lic-review .lr-row.missing span { color: var(--burgundy); font-style: italic; }
+.lic-review .lr-row.ok span { color: #2C6B50; }
+.lic-review .lr-missing {
+  margin-top: 7px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: rgba(123,45,38,.06);
+  color: var(--burgundy);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.lic-review .lr-missing.all-ok {
+  background: rgba(44,107,80,.07);
+  color: #2C6B50;
+}
+.lic-review .lr-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+.lic-review .lr-actions .btn-ghost, .lic-review .lr-actions .btn-gold { padding: 6px 11px; font-size: 12px; }
+.lic-review .lr-confirm { margin-top: 9px; font-size: 12.5px; color: var(--navy); }
+.lic-review .lr-confirm input[type="checkbox"] { accent-color: var(--gold); }
+
 /* نافذة مطابقة الرخصة بالبيانات المستخرجة */
 .modal-license { max-width: 880px; }
 .lic-compare { display: flex; gap: 16px; align-items: flex-start; }
@@ -2323,6 +2384,16 @@ input.lic-locked, textarea.lic-locked {
           <input type="text" id="f-licenseNum" inputmode="numeric" autocomplete="off">
           <label for="f-licenseType">نوع الرخصة</label>
           <input type="text" id="f-licenseType" autocomplete="off">
+          <label for="f-licenseDate">تاريخ الرخصة</label>
+          <input type="date" id="f-licenseDate">
+          <label for="f-consultant">الاستشاري</label>
+          <input type="text" id="f-consultant" autocomplete="off">
+          <label for="f-owner">الجهة المالكة</label>
+          <input type="text" id="f-owner" autocomplete="off">
+          <label for="f-recipient">المستلم</label>
+          <input type="text" id="f-recipient" autocomplete="off">
+          <label for="f-licenseUrl">رابط الرخصة الأصلي (يُثبَّت من الباركود)</label>
+          <input type="url" id="f-licenseUrl" dir="ltr" placeholder="https://services.balady.gov.sa/...">
         </details>
         <!-- صفحة الرخصة الرقمية من منصة بلدي: تُثبَّت داخل التطبيق بعد المسح مباشرة
              وتعرض بيانات الحفر الرسمية (الموقع والمسارات وفترة العمل) دون مغادرة النموذج -->
@@ -2338,6 +2409,24 @@ input.lic-locked, textarea.lic-locked {
             <button type="button" id="lic-balady-refresh" class="btn-ghost">تحديث الصفحة</button>
           </div>
         </details>
+        <!-- مراجعة بيانات الرخصة قبل الحفظ: كل حقل ومصدره، والحقول التي لم تُستخرج تظهر بوضوح.
+             لا يُحفظ أي رخصة قبل تأكيد الموظف مراجعتها، ولا تُعتمد مكتملة وفيها حقل إلزامي ناقص -->
+        <div id="lic-review" class="lic-review hidden">
+          <div class="lr-head">
+            <b>مراجعة بيانات الرخصة قبل الحفظ</b>
+            <span id="lic-review-badge" class="lr-badge"></span>
+          </div>
+          <div id="lic-review-rows"></div>
+          <div id="lic-review-missing"></div>
+          <div class="lr-actions">
+            <button type="button" id="lr-retry" class="btn-ghost">إعادة محاولة الجلب</button>
+            <button type="button" id="lr-upload" class="btn-gold">رفع صورة أو PDF لاستخراج البيانات</button>
+          </div>
+          <label class="check-line lr-confirm">
+            <input type="checkbox" id="lic-review-ok">
+            أقر أنني راجعت البيانات المعروضة، والحقول الناقصة غير متوفرة في الرخصة
+          </label>
+        </div>
         <label for="f-location">الموقع (وصف مختصر)</label>
         <input type="text" id="f-location">
         <!-- الموقع الجغرافي: تحديد على الخريطة + حفظ الإحداثيات + مشاركة واتساب -->
@@ -3069,44 +3158,58 @@ async function fetchAll() {
 // 1) حقلا latitude وlongitude المخصصان (الطريقة الإتقانية)
 // 2) بصمة [GEO:lat,lng] داخل نص الموقع (الحفظ المضمون تلقائياً إذا لم تُضف الحقول بعد)
 
-// قراءة بيانات الرخصة المحفوظة (حقل license — نص JSON اختياري)
-// المشاريع القديمة بلا رخصة تعيد null — لا شيء يتغير فيها
+// قراءة بيانات الرخصة من سجل المشروع.
+// المصدر الأساسي: الحقول المستقلة في Appwrite (licenseNumber, licenseUrl, licenseType,
+// licenseDate, consultant, ownerEntity, recipient, licenseDoc, licenseMeta...).
+// وللتوافق مع أي سجل قديم: حقل license النصي JSON إن وُجد.
 function parseLicense(d) {
-  try {
-    const raw = String(d.license || "").trim();
-    if (!raw) return null;
-    const o = JSON.parse(raw);
-    if (!o || typeof o !== "object") return null;
-    const g = (k) => String(o[k] == null ? "" : o[k]).trim();
-    const lic = {
-      consultant: g("consultant"),
-      owner: g("owner"),
-      number: g("number"),
-      type: g("type"),
-      recipient: g("recipient"),
-      // رابط الرخصة الرقمي من بوابة بلدي (من مسح الباركود) — يُحفظ مع بيانات الرخصة
-      qr: g("qr"),
-      // الملخص الرسمي المقروء من صفحة بلدي (صاحب الرخصة، الحي، الشبكة، الرسوم...)
-      // استعادته هنا تضمن بقاءه في التعديل والتقارير ولا يُفقد عند إعادة الحفظ
-      balady: null,
-    };
-    if (o.balady && typeof o.balady === "object") {
-      const gb = (k) => String(o.balady[k] == null ? "" : o.balady[k]).trim();
-      const b = {
-        holder: gb("holder"),
-        neighborhood: gb("neighborhood"),
-        street: gb("street"),
-        network: gb("network"),
-        length: gb("length"),
-        fees: gb("fees"),
-        start: gb("start"),
-        end: gb("end"),
-        paths: gb("paths"),
-      };
-      if (b.holder || b.neighborhood || b.street || b.network || b.length || b.fees || b.start || b.paths) lic.balady = b;
-    }
-    return (lic.consultant || lic.owner || lic.number || lic.type || lic.recipient || lic.qr || lic.balady) ? lic : null;
-  } catch (e) { return null; }
+  const g = (v) => String(v == null ? "" : v).trim();
+  let meta = {};
+  try { meta = d.licenseMeta ? JSON.parse(d.licenseMeta) : {}; } catch (e) { meta = {}; }
+  if (!meta || typeof meta !== "object") meta = {};
+  let doc = null;
+  try { doc = d.licenseDoc ? JSON.parse(d.licenseDoc) : null; } catch (e) { doc = null; }
+  if (!doc || typeof doc !== "object") doc = null;
+
+  const lic = {
+    consultant: g(d.consultant),
+    owner: g(d.ownerEntity),
+    number: g(d.licenseNumber),
+    type: g(d.licenseType),
+    recipient: g(d.recipient),
+    qr: g(d.licenseUrl),
+    refId: g(d.baladyReference),
+    date: g(d.licenseDate).slice(0, 10),
+    status: g(d.licenseStatus),
+    source: g(d.licenseSource),
+    doc: doc,
+    meta: meta,
+    balady: null,
+  };
+  if (meta.balady && typeof meta.balady === "object") lic.balady = meta.balady;
+
+  // توافق مع أي سجل قديم حُفظ فيه JSON في حقل license
+  if (!lic.number && !lic.qr && !lic.type && !lic.consultant && !lic.owner && !lic.recipient && d.license) {
+    try {
+      const o = JSON.parse(String(d.license || ""));
+      if (o && typeof o === "object") {
+        const go = (k) => String(o[k] == null ? "" : o[k]).trim();
+        lic.consultant = go("consultant");
+        lic.owner = go("owner");
+        lic.number = go("number");
+        lic.type = go("type");
+        lic.recipient = go("recipient");
+        lic.qr = go("qr");
+        if (!lic.refId) lic.refId = go("refId");
+        if (!lic.balady && o.balady && typeof o.balady === "object") lic.balady = o.balady;
+      }
+    } catch (e) {}
+  }
+
+  if (!lic.refId && meta.refId) lic.refId = String(meta.refId).trim();
+  const has = !!(lic.consultant || lic.owner || lic.number || lic.type || lic.recipient ||
+    lic.qr || lic.refId || lic.date || lic.doc || lic.balady || lic.status || lic.source);
+  return has ? lic : null;
 }
 
 function mapProjectDoc(d) {
@@ -3135,7 +3238,9 @@ function mapProjectDoc(d) {
     latitude: latitude,
     longitude: longitude,
     enteredBy: d.enteredBy || "",
+    updatedBy: d.updatedBy || "",
     createdAt: d.$createdAt || "",
+    updatedAt: d.$updatedAt || "",
   };
 }
 
@@ -3710,14 +3815,19 @@ function renderDashLocs() {
   '<div class="db-foot">إجمالي الملاحظات: ' + totalNotes + " — عدد المواقع: " + groups.length + " — الترتيب من الأكثر تكراراً إلى الأقل</div>";
 }
 
-// المشاريع مع البحث باسم المقاول أو اسم المشروع
+// المشاريع مع البحث باسم المقاول أو اسم المشروع أو رقم الرخصة أو الجهة المالكة أو الاستشاري
 function renderProjects() {
   const term = $("search-input").value.trim().toLowerCase();
   let list = projects;
   if (term) {
-    list = list.filter((p) =>
-      (p.projectName + " " + p.contractorName).toLowerCase().indexOf(term) !== -1
-    );
+    list = list.filter((p) => {
+      const lic = p.license || {};
+      const hay = [
+        p.projectName, p.contractorName, p.location,
+        lic.number, lic.consultant, lic.owner, lic.recipient, lic.type, lic.date,
+      ].join(" ").toLowerCase();
+      return hay.indexOf(term) !== -1;
+    });
   }
   const grid = $("projects-grid");
   grid.innerHTML = list.length
@@ -3733,25 +3843,26 @@ function licMetaRows(p) {
   const lic = p.license;
   const row = (k, v) => '<div class="meta-row"><span class="meta-k">' + k + '</span><span class="meta-v">' + v + "</span></div>";
   let html = "";
-  if (lic.consultant) html += row("الاستشاري:", esc(lic.consultant));
-  if (lic.owner) html += row("الجهة المالكة:", esc(lic.owner));
   if (lic.number) html += row("رقم الرخصة:", esc(lic.number));
   if (lic.type) html += row("نوع الرخصة:", esc(lic.type));
+  if (lic.date) html += row("تاريخ الرخصة:", esc(lic.date));
+  if (lic.consultant) html += row("الاستشاري:", esc(lic.consultant));
+  if (lic.owner) html += row("الجهة المالكة:", esc(lic.owner));
   if (lic.recipient) html += row("المستلم:", esc(lic.recipient));
-  // البيانات الرسمية المقروءة من صفحة بلدي — تظهر كاملة في بطاقة المشروع
+  if (lic.refId) html += row("معرّف الرخصة في بلدي:", esc(lic.refId));
+  // البيانات الرسمية المقروءة من صفحة بلدي — بلا تكرار مع حقول الرخصة الأساسية
   const bLic = lic.balady || null;
   if (bLic) {
-    if (bLic.holder) html += row("صاحب الرخصة:", esc(bLic.holder));
-    if (bLic.neighborhood || bLic.street) html += row("موقع الحفر:", esc([bLic.neighborhood, bLic.street].filter(Boolean).join(" — ")));
+    if (bLic.holder && bLic.holder !== p.contractorName) html += row("صاحب الرخصة:", esc(bLic.holder));
     if (bLic.network) html += row("نوع الشبكة:", esc(bLic.network));
-    if (bLic.length) html += row("طول المسارات:", esc(bLic.length) + " م");
-    if (bLic.fees) html += row("الرسوم:", esc(bLic.fees) + " ريال");
     if (bLic.start) html += row("فترة العمل:", esc(String(bLic.start).slice(0, 10)) + (bLic.end ? " ← " + esc(String(bLic.end).slice(0, 10)) : ""));
-    if (bLic.paths) html += row("عدد المسارات:", esc(String(bLic.paths)));
   }
-  // الرابط الرقمي للرخصة من بوابة بلدي (من مسح الباركود) — يُفتح بضغطة واحدة من البطاقة
+  // الرابط الأصلي للرخصة — يُفتح بضغطة واحدة من البطاقة
   if (lic.qr) html += row("الرخصة الرقمية:",
     '<a class="map-link lic-link" target="_blank" rel="noopener" href="' + esc(lic.qr) + '">فتح الرخصة في بوابة بلدي ↗</a>');
+  // مرفق الرخصة (صورة أو PDF) — محفوظ مع السجل
+  if (lic.doc && lic.doc.url) html += row("مرفق الرخصة:",
+    '<a class="map-link lic-link" target="_blank" rel="noopener" href="' + esc(lic.doc.url) + '">' + esc(lic.doc.name || "عرض المرفق") + " ↗</a>");
   return html;
 }
 
@@ -3898,15 +4009,29 @@ let newFiles = [];       // الملفات الجديدة المختارة {file
 function openModal(mode, p) {
   editingId = mode === "edit" ? p.id : null;
   $("modal-title").textContent = mode === "edit" ? "تعديل المشروع" : "إضافة مشروع";
+  // إعادة تهيئة قسم المسح أولاً (قبل تعبئة بيانات الرخصة المحفوظة) حتى لا تُمس القيم
+  resetLicenseScan();
+  hideLicReview();
+  const rvOk0 = $("lic-review-ok");
+  if (rvOk0) rvOk0.checked = false;
   $("f-projectName").value = p ? p.projectName : "";
   $("f-contractor").value = p ? p.contractorName : "";
   // بيانات الرخصة المحفوظة عند التعديل (أو فراغ عند الإضافة) — حقل المقاول نفسه يمثل مقاول الرخصة
   const lic = p && p.license ? p.license : null;
   $("f-licenseNum").value = lic ? lic.number : "";
   $("f-licenseType").value = lic ? lic.type : "";
+  $("f-licenseDate").value = lic && lic.date ? lic.date : "";
+  $("f-consultant").value = lic ? lic.consultant : "";
+  $("f-owner").value = lic ? lic.owner : "";
+  $("f-recipient").value = lic ? lic.recipient : "";
+  const urlEl = $("f-licenseUrl");
+  if (urlEl) {
+    urlEl.value = lic && lic.qr ? lic.qr : "";
+    urlEl.readOnly = !!(lic && lic.qr);
+  }
   // عند تعديل مشروع له رخصة محفوظة نفتح قسم بيانات الرخصة لعرضها؛ عند الإضافة يبقى مطوياً
   const lfBox = $("lic-fields");
-  if (lfBox) lfBox.open = !!(lic && (lic.consultant || lic.owner || lic.number || lic.type || lic.recipient));
+  if (lfBox) lfBox.open = !!(lic && (lic.consultant || lic.owner || lic.number || lic.type || lic.recipient || lic.date));
   $("f-location").value = p ? p.location : "";
   $("f-date").value = p ? p.projectDate : "";
   $("f-notes").value = p ? p.notes : "";
@@ -3919,8 +4044,6 @@ function openModal(mode, p) {
   removedImages = [];
   newFiles = [];
   renderImagesQueue();
-  // إعادة تهيئة قسم مسح الرخصة لكل فتح للنافذة (لا يتسرب أي ملف سابق)
-  resetLicenseScan();
   // رابط رخصة الباركود المحفوظ مع المشروع يُستعاد عند التعديل (يُحفظ مجدداً مع الحفظ)
   licQrUrl = lic && lic.qr ? lic.qr : "";
   // تثبيت صفحة الرخصة من بلدي عند تعديل مشروع له رخصة ممسوحة + استعادة الملخص الرسمي المحفوظ إن وجد
@@ -4042,13 +4165,205 @@ async function deleteStorageFile(imageUrl) {
   try { await api("/storage/buckets/" + BUCKET_ID + "/files/" + fileId, { method: "DELETE" }); } catch (ignore) {}
 }
 
-// حفظ (إضافة أو تعديل) — يرفع الصور الجديدة ويحفظ تصنيف كل صورة
+// ===== بيانات الرخصة: جمع، مراجعة، منع تكرار، وتحقق =====
+
+// الحقول الإلزامية في سجل الرخصة — لا تُعتمد الرخصة مكتملة وفيها أي منها ناقص
+const LIC_MANDATORY = [
+  { key: "number", label: "رقم الرخصة" },
+  { key: "contractor", label: "اسم المقاول" },
+  { key: "type", label: "نوع الرخصة" },
+  { key: "date", label: "تاريخ الرخصة" },
+  { key: "location", label: "الموقع" },
+];
+
+// توحيد أي تاريخ إلى yyyy-mm-dd (أو "" إن لم يوجد)
+function licFieldDate(v) {
+  const m = String(v || "").match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+  return m ? m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0") : "";
+}
+
+// جمع بيانات الرخصة من النموذج + آخر جلب/مسح — مع الحفاظ على مرفق الرخصة والملخص الرسمي
+function collectLicenseFromForm() {
+  const val = (id) => { const el = $(id); return el ? el.value.trim() : ""; };
+  const editing = editingId ? projects.find((p) => p.id === editingId) : null;
+  const prev = editing && editing.license ? editing.license : null;
+  const meta = (licState && licState.meta && typeof licState.meta === "object")
+    ? Object.assign({}, licState.meta)
+    : (prev && prev.meta ? Object.assign({}, prev.meta) : {});
+  if (licBaladySummary) meta.balady = licBaladySummary;
+  else if (prev && prev.balady) meta.balady = prev.balady;
+  const doc = (licState && licState.doc) ? licState.doc : (prev ? prev.doc : null);
+  const lic = {
+    number: val("f-licenseNum"),
+    qr: val("f-licenseUrl") || licQrUrl || "",
+    refId: ((licState && licState.refId) || meta.refId || (prev && prev.refId) || ""),
+    type: val("f-licenseType"),
+    date: licFieldDate(val("f-licenseDate")),
+    consultant: val("f-consultant"),
+    owner: val("f-owner"),
+    recipient: val("f-recipient"),
+    contractor: val("f-contractor"),
+    location: stripGeoSuffix(val("f-location")),
+    doc: doc,
+    meta: meta,
+  };
+  lic.status = licMandatoryMissing(lic).length ? "incomplete" : "complete";
+  lic.source = (licState && licState.source) ? licState.source
+    : (prev && prev.source ? prev.source : (lic.number || lic.qr ? "manual" : ""));
+  return lic;
+}
+
+// أسماء الحقول الإلزامية الناقصة
+function licMandatoryMissing(lic) {
+  const out = [];
+  LIC_MANDATORY.forEach((f) => {
+    if (!String(lic[f.key] == null ? "" : lic[f.key]).trim()) out.push(f.label);
+  });
+  return out;
+}
+
+// منع تكرار الرخصة: الرقم الرسمي أو الرابط الأصلي — ولا تُحتسب نفس الرخصة عند تعديلها
+function findDuplicateLicense(lic, excludeId) {
+  const norm = (s) => String(s || "").trim().toLowerCase();
+  const num = norm(lic.number);
+  const url = norm(lic.qr);
+  if (!num && !url) return null;
+  return projects.find((p) => {
+    if (excludeId && p.id === excludeId) return false;
+    const l = p.license;
+    if (!l) return false;
+    if (num && norm(l.number) === num) return true;
+    if (url && norm(l.qr) === url) return true;
+    return false;
+  }) || null;
+}
+
+// نص مصدر بيانات الرخصة
+function licSourceLabel(lic) {
+  if (!lic) return "";
+  if (lic.source === "balady") return "بلدي — جلب تلقائي";
+  if (lic.source === "ocr") return "قراءة ضوئية OCR";
+  if (lic.source === "qr") return "باركود — بيانات الرابط";
+  if (lic.source === "manual") return "إدخال يدوي";
+  return lic.source ? lic.source : "—";
+}
+
+// لوحة مراجعة بيانات الرخصة قبل الحفظ: كل حقل، مصدره، والحقول التي لم تُستخرج
+function renderLicReview(lic) {
+  const box = $("lic-review");
+  if (!box) return;
+  if (!lic) { hideLicReview(); return; }
+  const rowsEl = $("lic-review-rows");
+  const missEl = $("lic-review-missing");
+  const badge = $("lic-review-badge");
+  const missing = licMandatoryMissing(lic);
+  const all = [
+    ["رقم الرخصة", lic.number, true],
+    ["اسم المقاول", lic.contractor, true],
+    ["نوع الرخصة", lic.type, true],
+    ["تاريخ الرخصة", lic.date, true],
+    ["الموقع", lic.location, true],
+    ["رابط الرخصة", lic.qr, false],
+    ["معرّف الرخصة في بلدي", lic.refId, false],
+    ["الاستشاري", lic.consultant, false],
+    ["الجهة المالكة", lic.owner, false],
+    ["المستلم", lic.recipient, false],
+    ["مرفق الرخصة", lic.doc && lic.doc.name ? lic.doc.name : "", false],
+  ];
+  rowsEl.innerHTML = all.map((r) => {
+    const isMiss = r[2] && !String(r[1] || "").trim();
+    const cls = isMiss ? "missing" : (r[1] ? "ok" : "");
+    const shown = r[1] ? r[1] : (r[2] ? "لم يُستخرج — أكمله يدوياً" : "غير متوفر (اختياري)");
+    return '<div class="lr-row ' + cls + '"><b>' + r[0] + '</b><span>' + esc(shown) + '</span></div>';
+  }).join("");
+  if (badge) {
+    badge.textContent = missing.length ? "غير مكتملة" : "مكتملة";
+    badge.classList.toggle("incomplete", missing.length > 0);
+  }
+  if (missEl) {
+    if (missing.length) {
+      missEl.className = "lr-missing";
+      missEl.innerHTML = '<b>حقول إلزامية لم تُستخرج:</b> ' + esc(missing.join("، ")) +
+        '<br>أكملها من النموذج أعلاه، أو أقرّ أن البيانات غير متوفرة في الرخصة ثم تابع الحفظ. لن تُعتمد الرخصة مكتملة وفيها أي من هذه الحقول ناقص.';
+    } else {
+      missEl.className = "lr-missing all-ok";
+      missEl.innerHTML = '<b>جميع الحقول الإلزامية مكتملة.</b> المصدر: ' + esc(licSourceLabel(lic)) +
+        (lic.meta && lic.meta.fetchedAt ? ' — آخر جلب: ' + esc(String(lic.meta.fetchedAt).slice(0, 16).replace("T", " ")) : "");
+    }
+  }
+  box.classList.remove("hidden");
+}
+
+function hideLicReview() {
+  const box = $("lic-review");
+  if (box) box.classList.add("hidden");
+}
+
+function licReviewConfirmed() {
+  const el = $("lic-review-ok");
+  return !!(el && el.checked);
+}
+
+// التحقق من أن ملفاً مرفوعاً موجود فعلاً في المستودع (وليس مجرد نجاح الطلب)
+async function verifyStorageFile(fileId) {
+  if (!fileId) return false;
+  try {
+    await api("/storage/buckets/" + BUCKET_ID + "/files/" + fileId);
+    return true;
+  } catch (e) { return false; }
+}
+
+// التحقق من السجل بعد الحفظ: الحقول + الصور + مرفق الرخصة — لا رسالة نجاح قبل اكتمالها
+async function verifySavedProject(docId, expected) {
+  const res = await api("/databases/" + DATABASE_ID + "/collections/" + COLLECTION_ID + "/documents/" + docId);
+  const doc = mapProjectDoc(res);
+  const problems = [];
+  const lic = doc.license;
+  const exp = expected.lic || {};
+  if (exp.number && (!lic || lic.number !== exp.number)) problems.push("رقم الرخصة");
+  if (exp.qr && (!lic || lic.qr !== exp.qr)) problems.push("رابط الرخصة");
+  if (exp.refId && (!lic || String(lic.refId || "") !== exp.refId)) problems.push("معرّف بلدي");
+  if (exp.type && (!lic || lic.type !== exp.type)) problems.push("نوع الرخصة");
+  if (exp.date && (!lic || lic.date !== exp.date)) problems.push("تاريخ الرخصة");
+  if (exp.consultant && (!lic || lic.consultant !== exp.consultant)) problems.push("الاستشاري");
+  if (exp.owner && (!lic || lic.owner !== exp.owner)) problems.push("الجهة المالكة");
+  if (exp.recipient && (!lic || lic.recipient !== exp.recipient)) problems.push("المستلم");
+  const imgs = doc.images || [];
+  if (imgs.length !== expected.images.length) problems.push("عدد الصور");
+  for (let i = 0; i < expected.images.length; i++) {
+    const im = expected.images[i];
+    if (im.fileId && !(await verifyStorageFile(im.fileId))) problems.push("الصورة رقم " + (i + 1));
+  }
+  if (expected.licDoc) {
+    if (!lic || !lic.doc || lic.doc.fileId !== expected.licDoc.fileId) problems.push("مرفق الرخصة");
+    else if (!(await verifyStorageFile(expected.licDoc.fileId))) problems.push("مرفق الرخصة غير موجود في المستودع");
+  }
+  if (problems.length) {
+    return { ok: false, doc: doc, message: "تم إرسال السجل لكن التحقق كشف نقصاً في: " + problems.join("، ") + " — لم تُسجل رسالة نجاح. أعد المحاولة." };
+  }
+  return { ok: true, doc: doc };
+}
+
+// رفع مرفق الرخصة (صورة أو PDF) إلى المستودع
+async function uploadLicenseFile(file, name) {
+  const fd = new FormData();
+  fd.append("fileId", uid());
+  fd.append("file", file, name || file.name || "license");
+  const res = await api("/storage/buckets/" + BUCKET_ID + "/files", { method: "POST", body: fd });
+  return {
+    fileId: res.$id,
+    url: ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + res.$id + "/view?project=" + PROJECT_ID,
+    name: name || file.name || "license",
+    kind: file.type || "",
+    size: file.size || 0,
+  };
+}
+
+// حفظ (إضافة أو تعديل) — يرفع الصور ومرفق الرخصة، ثم يتحقق من كل جزء قبل رسالة النجاح
 async function saveProject(ev) {
   ev.preventDefault();
   const errBox = $("f-error");
   errBox.classList.add("hidden");
-  // اسم المشروع لم يعد إلزامياً — يُشتق تلقائياً من بيانات الرخصة عند المسح أو من التاريخ
-  // المراقب يكتفي بمسح الباركود وإضافة الصور والملاحظات دون تعبئة أي حقل يدوياً
   let projectName = $("f-projectName").value.trim();
   if (!projectName) {
     projectName = deriveProjectName($("f-licenseNum").value, $("f-licenseType").value);
@@ -4061,65 +4376,120 @@ async function saveProject(ev) {
     errBox.classList.remove("hidden");
     return;
   }
+
+  // بيانات الرخصة من النموذج (أو من آخر جلب/مسح)
+  const lic = collectLicenseFromForm();
+  const hasLic = !!(lic.number || lic.qr || lic.type || lic.date || lic.consultant ||
+    lic.owner || lic.recipient || lic.doc || (licState && licState.file) || (lic.meta && lic.meta.balady));
+
+  // 1) مراجعة إلزامية قبل الحفظ — لا تُحفظ رخصة قبل أن يراها الموظف ويقرها
+  if (hasLic && !licReviewConfirmed()) {
+    renderLicReview(lic);
+    const rv = $("lic-review");
+    if (rv) {
+      rv.classList.remove("hidden");
+      try { rv.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    }
+    errBox.textContent = "راجع بيانات الرخصة في لوحة المراجعة أعلاه وأكّدها قبل الحفظ";
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  // 2) منع تكرار الرخصة (بالرقم الرسمي أو الرابط الأصلي)
+  if (hasLic) {
+    const dup = findDuplicateLicense(lic, editingId);
+    if (dup) {
+      errBox.innerHTML = 'هذه الرخصة مسجلة مسبقاً في المشروع: <b>' + esc(dup.projectName || "") + '</b>' +
+        ' — رقم الرخصة: ' + esc(dup.license && dup.license.number ? dup.license.number : "—") +
+        ' <button type="button" class="btn-ghost" id="dup-open">فتح الرخصة المسجلة</button>';
+      errBox.classList.remove("hidden");
+      const ob = $("dup-open");
+      if (ob) ob.addEventListener("click", () => { closeModal(); openModal("edit", dup); });
+      return;
+    }
+  }
+
   const btn = $("f-save");
   btn.disabled = true;
   btn.textContent = editingId ? "جارٍ التحديث..." : "جارٍ الحفظ...";
+  const uploadedImages = []; // صور المشروع المرفوعة حديثاً
+  const cleanupFiles = [];   // كل ملف مرفوع حديثاً — يُحذف إذا فشل الحفظ قبل تثبيت السجل
+  let docSaved = false;
   try {
-    // ضمان كمال البيانات: رخصة ممسوحة ولم يكتمل جلب بياناتها من بلدي بعد (نقر سريع على «حفظ»)
-    // تُستكمل بياناتها هنا قبل الحفظ — لا تُحفظ رخصة بلا بيانات حتى مع أسرع حفظ
-    if (licQrUrl && !licBaladySummary) {
+    // 3) استكمال بيانات بلدي إن كان الرابط موجوداً ولم تُجلب بعد
+    if (lic.qr && !(lic.meta && lic.meta.balady) && !lic.number) {
       btn.textContent = "جارٍ استكمال بيانات الرخصة من منصة بلدي...";
       let resLic = null;
       try {
         resLic = await Promise.race([
-          licFetchBaladyData(licQrUrl),
+          licFetchBaladyData(lic.qr),
           new Promise((ok) => setTimeout(() => ok(null), 25000)),
         ]);
       } catch (ignore) {}
       if (resLic && resLic.summary) {
         licBaladySummary = resLic.summary;
-        renderLicBaladySummary(licBaladySummary);
+        lic.meta.balady = resLic.summary;
         licApplyBaladyData(resLic);
         licLockFilledFields();
-        toast("تم استكمال بيانات الرخصة من منصة بلدي قبل الحفظ");
+        const refreshed = collectLicenseFromForm();
+        refreshed.meta = lic.meta;
+        refreshed.meta.balady = resLic.summary;
+        Object.assign(lic, refreshed);
+        renderLicReview(lic);
       }
     }
-    // رفع الصور الجديدة واحدة تلو الأخرى
-    const uploaded = [];
+
+    // 4) رفع صور المشروع الجديدة واحدة تلو الأخرى
     for (let i = 0; i < newFiles.length; i++) {
       btn.textContent = "جارٍ رفع الصورة " + (i + 1) + " من " + newFiles.length + "...";
       const compressed = await compressImage(newFiles[i].file);
       const fileId = await uploadImage(compressed);
-      uploaded.push({
+      const upImg = {
         fileId: fileId,
         url: ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + fileId + "/view?project=" + PROJECT_ID,
         label: newFiles[i].label,
         fileName: compressed.name,
-      });
+      };
+      uploadedImages.push(upImg);
+      cleanupFiles.push(upImg);
     }
-    // الصور النهائية: الموجودة المتبقية + الجديدة (تصنيف كل صورة محفوظ)
+    // الصور النهائية: الموجودة المتبقية + الجديدة
     const finalImages = editImages
       .map((im) => ({ fileId: im.fileId, url: im.url, label: im.label, fileName: im.fileName }))
-      .concat(uploaded);
+      .concat(uploadedImages);
     const first = finalImages.length ? finalImages[0] : null;
-    // نص الموقع نظيفاً بلا أي بصمة إحداثيات قديمة داخل النص
+
+    // 5) رفع مرفق الرخصة (صورة أو PDF) — جزء أساسي من السجل
+    let licDoc = lic.doc || null;
+    if (licState && licState.file && !licDoc) {
+      btn.textContent = "جارٍ رفع ملف الرخصة...";
+      let fileToUpload = licState.file;
+      if (fileToUpload.type && fileToUpload.type.indexOf("image/") === 0 && fileToUpload.size > 400 * 1024) {
+        fileToUpload = await compressImage(fileToUpload);
+      }
+      try {
+        licDoc = await uploadLicenseFile(fileToUpload, licState.fileName || fileToUpload.name);
+      } catch (eUp) {
+        // إن رفض المستودع ملف PDF نرفع أول صفحة كصورة — المرفق لا يضيع
+        if (fileToUpload.type === "application/pdf" || /\.pdf$/i.test(fileToUpload.name || "")) {
+          const pages = await licPdfToPageDataUrls(licState.file, 1);
+          if (pages.length) {
+            const blob = await (await fetch(pages[0])).blob();
+            const jpg = new File([blob], String(licState.fileName || "license").replace(/\.pdf$/i, "") + ".jpg", { type: "image/jpeg" });
+            licDoc = await uploadLicenseFile(jpg, jpg.name);
+          }
+        }
+        if (!licDoc) throw eUp;
+      }
+      lic.doc = licDoc;
+      cleanupFiles.push({ fileId: licDoc.fileId, url: licDoc.url, fileName: licDoc.name });
+    }
+
+    // 6) بيانات المستند المركزي — كل أقسام وَثِّق تقرأ من هذا السجل نفسه
     const locationText = stripGeoSuffix($("f-location").value.trim());
-    // بيانات الرخصة (المسح الضوئي أو الإدخال اليدوي) — تُحفظ نصاً واحداً JSON في حقل license
-    // حقل المقاول يمثل مقاول الرخصة ويُحفظ في حقل contractorName الموجود كما هو
-    // حقول الاستشاري/الجهة المالكة/المستلم حُذفت من النموذج — قيم المشاريع القديمة المحفوظة تبقى كما هي
-    const prevLic = editing && editing.license ? editing.license : null;
-    const licObj = {
-      consultant: prevLic ? prevLic.consultant : "",
-      owner: prevLic ? prevLic.owner : "",
-      number: $("f-licenseNum").value.trim(),
-      type: $("f-licenseType").value.trim(),
-      recipient: prevLic ? prevLic.recipient : "",
-      // رابط الرخصة الرقمي المستخرج من مسح الباركود — يُحفظ مع بيانات الرخصة نفسها
-      qr: licQrUrl,
-      // ملخص البيانات الرسمية المقروءة من صفحة بلدي (صاحب الرخصة، الحي، الشبكة...) — يُستعاد عند التعديل
-      balady: licBaladySummary || undefined,
-    };
-    const hasLicData = !!(licObj.consultant || licObj.owner || licObj.number || licObj.type || licObj.recipient || licObj.qr || licObj.balady);
+    lic.meta.missing = licMandatoryMissing(lic);
+    lic.meta.savedAt = new Date().toISOString();
+    lic.meta.savedBy = (currentUser && (currentUser.name || currentUser.email)) || "";
     const data = {
       projectName: projectName,
       contractorName: $("f-contractor").value.trim(),
@@ -4127,18 +4497,26 @@ async function saveProject(ev) {
       notes: $("f-notes").value.trim(),
       // اسم من قام بإضافة المشروع — يُثبّت عند الإنشاء ولا يتغير عند التعديل
       enteredBy: editingId ? ((editing && editing.enteredBy) || "") : ((currentUser && (currentUser.name || currentUser.email)) || ""),
+      updatedBy: (currentUser && (currentUser.name || currentUser.email)) || "",
       images: JSON.stringify(finalImages),
+      // الحقول المستقلة لبيانات الرخصة
+      licenseNumber: lic.number || "",
+      licenseUrl: lic.qr || "",
+      baladyReference: lic.refId || "",
+      licenseType: lic.type || "",
+      licenseDate: lic.date || "",
+      consultant: lic.consultant || "",
+      ownerEntity: lic.owner || "",
+      recipient: lic.recipient || "",
+      licenseDoc: licDoc ? JSON.stringify(licDoc) : "",
+      licenseMeta: JSON.stringify(lic.meta || {}),
+      licenseStatus: lic.status || "",
+      licenseSource: lic.source || "",
     };
-    // بيانات الرخصة: تُرسل فقط عند وجودها (لا يُرسل حقل فارغ للمشاريع بلا رخصة)
-    // وعند تعديل مشروع له رخصة محفوظة مع حذف قيمها نرسل فراغاً لمسحها
-    if (hasLicData) data.license = JSON.stringify(licObj);
-    else if (editingId && editing && editing.license) data.license = "";
-    if (first) { data.imageUrl = first.url; data.fileName = first.fileName; }
+    if (first) { data.imageUrl = first.url; data.fileName = first.fileName || ""; }
     const dateVal = $("f-date").value;
     if (dateVal) data.projectDate = dateVal;
-    // إحداثيات الموقع الجغرافي — تُحفظ دائماً إن حُددت، من مصدرين:
-    // - إذا كان حقلا latitude وlongitude مضافين في Appwrite → تُحفظ في حقولهما المخصصة
-    // - إذا لم يُضافا بعد → بصمة [GEO:lat,lng] داخل نص الموقع (مضمونة ولا تضيع)
+    // إحداثيات الموقع الجغرافي — تُحفظ دائماً إن حُددت
     const geoVal = (pendingGeo && isFinite(pendingGeo.lat) && isFinite(pendingGeo.lng))
       ? { lat: pendingGeo.lat, lng: pendingGeo.lng } : null;
     if (geoVal) {
@@ -4150,29 +4528,38 @@ async function saveProject(ev) {
       }
     }
 
-    // حفظ مع حماية مزدوجة: إن رفضت السحابة الحقول المخصصة أعادنا الكود تلقائياً
-    // مع حفظ الإحداثيات داخل نص الموقع — الموقع لا يضيع في أي حالة
+    // 7) الحفظ المركزي
     const saveRes = await apiSaveProjectDoc(data, editingId, geoVal);
+    const docId = saveRes.id || editingId;
+    docSaved = true;
+
+    // 8) التحقق من نجاح كل جزء قبل أي رسالة نجاح
+    btn.textContent = "جارٍ التحقق من حفظ البيانات والمرفقات...";
+    const verify = await verifySavedProject(docId, { lic: lic, images: finalImages, licDoc: licDoc });
+    if (!verify.ok) throw new Error(verify.message);
+
+    // 9) نجاح موثق
     if (editingId) {
-      // حذف ملفات الصور التي أزالها المستخدم من السحابة
       for (let i = 0; i < removedImages.length; i++) await deleteStorageFile(removedImages[i].url);
-      toast("تم تحديث المشروع بنجاح" + (removedImages.length ? " وحذف " + removedImages.length + " صورة" : ""));
+      toast("تم تحديث المشروع والرخصة، والتحقق من حفظ جميع البيانات والمرفقات");
     } else {
-      toast("تمت إضافة المشروع بنجاح" + (finalImages.length > 1 ? " بـ " + finalImages.length + " صور" : ""));
+      toast("تمت إضافة المشروع والرخصة، والتحقق من حفظ جميع البيانات والمرفقات");
     }
-    // إشعارات التفعيل تظهر بعد رسالة النجاح حتى تبقى مرئية للموظف
     if (saveRes.geoFallback) {
       toast("تم حفظ المشروع والموقع محفوظ ومضمون — ولإتقان التخزين أضف حقلي latitude وlongitude في Appwrite (الخطوات أعلى صفحة المشاريع)", true);
-    }
-    if (saveRes.licDropped) {
-      toast("تم حفظ المشروع كاملاً — ولتفعيل توثيق بيانات الرخصة أضف حقل license في Appwrite (الخطوات أعلى صفحة المشاريع)", true);
     }
     closeModal();
     await refreshData(true);
     await refreshReportIfOpen();
   } catch (e) {
     if (e.code === "user_session_not_found") { showLoginAgain(); return; }
-    errBox.textContent = e.message;
+    // إذا لم يثبت السجل نحذف الملفات المرفوعة حديثاً حتى لا تبقى يتيمة
+    if (!docSaved) {
+      for (let i = 0; i < cleanupFiles.length; i++) {
+        try { await deleteStorageFile(cleanupFiles[i].url); } catch (ignore) {}
+      }
+    }
+    errBox.textContent = (e && e.message) || "تعذر الحفظ — أعد المحاولة";
     errBox.classList.remove("hidden");
   } finally {
     btn.disabled = false;
@@ -4182,11 +4569,8 @@ async function saveProject(ev) {
 
 // ========================= 5-ب) الموقع الجغرافي للمشروع (خريطة + حفظ + واتساب) =========================
 
-// حفظ مستند المشروع مع حماية متدرجة تعمل دائماً:
-// 1) نحاول الحفظ بكل الحقول (رخصة license + إحداثيات latitude/longitude إن وجدت)
-// 2) إن رفضت السحابة حقلاً غير مضاف في المجموعة نُسقطه ونعيد المحاولة فوراً
-//    (بيانات الإحداثيات تُلحق بصمة [GEO:lat,lng] داخل نص الموقع فلا تضيع أبداً)
-// 3) بعد النجاح نخبر الموظف بخطوات تفعيل الحقول المخصصة في Appwrite
+// حفظ مستند المشروع مع حماية متدرجة للإحداثيات فقط:
+// حقول الرخصة جوهرية ولا تُسقط أبداً — إن رفضتها السحابة يظهر الخطأ للموظف ولا يُحفظ سجل ناقص بصمت.
 async function apiSaveProjectDoc(data, editingId, geo) {
   const url = "/databases/" + DATABASE_ID + "/collections/" + COLLECTION_ID + "/documents" +
     (editingId ? "/" + editingId : "");
@@ -4195,23 +4579,13 @@ async function apiSaveProjectDoc(data, editingId, geo) {
     : { method: "POST", body: { documentId: uid(), data: d } });
   const d = Object.assign({}, data);
   let geoFallback = false;
-  let licDropped = false;
-  // حتى 3 محاولات: كل مرة نُسقط ما رفضته السحابة تحديداً ونعيد الإرسال
   for (let attempt = 0; ; attempt++) {
     try {
-      await send(d);
-      return { geoDropped: geoFallback && !!geo, geoFallback: geoFallback, licDropped: licDropped };
+      const res = await send(d);
+      return { id: (res && res.$id) || editingId || "", geoDropped: geoFallback && !!geo, geoFallback: geoFallback, licDropped: false };
     } catch (e) {
       const msg = String((e && e.message) || "");
       let changed = false;
-      if (d.license !== undefined && /license/i.test(msg)) {
-        const hadVal = !!d.license;
-        delete d.license;
-        if (hadVal) licDropped = true;
-        licenseSchemaState = "missing";
-        renderLicenseBanner();
-        changed = true;
-      }
       if (d.latitude !== undefined && /latitude|longitude/i.test(msg)) {
         delete d.latitude;
         delete d.longitude;
@@ -4223,7 +4597,7 @@ async function apiSaveProjectDoc(data, editingId, geo) {
         }
         changed = true;
       }
-      // فشل غير متعلق بالحقول المخصصة — يُعرض للموظف كما هو
+      // أي خطأ في حقول الرخصة لا يُسقط الحقل — يظهر للموظف بوضوح
       if (!changed || attempt >= 1) throw e;
     }
   }
@@ -4256,7 +4630,7 @@ async function checkGeoSchema() {
     const attrs = (col && col.attributes) || [];
     const has = (k) => attrs.some((a) => a && a.key === k);
     geoSchemaState = (has("latitude") && has("longitude")) ? "ok" : "missing";
-    licenseSchemaState = has("license") ? "ok" : "missing";
+    licenseSchemaState = (has("licenseNumber") && has("licenseUrl") && has("licenseMeta")) ? "ok" : "missing";
   } catch (e) {
     geoSchemaState = "unknown";
     licenseSchemaState = "unknown";
@@ -4323,7 +4697,7 @@ function renderLicenseBanner() {
       "<p>بيانات الرخصة التي يستخرجها مسح الباركود أو المسح الضوئي تُعبّئ النموذج وتعمل دائماً، ولحفظها مع سجل المشروع:</p>" +
       "<ol>" +
         '<li>افتح <b>console.cloud.appwrite.io</b> ← مشروع وَثّق ← Databases ← قاعدة بيانات وَثّق ← مجموعة <b>المشاريع</b></li>' +
-        '<li>تبويب Attributes ← Create attribute ← نوع <b>String</b> ← المفتاح <b>license</b> ← الطول <b>2048</b> ← اترك Required فارغاً ← Create</li>' +
+        '<li>تبويب Attributes ← Create attribute ← نوع <b>String</b> ← أضف الحقول: <b>licenseNumber</b>، <b>licenseUrl</b>، <b>licenseType</b>، <b>licenseDate</b>، <b>consultant</b>، <b>ownerEntity</b>، <b>recipient</b>، <b>licenseDoc</b>، <b>licenseMeta</b>، <b>licenseStatus</b>، <b>licenseSource</b>، <b>updatedBy</b> — واترك Required فارغاً</li>' +
         '<li>عد هنا واضغط «إعادة الفحص» — تُحفظ بيانات الرخصة من وقتها مع كل مشروع تلقائياً</li>' +
       "</ol>" +
       '<div class="geo-banner-actions">' +
@@ -4375,15 +4749,21 @@ function mapLinkReportRow(p) {
   );
 }
 
-// صف «الرخصة الرقمية (بلدي)» في صفحة المقاول بالتقرير — رابط الرخصة المستخرج من مسح الباركود
+// صف «الرخصة الرقمية (بلدي)» + مرفق الرخصة في صفحة المقاول بالتقرير
 // يُطبع ويُصدّر في PDF و Word كرابط قابل للنقر بنص كامل
 function licQrReportRow(p) {
-  if (!p.license || !p.license.qr) return "";
-  return (
-    '<div class="rp-info-row rp-map-row"><b>الرخصة الرقمية (بلدي):</b>' +
-      '<a class="rp-maplink" target="_blank" rel="noopener" href="' + esc(p.license.qr) + '">' + esc(p.license.qr) + "</a>" +
-    "</div>"
-  );
+  if (!p.license) return "";
+  let html = "";
+  if (p.license.qr) {
+    html += '<div class="rp-info-row rp-map-row"><b>الرخصة الرقمية (بلدي):</b>' +
+      '<a class="rp-maplink" target="_blank" rel="noopener" href="' + esc(p.license.qr) + '">' + esc(p.license.qr) + "</a></div>";
+  }
+  if (p.license.doc && p.license.doc.url) {
+    html += '<div class="rp-info-row rp-map-row"><b>مرفق الرخصة:</b>' +
+      '<a class="rp-maplink" target="_blank" rel="noopener" href="' + esc(p.license.doc.url) + '">' +
+      esc(p.license.doc.name || "عرض المرفق") + "</a></div>";
+  }
+  return html;
 }
 
 // سطر رابط صغير داخل خلية «الموقع» بالجداول (التقرير الجدولي المطبوع + تصدير Word)
@@ -4396,20 +4776,24 @@ function mapLinkCell(p, word) {
   return '<br><a class="rp-loc-url" target="_blank" rel="noopener" href="' + u + '">' + u + "</a>";
 }
 
-// صفوف البيانات الرسمية المحفوظة من صفحة بلدي مع الرخصة — تُرحّل كما هي إلى بطاقة المشروع
-// في التقرير (المعاينة والطباعة/PDF) وإلى ملف Word: كل الحقول التي حفظت تلقائياً من بلدي
+// صفوف بيانات الرخصة المحفوظة مع المشروع — تُرحّل إلى التقرير (معاينة/طباعة/PDF/Word)
+// تشمل تاريخ الرخصة والمرفق، وتُكمل ببيانات بلدي الرسمية إن وُجدت
 function licBaladyRows(lic) {
-  const b = lic && lic.balady ? lic.balady : null;
-  if (!b) return [];
+  if (!lic) return [];
+  const b = lic.balady || null;
   const rows = [];
-  if (b.holder) rows.push(["صاحب الرخصة:", b.holder]);
-  if (b.neighborhood) rows.push(["الحي:", b.neighborhood]);
-  if (b.street) rows.push(["الشارع:", b.street]);
-  if (b.network) rows.push(["نوع الشبكة:", b.network]);
-  if (b.length) rows.push(["طول المسارات:", b.length + " م"]);
-  if (b.fees) rows.push(["الرسوم:", b.fees + " ريال"]);
-  if (b.start) rows.push(["فترة العمل:", String(b.start).slice(0, 10) + (b.end ? " ← " + String(b.end).slice(0, 10) : "")]);
-  if (b.paths) rows.push(["عدد المسارات:", String(b.paths)]);
+  if (lic.date) rows.push(["تاريخ الرخصة:", lic.date]);
+  if (b) {
+    if (b.holder) rows.push(["صاحب الرخصة:", b.holder]);
+    if (b.neighborhood) rows.push(["الحي:", b.neighborhood]);
+    if (b.street) rows.push(["الشارع:", b.street]);
+    if (b.network) rows.push(["نوع الشبكة:", b.network]);
+    if (b.length) rows.push(["طول المسارات:", b.length + " م"]);
+    if (b.fees) rows.push(["الرسوم:", b.fees + " ريال"]);
+    if (b.start) rows.push(["فترة العمل:", String(b.start).slice(0, 10) + (b.end ? " ← " + String(b.end).slice(0, 10) : "")]);
+    if (b.paths) rows.push(["عدد المسارات:", String(b.paths)]);
+  }
+  if (lic.doc && lic.doc.url) rows.push(["مرفق الرخصة:", lic.doc.name || lic.doc.url]);
   return rows;
 }
 
@@ -4937,6 +5321,7 @@ function rpContractorEntry(p, num, ofTotal) {
     if (lic.consultant) licRows.push(["الاستشاري:", lic.consultant]);
     if (lic.owner) licRows.push(["الجهة المالكة:", lic.owner]);
     if (lic.number) licRows.push(["رقم الرخصة:", lic.number]);
+    if (lic.refId) licRows.push(["معرّف الرخصة في بلدي:", lic.refId]);
     if (lic.type) licRows.push(["نوع الرخصة:", lic.type]);
     if (lic.recipient) licRows.push(["اسم المستلم:", lic.recipient]);
     // البيانات الرسمية المقروءة تلقائياً من صفحة بلدي — تُرحّل كاملة إلى التقرير
@@ -5576,6 +5961,10 @@ async function exportWord() {
           const detailBits = licBaladyRows(lic).map((r) =>
             "<b>" + esc(r[0].replace(/:$/, "")) + ":</b> " + esc(r[1]));
           let detail = detailBits.join(" &nbsp;—&nbsp; ");
+          if (lic.refId) {
+            detail += (detail ? "<br>" : "") +
+              "<b>معرّف الرخصة في بلدي:</b> " + esc(lic.refId);
+          }
           if (lic.qr) {
             detail += (detail ? "<br>" : "") +
               '<b>رابط الرخصة على بلدي:</b> <a href="' + esc(lic.qr) + '" style="color:#2C6B50;text-decoration:underline;word-break:break-all">' + esc(lic.qr) + "</a>";
@@ -6423,22 +6812,30 @@ function licBaladyFromHtml(html, pageUrl) {
   return licBaladyAggregateFromPaths(paths, pageUrl);
 }
 
-// جلب بيانات الرخصة من منصة بلدي — بالترتيب: الوسيط المنشور ثم دالة Appwrite إن ضُبطت
+// آخر خطأ من جلب بلدي — يظهر للموظف بدل فشل صامت
+let licFetchLastError = "";
+
+// جلب بيانات الرخصة من منصة بلدي — بالترتيب: الوسيطان المنشوران ثم دالة Appwrite إن ضُبطت
 // ثم الجلب المباشر ثم الوكلاء العموميون (كل مسار مستقل، وأول ناجح يُعتمد)
 async function licFetchBaladyData(pageUrl) {
-  // 1) الوسيطان الجاهزان — محاولات متتالية لكل وسيط: أول جلب لرخصة جديدة قد يتأخر
-  // في الخادم وتنتهي مهلة المحاولة الأولى، ثم يكتمل الجلب ويُخزَّن فتنجح المحاولة التالية فوراً.
-  // وسيطان مستقلان: تعطل أحدهما لا يوقف الجلب أبداً.
+  licFetchLastError = "";
+  // 1) وسيطان مستقلان — ثلاث محاولات لكل وسيط: أول جلب لرخصة جديدة قد يتأخر في الخادم
+  // وتنتهي مهلة المحاولة الأولى، ثم يكتمل الجلب ويُخزَّن فتنجح المحاولة التالية فوراً.
   const proxies = [BALADY_PROXY_URL, BALADY_PROXY_URL2].filter(Boolean);
   for (let pi = 0; pi < proxies.length; pi++) {
-    const tries = [15000, 15000];
+    const tries = [20000, 20000, 15000];
     for (let i = 0; i < tries.length; i++) {
       try {
         const r = await licFetchWithTimeout(proxies[pi] + "/api/balady?url=" + encodeURIComponent(pageUrl), tries[i], {});
         const out = await r.json();
         if (out && out.ok) return out;
-        if (out && out.ok === false) break;   // رد واضح بلا بيانات — ننتقل للوسيط التالي
-      } catch (e) {}
+        if (out && out.ok === false) {
+          licFetchLastError = out.error || out.message || "رد غير مكتمل من وسيط بلدي";
+          break;   // رد واضح بلا بيانات — ننتقل للوسيط التالي
+        }
+      } catch (e) {
+        licFetchLastError = (e && e.name === "AbortError") ? "انتهت مهلة الاتصال بوسيط بلدي" : ((e && e.message) || "تعذر الاتصال بوسيط بلدي");
+      }
       if (i < tries.length - 1) await new Promise((ok) => setTimeout(ok, 900));
     }
   }
@@ -6457,21 +6854,23 @@ async function licFetchBaladyData(pageUrl) {
     } catch (e) {}
   }
   // جلب مباشر ثم وكلاء عموميون مجانيون (احتياط): منصة بلدي لا تسمح بالقراءة المباشرة
-  // من المتصفح (CORS)، والوكلاء المجانيون يتغيرون باستمرار — المسار الموثوق هو الدالة.
+  // من المتصفح (CORS)، والوكلاء المجانيون يتغيرون باستمرار — المسار الموثوق هو الوسيط.
   const targets = [
     pageUrl,
     "https://api.allorigins.win/raw?url=" + encodeURIComponent(pageUrl),
     "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(pageUrl),
+    "https://corsproxy.io/?url=" + encodeURIComponent(pageUrl),
   ];
   for (let i = 0; i < targets.length; i++) {
     try {
-      const r = await licFetchWithTimeout(targets[i], i === 0 ? 6000 : 9000, {});
+      const r = await licFetchWithTimeout(targets[i], i === 0 ? 6000 : 10000, {});
       if (!r.ok) continue;
       const html = await r.text();
       const res = licBaladyFromHtml(html, pageUrl);
       if (res) return res;
     } catch (e) {}
   }
+  if (!licFetchLastError) licFetchLastError = "تعذر جلب البيانات من جميع المصادر المتاحة";
   return null;
 }
 
@@ -6538,17 +6937,27 @@ function licApplyBaladyData(res) {
   };
   setIfEmpty("f-contractor", res.fields.contractor);
   setIfEmpty("f-licenseType", res.fields.type);
-  setIfEmpty("f-licenseNum", res.fields.number);
+  // رقم الرخصة الرسمي لا يُستخرج من رابط الصفحة — ما توفره صفحة بلدي يُحفظ في «معرّف الرخصة في بلدي» المستقل
   // الموقع والتاريخ أيضاً من بيانات بلدي: الحي والشارع في خانة الموقع + تاريخ بداية العمل
   // في خانة التاريخ — الحقول المعبأة يدوياً لا تُمس إطلاقاً
   const sAuto = res.summary || {};
   setIfEmpty("f-location", [sAuto.neighborhood, sAuto.street].filter(Boolean).join(" — "));
   setIfEmpty("f-date", licBaladyDateToInput(sAuto.start));
+  setIfEmpty("f-licenseDate", licBaladyDateToInput(sAuto.start));
+  // الرابط الأصلي يُثبَّت في حقل مستقل ولا يُفقد عند إعادة الحفظ
+  if (licQrUrl) {
+    const uel = $("f-licenseUrl");
+    if (uel && !uel.value.trim()) {
+      uel.value = licQrUrl;
+      uel.readOnly = true;
+    }
+  }
   // تحديث بطاقة نتيجة الباركود لتعرض البيانات المجلوبة أيضاً
   if (licState && licState.fields) {
     if (res.fields.contractor && !licState.fields.contractor) licState.fields.contractor = res.fields.contractor;
     if (res.fields.type && !licState.fields.type) licState.fields.type = res.fields.type;
-    if (res.fields.number && !licState.fields.number) licState.fields.number = res.fields.number;
+    if (sAuto.start && !licState.fields.date) licState.fields.date = licBaladyDateToInput(sAuto.start);
+    if (sAuto.neighborhood && !licState.fields.location) licState.fields.location = [sAuto.neighborhood, sAuto.street].filter(Boolean).join(" — ");
     renderLicResult();
   }
   // إحداثيات موقع الحفر من صفحة بلدي → تحديد موقع المشروع على الخريطة تلقائياً إن لم يُحدد
@@ -6566,6 +6975,8 @@ function licApplyBaladyData(res) {
     if (licState && licState.refId) name += " · " + licState.refId.slice(0, 8);
     pn.value = name;
   }
+  // تحديث لوحة المراجعة فوراً بعد التعبئة
+  renderLicReview(collectLicenseFromForm());
 }
 
 // ===== تثبيت بيانات الرخصة بعد جلبها من بلدي: قفل الحقول المعبأة (قراءة فقط) =====
@@ -6593,33 +7004,50 @@ function licUnlockAllFields() {
 // الجلب التلقائي في الخلفية بعد المسح — لا يعطل إضافة الصور والملاحظات أبداً
 async function licBaladyAutoFetch(pageUrl) {
   const run = ++licBaladyRun;
-  setBaladyStatus("جارٍ جلب بيانات الرخصة من منصة بلدي تلقائياً...");
+  setBaladyStatus("جارٍ جلب بيانات الرخصة من منصة بلدي...");
+  if (!licState) licState = { source: "qr", fields: {}, fileName: "رخصة", rawText: pageUrl, failed: false };
+  licState.source = "qr";
   const res = await licFetchBaladyData(pageUrl);
   if (run !== licBaladyRun) return;            // أُعيدت تهيئة القسم أثناء الجلب
   if (licQrUrl !== pageUrl) return;            // مُسح باركود آخر أثناء الجلب
   if (!res) {
-    setBaladyStatus("تعذر الجلب التلقائي الآن — صفحة الرخصة مثبتة أعلاه للمراجعة المباشرة، وبيانات الرخصة تُراجَع وتُكمل من الجدول أدناه عند الحاجة");
+    licState.source = "qr";
+    licState.meta = Object.assign({}, licState.meta || {}, {
+      fetchedAt: new Date().toISOString(),
+      source: "qr",
+      error: "fetch_failed",
+    });
+    renderLicReview(collectLicenseFromForm());
+    setBaladyStatus("تعذر جلب بيانات الرخصة من بلدي الآن" +
+      (licFetchLastError ? " — السبب: " + licFetchLastError : "") +
+      ". يمكنك إعادة المحاولة، أو رفع صورة/PDF للرخصة لاستخراجها بالقراءة الضوئية، أو إدخال البيانات يدوياً. الرابط الأصلي محفوظ ولن يضيع.");
     const lf = $("lic-fields");
     if (lf) lf.open = true;
-    toast("صفحة الرخصة مثبتة في التطبيق — تعذر جلب بياناتها تلقائياً حالياً وفقُئت جدول بيانات الرخصة للمراجعة", true);
+    toast("تعذر جلب بيانات الرخصة تلقائياً — راجع لوحة المراجعة وأعد المحاولة أو ارفع صورة/PDF", true);
     return;
   }
-  setBaladyStatus("تم جلب بيانات الرخصة من منصة بلدي وتثبيتها — بقي فقط إضافة الصور والملاحظات ثم «حفظ»");
+  setBaladyStatus("تم جلب بيانات الرخصة من منصة بلدي وتثبيتها — راجع لوحة المراجعة ثم أكّدها قبل الحفظ");
   licBaladySummary = res.summary || null;
   renderLicBaladySummary(licBaladySummary);
   licApplyBaladyData(res);
+  licState.source = "balady";
+  licState.fields = res.fields || {};
+  licState.meta = Object.assign({}, licState.meta || {}, {
+    fetchedAt: new Date().toISOString(),
+    source: "balady",
+  });
+  licState.meta.balady = res.summary || null;
   // تثبيت الحقول المعبأة: بيانات رسمية من بلدي لا تُعدّل يدوياً (الفارغة فقط تبقى قابلة للإكمال)
   licLockFilledFields();
-  // لا حاجة للتعبئة اليدوية بعد الجلب: يُطوى جدول الرخصة ويبقى مفتوحاً قسم بلدي
-  // (الصفحة المثبتة + الملخص) ثم خانتا الصور والملاحظات فقط
+  renderLicReview(collectLicenseFromForm());
   const lfDone = $("lic-fields");
-  if (lfDone) lfDone.open = false;
+  if (lfDone) lfDone.open = true;
   toast("تم جلب بيانات الرخصة من منصة بلدي تلقائياً" + (res.summary && res.summary.holder ? " — صاحب الرخصة: " + res.summary.holder : "") +
     (res.summary && res.summary.neighborhood ? " — الحي: " + res.summary.neighborhood : "") +
     (res.geo ? " — وحدّد موقع الحفر على الخريطة تلقائياً" : ""));
 }
 
-// نجاح المسح: إيقاف الكاميرا + تحليل المحتوى + تعبئة النموذج + فتح خانة الصور والملاحظات
+// نجاح المسح: إيقاف الكاميرا + تحليل المحتوى + تعبئة النموذج + فتح لوحة المراجعة
 function onQrDecoded(text, previewUrl) {
   const val = String(text || "").trim();
   if (!val) return;
@@ -6636,11 +7064,19 @@ function onQrDecoded(text, previewUrl) {
     qrUrl: parsed.qrUrl,
     refId: parsed.refId || "",
     rawText: val,
+    qrKind: parsed.qrKind || (parsed.qrUrl ? "url" : "text"),
+    isBalady: !!parsed.isBalady,
     fields: parsed.fields,
     failed: false,
+    meta: { qrRaw: val, qrKind: parsed.qrKind || "", refId: parsed.refId || "", fetchedAt: new Date().toISOString() },
   };
+  // الرابط الأصلي يُثبَّت في حقل مستقل فوراً
+  if (parsed.qrUrl) {
+    const uel = $("f-licenseUrl");
+    if (uel) { uel.value = parsed.qrUrl; uel.readOnly = true; }
+  }
   renderLicResult();
-  applyLicenseFields(parsed.fields);
+  applyLicenseFields(parsed.fields, false);
   // اسم المشروع يُشتق تلقائياً من رقم الرخصة في الباركود — المراقب لا يكتبه يدوياً
   const pnEl = $("f-projectName");
   if (pnEl && !pnEl.value.trim() && (parsed.fields.number || parsed.fields.type)) {
@@ -6648,7 +7084,6 @@ function onQrDecoded(text, previewUrl) {
     pnEl.classList.add("lic-touched");
   }
   // باركود رخصة رقمية من بلدي؟ تُثبَّت صفحة الرخصة داخل التطبيق فوراً ويُجلب بياناتها تلقائياً
-  // (بلا تعبئة يدوية — عند نجاح الجلب يكتمل كل شيء تلقائياً، وعند تعذره يُفتح جدول بيانات الرخصة للمراجعة)
   if (parsed.qrUrl) {
     showLicBalady(parsed.qrUrl, true);
     licBaladyAutoFetch(parsed.qrUrl);
@@ -6656,6 +7091,7 @@ function onQrDecoded(text, previewUrl) {
     const lfOpen = $("lic-fields");
     if (lfOpen) lfOpen.open = true;
   }
+  renderLicReview(collectLicenseFromForm());
   const filled = LIC_FIELDS.filter((d) => parsed.fields[d.key]).length;
   // باركود يحمل إحداثيات موقع العمل (إن وجدت) → تحديد موقع المشروع في النموذج تلقائياً
   if (parsed.lat && parsed.lng && isFinite(parsed.lat) && isFinite(parsed.lng) && !pendingGeo) {
@@ -6663,9 +7099,17 @@ function onQrDecoded(text, previewUrl) {
     renderGeoUI();
     toast("قرأ الباركود إحداثيات موقع العمل وحدّدها في النموذج — راجعها ويمكن تعديلها من الخريطة");
   }
-  licScrollToImages();
+  // التمرير إلى لوحة المراجعة أولاً — الموظف يرى البيانات قبل الصور والملاحظات
+  const rv = $("lic-review");
+  if (rv && !rv.classList.contains("hidden")) {
+    try { rv.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  } else {
+    licScrollToImages();
+  }
   toast("تمت قراءة الباركود بنجاح" + (filled ? " — عُبّئت " + filled + " من حقول الرخصة" : "") +
-    (parsed.qrUrl ? " — الرابط الرقمي للرخصة يُفتح الآن لعرض بياناتها كاملة في بوابة بلدي ويُحفظ مع المشروع" : ""));
+    (parsed.qrUrl ? " — الرابط الأصلي مثبت، وجلب البيانات جارٍ الآن" : "") +
+    (parsed.qrKind === "number" ? " — رقم الرخصة: " + parsed.fields.number : "") +
+    (parsed.refId && parsed.qrUrl ? " — معرّف الرخصة في بلدي: " + parsed.refId : ""));
 }
 
 // تمرير ناعم إلى خانة إضافة الصور والملاحظات مع نبضة ذهبية تجذب النظر
@@ -6683,28 +7127,40 @@ function licScrollToImages() {
 // 1) رابط (رخص بلدي الرقمية): الرابط + الرقم المرجعي من مساره + إحداثيات إن وردت
 // 2) JSON بمفاتيح عربية أو إنجليزية (رخص جهات أخرى)
 // 3) نص بالتسميات (المقاول: ...) عبر محلل الرخصة نفسه — 4) إحداثيات مباشرة lat,lng
+// 5) رقم صرف (رقم رخصة فقط) — يُثبَّت في خانة رقم الرخصة
 function parseLicenseQr(text) {
   const val = String(text || "").trim();
   const out = {
-    fields: { contractor: "", consultant: "", owner: "", number: "", type: "", recipient: "" },
+    fields: { contractor: "", consultant: "", owner: "", number: "", type: "", recipient: "", date: "", location: "" },
     qrUrl: "", refId: "", lat: 0, lng: 0,
+    qrKind: "", isBalady: false,
   };
   if (!val) return out;
 
   // ===== 1) رابط رقمي =====
   if (/^https?:\/\//i.test(val)) {
     out.qrUrl = val;
+    out.qrKind = "url";
     try {
       const u = new URL(val);
+      out.isBalady = /(^|\.)balady\.gov\.sa$/i.test(u.hostname || "") || /balady/i.test(u.hostname || "");
+      // رقم الرخصة إن كان في الاستعلام (id / licenseId / permitId)
+      try {
+        const sp = u.searchParams;
+        const qn = sp.get("licenseId") || sp.get("licenseNumber") || sp.get("permitId") || sp.get("id") || "";
+        if (qn && /^[A-Za-z0-9_-]{4,}$/.test(qn)) out.refId = qn;
+      } catch (eQ) {}
       // الرقم المرجعي: آخر مقطع من المسار يجمع حروفاً وأرقاماً (مثل معرف رخصة بلدي)
-      const segs = u.pathname.split("/").filter(Boolean);
-      for (let i = segs.length - 1; i >= 0; i--) {
-        let s = "";
-        try { s = decodeURIComponent(segs[i]); } catch (e) { s = segs[i]; }
-        if (!/^[A-Za-z0-9_-]{5,}$/.test(s)) continue;
-        const hasDigit = /[0-9]/.test(s);
-        const hasAlpha = /[A-Za-z]/.test(s);
-        if ((hasDigit && hasAlpha) || /^[0-9]{5,}$/.test(s)) { out.refId = s; break; }
+      if (!out.refId) {
+        const segs = u.pathname.split("/").filter(Boolean);
+        for (let i = segs.length - 1; i >= 0; i--) {
+          let s = "";
+          try { s = decodeURIComponent(segs[i]); } catch (e) { s = segs[i]; }
+          if (!/^[A-Za-z0-9_-]{5,}$/.test(s)) continue;
+          const hasDigit = /[0-9]/.test(s);
+          const hasAlpha = /[A-Za-z]/.test(s);
+          if ((hasDigit && hasAlpha) || /^[0-9]{5,}$/.test(s)) { out.refId = s; break; }
+        }
       }
       // إحداثيات إن حملها الرابط (باركود موقع العمل على بعض الرخص)
       let glat = 0, glng = 0;
@@ -6720,7 +7176,8 @@ function parseLicenseQr(text) {
         out.lng = glng;
       }
     } catch (e) {}
-    if (out.refId) out.fields.number = out.refId;
+    // معرّف الرخصة في بلدي (مقاطع رابط الصفحة) يبقى مرجعًا مستقلًا في refId —
+    // لا يُوضع في رقم الرخصة الرسمي؛ فالرقم الرسمي يأتي من بيانات الصفحة أو OCR أو الإدخال اليدوي
     return out;
   }
 
@@ -6729,16 +7186,25 @@ function parseLicenseQr(text) {
     try {
       const obj = JSON.parse(val);
       if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+        out.qrKind = "json";
         licApplyJson(obj, out.fields);
         if (out.fields.number || out.fields.contractor || out.fields.consultant || out.fields.type) return out;
       }
     } catch (e) {}
   }
 
-  // ===== 3) نص بالتسميات أو أزواج مفتاح:قيمة =====
+  // ===== 3) رقم صرف =====
+  if (/^[0-9\u0660-\u0669][0-9\u0660-\u0669\-\/]{3,}$/.test(val)) {
+    out.qrKind = "number";
+    out.fields.number = licDigitsToEn(val).replace(/[^\d\-\/]/g, "");
+    return out;
+  }
+
+  // ===== 4) نص بالتسميات أو أزواج مفتاح:قيمة =====
+  out.qrKind = "text";
   out.fields = parseLicenseText(val);
 
-  // ===== 4) إحداثيات مباشرة "lat,lng" =====
+  // ===== 5) إحداثيات مباشرة "lat,lng" =====
   const g = val.match(/^\s*(-?\d{1,2}\.\d{4,})\s*,\s*(-?\d{1,3}\.\d{4,})\s*$/);
   if (g) {
     out.lat = parseFloat(g[1]);
@@ -6756,6 +7222,8 @@ function licApplyJson(obj, fields) {
     number: "number", licensenumber: "number", licensenum: "number",
     type: "type", licensetype: "type",
     recipient: "recipient", receiver: "recipient", receivername: "recipient",
+    date: "date", licensedate: "date", issuedate: "date", issuedat: "date",
+    location: "location", site: "location", address: "location", district: "location",
   };
   Object.keys(obj).forEach((k) => {
     if (obj[k] == null) return;
@@ -6786,11 +7254,12 @@ const TESSERACT_URL = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tess
 const PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
 const PDFJS_WORKER_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-// حقول الرخصة الستة وموضع كل منها في النموذج (حقل المقاول يستخدم حقل النموذج الأساسي نفسه)
+// حقول الرخصة وموضع كل منها في النموذج (حقل المقاول يستخدم حقل النموذج الأساسي نفسه)
 const LIC_FIELDS = [
   { key: "contractor", label: "اسم المقاول", input: "f-contractor" },
   { key: "number", label: "رقم الرخصة", input: "f-licenseNum" },
   { key: "type", label: "نوع الرخصة", input: "f-licenseType" },
+  { key: "date", label: "تاريخ الرخصة", input: "f-licenseDate" },
 ];
 
 // تسميات البحث عن كل حقل في نص الرخصة (المطابقة من الأطول إلى الأقصر مع حدود الكلمة)
@@ -6801,6 +7270,8 @@ const LIC_LABELS = {
   number: ["رقم الرخصة", "رقم الترخيص", "رقم التصريح", "رخصة رقم", "رقم الوثيقة"],
   type: ["نوع الرخصة", "نوع الترخيص", "نوع التصريح"],
   recipient: ["اسم المستلم", "مستلم الرخصة", "المستفيد من الرخصة", "المستلم"],
+  date: ["تاريخ الرخصة", "تاريخ الترخيص", "تاريخ الإصدار", "تاريخ"],
+  location: ["موقع المشروع", "موقع الرخصة", "الموقع", "الحي", "الشارع"],
 };
 
 // قائمة مسطحة للتسميات مرتبة من الأطول إلى الأقصر (لأسبقية المطابقة الأدق)
@@ -6913,9 +7384,17 @@ function licExtractNumber(v) {
   return String(m[0]).trim();
 }
 
-// المحلل الرئيسي: نص OCR كامل → الحقول الستة (بلا أي اختلاق — ما لم يُقرأ يبقى فارغاً)
+// استخراج تاريخ من نص القيمة (yyyy-mm-dd أو yyyy/mm/dd) أو "" إن لم يوجد
+function licExtractDate(v) {
+  const s = licDigitsToEn(String(v || ""));
+  const m = s.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+  if (!m) return "";
+  return m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0");
+}
+
+// المحلل الرئيسي: نص OCR كامل → الحقول (بلا أي اختلاق — ما لم يُقرأ يبقى فارغاً)
 function parseLicenseText(rawText) {
-  const out = { contractor: "", consultant: "", owner: "", number: "", type: "", recipient: "" };
+  const out = { contractor: "", consultant: "", owner: "", number: "", type: "", recipient: "", date: "", location: "" };
   const lines = String(rawText || "").split(/\r?\n/).map(licNormalize).filter((l) => l.length > 1);
   const done = {};
   for (let li = 0; li < lines.length; li++) {
@@ -6937,6 +7416,21 @@ function parseLicenseText(rawText) {
       if (key === "number") {
         const num = licExtractNumber(val || line);
         if (num && !done.number) { out.number = num; done.number = true; }
+        continue;
+      }
+      // تاريخ الرخصة: نستخرج التاريخ من القيمة أو من السطر كاملاً
+      if (key === "date") {
+        const dt = licExtractDate(val || line);
+        if (dt && !done.date) { out.date = dt; done.date = true; }
+        continue;
+      }
+      // الموقع: نص عربي معقول وليس تسمية حقل آخر
+      if (key === "location") {
+        if (val && /[\u0621-\u064A\u0671-\u06D3]/.test(val) && val.length >= 2 && val.length <= 90 &&
+            !licLooksLikeOtherLabel(val, key)) {
+          out.location = val;
+          done.location = true;
+        }
         continue;
       }
       // حقول الأسماء: حروف عربية وطول معقول وليست تسمية حقل آخر
@@ -7058,6 +7552,8 @@ async function onLicenseFile(file) {
   const isImg = !!(file.type && file.type.indexOf("image/") === 0);
   if (!isPdf && !isImg) { toast("اختر صورة للرخصة أو ملف PDF", true); return; }
   licScanBusy = true;
+  // آخر مسح ناجح (باركود أو قراءة سابقة) — يُستعاد إن فشلت هذه القراءة
+  const prevScan = licState;
   try {
     setLicProgress(6, "جارٍ تجهيز الرخصة...");
     let pageUrls;
@@ -7069,11 +7565,28 @@ async function onLicenseFile(file) {
       pageUrls = [await licScaleDataUrl(raw, 2000)];
     }
     if (!pageUrls.length) throw new Error("لم يُعثر على صفحات داخل الملف");
-    licState = { source: "ocr", dataUrl: pageUrls[0], fileName: file.name || "رخصة", rawText: "", fields: null, failed: false };
+    // سياق الباركود السابق (رابط الرخصة + معرّفها) يُحفظ داخل حالة القراءة الضوئية
+    // حتى لا يُفقد عند الاستبدال — الرخصة نفسها: باركودها مثبت وبياناتها تُستكمل بالقراءة
+    const keepUrl = (prevScan && prevScan.qrUrl) || licQrUrl || "";
+    const keepRef = (prevScan && prevScan.refId) || "";
+    licState = {
+      source: "ocr",
+      dataUrl: pageUrls[0],
+      fileName: file.name || "رخصة",
+      rawText: "",
+      fields: null,
+      failed: false,
+      file: file,
+      qrUrl: keepUrl,
+      qrText: (prevScan && prevScan.qrText) || "",
+      refId: keepRef,
+      meta: { fetchedAt: new Date().toISOString(), source: "ocr", refId: keepRef },
+    };
     renderLicResult();
     setLicProgress(18, "جارٍ تحميل محرك القراءة العربية (مرة واحدة)...");
     await ensureTesseract();
     let text = "";
+    let confidence = 0;
     for (let p = 0; p < pageUrls.length; p++) {
       const pageIdx = p;
       const pageTotal = pageUrls.length;
@@ -7092,6 +7605,7 @@ async function onLicenseFile(file) {
       try {
         const res = await worker.recognize(pageUrls[p]);
         text += "\n" + ((res && res.data && res.data.text) || "");
+        if (res && res.data && isFinite(res.data.confidence)) confidence = Math.max(confidence, res.data.confidence);
       } finally {
         try { await worker.terminate(); } catch (ignore) {}
       }
@@ -7099,27 +7613,39 @@ async function onLicenseFile(file) {
     const fields = parseLicenseText(text);
     licState.rawText = text.trim();
     licState.fields = fields;
+    licState.meta = Object.assign({}, licState.meta || {}, {
+      ocrConfidence: confidence,
+      fetchedAt: new Date().toISOString(),
+      source: "ocr",
+    });
     renderLicResult();
     const filled = LIC_FIELDS.filter((d) => fields[d.key]).length;
     if (filled) {
-      applyLicenseFields(fields);
+      // القراءة الضوئية لا تكتب فوق بيانات بلدي الرسمية — تملأ الفراغ فقط
+      applyLicenseFields(fields, true);
       // اسم المشروع يُشتق تلقائياً من رقم الرخصة المقروءة — المراقب لا يكتبه يدوياً
       const pnEl2 = $("f-projectName");
       if (pnEl2 && !pnEl2.value.trim() && (fields.number || fields.type)) {
         pnEl2.value = deriveProjectName(fields.number, fields.type);
         pnEl2.classList.add("lic-touched");
       }
-      // بعد القراءة تفتح خانة بيانات الرخصة مباشرة — المراقب يرى الحقول المعبأة ويعدّلها بحرية قبل الحفظ
+      // بعد القراءة تفتح لوحة المراجعة — المراقب يرى الحقول المعبأة والناقصة ويعدّلها قبل الحفظ
       const lfOpen2 = $("lic-fields");
       if (lfOpen2) lfOpen2.open = true;
-      toast("تمت قراءة الرخصة — استُخرجت " + filled + " من 6 حقول وعُبّئت تلقائياً");
+      renderLicReview(collectLicenseFromForm());
+      toast("تمت قراءة الرخصة — استُخرجت " + filled + " حقولاً وعُبّئت تلقائياً" +
+        (confidence && confidence < 60 ? " — جودة الصورة منخفضة، راجع الحقول جيداً" : ""));
     } else {
       licState.failed = true;
       renderLicResult();
-      toast("لم تُقرأ بيانات واضحة من الرخصة — اضبط الإضاءة وأعد المحاولة، أو أكمل مباشرة بإضافة الصور والملاحظات وحفظ المشروع", true);
+      renderLicReview(collectLicenseFromForm());
+      const lfOpen2 = $("lic-fields");
+      if (lfOpen2) lfOpen2.open = true;
+      toast("لم تُقرأ بيانات واضحة من الرخصة — الملف محفوظ كمرفق، أكمل البيانات يدوياً في النموذج ثم راجعها قبل الحفظ", true);
     }
   } catch (e) {
-    licState = null;
+    // عند فشل القراءة تُستعاد حالة آخر مسح ناجح (باركود مثبت) بدل فقدان الرابط والمعرّف
+    licState = (prevScan && (prevScan.qrUrl || prevScan.fields)) ? prevScan : null;
     renderLicResult();
     toast((e && e.message) || "تعذر قراءة الرخصة — أعد المحاولة أو أكمل بإضافة الصور والملاحظات وحفظ المشروع", true);
   } finally {
@@ -7129,13 +7655,24 @@ async function onLicenseFile(file) {
 }
 
 // تعبئة حقول النموذج من نتيجة القراءة + لمسة ذهبية على الحقول المعبأة تلقائياً
-function applyLicenseFields(f) {
-  LIC_FIELDS.forEach((d) => {
-    const el = $(d.input);
-    if (el && f[d.key]) {
-      el.value = f[d.key];
-      el.classList.add("lic-touched");
-    }
+// onlyEmpty=true للقراءة الضوئية حتى لا تكتب فوق بيانات بلدي الرسمية
+function applyLicenseFields(f, onlyEmpty) {
+  const map = {
+    contractor: "f-contractor",
+    number: "f-licenseNum",
+    type: "f-licenseType",
+    date: "f-licenseDate",
+    consultant: "f-consultant",
+    owner: "f-owner",
+    recipient: "f-recipient",
+    location: "f-location",
+  };
+  Object.keys(map).forEach((key) => {
+    const el = $(map[key]);
+    if (!el || !f[key]) return;
+    if (onlyEmpty && el.value.trim()) return;
+    el.value = f[key];
+    el.classList.add("lic-touched");
   });
 }
 
@@ -7154,8 +7691,14 @@ function renderLicResult() {
       (v ? esc(v) : "غير موجود في الباركود — يُترك فارغاً تلقائياً") + "</span></div>";
   }).join("");
   const qrRows = isQr
-    ? (licState.refId ? '<div class="lic-res-row"><b>الرقم المرجعي:</b><span>' + esc(licState.refId) + "</span></div>" : "") +
+    ? (licState.refId ? '<div class="lic-res-row"><b>معرّف الرخصة في بلدي:</b><span>' + esc(licState.refId) + "</span></div>" : "") +
       (licState.qrUrl ? '<div class="lic-res-row"><b>الرابط الرقمي:</b><span class="ltr-url" dir="ltr">' + esc(licState.qrUrl) + "</span></div>" : "")
+    : "";
+  const srcRow = licState.source
+    ? '<div class="lic-res-row"><b>المصدر:</b><span>' + esc(licSourceLabel({ source: licState.source })) + "</span></div>"
+    : "";
+  const docRow = licState.file
+    ? '<div class="lic-res-row"><b>مرفق الرخصة:</b><span>' + esc(licState.fileName || "ملف الرخصة") + " — سيُحفظ مع السجل</span></div>"
     : "";
   const thumb = licState.dataUrl
     ? '<div class="lic-res-thumb"><img src="' + licState.dataUrl + '" alt="الرخصة"></div>'
@@ -7166,7 +7709,7 @@ function renderLicResult() {
         : "قُرئ الباركود — عُبّئت الحقول المتاحة منه")
     : (licState.failed
       ? "تعذّرت قراءة البيانات بوضوح — أدخلها يدوياً في النموذج (لا يُخترع أي بيان)"
-      : "انتهت القراءة — استُخرجت " + filledN + " من 6 حقول");
+      : "انتهت القراءة — استُخرجت " + filledN + " من " + LIC_FIELDS.length + " حقول");
   const buttons =
     '<div class="lic-res-btns">' +
       (licState.qrUrl
@@ -7181,8 +7724,8 @@ function renderLicResult() {
       '<button type="button" id="btn-lic-redo" class="btn-ghost">' + (isQr ? "مسح باركود آخر" : "مسح رخصة أخرى") + "</button>" +
     "</div>";
   const hint = isQr
-    ? '<div class="lic-res-hint">صفحة الرخصة الرسمية من منصة بلدي مثبتة داخل النموذج أدناه وتُجلب بياناتها تلقائياً (صاحب الرخصة، الحي، نوع الشبكة، موقع الحفر) فتُعبّأ الخانات الفارغة دون أي كتابة — بقي فقط إضافة الصور والملاحظات ثم «حفظ». وعند تعذر الجلب يُفتح جدول بيانات الرخصة للمراجعة، وما لا يحتويه الباركود يُترك فارغاً (لا يُخترع أي بيان).</div>'
-    : '<div class="lic-res-hint">الحقول المعبأة تلقائياً تظهر بإطار ذهبي في جدول بيانات الرخصة أدناه — راجعها وعدّلها بحرية؛ أضف صور المشروع وملاحظاته واضغط «حفظ»</div>';
+    ? '<div class="lic-res-hint">صفحة الرخصة الرسمية من منصة بلدي مثبتة داخل النموذج أدناه وتُجلب بياناتها تلقائياً. بعد الجلب تظهر <b>لوحة مراجعة بيانات الرخصة</b> — راجع كل حقل والحقول التي لم تُستخرج وأكّدها قبل الحفظ، ثم أضف الصور والملاحظات. ما لا يحتويه الباركود يُترك فارغاً (لا يُخترع أي بيان).</div>'
+    : '<div class="lic-res-hint">الحقول المعبأة تلقائياً تظهر بإطار ذهبي — راجعها في <b>لوحة مراجعة بيانات الرخصة</b> أدناه وأكّدها قبل الحفظ. ملف الرخصة (صورة أو PDF) سيُحفظ كمرفق مع السجل.</div>';
   const raw = isQr
     ? '<details class="lic-raw lic-raw-inline"><summary>محتوى الباركود الخام — للنسخ عند الحاجة</summary><pre dir="ltr">' + esc(licState.qrText || "") + "</pre></details>"
     : "";
@@ -7192,6 +7735,8 @@ function renderLicResult() {
     '<div class="lic-res-body">' +
       '<div class="lic-res-title">' + title + "</div>" +
       rows +
+      srcRow +
+      docRow +
       qrRows +
       buttons +
       hint +
@@ -7251,6 +7796,9 @@ function resetLicenseScan() {
   if (bf) { try { bf.removeAttribute("src"); } catch (e) {} bf.src = ""; }
   renderLicBaladySummary(null);
   setBaladyStatus("");
+  hideLicReview();
+  const rvOk = $("lic-review-ok");
+  if (rvOk) rvOk.checked = false;
   const box = $("lic-result");
   if (box) { box.className = "hidden"; box.innerHTML = ""; }
   hideLicProgress();
@@ -7260,7 +7808,14 @@ function resetLicenseScan() {
   if (fl) fl.value = "";
   const qf = $("lic-qr-file");
   if (qf) qf.value = "";
-  ["f-contractor", "f-licenseNum", "f-licenseType"].forEach((id) => {
+  // تفريغ حقول الرخصة فقط — حقول المشروع (الاسم/الموقع/التاريخ/الملاحظات) لا تُمس
+  ["f-licenseNum", "f-licenseType", "f-licenseDate", "f-consultant", "f-owner", "f-recipient"].forEach((id) => {
+    const el = $(id);
+    if (el) { el.value = ""; el.classList.remove("lic-touched"); }
+  });
+  const urlEl = $("f-licenseUrl");
+  if (urlEl) { urlEl.value = ""; urlEl.readOnly = false; urlEl.classList.remove("lic-touched"); }
+  ["f-contractor"].forEach((id) => {
     const el = $(id);
     if (el) el.classList.remove("lic-touched");
   });
@@ -7766,10 +8321,23 @@ function bindEvents() {
     if (e.key === "Escape" && ov && !ov.classList.contains("hidden")) closeLicScanModal();
   });
   // لمسة «من الرخصة» الذهبية تُزال عند أول كتابة يدوية في الحقل
-  ["f-contractor", "f-licenseNum", "f-licenseType"].forEach((id) => {
+  ["f-contractor", "f-licenseNum", "f-licenseType", "f-licenseDate", "f-consultant", "f-owner", "f-recipient"].forEach((id) => {
     const el = $(id);
-    if (el) el.addEventListener("input", () => el.classList.remove("lic-touched"));
+    if (el) el.addEventListener("input", () => {
+      el.classList.remove("lic-touched");
+      // أي تعديل يدوي يلغي تأكيد المراجعة ويحدّث اللوحة
+      const rvOk = $("lic-review-ok");
+      if (rvOk) rvOk.checked = false;
+      const rv = $("lic-review");
+      if (rv && !rv.classList.contains("hidden")) renderLicReview(collectLicenseFromForm());
+    });
   });
+  // أزرار لوحة المراجعة: إعادة محاولة الجلب + رفع صورة/PDF للاستخراج
+  onOpt("lr-retry", "click", () => {
+    if (!licQrUrl) { toast("لا يوجد رابط رخصة مثبت — امسح الباركود أولاً", true); return; }
+    licBaladyAutoFetch(licQrUrl);
+  });
+  onOpt("lr-upload", "click", () => { const el = $("lic-file"); if (el) el.click(); });
 
   // ===== إدارة الصور المستقلة داخل البطاقات: نافذة التصنيف + ملف الاستبدال =====
   $("imgclass-cancel").addEventListener("click", closeImgClassModal);

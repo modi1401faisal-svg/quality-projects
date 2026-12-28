@@ -1994,6 +1994,7 @@ input.lic-locked, textarea.lic-locked {
 .lic-balady summary.lic-balady-title::marker { color: var(--gold); }
 .lic-balady[open] summary.lic-balady-title { margin-bottom: 8px; }
 /* حالة الجلب التلقائي لبيانات الرخصة من بلدي */
+.lic-repair { border: 1px dashed var(--gold); color: #7A5C1E; background: rgba(201, 169, 97, .08); }
 .balady-status {
   font-size: 12px;
   color: var(--earth-dark);
@@ -2465,8 +2466,8 @@ input.lic-locked, textarea.lic-locked {
   <!-- رسالة إشعار عائمة -->
   <div id="toast" class="hidden"></div>
 
-  <!-- مكتبة الاتصال بالسحابة (Appwrite) -->
-  <script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0/dist/iife/sdk.js"></script>
+  <!-- الاتصال بالسحابة يتم مباشرة عبر fetch داخل منطق التطبيق (بدون مكتبات خارجية)
+       — لا يوجد أي سكربت خارجي مُعيق هنا حتى يفتح التطبيق فوراً على أي شبكة -->
   <!-- منطق التطبيق -->
   <script>
 /* ============================================================
@@ -2718,6 +2719,19 @@ let currentUser = null;
 
 async function initSession() {
   adaptLoginScreen();
+  // صمام أمان: شاشة البداية لا تبقى عالقة أبداً — إذا لم تفتح الشاشة خلال 4 ثوانٍ
+  // (شبكة بطيئة أو تعذر الوصول للسحابة) نعرض شاشة الدخول مباشرة والدخول يعمل طبيعياً
+  setTimeout(() => {
+    try {
+      const sp = $("splash"), lg = $("login-screen"), ap = $("app");
+      if (!sp || sp.classList.contains("hidden")) return;
+      if (ap && !ap.classList.contains("hidden")) return;
+      if (lg && lg.classList.contains("hidden")) {
+        sp.classList.add("hidden");
+        lg.classList.remove("hidden");
+      }
+    } catch (ignore) {}
+  }, 4000);
   // شبكة أمان: أي خلل في ربط عنصر غير موجود لا يوقف فتح التطبيق ولا يمنع الدخول
   // (كان سبب انهيار التطبيق كله عند رفع script.js مع index.html أقدم منه)
   try { bindEvents(); }
@@ -3730,6 +3744,17 @@ function licMetaRows(p) {
   if (lic.number) html += row("رقم الرخصة:", esc(lic.number));
   if (lic.type) html += row("نوع الرخصة:", esc(lic.type));
   if (lic.recipient) html += row("المستلم:", esc(lic.recipient));
+  // البيانات الرسمية المقروءة من صفحة بلدي — تظهر كاملة في بطاقة المشروع
+  const bLic = lic.balady || null;
+  if (bLic) {
+    if (bLic.holder) html += row("صاحب الرخصة:", esc(bLic.holder));
+    if (bLic.neighborhood || bLic.street) html += row("موقع الحفر:", esc([bLic.neighborhood, bLic.street].filter(Boolean).join(" — ")));
+    if (bLic.network) html += row("نوع الشبكة:", esc(bLic.network));
+    if (bLic.length) html += row("طول المسارات:", esc(bLic.length) + " م");
+    if (bLic.fees) html += row("الرسوم:", esc(bLic.fees) + " ريال");
+    if (bLic.start) html += row("فترة العمل:", esc(String(bLic.start).slice(0, 10)) + (bLic.end ? " ← " + esc(String(bLic.end).slice(0, 10)) : ""));
+    if (bLic.paths) html += row("عدد المسارات:", esc(String(bLic.paths)));
+  }
   // الرابط الرقمي للرخصة من بوابة بلدي (من مسح الباركود) — يُفتح بضغطة واحدة من البطاقة
   if (lic.qr) html += row("الرخصة الرقمية:",
     '<a class="map-link lic-link" target="_blank" rel="noopener" href="' + esc(lic.qr) + '">فتح الرخصة في بوابة بلدي ↗</a>');
@@ -3744,6 +3769,8 @@ function cardHtml(p) {
   const imgCount = imgs.length;
   // هل للمشروع موقع جغرافي محفوظ؟ (تظهر حينها أزرار واتساب والخريطة)
   const hasGeo = !!(p.latitude && p.longitude);
+  // رخصة مثبتة برابط بلدي لكن بلا بيانات رسمية محفوظة — تُظهر زر «استكمال بيانات الرخصة»
+  const licNeedsRepair = !!(p.license && p.license.qr && !String(p.contractorName || "").trim() && !(p.license.balady));
   // نص الملاحظة المحفوظ — يظهر دائماً في البطاقة حتى لو فارغاً (حتى يعرف الموظف أين تُكتب)
   const notesText = String(p.notes || "").trim();
   const media = imgCount
@@ -3796,6 +3823,7 @@ function cardHtml(p) {
           "</span>" +
         "</div>" +
         '<div class="card-actions">' +
+          (licNeedsRepair ? '<button class="icon-btn lic-repair" data-act="lic-repair" data-id="' + p.id + '" title="جلب البيانات الرسمية للرخصة من منصة بلدي ثم اضغط حفظ">استكمال بيانات الرخصة</button>' : "") +
           '<button class="icon-btn" data-act="edit" data-id="' + p.id + '">تعديل</button>' +
           '<button class="icon-btn danger" data-act="delete" data-id="' + p.id + '">حذف</button>' +
         "</div>" +
@@ -3909,6 +3937,12 @@ function openModal(mode, p) {
   showLicBalady(licQrUrl, false);
   renderLicBaladySummary(licBaladySummary);
   if (licBaladySummary) setBaladyStatus("");
+  // مشاريع قديمة حُفظت بلا بيانات بلدي — عند فتح التعديل تُجلب بياناتها الرسمية تلقائياً
+  // وتُعبّأ الحقول، وبضغطة «حفظ» تثبت جميع البيانات في السحابة والبطاقات والتقارير
+  if (lic && lic.qr && !licBaladySummary && !$("f-contractor").value.trim()) {
+    setBaladyStatus("جارٍ استكمال بيانات الرخصة من منصة بلدي تلقائياً...");
+    licBaladyAutoFetch(lic.qr);
+  }
   $("f-error").classList.add("hidden");
   $("modal-overlay").classList.remove("hidden");
 }
@@ -4040,6 +4074,25 @@ async function saveProject(ev) {
   btn.disabled = true;
   btn.textContent = editingId ? "جارٍ التحديث..." : "جارٍ الحفظ...";
   try {
+    // ضمان كمال البيانات: رخصة ممسوحة ولم يكتمل جلب بياناتها من بلدي بعد (نقر سريع على «حفظ»)
+    // تُستكمل بياناتها هنا قبل الحفظ — لا تُحفظ رخصة بلا بيانات حتى مع أسرع حفظ
+    if (licQrUrl && !licBaladySummary) {
+      btn.textContent = "جارٍ استكمال بيانات الرخصة من منصة بلدي...";
+      let resLic = null;
+      try {
+        resLic = await Promise.race([
+          licFetchBaladyData(licQrUrl),
+          new Promise((ok) => setTimeout(() => ok(null), 25000)),
+        ]);
+      } catch (ignore) {}
+      if (resLic && resLic.summary) {
+        licBaladySummary = resLic.summary;
+        renderLicBaladySummary(licBaladySummary);
+        licApplyBaladyData(resLic);
+        licLockFilledFields();
+        toast("تم استكمال بيانات الرخصة من منصة بلدي قبل الحفظ");
+      }
+    }
     // رفع الصور الجديدة واحدة تلو الأخرى
     const uploaded = [];
     for (let i = 0; i < newFiles.length; i++) {
@@ -6464,6 +6517,12 @@ function licBaladyLoadFrame() {
   if (fr && licBaladyUrl && !fr.getAttribute("src")) fr.src = licBaladyUrl;
 }
 
+// تحويل تاريخ بلدي «2026/12/19 07:00» إلى قيمة حقل التاريخ yyyy-mm-dd (يرجع "" إن لم يوجد تاريخ)
+function licBaladyDateToInput(v) {
+  const m = String(v || "").match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+  return m ? m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0") : "";
+}
+
 // تطبيق بيانات بلدي على النموذج — تُعبّأ الخانات الفارغة فقط ولا تمس بيانات مقروءة أو مدخلة يدوياً
 function licApplyBaladyData(res) {
   if (!res || !res.fields) return;
@@ -6478,6 +6537,11 @@ function licApplyBaladyData(res) {
   setIfEmpty("f-contractor", res.fields.contractor);
   setIfEmpty("f-licenseType", res.fields.type);
   setIfEmpty("f-licenseNum", res.fields.number);
+  // الموقع والتاريخ أيضاً من بيانات بلدي: الحي والشارع في خانة الموقع + تاريخ بداية العمل
+  // في خانة التاريخ — الحقول المعبأة يدوياً لا تُمس إطلاقاً
+  const sAuto = res.summary || {};
+  setIfEmpty("f-location", [sAuto.neighborhood, sAuto.street].filter(Boolean).join(" — "));
+  setIfEmpty("f-date", licBaladyDateToInput(sAuto.start));
   // تحديث بطاقة نتيجة الباركود لتعرض البيانات المجلوبة أيضاً
   if (licState && licState.fields) {
     if (res.fields.contractor && !licState.fields.contractor) licState.fields.contractor = res.fields.contractor;
@@ -6493,7 +6557,7 @@ function licApplyBaladyData(res) {
   // اسم المشروع: يُحسّن من بيانات بلدي إن كان مشتقاً تلقائياً (ولا يمس اسماً مدخلاً يدوياً)
   const pn = $("f-projectName");
   const s = res.summary || {};
-  if (pn && (!pn.value.trim() || /^رخصة رقم /.test(pn.value.trim()))) {
+  if (pn && (!pn.value.trim() || /^(رخصة رقم|رقم) /.test(pn.value.trim()))) {
     let name = "رخصة حفر";
     if (s.neighborhood) name += " — " + s.neighborhood;
     if (s.street) name += " · " + s.street;
@@ -7533,7 +7597,7 @@ function bindEvents() {
       const id = btn.dataset.id;
       const p = projects.find((x) => x.id === id);
       if (!p) return;
-      if (btn.dataset.act === "edit") openModal("edit", p);
+      if (btn.dataset.act === "edit" || btn.dataset.act === "lic-repair") openModal("edit", p);
       if (btn.dataset.act === "delete") doDelete(id);
       if (btn.dataset.act === "wa-share") window.open(waShareUrl(p), "_blank");
       if (btn.dataset.act === "show-map") openMapModal("view", p);

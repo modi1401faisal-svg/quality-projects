@@ -107,6 +107,16 @@ function nameToEmail(name) {
 
 const $ = (id) => document.getElementById(id);
 
+// ربط حدث بأمان: إذا لم يكن العنصر موجوداً في الصفحة (مثلاً رُفع script.js وحده
+// دون index.html) يُتجاهل الربط بهدوء بدل أن ينهار التطبيق كله عند الإقلاع.
+// هذا هو سبب ظهور رسالة «null is not an object» في النسخة المنشورة سابقاً:
+// ملف script.js كان أحدث من index.html فلم يجد عنصر صفحة بلدي.
+function onOpt(id, ev, fn) {
+  const el = $(id);
+  if (el) el.addEventListener(ev, fn);
+  return !!el;
+}
+
 // حماية من رموز HTML الخطرة
 function esc(s) {
   return String(s == null ? "" : s)
@@ -237,7 +247,10 @@ let currentUser = null;
 
 async function initSession() {
   adaptLoginScreen();
-  bindEvents();
+  // شبكة أمان: أي خلل في ربط عنصر غير موجود لا يوقف فتح التطبيق ولا يمنع الدخول
+  // (كان سبب انهيار التطبيق كله عند رفع script.js مع index.html أقدم منه)
+  try { bindEvents(); }
+  catch (e) { try { console.error("bindEvents:", e); } catch (ignore) {} }
   try {
     currentUser = await api("/account");
     await enterApp();
@@ -594,8 +607,26 @@ function parseLicense(d) {
       recipient: g("recipient"),
       // رابط الرخصة الرقمي من بوابة بلدي (من مسح الباركود) — يُحفظ مع بيانات الرخصة
       qr: g("qr"),
+      // الملخص الرسمي المقروء من صفحة بلدي (صاحب الرخصة، الحي، الشبكة، الرسوم...)
+      // استعادته هنا تضمن بقاءه في التعديل والتقارير ولا يُفقد عند إعادة الحفظ
+      balady: null,
     };
-    return (lic.consultant || lic.owner || lic.number || lic.type || lic.recipient || lic.qr) ? lic : null;
+    if (o.balady && typeof o.balady === "object") {
+      const gb = (k) => String(o.balady[k] == null ? "" : o.balady[k]).trim();
+      const b = {
+        holder: gb("holder"),
+        neighborhood: gb("neighborhood"),
+        street: gb("street"),
+        network: gb("network"),
+        length: gb("length"),
+        fees: gb("fees"),
+        start: gb("start"),
+        end: gb("end"),
+        paths: gb("paths"),
+      };
+      if (b.holder || b.neighborhood || b.street || b.network || b.length || b.fees || b.start || b.paths) lic.balady = b;
+    }
+    return (lic.consultant || lic.owner || lic.number || lic.type || lic.recipient || lic.qr || lic.balady) ? lic : null;
   } catch (e) { return null; }
 }
 
@@ -1571,7 +1602,7 @@ async function saveProject(ev) {
       // ملخص البيانات الرسمية المقروءة من صفحة بلدي (صاحب الرخصة، الحي، الشبكة...) — يُستعاد عند التعديل
       balady: licBaladySummary || undefined,
     };
-    const hasLicData = !!(licObj.consultant || licObj.owner || licObj.number || licObj.type || licObj.recipient || licObj.qr);
+    const hasLicData = !!(licObj.consultant || licObj.owner || licObj.number || licObj.type || licObj.recipient || licObj.qr || licObj.balady);
     const data = {
       projectName: projectName,
       contractorName: $("f-contractor").value.trim(),
@@ -1846,6 +1877,23 @@ function mapLinkCell(p, word) {
     return '<br><a href="' + u + '" style="color:#2C6B50;text-decoration:underline;font-size:10px;word-break:break-all">' + u + "</a>";
   }
   return '<br><a class="rp-loc-url" target="_blank" rel="noopener" href="' + u + '">' + u + "</a>";
+}
+
+// صفوف البيانات الرسمية المحفوظة من صفحة بلدي مع الرخصة — تُرحّل كما هي إلى بطاقة المشروع
+// في التقرير (المعاينة والطباعة/PDF) وإلى ملف Word: كل الحقول التي حفظت تلقائياً من بلدي
+function licBaladyRows(lic) {
+  const b = lic && lic.balady ? lic.balady : null;
+  if (!b) return [];
+  const rows = [];
+  if (b.holder) rows.push(["صاحب الرخصة:", b.holder]);
+  if (b.neighborhood) rows.push(["الحي:", b.neighborhood]);
+  if (b.street) rows.push(["الشارع:", b.street]);
+  if (b.network) rows.push(["نوع الشبكة:", b.network]);
+  if (b.length) rows.push(["طول المسارات:", b.length + " م"]);
+  if (b.fees) rows.push(["الرسوم:", b.fees + " ريال"]);
+  if (b.start) rows.push(["فترة العمل:", String(b.start).slice(0, 10) + (b.end ? " ← " + String(b.end).slice(0, 10) : "")]);
+  if (b.paths) rows.push(["عدد المسارات:", String(b.paths)]);
+  return rows;
 }
 
 // رابط مشاركة واتساب: نص المشروع + رابط خرائط Google قابل للفتح
@@ -2354,7 +2402,7 @@ function rpCover(title, subtitle, author, list, withImages) {
 // تقدير ارتفاع بطاقة المشروع داخل صفحة التقرير (لتوزيع متوازن على الصفحات)
 // بيانات الرخصة إن وُجدت تزيد ارتفاع البطاقة بضعة أسطر
 function estimateEntryHeight(p) {
-  const licExtra = p.license ? 90 : 0;
+  const licExtra = p.license ? (p.license.balady ? 175 : 90) : 0;
   const n = p.images ? p.images.length : 0;
   if (n <= 1) return 285 + licExtra;
   if (n <= 4) return 450 + licExtra;
@@ -2374,6 +2422,8 @@ function rpContractorEntry(p, num, ofTotal) {
     if (lic.number) licRows.push(["رقم الرخصة:", lic.number]);
     if (lic.type) licRows.push(["نوع الرخصة:", lic.type]);
     if (lic.recipient) licRows.push(["اسم المستلم:", lic.recipient]);
+    // البيانات الرسمية المقروءة تلقائياً من صفحة بلدي — تُرحّل كاملة إلى التقرير
+    licRows.push(...licBaladyRows(lic));
   }
   const info = [
     ["اسم المشروع:", p.projectName || "—"],
@@ -2472,6 +2522,47 @@ function buildReport() {
           "<tbody>" + (rows || '<tr><td colspan="7">لا توجد مشاريع</td></tr>') + "</tbody>" +
         "</table>"
       );
+    }
+
+    // ===== صفحات بيانات الرخص الموثقة من منصة بلدي — الرابط وكل الحقول التي حفظت تلقائياً =====
+    // تضاف فقط عند وجود مشاريع لها رخصة ضمن النطاق، وكل رخصة تحت صفها صف تفاصيل ببيانات بلدي والرابط
+    const licList = list.filter((p) => p.license &&
+      (p.license.number || p.license.type || p.license.consultant || p.license.owner || p.license.recipient || p.license.qr || p.license.balady));
+    if (licList.length) {
+      const PER_L = 7;
+      for (let li = 0; li < licList.length; li += PER_L) {
+        const slice = licList.slice(li, li + PER_L);
+        const rows = slice.map((p, i) => {
+          const lic = p.license;
+          const detailBits = licBaladyRows(lic).map((r) =>
+            "<b>" + esc(r[0].replace(/:$/, "")) + ":</b> " + esc(r[1]));
+          let detail = detailBits.join('<span class="rp-lic-sep">•</span>');
+          if (lic.qr) {
+            detail += (detail ? "<br>" : "") +
+              '<b>رابط الرخصة على بلدي:</b> <a class="rp-maplink" target="_blank" rel="noopener" href="' + esc(lic.qr) + '">' + esc(lic.qr) + "</a>";
+          }
+          return (
+            "<tr>" +
+              "<td>" + (li + i + 1) + "</td>" +
+              "<td>" + (esc(p.projectName) || "—") + "</td>" +
+              "<td>" + (esc(lic.number) || "—") + "</td>" +
+              "<td>" + (esc(lic.type) || "—") + "</td>" +
+              "<td>" + (esc(p.contractorName) || "—") + "</td>" +
+              "<td>" + (esc(lic.consultant) || "—") + "</td>" +
+              "<td>" + (esc(lic.owner) || "—") + "</td>" +
+              "<td>" + (esc(lic.recipient) || "—") + "</td>" +
+            "</tr>" +
+            (detail ? '<tr class="rp-lic-detail"><td colspan="8">' + detail + "</td></tr>" : "")
+          );
+        }).join("");
+        bodies.push(
+          '<div class="rp-sec-title">بيانات الرخص الموثقة من منصة بلدي (' + (li + 1) + " — " + (li + slice.length) + ")</div>" +
+          '<table class="rp-table rp-lic-table">' +
+            "<thead><tr><th>م</th><th>اسم المشروع</th><th>رقم الرخصة</th><th>نوع الرخصة</th><th>المقاول</th><th>الاستشاري</th><th>الجهة المالكة</th><th>المستلم</th></tr></thead>" +
+            "<tbody>" + rows + "</tbody>" +
+          "</table>"
+        );
+      }
     }
   } else {
     // ===== التقرير الشامل بالصور: صفحة لكل مقاول (مشاريعه + اختباراته) =====
@@ -2958,6 +3049,53 @@ async function exportWord() {
           "</tr></thead>" +
           "<tbody>" + rows + "</tbody>" +
         "</table>";
+
+      // بيانات الرخص الموثقة من منصة بلدي — الرابط وكل الحقول التي حفظت تلقائياً (ملف Word)
+      const licListW = list.filter((p) => p.license &&
+        (p.license.number || p.license.type || p.license.consultant || p.license.owner || p.license.recipient || p.license.qr || p.license.balady));
+      if (licListW.length) {
+        const licRowsW = licListW.map((p, i) => {
+          const lic = p.license;
+          const detailBits = licBaladyRows(lic).map((r) =>
+            "<b>" + esc(r[0].replace(/:$/, "")) + ":</b> " + esc(r[1]));
+          let detail = detailBits.join(" &nbsp;—&nbsp; ");
+          if (lic.qr) {
+            detail += (detail ? "<br>" : "") +
+              '<b>رابط الرخصة على بلدي:</b> <a href="' + esc(lic.qr) + '" style="color:#2C6B50;text-decoration:underline;word-break:break-all">' + esc(lic.qr) + "</a>";
+          }
+          const cell = 'style="text-align:center;border:1px solid ' + PALE + ';padding:6px"';
+          return (
+            "<tr>" +
+              '<td ' + cell + ">" + (i + 1) + "</td>" +
+              '<td ' + cell + ">" + (esc(p.projectName) || "—") + "</td>" +
+              '<td ' + cell + ">" + (esc(lic.number) || "—") + "</td>" +
+              '<td ' + cell + ">" + (esc(lic.type) || "—") + "</td>" +
+              '<td ' + cell + ">" + (esc(p.contractorName) || "—") + "</td>" +
+              '<td ' + cell + ">" + (esc(lic.consultant) || "—") + "</td>" +
+              '<td ' + cell + ">" + (esc(lic.owner) || "—") + "</td>" +
+              '<td ' + cell + ">" + (esc(lic.recipient) || "—") + "</td>" +
+            "</tr>" +
+            (detail
+              ? '<tr><td colspan="8" style="background:' + CREAM + ';border:1px solid ' + PALE + ';padding:6px 10px;color:' + EARTH + ';font-size:11px;text-align:right">' + detail + "</td></tr>"
+              : "")
+          );
+        }).join("");
+        body +=
+          '<div style="color:' + NAVY + ';font-size:18px;font-weight:bold;border-bottom:2px solid ' + GOLD + ';padding-bottom:6px;margin:26px 0 12px">بيانات الرخص الموثقة من منصة بلدي</div>' +
+          '<table style="width:100%;border-collapse:collapse;font-size:12px">' +
+            '<thead><tr style="background:' + NAVY + ';color:' + CREAM + '">' +
+              "<th style=\"padding:7px;border:1px solid " + NAVY + '">م</th>' +
+              "<th style=\"padding:7px;border:1px solid " + NAVY + '">اسم المشروع</th>' +
+              "<th style=\"padding:7px;border:1px solid " + NAVY + '">رقم الرخصة</th>' +
+              "<th style=\"padding:7px;border:1px solid " + NAVY + '">نوع الرخصة</th>' +
+              "<th style=\"padding:7px;border:1px solid " + NAVY + '">المقاول</th>' +
+              "<th style=\"padding:7px;border:1px solid " + NAVY + '">الاستشاري</th>' +
+              "<th style=\"padding:7px;border:1px solid " + NAVY + '">الجهة المالكة</th>' +
+              "<th style=\"padding:7px;border:1px solid " + NAVY + '">المستلم</th>' +
+            "</tr></thead>" +
+            "<tbody>" + licRowsW + "</tbody>" +
+          "</table>";
+      }
     } else {
       // ===== وضع الصور الشامل: قسم مستقل لكل مقاول (صوره واختباراته) =====
       for (let gi = 0; gi < groupsAll.length; gi++) {
@@ -2997,7 +3135,10 @@ async function exportWord() {
             licW.number ? ["رقم الرخصة", licW.number] : null,
             licW.type ? ["نوع الرخصة", licW.type] : null,
             licW.recipient ? ["اسم المستلم", licW.recipient] : null,
-          ].filter(Boolean) : [];
+          ].filter(Boolean).concat(
+            // البيانات الرسمية المقروءة تلقائياً من صفحة بلدي — تُرحّل كاملة إلى ملف Word
+            licBaladyRows(licW).map((r) => [r[0].replace(/:$/, ""), r[1]])
+          ) : [];
           const info = [
             ["اسم المشروع", p.projectName || "—"],
             ["اسم الملف", imgs.length && imgs[0].fileName ? imgs[0].fileName : "—"],
@@ -3083,7 +3224,9 @@ async function exportWord() {
         "</div>" +
         body +
         '<div style="margin-top:26px;border-top:2px solid ' + GOLD + ';padding-top:8px;color:' + EARTH + ';font-size:11px;text-align:center">خاص بالاستخدام الداخلي — أمانة الأحساء</div>' +
-      "</body></html>";
+      // ملاحظة: تُكتب وسوم إغلاق المستند بهروب \/< حتى لا يقطع محلل HTML وسم السكربت
+      // المدمج في نسخة الملف الواحد (النسخة الحرفية كانت تُغلق السكربت مبكراً عند النشر)
+      "<\/body><\/html>";
 
     const blob = new Blob(["\ufeff" + html], { type: "application/msword;charset=utf-8" });
     const a = document.createElement("a");
@@ -3355,6 +3498,11 @@ let licBaladySummary = null; // ملخص البيانات الرسمية الم�
 // بعد نشرها انسخ معرفها من لوحة Appwrite وضعه هنا بين علامتي التنصيص ثم أعد رفع script.js
 const BALADY_FN_ID = "";
 
+// وسيط جاهز منشور يعمل كسحابة صغيرة: يقرأ صفحة الرخصة من بلدي من الخادم (بتجاوز قيد CORS)
+// ويعيد بياناتها JSON — بذلك يعمل الجلب التلقائي فوراً دون أي خطوة إضافية.
+// إن تعذر الوصول إليه يجرب التطبيق تلقائياً دالة Appwrite ثم الجلب المباشر ثم الوكلاء.
+const BALADY_PROXY_URL = "https://balady-proxy-3qdz.zai-ai.site";
+
 // أيقونة باركود داخل لوحة النتيجة (مسح مباشر بلا صورة مرفوعة)
 const LIC_QR_ICON =
   '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">' +
@@ -3501,7 +3649,9 @@ async function copyLicSiteLink() {
 }
 
 function openLicScanModal() {
-  $("lic-scan-overlay").classList.remove("hidden");
+  const ov = $("lic-scan-overlay");
+  if (!ov) return;
+  ov.classList.remove("hidden");
   setScanStatus("");
   // تحميل محرك قراءة الباركود مسبقاً بالتوازي (مرة واحدة — لا يعطل تشغيل الكاميرا)
   ensureQrLib().catch(() => {});
@@ -3510,7 +3660,8 @@ function openLicScanModal() {
 
 function closeLicScanModal() {
   stopLicCamera();
-  $("lic-scan-overlay").classList.add("hidden");
+  const ov = $("lic-scan-overlay");
+  if (ov) ov.classList.add("hidden");
 }
 
 // تشغيل الكاميرا الخلفية وبدء حلقة القراءة — وإن تعذّر ذلك تبقى أزرار الرفع بديلاً جاهزاً
@@ -3754,8 +3905,17 @@ function licBaladyFromHtml(html, pageUrl) {
   return licBaladyAggregateFromPaths(paths, pageUrl);
 }
 
-// جلب بيانات الرخصة من منصة بلدي — بالترتيب: دالة Appwrite إن ضُبطت ثم الجلب المباشر ثم الوكلاء العموميون
+// جلب بيانات الرخصة من منصة بلدي — بالترتيب: الوسيط المنشور ثم دالة Appwrite إن ضُبطت
+// ثم الجلب المباشر ثم الوكلاء العموميون (كل مسار مستقل، وأول ناجح يُعتمد)
 async function licFetchBaladyData(pageUrl) {
+  // 1) الوسيط الجاهز: يقرأ صفحة بلدي من الخادم ويعيد JSON مع ترويسات CORS — يعمل فوراً
+  if (BALADY_PROXY_URL) {
+    try {
+      const r = await licFetchWithTimeout(BALADY_PROXY_URL + "/api/balady?url=" + encodeURIComponent(pageUrl), 20000, {});
+      const out = await r.json();
+      if (out && out.ok) return out;
+    } catch (e) {}
+  }
   if (BALADY_FN_ID) {
     try {
       const r = await licFetchWithTimeout(ENDPOINT + "/functions/" + BALADY_FN_ID + "/executions", 22000, {
@@ -3770,6 +3930,8 @@ async function licFetchBaladyData(pageUrl) {
       }
     } catch (e) {}
   }
+  // جلب مباشر ثم وكلاء عموميون مجانيون (احتياط): منصة بلدي لا تسمح بالقراءة المباشرة
+  // من المتصفح (CORS)، والوكلاء المجانيون يتغيرون باستمرار — المسار الموثوق هو الدالة.
   const targets = [
     pageUrl,
     "https://api.allorigins.win/raw?url=" + encodeURIComponent(pageUrl),
@@ -3777,7 +3939,7 @@ async function licFetchBaladyData(pageUrl) {
   ];
   for (let i = 0; i < targets.length; i++) {
     try {
-      const r = await licFetchWithTimeout(targets[i], 12000, {});
+      const r = await licFetchWithTimeout(targets[i], i === 0 ? 6000 : 9000, {});
       if (!r.ok) continue;
       const html = await r.text();
       const res = licBaladyFromHtml(html, pageUrl);
@@ -3869,6 +4031,28 @@ function licApplyBaladyData(res) {
   }
 }
 
+// ===== تثبيت بيانات الرخصة بعد جلبها من بلدي: قفل الحقول المعبأة (قراءة فقط) =====
+// الطلب: الاستغناء عن التعبئة اليدوية — بعد نجاح الجلب تصبح الحقول المعبأة من بلدي
+// مقفلة (بيانات رسمية) وتبقى الفارغة فقط قابلة للإكمال، وفي كل الأحوال تبقى خانة
+// الصور والملاحظات هي مكان عمل الموظف كما هي.
+function licSetLocked(id, locked) {
+  const el = $(id);
+  if (!el) return;
+  if (locked) { el.readOnly = true; el.classList.add("lic-locked"); }
+  else { el.readOnly = false; el.classList.remove("lic-locked"); }
+}
+
+function licLockFilledFields() {
+  LIC_FIELDS.forEach((d) => {
+    const el = $(d.input);
+    if (el && el.value.trim()) licSetLocked(d.input, true);
+  });
+}
+
+function licUnlockAllFields() {
+  LIC_FIELDS.forEach((d) => licSetLocked(d.input, false));
+}
+
 // الجلب التلقائي في الخلفية بعد المسح — لا يعطل إضافة الصور والملاحظات أبداً
 async function licBaladyAutoFetch(pageUrl) {
   const run = ++licBaladyRun;
@@ -3883,10 +4067,16 @@ async function licBaladyAutoFetch(pageUrl) {
     toast("صفحة الرخصة مثبتة في التطبيق — تعذر جلب بياناتها تلقائياً حالياً وفقُئت جدول بيانات الرخصة للمراجعة", true);
     return;
   }
-  setBaladyStatus("");
+  setBaladyStatus("تم جلب بيانات الرخصة من منصة بلدي وتثبيتها — بقي فقط إضافة الصور والملاحظات ثم «حفظ»");
   licBaladySummary = res.summary || null;
   renderLicBaladySummary(licBaladySummary);
   licApplyBaladyData(res);
+  // تثبيت الحقول المعبأة: بيانات رسمية من بلدي لا تُعدّل يدوياً (الفارغة فقط تبقى قابلة للإكمال)
+  licLockFilledFields();
+  // لا حاجة للتعبئة اليدوية بعد الجلب: يُطوى جدول الرخصة ويبقى مفتوحاً قسم بلدي
+  // (الصفحة المثبتة + الملخص) ثم خانتا الصور والملاحظات فقط
+  const lfDone = $("lic-fields");
+  if (lfDone) lfDone.open = false;
   toast("تم جلب بيانات الرخصة من منصة بلدي تلقائياً" + (res.summary && res.summary.holder ? " — صاحب الرخصة: " + res.summary.holder : "") +
     (res.summary && res.summary.neighborhood ? " — الحي: " + res.summary.neighborhood : "") +
     (res.geo ? " — وحدّد موقع الحفر على الخريطة تلقائياً" : ""));
@@ -4504,7 +4694,8 @@ function openLicView() {
       ? "محتوى الباركود الخام — انسخ منه عند الحاجة"
       : "النص الخام المقروء من الرخصة — انسخ منه يدوياً عند الحاجة") +
       '</summary><pre' + (licState.source === "qr" ? ' dir="ltr"' : "") + '>' + esc(licState.rawText || "") + "</pre></details>";
-  $("lic-view-overlay").classList.remove("hidden");
+  const ov = $("lic-view-overlay");
+  if (ov) ov.classList.remove("hidden");
 }
 
 function closeLicView() {
@@ -4519,6 +4710,7 @@ function resetLicenseScan() {
   licBaladyRun++;
   licBaladyUrl = "";
   licBaladySummary = null;
+  licUnlockAllFields();
   const bd = $("lic-balady");
   if (bd) { bd.classList.add("hidden"); bd.open = false; }
   const bf = $("lic-balady-frame");
@@ -4992,49 +5184,52 @@ function bindEvents() {
   attachAutocomplete($("tests-contractor"), contractorOptions);
 
   // ===== مسح رخصة المشروع (OCR): أزرار التصوير والرفع + نافذة المطابقة =====
-  $("lic-cam-btn").addEventListener("click", () => $("lic-camera").click());
-  $("lic-file-btn").addEventListener("click", () => $("lic-file").click());
-  $("lic-camera").addEventListener("change", (e) => {
+  // كل الروابط التالية اختيارية (عناصر تُضاف وتُحدَّث بين نسخ الملفات) فتُربط بأمان
+  onOpt("lic-cam-btn", "click", () => { const el = $("lic-camera"); if (el) el.click(); });
+  onOpt("lic-file-btn", "click", () => { const el = $("lic-file"); if (el) el.click(); });
+  onOpt("lic-camera", "change", (e) => {
     const f = e.target.files && e.target.files[0];
     e.target.value = "";
     onLicenseFile(f);
   });
-  $("lic-file").addEventListener("change", (e) => {
+  onOpt("lic-file", "change", (e) => {
     const f = e.target.files && e.target.files[0];
     e.target.value = "";
     onLicenseFile(f);
   });
-  $("lic-view-close").addEventListener("click", closeLicView);
-  $("lic-view-overlay").addEventListener("click", (e) => {
+  onOpt("lic-view-close", "click", closeLicView);
+  onOpt("lic-view-overlay", "click", (e) => {
     if (e.target === $("lic-view-overlay")) closeLicView();
   });
 
   // ===== مسح باركود الرخصة (الطريقة الأساسية): نافذة الكاميرا + رفع الصورة + الفلاش =====
-  $("lic-qr-cam-btn").addEventListener("click", openLicScanModal);
-  $("lic-qr-file-btn").addEventListener("click", () => $("lic-qr-file").click());
-  $("lic-qr-file").addEventListener("change", (e) => {
+  onOpt("lic-qr-cam-btn", "click", openLicScanModal);
+  onOpt("lic-qr-file-btn", "click", () => { const el = $("lic-qr-file"); if (el) el.click(); });
+  onOpt("lic-qr-file", "change", (e) => {
     const f = e.target.files && e.target.files[0];
     e.target.value = "";
     onLicQrFile(f);
   });
-  $("lic-scan-close").addEventListener("click", closeLicScanModal);
-  $("lic-scan-cancel").addEventListener("click", closeLicScanModal);
-  $("lic-scan-upload").addEventListener("click", () => $("lic-qr-file").click());
-  $("lic-copy-link").addEventListener("click", copyLicSiteLink);
-  $("lic-scan-torch").addEventListener("click", toggleLicTorch);
-  $("lic-scan-retry").addEventListener("click", () => startLicCamera());
-  $("lic-scan-overlay").addEventListener("click", (e) => {
+  onOpt("lic-scan-close", "click", closeLicScanModal);
+  onOpt("lic-scan-cancel", "click", closeLicScanModal);
+  onOpt("lic-scan-upload", "click", () => { const el = $("lic-qr-file"); if (el) el.click(); });
+  onOpt("lic-copy-link", "click", copyLicSiteLink);
+  onOpt("lic-scan-torch", "click", toggleLicTorch);
+  onOpt("lic-scan-retry", "click", () => startLicCamera());
+  onOpt("lic-scan-overlay", "click", (e) => {
     if (e.target === $("lic-scan-overlay")) closeLicScanModal();
   });
   // قسم صفحة بلدي المثبتة: تحميل الإطار عند أول فتح + فتح بنافذة جديدة + تحديث
-  $("lic-balady").addEventListener("toggle", () => { if ($("lic-balady").open) licBaladyLoadFrame(); });
-  $("lic-balady-open").addEventListener("click", () => { if (licBaladyUrl) window.open(licBaladyUrl, "_blank", "noopener"); });
-  $("lic-balady-refresh").addEventListener("click", () => {
+  // (اختياري بالكامل: إن رُفع script.js مع index.html أقدم لا يتعطل التطبيق)
+  onOpt("lic-balady", "toggle", () => { const d = $("lic-balady"); if (d && d.open) licBaladyLoadFrame(); });
+  onOpt("lic-balady-open", "click", () => { if (licBaladyUrl) window.open(licBaladyUrl, "_blank", "noopener"); });
+  onOpt("lic-balady-refresh", "click", () => {
     const fr = $("lic-balady-frame");
     if (fr && licBaladyUrl) { try { fr.removeAttribute("src"); } catch (e) {} fr.src = ""; setTimeout(() => { fr.src = licBaladyUrl; }, 60); }
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !$("lic-scan-overlay").classList.contains("hidden")) closeLicScanModal();
+    const ov = $("lic-scan-overlay");
+    if (e.key === "Escape" && ov && !ov.classList.contains("hidden")) closeLicScanModal();
   });
   // لمسة «من الرخصة» الذهبية تُزال عند أول كتابة يدوية في الحقل
   ["f-contractor", "f-consultant", "f-owner", "f-licenseNum", "f-licenseType", "f-recipient"].forEach((id) => {

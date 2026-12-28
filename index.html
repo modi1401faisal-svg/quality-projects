@@ -2056,6 +2056,18 @@ input.lic-locked, textarea.lic-locked {
 .lic-balady[open] summary.lic-balady-title { margin-bottom: 8px; }
 /* حالة الجلب التلقائي لبيانات الرخصة من بلدي */
 .lic-repair { border: 1px dashed var(--gold); color: #7A5C1E; background: rgba(201, 169, 97, .08); }
+
+/* زر «فتح الرخصة في بلدي» داخل أزرار البطاقة — يفتح رابط الرخصة الرسمي مباشرة */
+.lic-open-btn {
+  border: 1px solid var(--gold);
+  color: #7A5C1E;
+  background: rgba(201, 169, 97, .12);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.lic-open-btn:hover { background: rgba(201, 169, 97, .22); color: #5E4410; }
 .balady-status {
   font-size: 12px;
   color: var(--earth-dark);
@@ -3291,6 +3303,8 @@ async function refreshData(silent) {
     renderTests();
     renderReportsAnalytics();
     refreshContractorInputs();
+    // استكمال صامت في الخلفية لأي رخصة ناقصة (رابط محفوظ بلا بيانات رسمية) — لا يعطل الواجهة
+    try { licAutoRepairOnLoad(); } catch (e) {}
   } catch (e) {
     if (e.code === "user_session_not_found") { showLoginAgain(); return; }
     toast(e.message, true);
@@ -3849,7 +3863,7 @@ function licMetaRows(p) {
   if (lic.consultant) html += row("الاستشاري:", esc(lic.consultant));
   if (lic.owner) html += row("الجهة المالكة:", esc(lic.owner));
   if (lic.recipient) html += row("المستلم:", esc(lic.recipient));
-  if (lic.refId) html += row("معرّف الرخصة في بلدي:", esc(lic.refId));
+  if (lic.refId) html += row("رقم الرخصة الرقمية (بلدي):", esc(lic.refId));
   // البيانات الرسمية المقروءة من صفحة بلدي — بلا تكرار مع حقول الرخصة الأساسية
   const bLic = lic.balady || null;
   if (bLic) {
@@ -3874,6 +3888,10 @@ function cardHtml(p) {
   const imgCount = imgs.length;
   // هل للمشروع موقع جغرافي محفوظ؟ (تظهر حينها أزرار واتساب والخريطة)
   const hasGeo = !!(p.latitude && p.longitude);
+  // اسم المقاول الظاهر في البطاقة: الاسم المحفوظ، وإن غاب فصاحب الرخصة الرسمي من بيانات بلدي
+  const licObj = p.license || null;
+  const contractorDisplay = esc(p.contractorName) ||
+    (licObj && licObj.balady && licObj.balady.holder ? esc(licObj.balady.holder) : "");
   // رخصة مثبتة برابط بلدي لكن بلا بيانات رسمية محفوظة — تُظهر زر «استكمال بيانات الرخصة»
   const licNeedsRepair = !!(p.license && p.license.qr && !String(p.contractorName || "").trim() && !(p.license.balady));
   // نص الملاحظة المحفوظ — يظهر دائماً في البطاقة حتى لو فارغاً (حتى يعرف الموظف أين تُكتب)
@@ -3909,7 +3927,7 @@ function cardHtml(p) {
           (imgCount > 1 ? '<span class="badge cat-other">' + imgCount + " صور</span>" : "") +
         "</div>" +
         '<div class="card-meta">' +
-          '<div class="meta-row"><span class="meta-k">المقاول:</span><span class="meta-v">' + (esc(p.contractorName) || "—") + "</span></div>" +
+          '<div class="meta-row"><span class="meta-k">المقاول:</span><span class="meta-v">' + (contractorDisplay || "—") + "</span></div>" +
           licMetaRows(p) +
           '<div class="meta-row"><span class="meta-k">الموقع:</span><span class="meta-v">' + (esc(p.location) || "—") + "</span></div>" +
           // رابط الموقع على الخريطة — يظهر في كل بطاقة مشروع لها موقع محفوظ
@@ -3928,7 +3946,11 @@ function cardHtml(p) {
           "</span>" +
         "</div>" +
         '<div class="card-actions">' +
-          (licNeedsRepair ? '<button class="icon-btn lic-repair" data-act="lic-repair" data-id="' + p.id + '" title="جلب البيانات الرسمية للرخصة من منصة بلدي ثم اضغط حفظ">استكمال بيانات الرخصة</button>' : "") +
+          // رابط الرخصة الرسمي — زر واضح يفتح صفحة الرخصة في بوابة بلدي بضغطة واحدة
+          (licObj && licObj.qr
+            ? '<a class="icon-btn lic-open-btn" target="_blank" rel="noopener" href="' + esc(licObj.qr) + '" title="فتح صفحة الرخصة الرقمية في بوابة بلدي">فتح الرخصة في بلدي ↗</a>'
+            : "") +
+          (licNeedsRepair ? '<button class="icon-btn lic-repair" data-act="lic-repair" data-id="' + p.id + '" title="جلب البيانات الرسمية للرخصة من منصة بلدي وتحديث السجل مباشرة">استكمال بيانات الرخصة</button>' : "") +
           '<button class="icon-btn" data-act="edit" data-id="' + p.id + '">تعديل</button>' +
           '<button class="icon-btn danger" data-act="delete" data-id="' + p.id + '">حذف</button>' +
         "</div>" +
@@ -3944,6 +3966,131 @@ function cardHtml(p) {
       "</div>" +
     "</div>"
   );
+}
+
+// ===== استكمال بيانات الرخصة الناقصة من منصة بلدي وتحديث السجل في السحابة مباشرة =====
+// لا يمس أي قيمة محفوظة: يملأ الفراغات فقط (المقاول، نوع الرخصة، تاريخها، الموقع،
+// الإحداثيات) ويثبت الملخص الرسمي في licenseMeta — بذلك تظهر البيانات في البطاقة
+// والتقارير والإحصائيات دون فتح النموذج ولا الضغط على حفظ.
+async function licApplyRepairToDoc(p, res) {
+  const s = res.summary || {};
+  const lic = p.license || {};
+  // دمج الملخص الرسمي مع البيانات الوصفية المحفوظة — بلا فقدان لأي شيء قديم
+  let meta = {};
+  try { meta = (lic.meta && typeof lic.meta === "object") ? JSON.parse(JSON.stringify(lic.meta)) : {}; } catch (e) { meta = {}; }
+  if (!meta || typeof meta !== "object") meta = {};
+  meta.balady = s;
+  meta.repairedAt = new Date().toISOString();
+  meta.repairedBy = (currentUser && (currentUser.name || currentUser.email)) || "";
+  const by = (currentUser && (currentUser.name || currentUser.email)) || "";
+  const data = {
+    licenseMeta: JSON.stringify(meta),
+    licenseUrl: lic.qr || "",
+    baladyReference: lic.refId || "",
+    updatedBy: by,
+  };
+  if (!String(p.contractorName || "").trim() && res.fields && res.fields.contractor) data.contractorName = res.fields.contractor;
+  if (!lic.type && res.fields && res.fields.type) data.licenseType = res.fields.type;
+  if (!lic.date && s.start) data.licenseDate = licBaladyDateToInput(s.start);
+  const curLoc = stripGeoSuffix(String(p.location || ""));
+  if (!curLoc.trim() && (s.neighborhood || s.street)) data.location = [s.neighborhood, s.street].filter(Boolean).join(" — ");
+  if (!String(p.projectDate || "").trim() && s.start) data.projectDate = licBaladyDateToInput(s.start);
+  const geo = (res.geo && res.geo.lat && res.geo.lng) ? res.geo : null;
+  const hasLat = !!(p.latitude && p.longitude);
+  if (geo && !hasLat && geoSchemaState !== "missing") { data.latitude = String(geo.lat); data.longitude = String(geo.lng); }
+  // تحديث جزئي محدود بالفراغات — إن رفضت السحابة حقلي الإحداثيات نعيد المحاولة بلا إحداثيات
+  // ونثبتها داخل نص الموقع (نفس حماية الحفظ الرئيسية)
+  const url = "/databases/" + DATABASE_ID + "/collections/" + COLLECTION_ID + "/documents/" + p.id;
+  let out;
+  try {
+    out = await api(url, { method: "PATCH", body: { data: data } });
+  } catch (e) {
+    const msg = String((e && e.message) || "");
+    if (data.latitude !== undefined && /latitude|longitude/i.test(msg)) {
+      delete data.latitude;
+      delete data.longitude;
+      geoSchemaState = "missing";
+      if (geo) data.location = appendGeoSuffix(String(data.location !== undefined ? data.location : curLoc), geo);
+      renderGeoBanner();
+      out = await api(url, { method: "PATCH", body: { data: data } });
+    } else throw e;
+  }
+  const doc = mapProjectDoc(out);
+  const i = projects.findIndex((x) => x.id === p.id);
+  if (i !== -1) projects[i] = doc;
+  return doc;
+}
+
+// استكمال بضغطة واحدة من زر البطاقة: جلب البيانات الرسمية ثم تحديث السجل مباشرة في السحابة.
+// إن تعذر الجلب نعود للسلوك المعتاد: فتح نموذج التعديل (الذي يجلب تلقائياً ويحفظ بزر حفظ).
+async function licRepairProject(p) {
+  if (!p || !p.license || !p.license.qr) { openModal("edit", p); return; }
+  const btn = document.querySelector('.lic-repair[data-id="' + p.id + '"]');
+  const btnLabel = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "جارٍ جلب بيانات الرخصة..."; }
+  toast("جارٍ جلب بيانات الرخصة من منصة بلدي وتحديث السجل مباشرة...");
+  syncBusy(true);
+  let res = null;
+  try { res = await licFetchBaladyData(p.license.qr); } catch (e) { res = null; }
+  if (!res || !res.fields || !res.summary) {
+    syncBusy(false);
+    if (btn) { btn.disabled = false; btn.textContent = btnLabel; }
+    toast("تعذر جلب بيانات الرخصة الآن" + (licFetchLastError ? " — السبب: " + licFetchLastError : "") +
+      " — فتحنا نموذج التعديل لتعيد المحاولة أو تكملها يدوياً", true);
+    openModal("edit", p);
+    return;
+  }
+  try {
+    await licApplyRepairToDoc(p, res);
+    syncBusy(false);
+    renderDashboard();
+    renderProjects();
+    renderReportsAnalytics();
+    refreshContractorInputs();
+    await refreshReportIfOpen();
+    toast("تم استكمال بيانات الرخصة وتثبيتها في السجل" +
+      (res.summary.holder ? " — صاحب الرخصة: " + res.summary.holder : "") +
+      (res.summary.neighborhood ? " — الحي: " + res.summary.neighborhood : "") +
+      (res.geo ? " — وحدّد موقع الحفر على الخريطة" : ""));
+  } catch (e) {
+    syncBusy(false);
+    if (btn) { btn.disabled = false; btn.textContent = btnLabel; }
+    if (e && e.code === "user_session_not_found") { showLoginAgain(); return; }
+    toast((e && e.message) || "تعذر تحديث السجل — أعد المحاولة أو أكملها من نموذج التعديل", true);
+  }
+}
+
+// استكمال صامت عند تشغيل التطبيق: أي رخصة لها رابط محفوظ بلا بيانات رسمية ولا اسم مقاول
+// تُجلب وتُحدَّث في السحابة تلقائياً في الخلفية — البطاقات تكتمل وحدها بعد التحديث التالي.
+let licAutoRepairRun = 0;
+let licAutoRepairLast = 0;
+async function licAutoRepairOnLoad() {
+  const now = Date.now();
+  if (now - licAutoRepairLast < 3 * 60 * 1000) return;   // مرة كل 3 دقائق كحد أقصى
+  licAutoRepairLast = now;
+  const run = ++licAutoRepairRun;
+  const need = projects.filter((p) =>
+    p && p.license && p.license.qr && !p.license.balady &&
+    !String(p.contractorName || "").trim() && p.id !== editingId);
+  if (!need.length) return;
+  let fixed = 0;
+  const cap = Math.min(need.length, 6);
+  for (let i = 0; i < cap; i++) {
+    if (run !== licAutoRepairRun) return;              // دورة أحدث بدأت — تتوقف هذه
+    const p = need[i];
+    if (p.id === editingId) continue;                  // لا نلمس مشروعاً مفتوحاً للتعديل
+    try {
+      const res = await licFetchBaladyData(p.license.qr);
+      if (res && res.fields && res.summary) { await licApplyRepairToDoc(p, res); fixed++; }
+    } catch (e) {}
+    if (i < cap - 1) await new Promise((ok) => setTimeout(ok, 1500));
+  }
+  if (run !== licAutoRepairRun || !fixed) return;
+  renderDashboard();
+  renderProjects();
+  renderReportsAnalytics();
+  refreshContractorInputs();
+  toast("تم استكمال بيانات " + fixed + (fixed === 1 ? " رخصة ناقصة" : " رخص ناقصة") + " تلقائياً من منصة بلدي");
 }
 
 // تحميل الصور المحمية (عبر الجلسة) ووضعها في البطاقات
@@ -8151,7 +8298,8 @@ function bindEvents() {
       const id = btn.dataset.id;
       const p = projects.find((x) => x.id === id);
       if (!p) return;
-      if (btn.dataset.act === "edit" || btn.dataset.act === "lic-repair") openModal("edit", p);
+      if (btn.dataset.act === "lic-repair") { licRepairProject(p); return; }
+      if (btn.dataset.act === "edit") openModal("edit", p);
       if (btn.dataset.act === "delete") doDelete(id);
       if (btn.dataset.act === "wa-share") window.open(waShareUrl(p), "_blank");
       if (btn.dataset.act === "show-map") openMapModal("view", p);

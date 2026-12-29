@@ -2226,7 +2226,7 @@ input.lic-locked, textarea.lic-locked {
       <!-- ===== المشاريع ===== -->
       <section id="view-projects" class="view hidden">
         <div class="toolbar">
-          <input type="search" id="search-input" placeholder="ابحث باسم المقاول أو باسم المشروع...">
+          <input type="search" id="search-input" placeholder="البحث باسم المقاول أو اسم المشروع أو رقم الرخصة...">
           <button id="btn-add" class="btn-primary">+ إضافة مشروع</button>
         </div>
         <div id="projects-grid" class="cards-grid"></div>
@@ -2394,6 +2394,7 @@ input.lic-locked, textarea.lic-locked {
           <summary class="lic-fields-title">بيانات الرخصة — تُعبّأ وتُثبَّت تلقائياً من منصة بلدي بعد المسح مباشرة</summary>
           <label for="f-licenseNum">رقم الرخصة</label>
           <input type="text" id="f-licenseNum" inputmode="numeric" autocomplete="off">
+          <p class="upload-hint">اكتب الرقم المطبوع على ورقة الرخصة هنا يدوياً — ترميز معرّف بلدي من الباركود لا يُكتب في هذه الخانة أبداً ويُحفظ مستقلاً باسم «معرّف الرخصة في بلدي»</p>
           <label for="f-licenseType">نوع الرخصة</label>
           <input type="text" id="f-licenseType" autocomplete="off">
           <label for="f-licenseDate">تاريخ الرخصة</label>
@@ -2592,7 +2593,7 @@ input.lic-locked, textarea.lic-locked {
    - حذف حقل «الجهة المالكة» نهائياً من النماذج والبحث والتقارير
    - رفع حتى 5 صور للمشروع الواحد (من المعرض أو بالتصوير المباشر بالكاميرا)
    - تصنيف مستقل مكتوب لكل صورة، ويظهر في البطاقات والتقارير
-   - البحث باسم المقاول أو باسم المشروع فقط
+   - البحث باسم المقاول أو اسم المشروع أو رقم الرخصة
    - إحصائية لكل مقاول بالمشاريع والصور والاختبارات
 
    مسح باركود رخصة المشروع (الطريقة الأساسية):
@@ -3921,19 +3922,20 @@ function renderDashLocs() {
 
 // المشاريع مع البحث باسم المقاول أو اسم المشروع أو رقم الرخصة أو الجهة المالكة أو الاستشاري
 function renderProjects() {
-  const term = $("search-input").value.trim().toLowerCase();
+  // توحيد الأرقام العربية واللاتينية حتى ينجح البحث برقم الرخصة بأي صيغة كتابة
+  const term = licDigitsToEn($("search-input").value.trim().toLowerCase());
   let list = projects;
   if (term) {
     list = list.filter((p) => {
       const lic = p.license || {};
       const bLic = lic.balady || {};
-      const hay = [
+      const hay = licDigitsToEn([
         p.projectName, p.contractorName, p.location,
         lic.number, lic.consultant, lic.owner, lic.recipient, lic.type, lic.date,
         lic.qr, lic.refId,
         bLic.holder, bLic.contractorCompany, bLic.ownerEntity, bLic.consultant,
         bLic.projectTitle, bLic.contractNumber,
-      ].join(" ").toLowerCase();
+      ].join(" ").toLowerCase());
       return hay.indexOf(term) !== -1;
     });
   }
@@ -4091,8 +4093,8 @@ async function licApplyRepairToDoc(p, res) {
   };
   if (!String(p.contractorName || "").trim() && res.fields && res.fields.contractor) data.contractorName = res.fields.contractor;
   if (!lic.type && res.fields && res.fields.type) data.licenseType = res.fields.type;
-  // رقم الرخصة (معرّف بلدي من رابط الرخصة) — يُكمل السجلات القديمة الفارغة فقط
-  if (!lic.number && res.fields && res.fields.number) data.licenseNumber = res.fields.number;
+  // خانة رقم الرخصة لا تُكتب تلقائياً إطلاقاً — قرار نهائي: تُترك فارغة للإدخال اليدوي فقط،
+  // حتى إصلاح السجلات القديمة لا يكتب فيها أي رقم من أي مصدر
   // الجهة المالكة والاستشاري — يُكملان الفراغات فقط ولا يُمسّ ما حفظه الموظف
   if (!lic.owner && s.ownerEntity) data.ownerEntity = s.ownerEntity;
   if (!lic.consultant && s.consultant) data.consultant = s.consultant;
@@ -4271,6 +4273,27 @@ function openModal(mode, p) {
   // بيانات الرخصة المحفوظة عند التعديل (أو فراغ عند الإضافة) — حقل المقاول نفسه يمثل مقاول الرخصة
   const lic = p && p.license ? p.license : null;
   $("f-licenseNum").value = lic ? lic.number : "";
+  // سجلات قديمة ربما حُفظ فيها ترميز معرّف بلدي محل الرقم الرسمي — نفرّغه عند فتح
+  // التعديل ليدخل الموظف الرقم المطبوع على الورقة، والترميز نفسه يبقى محفوظاً
+  // مستقلاً في «معرّف الرخصة في بلدي» فلا يضيع شيء
+  if (lic && lic.number) {
+    const codeLike = [];
+    if (lic.refId) codeLike.push(String(lic.refId).trim());
+    if (lic.qr) {
+      try {
+        const u = new URL(lic.qr);
+        const segs = u.pathname.split("/").filter(Boolean);
+        const last = decodeURIComponent(segs[segs.length - 1] || "");
+        if (last) codeLike.push(last);
+      } catch (e) {}
+    }
+    const numNorm = licDigitsToEn(String(lic.number).trim());
+    const looksCode = codeLike.some((c) => c && licDigitsToEn(c) === numNorm) || /[A-Za-z]/.test(String(lic.number));
+    if (numNorm && looksCode) {
+      $("f-licenseNum").value = "";
+      toast("كان ترميز معرّف بلدي محفوظاً في خانة رقم الرخصة — فُرِّغت الخانة، اكتب الرقم المطبوع على ورقة الرخصة");
+    }
+  }
   $("f-licenseType").value = lic ? lic.type : "";
   $("f-licenseDate").value = lic && lic.date ? lic.date : "";
   $("f-consultant").value = lic ? lic.consultant : "";
@@ -7066,10 +7089,11 @@ function licBaladyAggregateFromPaths(paths, pageUrl) {
     const la = num(sp.y), ln = num(sp.x);
     if (!agg.lat && la && Math.abs(la) <= 90 && ln && Math.abs(ln) <= 180) { agg.lat = la; agg.lng = ln; }
   });
-  let ref = "";
-  try { const u = new URL(pageUrl); const segs = u.pathname.split("/").filter(Boolean); ref = segs[segs.length - 1] || ""; } catch (e) {}
+  // معرّف بلدي من رابط الرخصة (الترميز) لا يُوضع أبداً في خانة رقم الرخصة الرسمي —
+  // يُحفظ مستقلاً في «معرّف الرخصة في بلدي»، والرقم المطبوع على الورقة يدخله الموظف
+  // يدوياً أو يُستخرج من صورة الرخصة بالقراءة الضوئية
   return {
-    fields: { contractor: agg.holders[0] || "", type: "رخصة حفر", number: ref },
+    fields: { contractor: agg.holders[0] || "", type: "رخصة حفر", number: "" },
     geo: agg.lat ? { lat: agg.lat, lng: agg.lng } : null,
     summary: {
       holder: agg.holders.join("، "),
@@ -7246,6 +7270,28 @@ function licBaladyDateToInput(v) {
   return m ? m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0") : "";
 }
 
+// تنظيف رقم الرخصة القادم من بيانات بلدي: يعيد الرقم المقنّن إن كان رقماً رسمياً
+// حقيقياً (أرقام مطبوعة فقط)، أو "" إن كان الترميز الداخلي لمعرّف الرخصة في بلدي —
+// فالترميز من رابط الباركود لا يُوضع أبداً في خانة رقم الرخصة؛ يبقى محفوظاً مستقلاً
+// في «معرّف الرخصة في بلدي»، والرقم المطبوع على الورقة يدخله الموظف يدوياً
+function licCleanOfficialNumber(v, pageUrl) {
+  const s = licDigitsToEn(String(v || "").trim());
+  if (!s) return "";
+  if (licState && licState.refId && s === licDigitsToEn(String(licState.refId).trim())) return "";
+  const url = pageUrl || licQrUrl || "";
+  if (url) {
+    try {
+      const u = new URL(url);
+      const segs = u.pathname.split("/").filter(Boolean);
+      const last = decodeURIComponent(segs[segs.length - 1] || "");
+      if (last && s === licDigitsToEn(last)) return "";
+    } catch (e) {}
+  }
+  if (/[A-Za-z]/.test(s)) return "";                                // حروف لاتينية = ترميز داخلي وليس رقماً مطبوعاً
+  if (!/^[0-9][0-9\-\/]{2,19}$/.test(s)) return "";                // الرقم الرسمي المطبوع أرقام فقط
+  return s;
+}
+
 // تطبيق بيانات بلدي على النموذج — تُعبّأ الخانات الفارغة فقط ولا تمس بيانات مقروءة أو مدخلة يدوياً
 function licApplyBaladyData(res) {
   if (!res || !res.fields) return;
@@ -7259,10 +7305,9 @@ function licApplyBaladyData(res) {
   };
   setIfEmpty("f-contractor", res.fields.contractor);
   setIfEmpty("f-licenseType", res.fields.type);
-  // رقم الرخصة: معرّف الرخصة في بلدي (من رابطها الرسمي) يُعبّأ تلقائياً في خانة رقم الرخصة
-  // عند فراغها — وهو نفسه رقم الطلب الذي تُصدَر به الرخصة في بلدي، ويبقى قابلاً للتصحيح
-  // يدوياً إن أظهرت الورقة المطبوعة رقماً رسمياً مختلفاً (لا يُقفل هذا الحقل)
-  setIfEmpty("f-licenseNum", res.fields.number);
+  // خانة رقم الرخصة لا تُعبأ من بلدي إطلاقاً — قرار نهائي: تُترك فارغة وتكتبها يدوياً،
+  // وأي رقم مقروء يبقى لدى بيانات المسح فقط ولا يلمس الخانة مهما كان مصدره
+  const officialNum = "";
   // الموقع والتاريخ أيضاً من بيانات بلدي: الحي والشارع في خانة الموقع + تاريخ بداية العمل
   // في خانة التاريخ — الحقول المعبأة يدوياً لا تُمس إطلاقاً
   const sAuto = res.summary || {};
@@ -7284,7 +7329,7 @@ function licApplyBaladyData(res) {
   if (licState && licState.fields) {
     if (res.fields.contractor && !licState.fields.contractor) licState.fields.contractor = res.fields.contractor;
     if (res.fields.type && !licState.fields.type) licState.fields.type = res.fields.type;
-    if (res.fields.number && !licState.fields.number) licState.fields.number = res.fields.number;
+    if (officialNum && !licState.fields.number) licState.fields.number = officialNum;
     if (sAuto.ownerEntity && !licState.fields.owner) licState.fields.owner = sAuto.ownerEntity;
     if (sAuto.consultant && !licState.fields.consultant) licState.fields.consultant = sAuto.consultant;
     if (sAuto.start && !licState.fields.date) licState.fields.date = licBaladyDateToInput(sAuto.start);
@@ -7407,7 +7452,7 @@ function onQrDecoded(text, previewUrl) {
     isBalady: !!parsed.isBalady,
     fields: parsed.fields,
     failed: false,
-    meta: { qrRaw: val, qrKind: parsed.qrKind || "", refId: parsed.refId || "", fetchedAt: new Date().toISOString() },
+    meta: { qrRaw: val, qrKind: parsed.qrKind || "", refId: parsed.refId || "", readNumber: parsed.fields.number || "", fetchedAt: new Date().toISOString() },
   };
   // الرابط الأصلي يُثبَّت في حقل مستقل فوراً
   if (parsed.qrUrl) {
@@ -7431,7 +7476,7 @@ function onQrDecoded(text, previewUrl) {
     if (lfOpen) lfOpen.open = true;
   }
   renderLicReview(collectLicenseFromForm());
-  const filled = LIC_FIELDS.filter((d) => parsed.fields[d.key]).length;
+  const filled = LIC_FIELDS.filter((d) => d.key !== "number" && parsed.fields[d.key]).length;
   // باركود يحمل إحداثيات موقع العمل (إن وجدت) → تحديد موقع المشروع في النموذج تلقائياً
   if (parsed.lat && parsed.lng && isFinite(parsed.lat) && isFinite(parsed.lng) && !pendingGeo) {
     pendingGeo = { lat: parsed.lat, lng: parsed.lng };
@@ -7447,7 +7492,7 @@ function onQrDecoded(text, previewUrl) {
   }
   toast("تمت قراءة الباركود بنجاح" + (filled ? " — عُبّئت " + filled + " من حقول الرخصة" : "") +
     (parsed.qrUrl ? " — الرابط الأصلي مثبت، وجلب البيانات جارٍ الآن" : "") +
-    (parsed.qrKind === "number" ? " — رقم الرخصة: " + parsed.fields.number : "") +
+    (parsed.qrKind === "number" ? " — رقم مقروء من الباركود: " + parsed.fields.number + " (محفوظ لدى بيانات المسح، وخانة رقم الرخصة تُترك فارغة لتكتبه يدوياً)" : "") +
     (parsed.refId && parsed.qrUrl ? " — معرّف الرخصة في بلدي: " + parsed.refId : ""));
 }
 
@@ -7954,11 +7999,12 @@ async function onLicenseFile(file) {
     licState.fields = fields;
     licState.meta = Object.assign({}, licState.meta || {}, {
       ocrConfidence: confidence,
+      readNumber: fields.number || "",
       fetchedAt: new Date().toISOString(),
       source: "ocr",
     });
     renderLicResult();
-    const filled = LIC_FIELDS.filter((d) => fields[d.key]).length;
+    const filled = LIC_FIELDS.filter((d) => d.key !== "number" && fields[d.key]).length;
     if (filled) {
       // القراءة الضوئية لا تكتب فوق بيانات بلدي الرسمية — تملأ الفراغ فقط
       applyLicenseFields(fields, true);
@@ -8007,6 +8053,10 @@ function applyLicenseFields(f, onlyEmpty) {
     location: "f-location",
   };
   Object.keys(map).forEach((key) => {
+    // قاعدة نهائية من صاحب العمل: خانة رقم الرخصة تُترك فارغة دائماً وتُعبأ يدوياً فقط —
+    // لا يكتب فيها أي شيء تلقائياً من الباركود أو القراءة الضوئية أو بلدي إطلاقاً،
+    // فالترميز المقروء يُحفظ لدى بيانات المسح (meta.readNumber) ولا يلمس الخانة
+    if (key === "number") return;
     const el = $(map[key]);
     if (!el || !f[key]) return;
     if (onlyEmpty && el.value.trim()) return;
@@ -8026,6 +8076,11 @@ function renderLicResult() {
   const filledN = LIC_FIELDS.filter((d) => f[d.key]).length;
   const rows = LIC_FIELDS.map((d) => {
     const v = f[d.key];
+    // رقم الرخصة في بطاقة النتيجة يُعرض كـ«رقم مقروء» فقط — لا يُكتب في خانة رقم الرخصة
+    if (d.key === "number") {
+      return '<div class="lic-res-row' + (v ? "" : " empty") + '"><b>الرقم المقروء من الباركود/الصورة</b><span>' +
+        (v ? esc(v) + " — محفوظ لدى بيانات المسح، وخانة رقم الرخصة تُترك فارغة للإدخال اليدوي" : "غير موجود — الخانة تُترك فارغة للإدخال اليدوي") + "</span></div>";
+    }
     return '<div class="lic-res-row' + (v ? "" : " empty") + '"><b>' + d.label + "</b><span>" +
       (v ? esc(v) : "غير موجود في الباركود — يُترك فارغاً تلقائياً") + "</span></div>";
   }).join("");

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>lمتابعة جودة المشاريع — أمانة الأحساء</title>
+  <title>متابعة جودة المشاريع — أمانة الأحساء</title>
 
   <!-- الخطوط العربية (Noto Sans Arabic للعناوين + Noto Naskh Arabic للنصوص) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
   <!-- التصميم -->
   <style>
 /* ============================================================
-   متابعة جودة المشاريع — منصة متابعة وأرشفة مشاريع أمانة الأحساء
+   متابعة جودة المشاريع — منصة توثيق وأرشفة مشاريع أمانة الأحساء
    ملف التصميم — الهوية: كحلي #1B2A4E / ذهبي #C9A961 / ترابي #8B6F47
    ============================================================ */
 
@@ -2137,7 +2137,7 @@ input.lic-locked, textarea.lic-locked {
   <!-- ================= الشاشة الافتتاحية ================= -->
   <div id="splash">
     <img class="logo-img" src="https://fra.cloud.appwrite.io/v1/storage/buckets/project-images/files/logo-ahsa/view?project=6b2241c40017e2b61aa7" alt="شعار أمانة الأحساء">
-    <h1>وَثِّق</h1>
+    <h1>متابعة جودة المشاريع</h1>
     <p>منصة توثيق وأرشفة مشاريع أمانة الأحساء</p>
     <div class="splash-bar"><span></span></div>
   </div>
@@ -2146,7 +2146,7 @@ input.lic-locked, textarea.lic-locked {
   <div id="login-screen" class="hidden">
     <div class="login-card">
       <img class="logo-img" src="https://fra.cloud.appwrite.io/v1/storage/buckets/project-images/files/logo-ahsa/view?project=6b2241c40017e2b61aa7" alt="شعار أمانة الأحساء">
-      <h1>وَثِّق</h1>
+      <h1>متابعة جودة المشاريع</h1>
       <p class="login-sub">منصة توثيق وأرشفة مشاريع أمانة الأحساء</p>
       <form id="login-form">
         <label for="login-email">البريد الإلكتروني</label>
@@ -2168,7 +2168,7 @@ input.lic-locked, textarea.lic-locked {
       <div class="brand">
         <img class="logo-img" src="https://fra.cloud.appwrite.io/v1/storage/buckets/project-images/files/logo-ahsa/view?project=6b2241c40017e2b61aa7" alt="شعار أمانة الأحساء">
         <div class="brand-text">
-          <strong>وَثِّق</strong>
+          <strong>متابعة جودة المشاريع</strong>
           <span>أمانة الأحساء — توثيق المشاريع</span>
         </div>
       </div>
@@ -2578,7 +2578,7 @@ input.lic-locked, textarea.lic-locked {
   </script>
   <script>
 /* ============================================================
-   وَثِّق — منصة توثيق وأرشفة مشاريع أمانة الأحساء
+   متابعة جودة المشاريع — منصة توثيق وأرشفة مشاريع أمانة الأحساء
    ملف المنطق — كل وظائف التطبيق والربط بالسحابة (Appwrite)
    الدخول بحسابات الموظفين — لا توجد أي مفاتيح سرية في هذا الملف
 
@@ -4760,7 +4760,7 @@ async function saveProject(ev) {
       cleanupFiles.push({ fileId: licDoc.fileId, url: licDoc.url, fileName: licDoc.name });
     }
 
-    // 6) بيانات المستند المركزي — كل أقسام وَثِّق تقرأ من هذا السجل نفسه
+    // 6) بيانات المستند المركزي — كل أقسام متابعة جودة المشاريع تقرأ من هذا السجل نفسه
     const locationText = stripGeoSuffix($("f-location").value.trim());
     lic.meta.missing = licMandatoryMissing(lic);
     lic.meta.savedAt = new Date().toISOString();
@@ -4928,7 +4928,7 @@ function renderGeoBanner() {
       '<b>تفعيل الحفظ الإتقاني للموقع الجغرافي — خطوتان في Appwrite</b>' +
       "<p>المواقع التي تحددها محفوظة الآن تلقائياً داخل وصف الموقع ولن تضيع، ولتحفظ في حقول منفصلة أدق:</p>" +
       "<ol>" +
-        '<li>افتح <b>console.cloud.appwrite.io</b> ← مشروع وَثّق ← Databases ← قاعدة بيانات وَثّق ← مجموعة <b>المشاريع</b></li>' +
+        '<li>افتح <b>console.cloud.appwrite.io</b> ← مشروع المنصة ← Databases ← قاعدة البيانات ← مجموعة <b>المشاريع</b></li>' +
         '<li>تبويب Attributes ← Create attribute ← نوع <b>String</b> ← المفتاح <b>latitude</b> ← الطول 40 ← اترك Required فارغاً ← Create</li>' +
         '<li>كرر الخطوة نفسها بالمفتاح <b>longitude</b></li>' +
         '<li>عد هنا واضغط «إعادة الفحص» — سيتحول الحفظ تلقائياً إلى الحقول المخصصة، والمواقع القديمة تُقرأ كما هي</li>' +
@@ -4971,7 +4971,7 @@ function renderLicenseBanner() {
       '<b>تفعيل حفظ بيانات رخصة المشروع — خطوة واحدة في Appwrite</b>' +
       "<p>بيانات الرخصة التي يستخرجها مسح الباركود أو المسح الضوئي تُعبّئ النموذج وتعمل دائماً، ولحفظها مع سجل المشروع:</p>" +
       "<ol>" +
-        '<li>افتح <b>console.cloud.appwrite.io</b> ← مشروع وَثّق ← Databases ← قاعدة بيانات وَثّق ← مجموعة <b>المشاريع</b></li>' +
+        '<li>افتح <b>console.cloud.appwrite.io</b> ← مشروع المنصة ← Databases ← قاعدة البيانات ← مجموعة <b>المشاريع</b></li>' +
         '<li>تبويب Attributes ← Create attribute ← نوع <b>String</b> ← أضف الحقول: <b>licenseNumber</b>، <b>licenseUrl</b>، <b>licenseType</b>، <b>licenseDate</b>، <b>consultant</b>، <b>ownerEntity</b>، <b>recipient</b>، <b>licenseDoc</b>، <b>licenseMeta</b>، <b>licenseStatus</b>، <b>licenseSource</b>، <b>updatedBy</b> — واترك Required فارغاً</li>' +
         '<li>عد هنا واضغط «إعادة الفحص» — تُحفظ بيانات الرخصة من وقتها مع كل مشروع تلقائياً</li>' +
       "</ol>" +
@@ -5078,7 +5078,7 @@ function waShareUrl(p) {
     (p.contractorName ? "\nالمقاول: " + p.contractorName : "") +
     (p.location ? "\nالوصف: " + p.location : "") +
     "\nالموقع على الخريطة: " + gmapsUrl(p.latitude, p.longitude) +
-    "\n— أرسل من تطبيق وَثِّق | أمانة الأحساء";
+    "\n— أرسل من تطبيق متابعة جودة المشاريع | أمانة الأحساء";
   return "https://wa.me/?text=" + encodeURIComponent(lines);
 }
 
@@ -5495,7 +5495,7 @@ function rpHeader(title, pageNum, totalPages) {
     '<div class="rp-header">' +
       '<img class="rp-logo" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء">' +
       '<div class="rp-head-title">' + esc(title) +
-        "<span>وَثِّق — منصة توثيق وأرشفة مشاريع أمانة الأحساء</span>" +
+        "<span>متابعة جودة المشاريع — منصة توثيق وأرشفة مشاريع أمانة الأحساء</span>" +
       "</div>" +
       '<div class="rp-page-num">صفحة ' + pageNum + " من " + totalPages + "</div>" +
     "</div>"
@@ -5504,7 +5504,7 @@ function rpHeader(title, pageNum, totalPages) {
 function rpFooter(pageNum, totalPages) {
   return (
     '<div class="rp-footer">' +
-      "<span>وَثِّق — أمانة الأحساء</span>" +
+      "<span>متابعة جودة المشاريع — أمانة الأحساء</span>" +
       "<span>" + todayAr() + " | صفحة " + pageNum + " من " + totalPages + "</span>" +
     "</div>"
   );
@@ -5557,7 +5557,7 @@ function rpCover(title, subtitle, author, list, withImages) {
     '<div class="report-page cover">' +
       '<div class="rp-band">' +
         '<img class="rp-logo" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء">' +
-        '<div class="rp-m">وَثِّق</div>' +
+        '<div class="rp-m">متابعة جودة المشاريع</div>' +
         '<div class="rp-m2">منصة توثيق وأرشفة مشاريع أمانة الأحساء — الإدارة العامة لجودة المشاريع</div>' +
         '<div class="rp-m3">مشاريع موثقة، بيانات منظمة، ومتابعة دقيقة</div>' +
       "</div>" +
@@ -6161,7 +6161,7 @@ async function exportWord() {
     body +=
       '<div style="text-align:center;background:' + NAVY + ";color:" + CREAM + ";padding:28px;border-bottom:5px solid " + GOLD + '">' +
         '<img src="' + LOGO_URL + '" width="90" height="90" style="background:#fff;border-radius:12px;padding:5px">' +
-        '<div style="font-size:26px;font-weight:bold;margin-top:8px;font-family:Arial">وَثِّق</div>' +
+        '<div style="font-size:26px;font-weight:bold;margin-top:8px;font-family:Arial">متابعة جودة المشاريع</div>' +
         '<div style="color:' + GOLD + ';font-size:12px">منصة توثيق وأرشفة مشاريع أمانة الأحساء — الإدارة العامة لجودة المشاريع</div>' +
       "</div>" +
       '<div style="text-align:center;margin:40px 0 10px;color:' + NAVY + ';font-size:24px;font-weight:bold">' + esc(title) + "</div>" +
@@ -6401,7 +6401,7 @@ async function exportWord() {
       '<body style="font-family:Arial;color:' + NAVY + ';direction:rtl">' +
         '<div style="border-bottom:3px solid ' + GOLD + ';padding-bottom:6px;margin-bottom:12px;font-size:13px">' +
           '<img src="' + LOGO_URL + '" width="40" height="40" style="vertical-align:middle;background:#fff;border-radius:6px"> ' +
-          "<b>وَثِّق — أمانة الأحساء</b> | " + todayAr() +
+          "<b>متابعة جودة المشاريع — أمانة الأحساء</b> | " + todayAr() +
         "</div>" +
         body +
         '<div style="margin-top:26px;border-top:2px solid ' + GOLD + ';padding-top:8px;color:' + EARTH + ';font-size:11px;text-align:center">خاص بالاستخدام الداخلي — أمانة الأحساء</div>' +
@@ -6412,7 +6412,7 @@ async function exportWord() {
     const blob = new Blob(["\ufeff" + html], { type: "application/msword;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "wathaq-report-" + Date.now() + ".doc";
+    a.download = "تقرير-متابعة-جودة-المشاريع-" + Date.now() + ".doc";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

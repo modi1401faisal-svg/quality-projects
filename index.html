@@ -13,7 +13,7 @@
   <!-- التصميم -->
   <style>
 /* ============================================================
-   متابعة جودة المشاريع — منصة توثيق وأرشفة مشاريع أمانة الأحساء
+   متابعة جودة المشاريع — منصة متابعة وأرشفة مشاريع أمانة الأحساء
    ملف التصميم — الهوية: كحلي #1B2A4E / ذهبي #C9A961 / ترابي #8B6F47
    ============================================================ */
 
@@ -2034,7 +2034,7 @@ input.lic-locked, textarea.lic-locked {
 /* رابط الرخصة الرقمية داخل بطاقة المشروع (نفس روابط الخريطة الخضراء) */
 .lic-link { font-size: 11.5px; }
 
-/* ===== صفحة الرخصة الرقمية من منصة بلدي — مثبتة داخل نموذج التوثيق ===== */
+/* ===== صفحة الرخصة الرقمية من منصة بلدي — مثبتة داخل نموذج المتابعة ===== */
 .lic-balady {
   border: 1.5px solid var(--gold);
   border-radius: 10px;
@@ -2138,7 +2138,7 @@ input.lic-locked, textarea.lic-locked {
   <div id="splash">
     <img class="logo-img" src="https://fra.cloud.appwrite.io/v1/storage/buckets/project-images/files/logo-ahsa/view?project=6b2241c40017e2b61aa7" alt="شعار أمانة الأحساء">
     <h1>متابعة جودة المشاريع</h1>
-    <p>منصة توثيق وأرشفة مشاريع أمانة الأحساء</p>
+    <p>منصة متابعة وأرشفة مشاريع أمانة الأحساء</p>
     <div class="splash-bar"><span></span></div>
   </div>
 
@@ -2147,7 +2147,7 @@ input.lic-locked, textarea.lic-locked {
     <div class="login-card">
       <img class="logo-img" src="https://fra.cloud.appwrite.io/v1/storage/buckets/project-images/files/logo-ahsa/view?project=6b2241c40017e2b61aa7" alt="شعار أمانة الأحساء">
       <h1>متابعة جودة المشاريع</h1>
-      <p class="login-sub">منصة توثيق وأرشفة مشاريع أمانة الأحساء</p>
+      <p class="login-sub">منصة متابعة وأرشفة مشاريع أمانة الأحساء</p>
       <form id="login-form">
         <label for="login-email">البريد الإلكتروني</label>
         <input type="email" id="login-email" required autocomplete="username" placeholder="example@alahsa.gov.sa">
@@ -2169,7 +2169,7 @@ input.lic-locked, textarea.lic-locked {
         <img class="logo-img" src="https://fra.cloud.appwrite.io/v1/storage/buckets/project-images/files/logo-ahsa/view?project=6b2241c40017e2b61aa7" alt="شعار أمانة الأحساء">
         <div class="brand-text">
           <strong>متابعة جودة المشاريع</strong>
-          <span>أمانة الأحساء — توثيق المشاريع</span>
+          <span>أمانة الأحساء — متابعة جودة المشاريع</span>
         </div>
       </div>
       <div class="topbar-actions">
@@ -2578,7 +2578,7 @@ input.lic-locked, textarea.lic-locked {
   </script>
   <script>
 /* ============================================================
-   متابعة جودة المشاريع — منصة توثيق وأرشفة مشاريع أمانة الأحساء
+   متابعة جودة المشاريع — منصة متابعة وأرشفة مشاريع أمانة الأحساء
    ملف المنطق — كل وظائف التطبيق والربط بالسحابة (Appwrite)
    الدخول بحسابات الموظفين — لا توجد أي مفاتيح سرية في هذا الملف
 
@@ -3740,14 +3740,14 @@ function buildDashBoard() {
       "</span>" +
       "<div>" +
         '<h3 class="dash-title">لوحة التحليلات الاحترافية</h3>' +
-        '<div class="dash-sub">نظرة شاملة لحظية — اتجاه التوثيق الشهري، نتائج الاختبارات، وتحليل المواقع الأكثر تكراراً للملاحظات</div>' +
+        '<div class="dash-sub">نظرة شاملة لحظية — اتجاه المشاريع الشهري، نتائج الاختبارات، وتحليل المواقع الأكثر تكراراً للملاحظات</div>' +
       "</div>" +
       '<span class="dash-date" id="dash-date"></span>' +
     "</div>" +
     '<div class="dash-kpis" id="dash-kpis"></div>' +
     '<div class="dash-grid">' +
       '<div class="dash-card wide">' +
-        "<h4>اتجاه التوثيق الشهري</h4>" +
+        "<h4>اتجاه المشاريع الشهري</h4>" +
         '<div class="dc-sub2">المشاريع والاختبارات المضافة إلى المنصة خلال آخر 8 أشهر — الأعمدة الذهبية للمشاريع والخط المزرق للاختبارات</div>' +
         '<div id="dash-trend"></div>' +
         '<div class="dash-legend">' +
@@ -3828,7 +3828,7 @@ function renderDashTrend() {
     });
   }
   let svg =
-    '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" style="display:block" role="img" aria-label="اتجاه التوثيق الشهري">' +
+    '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" style="display:block" role="img" aria-label="اتجاه المشاريع الشهري">' +
     '<defs><linearGradient id="dashGoldGrad" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="#E7D9B4"/><stop offset="1" stop-color="#C9A961"/></linearGradient></defs>';
   // الشبكة الأفقية وقيم المحور على اليمين
@@ -5495,7 +5495,7 @@ function rpHeader(title, pageNum, totalPages) {
     '<div class="rp-header">' +
       '<img class="rp-logo" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء">' +
       '<div class="rp-head-title">' + esc(title) +
-        "<span>متابعة جودة المشاريع — منصة توثيق وأرشفة مشاريع أمانة الأحساء</span>" +
+        "<span>متابعة جودة المشاريع — منصة متابعة وأرشفة مشاريع أمانة الأحساء</span>" +
       "</div>" +
       '<div class="rp-page-num">صفحة ' + pageNum + " من " + totalPages + "</div>" +
     "</div>"
@@ -5558,7 +5558,7 @@ function rpCover(title, subtitle, author, list, withImages) {
       '<div class="rp-band">' +
         '<img class="rp-logo" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء">' +
         '<div class="rp-m">متابعة جودة المشاريع</div>' +
-        '<div class="rp-m2">منصة توثيق وأرشفة مشاريع أمانة الأحساء — الإدارة العامة لجودة المشاريع</div>' +
+        '<div class="rp-m2">منصة متابعة وأرشفة مشاريع أمانة الأحساء — الإدارة العامة لجودة المشاريع</div>' +
         '<div class="rp-m3">مشاريع موثقة، بيانات منظمة، ومتابعة دقيقة</div>' +
       "</div>" +
       '<div class="rp-cover-title">' + esc(title) + "</div>" +
@@ -6162,7 +6162,7 @@ async function exportWord() {
       '<div style="text-align:center;background:' + NAVY + ";color:" + CREAM + ";padding:28px;border-bottom:5px solid " + GOLD + '">' +
         '<img src="' + LOGO_URL + '" width="90" height="90" style="background:#fff;border-radius:12px;padding:5px">' +
         '<div style="font-size:26px;font-weight:bold;margin-top:8px;font-family:Arial">متابعة جودة المشاريع</div>' +
-        '<div style="color:' + GOLD + ';font-size:12px">منصة توثيق وأرشفة مشاريع أمانة الأحساء — الإدارة العامة لجودة المشاريع</div>' +
+        '<div style="color:' + GOLD + ';font-size:12px">منصة متابعة وأرشفة مشاريع أمانة الأحساء — الإدارة العامة لجودة المشاريع</div>' +
       "</div>" +
       '<div style="text-align:center;margin:40px 0 10px;color:' + NAVY + ';font-size:24px;font-weight:bold">' + esc(title) + "</div>" +
       '<div style="text-align:center;color:' + EARTH + ';font-size:14px">' + esc(subtitle) + "</div>" +

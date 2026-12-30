@@ -2191,7 +2191,7 @@ input.lic-locked, textarea.lic-locked {
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 10px;
       border-bottom: 2.5px solid var(--gold); padding-bottom: 14px; margin-bottom: 18px;
     }
-    .lr-head .lr-logo-box { display: flex; align-items: center; justify-content: flex-start; }
+    .lr-head .lr-logo-box { display: flex; align-items: center; justify-content: flex-end; }
     .lr-head .lr-logo-center { display: flex; align-items: center; justify-content: center; }
     .lr-head img.lr-logo-img { width: 86px; height: 86px; object-fit: contain; }
     .lr-logo-ph {
@@ -2575,8 +2575,13 @@ input.lic-locked, textarea.lic-locked {
 
       <!-- ===== أرشيف المختبر ===== -->
       <section id="view-labarch" class="view hidden">
-        <h2 class="section-title">أرشيف المختبر — الطلبات المقبولة</h2>
+        <h2 class="section-title">أرشيف المختبر — الطلبات المقبولة والمرفوضة</h2>
         <div class="lab-actions-bar lab-no-print">
+          <select id="labarch-filter" title="تصفية الأرشيف حسب حالة الطلب">
+          <option value="all">الكل — المقبولة والمرفوضة</option>
+          <option value="accepted">المقبولة فقط</option>
+          <option value="rejected">المرفوضة فقط</option>
+          </select>
           <input type="search" id="labarch-search" placeholder="البحث برقم الترخيص أو رقم الأرشيف أو اسم المقاول...">
           <button type="button" id="btn-labarch-refresh" class="btn-ghost">تحديث</button>
         </div>
@@ -3105,7 +3110,14 @@ async function api(path, options = {}) {
       body: isForm ? options.body : options.body ? JSON.stringify(options.body) : undefined,
     });
   } catch (e) {
-    const err = new Error("تعذر الاتصال بالسحابة — تحقق من اتصال الإنترنت");
+    // رسالة دقيقة حسب السبب: ملف مفتوح من الجهاز مباشرة، أو انقطاع إنترنت فعلي
+    let netMsg = "تعذر الاتصال بالسحابة — تحقق من اتصال الإنترنت";
+    if (location.protocol === "file:") {
+      netMsg = "أنت تفتح الملف من جهازك مباشرة — المتصفح يحجب الاتصال بالسحابة من الملفات المحلية. افتح المنصة من رابطها الرسمي في المتصفح";
+    } else if (navigator.onLine === false) {
+      netMsg = "لا يوجد اتصال بالإنترنت على الجهاز — فعّل الشبكة ثم أعد المحاولة";
+    }
+    const err = new Error(netMsg);
     err.code = "network";
     throw err;
   }
@@ -9829,9 +9841,9 @@ function labLetterheadHtml(doc, mode) {
   return (
     '<div class="lab-letter">' +
     '<div class="lr-head">' +
-      '<div class="lr-logo-box">' + karimLogo + "</div>" +
-      '<div class="lr-logo-center"><img class="lr-logo-img" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء"></div>' +
       '<div class="lr-kingdom">المملكة العربية السعودية<br>وزارة البلديات والإسكان<br>أمانة الأحساء</div>' +
+      '<div class="lr-logo-center"><img class="lr-logo-img" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء"></div>' +
+      '<div class="lr-logo-box">' + karimLogo + "</div>" +
     "</div>" +
     '<div class="lr-title">' + title + "</div>" +
 
@@ -9907,7 +9919,25 @@ function renderLabReqPage() {
 function renderLabDraft() {
   const body = $("labreq-form-body");
   if (!body || !labDraft) return;
+  // حماية الكتابة الحية: المزامنة التلقائية (كل 30 ثانية) تعيد بناء الاستمارة،
+  // فتُجمَّع هنا قيم ما كتبه المستخدم الآن في المسودة قبل إعادة البناء حتى لا تضيع حقولُه،
+  // وإذا وصل قرار المختبر على نفس الطلب أثناء التحرير تُعرض حالة الأحدث من السحابة
+  const d0 = labDraft;
+  const freshSame = d0.id ? labRequests.find((x) => x.id === d0.id) : null;
+  if (freshSame && freshSame.status !== d0.status) {
+    labDraft = JSON.parse(JSON.stringify(freshSame));
+    labDraftFiles = [];
+    labDraftStamp = null;
+  } else if (body.dataset.lrDraftId === String(d0.id || "new") && labCanEditContractor(d0)) {
+    try { labCollectDraft(); } catch (ePreserve) {}
+  }
   const d = labDraft;
+  body.dataset.lrDraftId = String(d.id || "new");
+  // حفظ موضع الكتابة (الحقل وموضع المؤشر) لاستعادته بعد إعادة البناء
+  const ae = document.activeElement;
+  const inBody = ae && body.contains(ae);
+  const aeKey = !inBody ? "" : (ae.id ? "#" + ae.id : (ae.dataset && (ae.dataset.lrLen || ae.dataset.lrDepth || ae.dataset.lrCmt) ? '[data-lr-' + (ae.dataset.lrLen ? "len" : (ae.dataset.lrDepth ? "depth" : "cmt")) + '="' + (ae.dataset.lrLen || ae.dataset.lrDepth || ae.dataset.lrCmt) + '"]' : ""));
+  const aePos = inBody && ae && typeof ae.selectionStart === "number" ? ae.selectionStart : null;
   let alertHtml = "";
   if (d.status === "submitted") {
     alertHtml = '<div class="lr-alert warn">الطلب مُرسل للمختبر بانتظار القرار — لا يمكن التعديل الآن. سيعود إليك قرار المختبر (قبول أو رفض مع التعليقات) تلقائياً مع التنبيه.</div>';
@@ -9943,6 +9973,16 @@ function renderLabDraft() {
     '<div class="lr-form-actions lab-no-print">' + actionsHtml + "</div>" +
     (d.status === "submitted" ? '<div class="lr-locked-note lab-no-print">ملاحظة: عمودا «المختبر» و«التعليق» وقسم «الاستلام النهائي» يملؤهما مستلم الطلب بالمختبر — تظهر لك للقراءة فقط.</div>' : "");
   resolveImagesIn(body);
+  // استعادة موضع الكتابة بعد إعادة البناء حتى يكمل المستخدم دون انقطاع
+  if (aeKey) {
+    const el2 = body.querySelector(aeKey);
+    if (el2 && !el2.disabled) {
+      try {
+        el2.focus();
+        if (aePos !== null && typeof el2.setSelectionRange === "function" && el2.value.length >= aePos) el2.setSelectionRange(aePos, aePos);
+      } catch (eFoc) {}
+    }
+  }
 }
 
 // أحداث صفحة المقاول — تربط مرة واحدة بالتفويض
@@ -10369,13 +10409,14 @@ async function labNextArchiveNo() {
 
 // ========================= الأرشيفان =========================
 function labArchTableHtml(rows, withOps) {
-  if (!rows.length) return '<div class="empty">لا توجد طلبات مؤرشفة بعد — تُنقل الطلبات هنا تلقائياً عند القبول النهائي من المختبر</div>';
+  if (!rows.length) return '<div class="empty">لا توجد طلبات مؤرشفة بعد — تُنقل الطلبات المقبولة هنا تلقائياً عند القبول، وتظهر المرفوضة أيضاً للمراجعة وإعادة الإرسال</div>';
   return '<table class="lab-arch"><thead><tr>' +
-    "<th>رقم الأرشيف</th><th>رقم الترخيص</th><th>اسم المقاول</th><th>الجهة المالكة</th><th>أنواع الفحص</th><th>تاريخ الطلب</th><th>الملفات</th><th>الإجراءات</th>" +
+    "<th>رقم الأرشيف</th><th>الحالة</th><th>رقم الترخيص</th><th>اسم المقاول</th><th>الجهة المالكة</th><th>أنواع الفحص</th><th>تاريخ الطلب</th><th>الملفات</th><th>الإجراءات</th>" +
     "</tr></thead><tbody>" +
     rows.map((d) =>
       "<tr>" +
       '<td class="lab-arch-no">' + esc(d.archiveNo || "—") + "</td>" +
+      "<td>" + labStatusChip(d.status) + "</td>" +
       "<td>" + esc(d.licenseNumber || "—") + "</td>" +
       "<td>" + esc(d.contractorName || "") + "</td>" +
       "<td>" + esc(d.ownerEntity || "—") + "</td>" +
@@ -10394,7 +10435,10 @@ function labArchTableHtml(rows, withOps) {
 
 function renderLabArch() {
   const q = ($("labarch-search") && $("labarch-search").value.trim()) || "";
-  let rows = labRequests.filter((d) => d.status === "accepted");
+  const fl = ($("labarch-filter") && $("labarch-filter").value) || "all";
+  let rows = labRequests.filter((d) => d.status === "accepted" || d.status === "rejected");
+  if (fl === "accepted") rows = rows.filter((d) => d.status === "accepted");
+  else if (fl === "rejected") rows = rows.filter((d) => d.status === "rejected");
   if (q) rows = rows.filter((d) => (d.licenseNumber || "").indexOf(q) !== -1 || (d.contractorName || "").indexOf(q) !== -1 || (d.archiveNo || "").indexOf(q) !== -1);
   const el = $("labarch-list");
   if (el) el.innerHTML = labArchTableHtml(rows, true);
@@ -10760,7 +10804,9 @@ function labBindArchEvents() {
     const s = $(id);
     if (s && s.dataset.labBound !== "1") { s.dataset.labBound = "1"; s.addEventListener("input", fn); }
   });
-  const r1 = $("btn-labarch-refresh");
+  const lf = $("labarch-filter");
+if (lf && lf.dataset.labBound !== "1") { lf.dataset.labBound = "1"; lf.addEventListener("change", renderLabArch); }
+const r1 = $("btn-labarch-refresh");
   if (r1 && r1.dataset.labBound !== "1") { r1.dataset.labBound = "1"; r1.addEventListener("click", () => labRefreshData(false)); }
   const r2 = $("btn-cararch-refresh");
   if (r2 && r2.dataset.labBound !== "1") { r2.dataset.labBound = "1"; r2.addEventListener("click", () => labRefreshData(false)); }

@@ -2129,6 +2129,230 @@ input.lic-locked, textarea.lic-locked {
 
   </style>
 
+  <!-- ============================================================
+       أنماط الأقسام الجديدة: فحص الطبقات + الصلاحيات (كحلي/ذهبي/ترابي)
+       ============================================================ -->
+  <style id="lab-styles">
+    /* ===== تبويبات نوع الحساب في شاشة الدخول ===== */
+    .login-roles {
+      display: flex; gap: 6px; background: var(--earth-pale);
+      border: 1.5px solid var(--gold); border-radius: 11px;
+      padding: 5px; margin: 0 0 16px;
+    }
+    .login-role {
+      flex: 1; border: none; background: transparent; cursor: pointer;
+      font-family: inherit; font-size: 13px; font-weight: 700; color: var(--earth-dark);
+      padding: 9px 6px; border-radius: 8px; transition: background .15s, color .15s;
+    }
+    .login-role:hover { color: var(--navy); }
+    .login-role.active { background: var(--navy); color: #FAF5E9; box-shadow: 0 2px 8px rgba(27,42,78,.25); }
+
+    /* ===== علامات التنبيه على التبويبات ===== */
+    .tab { position: relative; }
+    .tab-badge {
+      display: inline-block; min-width: 19px; height: 19px; line-height: 19px;
+      background: #9B2C2C; color: #FFF; font-size: 11.5px; font-weight: 800;
+      border-radius: 10px; padding: 0 5px; margin-inline-start: 6px; vertical-align: middle;
+    }
+    .tab-badge.hidden { display: none; }
+
+    /* ===== الأقسام الجديدة العامة ===== */
+    .lab-actions-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .lab-actions-bar input[type="search"] { flex: 1 1 220px; }
+    .lab-note {
+      background: var(--earth-pale); border: 1.5px solid var(--gold); border-radius: 10px;
+      padding: 10px 14px; font-size: 12.5px; color: var(--earth-dark); margin-bottom: 14px; line-height: 1.9;
+    }
+    .lr-status {
+      display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 12px;
+      border-radius: 20px; border: 1.5px solid; white-space: nowrap;
+    }
+    .lr-status.st-draft { color: var(--earth-dark); border-color: var(--earth); background: var(--earth-pale); }
+    .lr-status.st-submitted { color: #7A5A00; border-color: var(--gold); background: #FDF6E3; }
+    .lr-status.st-accepted { color: #1D6B3C; border-color: #1D6B3C; background: #EAF6EF; }
+    .lr-status.st-rejected { color: #9B2C2C; border-color: #9B2C2C; background: #FBECEC; }
+    .lr-row-new { outline: 2.5px solid var(--gold); outline-offset: -2.5px; }
+
+    /* ===== طلباتي / قوائم الطلبات ===== */
+    .lab-req-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+    .lab-req-item {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: var(--white); border: 1.5px solid var(--earth-pale); border-inline-start: 4px solid var(--gold);
+      border-radius: 11px; padding: 10px 14px; cursor: pointer; transition: box-shadow .15s;
+    }
+    .lab-req-item:hover { box-shadow: 0 3px 12px rgba(27,42,78,.09); }
+    .lab-req-item .li-lic { font-weight: 800; color: var(--navy); font-size: 14.5px; }
+    .lab-req-item .li-meta { color: var(--muted); font-size: 12px; }
+    .lab-req-item .li-spacer { flex: 1; }
+
+    /* ===== الترويسة الرسمية ===== */
+    .lab-letter { background: var(--white); border: 1.5px solid var(--earth-pale); border-radius: 14px; padding: 18px 20px 22px; box-shadow: 0 2px 12px rgba(27,42,78,.05); }
+    .lr-head {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 10px;
+      border-bottom: 2.5px solid var(--gold); padding-bottom: 14px; margin-bottom: 18px;
+    }
+    .lr-head .lr-logo-box { display: flex; align-items: center; justify-content: flex-start; }
+    .lr-head .lr-logo-center { display: flex; align-items: center; justify-content: center; }
+    .lr-head img.lr-logo-img { width: 86px; height: 86px; object-fit: contain; }
+    .lr-logo-ph {
+      width: 110px; height: 74px; border: 2px dashed var(--gold); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: var(--earth-dark); font-size: 11.5px; font-weight: 700; background: var(--cream); padding: 6px; line-height: 1.6;
+    }
+    .lr-head .lr-kingdom { text-align: right; color: var(--navy); font-weight: 800; font-size: 14px; line-height: 2; }
+    .lr-title {
+      text-align: center; color: var(--navy); font-size: 17px; font-weight: 900; letter-spacing: .2px;
+      background: var(--earth-pale); border: 1.5px solid var(--gold); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px;
+    }
+
+    /* ===== الجداول الرسمية ===== */
+    .lr-table-wrap { overflow-x: auto; margin-bottom: 16px; }
+    table.lr-table { width: 100%; border-collapse: collapse; background: var(--white); }
+    table.lr-table th, table.lr-table td { border: 1.5px solid var(--navy-light); padding: 8px 10px; text-align: center; vertical-align: middle; font-size: 13.5px; }
+    table.lr-table th { background: var(--navy); color: #FAF5E9; font-size: 13px; white-space: nowrap; }
+    table.lr-table td.lr-type-cell { text-align: right; white-space: nowrap; background: var(--cream); }
+    table.lr-table td.lr-type-cell label { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy-dark); cursor: pointer; }
+    table.lr-table tr.lr-off td.lr-type-cell { color: var(--muted); }
+    table.lr-table input[type="number"], table.lr-table input[type="text"] { width: 100%; min-width: 88px; padding: 7px 9px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: inherit; font-size: 13.5px; background: var(--white); color: var(--navy-dark); }
+    table.lr-table input:disabled, table.lr-table textarea:disabled { background: var(--earth-pale); color: var(--muted); border-color: var(--earth-pale); }
+    table.lr-table td.lr-lab-cell { min-width: 120px; }
+    table.lr-table td.lr-lab-cell .lr-dec { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    table.lr-table td.lr-lab-cell label { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    table.lr-table td.lr-cmt-cell { min-width: 170px; }
+    table.lr-table textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--gold); border-radius: 8px; padding: 6px 9px; font-family: inherit; font-size: 12.5px; resize: vertical; background: var(--white); color: var(--navy-dark); }
+    .lr-dec-badge { font-weight: 800; font-size: 12.5px; padding: 3px 10px; border-radius: 14px; border: 1.5px solid; white-space: nowrap; }
+    .lr-dec-badge.acc { color: #1D6B3C; border-color: #1D6B3C; background: #EAF6EF; }
+    .lr-dec-badge.rej { color: #9B2C2C; border-color: #9B2C2C; background: #FBECEC; }
+    .lr-cmt-show { font-size: 12.5px; color: var(--navy-dark); text-align: right; line-height: 1.8; }
+
+    /* ===== أسفل جدول الفحص: الطول الكلي + مهندس المشروع ===== */
+    .lr-below { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; margin-bottom: 16px; }
+    .lr-total-box {
+      flex: 1 1 300px; background: var(--cream); border: 1.5px solid var(--gold); border-radius: 10px;
+      padding: 12px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      color: var(--navy); font-weight: 800; font-size: 14px;
+    }
+    .lr-total-box input { flex: 1 1 130px; padding: 8px 10px; border: 1.5px solid var(--navy-light); border-radius: 8px; font-family: inherit; font-size: 13.5px; background: var(--white); }
+    .lr-eng-box {
+      flex: 1 1 280px; background: var(--white); border: 2px solid var(--navy-light); border-radius: 10px;
+      padding: 12px 14px; color: var(--navy); font-size: 13.5px;
+    }
+    .lr-eng-box .lr-eng-title { font-weight: 900; color: var(--navy); margin-bottom: 8px; font-size: 14.5px; }
+    .lr-eng-box .lr-eng-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .lr-eng-box .lr-eng-row b { min-width: 62px; }
+    .lr-eng-box input[type="text"], .lr-eng-box input[type="date"] { flex: 1 1 150px; padding: 7px 10px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: inherit; font-size: 13px; background: var(--white); }
+    .lr-stamp-slot {
+      min-height: 64px; border: 2px dashed var(--gold); border-radius: 10px; background: var(--cream);
+      display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+      color: var(--earth-dark); font-size: 12.5px; font-weight: 700; padding: 8px; text-align: center;
+    }
+    .lr-stamp-slot img { max-height: 78px; max-width: 220px; object-fit: contain; background: var(--white); border-radius: 8px; padding: 4px; }
+
+    /* ===== الاستلام النهائي للتصريح ===== */
+    .lr-final {
+      border: 2px solid var(--navy-light); border-radius: 12px; background: var(--white);
+      padding: 14px 16px; margin-top: 4px;
+    }
+    .lr-final .lr-final-title {
+      font-weight: 900; color: var(--navy); font-size: 15px; text-align: center;
+      border-bottom: 1.5px solid var(--gold); padding-bottom: 9px; margin-bottom: 12px;
+    }
+    .lr-final .lr-final-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--navy-dark); font-size: 13.5px; }
+    .lr-final .lr-final-row b { min-width: 170px; }
+    .lr-final input[type="date"], .lr-final input[type="text"] { padding: 7px 10px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: inherit; font-size: 13px; }
+    .lr-sign-slot {
+      min-width: 170px; min-height: 52px; border: 2px dashed var(--gold); border-radius: 10px; background: var(--cream);
+      display: flex; align-items: center; justify-content: center; color: var(--earth-dark); font-size: 12.5px; font-weight: 700;
+      padding: 6px 12px; cursor: default;
+    }
+    .lr-sign-slot img { max-height: 62px; max-width: 200px; object-fit: contain; }
+    .lr-sign-shown { border-style: solid; border-color: var(--navy-light); background: var(--white); }
+
+    /* ===== رفع ملفات الترخيص ===== */
+    .lr-files-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .lr-file-chip {
+      display: inline-flex; align-items: center; gap: 7px; background: var(--earth-pale);
+      border: 1.5px solid var(--gold); border-radius: 20px; padding: 5px 12px; font-size: 12px; color: var(--earth-dark);
+      max-width: 240px;
+    }
+    .lr-file-chip .fc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; font-weight: 700; }
+    .lr-file-chip button { border: none; background: transparent; cursor: pointer; color: #9B2C2C; font-size: 14px; font-family: inherit; padding: 0 2px; line-height: 1; }
+    .lr-file-chip a { color: var(--navy); font-weight: 800; text-decoration: none; }
+    .lr-upload-hint { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+    /* ===== شريط الحالة والأزرار ===== */
+    .lr-alert { border-radius: 11px; padding: 12px 15px; font-size: 13.5px; font-weight: 700; line-height: 1.9; margin-bottom: 14px; border: 1.5px solid; }
+    .lr-alert.ok { background: #EAF6EF; border-color: #1D6B3C; color: #1D6B3C; }
+    .lr-alert.warn { background: #FDF6E3; border-color: var(--gold); color: #7A5A00; }
+    .lr-alert.bad { background: #FBECEC; border-color: #9B2C2C; color: #9B2C2C; }
+    .lr-form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .lr-form-actions .btn-primary, .lr-form-actions .btn-ghost, .lr-form-actions .btn-gold { padding: 10px 20px; font-size: 14px; }
+    .lr-locked-note { font-size: 12.5px; color: var(--muted); background: var(--earth-pale); border-radius: 9px; padding: 8px 13px; line-height: 1.9; }
+
+    /* ===== عرض الطلب بنافذة (الأرشيف) ===== */
+    #lab-view-overlay .modal { max-width: 860px; width: calc(100% - 24px); max-height: 92vh; overflow-y: auto; }
+    .lab-arch-table-wrap { overflow-x: auto; }
+    table.lab-arch { width: 100%; border-collapse: collapse; background: var(--white); }
+    table.lab-arch th, table.lab-arch td { border: 1.5px solid var(--earth-pale); padding: 9px 11px; font-size: 13px; text-align: center; }
+    table.lab-arch th { background: var(--navy); color: #FAF5E9; font-size: 12.5px; white-space: nowrap; }
+    table.lab-arch tr:hover td { background: var(--cream); }
+    table.lab-arch td.lab-arch-no { font-weight: 800; color: var(--earth-dark); white-space: nowrap; }
+    .lab-arch-ops { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .mini-btn {
+      border: 1.5px solid var(--gold); background: var(--white); color: var(--navy); font-family: inherit;
+      font-size: 12px; font-weight: 700; border-radius: 8px; padding: 5px 11px; cursor: pointer; white-space: nowrap;
+    }
+    .mini-btn:hover { background: var(--gold); color: var(--navy); }
+    .mini-btn.danger { border-color: #9B2C2C; color: #9B2C2C; }
+
+    /* ===== الإحصائيات ===== */
+    .lab-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .lab-chart-box { background: var(--white); border: 1px solid #E3D9BF; border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; }
+    .lab-notes-list { display: flex; flex-direction: column; gap: 8px; }
+    .lab-note-item { background: var(--white); border: 1.5px solid var(--earth-pale); border-inline-start: 4px solid #9B2C2C; border-radius: 10px; padding: 9px 13px; font-size: 12.5px; line-height: 1.9; color: var(--navy-dark); }
+    .lab-note-item b { color: var(--earth-dark); }
+
+    /* ===== إدارة المستخدمين ===== */
+    table.lab-accounts { width: 100%; border-collapse: collapse; background: var(--white); }
+    table.lab-accounts th, table.lab-accounts td { border: 1.5px solid var(--earth-pale); padding: 8px 10px; font-size: 12.5px; text-align: center; }
+    table.lab-accounts th { background: var(--navy); color: #FAF5E9; white-space: nowrap; }
+    .lab-acc-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; background: var(--earth-pale); border: 1.5px solid var(--gold); border-radius: 12px; padding: 13px 15px; margin-bottom: 14px; }
+    .lab-acc-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--earth-dark); }
+    .lab-acc-form input, .lab-acc-form select { padding: 8px 11px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: inherit; font-size: 13px; background: var(--white); }
+    .role-chip { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 12px; border: 1.5px solid; white-space: nowrap; }
+    .role-chip.full { color: var(--navy); border-color: var(--navy-light); background: #EAF0FA; }
+    .role-chip.contractor { color: var(--earth-dark); border-color: var(--earth); background: var(--earth-pale); }
+    .role-chip.lab { color: #1D6B3C; border-color: #1D6B3C; background: #EAF6EF; }
+
+    /* ===== الطباعة وPDF ===== */
+    #lab-print-area { display: none; }
+    .lab-print-page { width: 794px; max-width: 794px; margin: 0 auto 14px; background: var(--white); padding: 26px 30px; box-shadow: 0 3px 14px rgba(27,42,78,.12); border-radius: 4px; }
+    .lab-print-page .lab-letter { box-shadow: none; border: none; padding: 0; }
+    .lab-print-page table.lr-table th, .lab-print-page table.lr-table td { font-size: 12px; padding: 6px 8px; }
+    .lab-print-page input, .lab-print-page textarea { border: none !important; background: transparent !important; padding: 0 !important; font-weight: 700; }
+    @media print {
+      body.lab-printing #app, body.lab-printing #splash, body.lab-printing #toast,
+      body.lab-printing #print-bar, body.lab-printing .overlay { display: none !important; }
+      body.lab-printing #lab-print-area { display: block !important; }
+      body.lab-printing .lab-print-page { width: 100% !important; max-width: 100% !important; box-shadow: none !important; margin: 0 !important; border-radius: 0 !important; page-break-after: always; break-after: page; }
+      body.lab-printing .lab-print-page:last-child { page-break-after: auto; break-after: auto; }
+      body.lab-printing input, body.lab-printing textarea { border: none !important; background: transparent !important; }
+    }
+    @media (max-width: 640px) {
+      .lab-letter { padding: 13px 12px 16px; }
+      .lr-head { grid-template-columns: 1fr 1fr; }
+      .lr-head .lr-logo-center { order: -1; grid-column: 1 / -1; }
+      .lr-head img.lr-logo-img { width: 64px; height: 64px; }
+      table.lr-table th, table.lr-table td { font-size: 12px; padding: 6px 7px; }
+      .lr-below { flex-direction: column; }
+    }
+
+    /* طباعة الصفحات الجديدة داخل منطقة الطباعة تُخفي أدوات العرض */
+    @media print {
+      .lab-no-print, .lab-actions-bar, .lr-form-actions { display: none !important; }
+    }
+  </style>
+
   <!-- أيقونة الموقع = شعار الأمانة -->
   <link rel="icon" type="image/jpeg" href="https://fra.cloud.appwrite.io/v1/storage/buckets/project-images/files/logo-ahsa/view?project=6b2241c40017e2b61aa7">
 </head>
@@ -2148,6 +2372,11 @@ input.lic-locked, textarea.lic-locked {
       <img class="logo-img" src="https://fra.cloud.appwrite.io/v1/storage/buckets/project-images/files/logo-ahsa/view?project=6b2241c40017e2b61aa7" alt="شعار أمانة الأحساء">
       <h1>متابعة جودة المشاريع</h1>
       <p class="login-sub">منصة متابعة وأرشفة مشاريع أمانة الأحساء</p>
+      <div class="login-roles" id="login-roles">
+        <button type="button" class="login-role active" data-lrole="emp">موظف الإدارة</button>
+        <button type="button" class="login-role" data-lrole="contractor">مقاول</button>
+        <button type="button" class="login-role" data-lrole="lab">مشرف المختبر</button>
+      </div>
       <form id="login-form">
         <label for="login-email">البريد الإلكتروني</label>
         <input type="email" id="login-email" required autocomplete="username" placeholder="example@alahsa.gov.sa">
@@ -2314,6 +2543,79 @@ input.lic-locked, textarea.lic-locked {
         <!-- تحليلات الملاحظات: رسم بياني لأكثر المواقع تكراراً + سجل الملاحظات -->
         <div id="reports-analytics" class="reports-analytics"></div>
         <div id="report-preview" class="report-pages hidden"></div>
+      </section>
+
+      <!-- ===== طلب فحص مراحل إعادة الطبقات (صفحة المقاول — الترويسة) ===== -->
+      <section id="view-labreq" class="view hidden">
+        <div id="labreq-alert-area"></div>
+        <div class="lab-actions-bar lab-no-print">
+          <input type="search" id="labreq-search" placeholder="البحث في طلباتي برقم الترخيص...">
+          <button type="button" id="btn-labreq-new" class="btn-primary">+ طلب جديد</button>
+        </div>
+        <div id="labreq-my-list" class="lab-req-list lab-no-print"></div>
+        <div id="labreq-form-body"></div>
+      </section>
+
+      <!-- ===== طلبات المختبر (استلام فحص المراحل) ===== -->
+      <section id="view-labinbox" class="view hidden">
+        <div class="lab-note">هذه صفحة مستلم الطلب في المختبر — تُعرض هنا الطلبات المرسلة من المقاولين بانتظار القرار، ومع كل طلب تعديل المختبر في عمودَي القرار والتعليق وقسم الاستلام النهائي للتصريح، ثم الإرسال للمقاول.</div>
+        <div class="lab-actions-bar lab-no-print">
+          <input type="search" id="labinbox-search" placeholder="البحث برقم الترخيص أو اسم المقاول...">
+          <select id="labinbox-filter" title="تصفية الحالة">
+            <option value="submitted">بانتظار المراجعة</option>
+            <option value="accepted">مقبولة</option>
+            <option value="rejected">مرفوضة</option>
+            <option value="all">الكل</option>
+          </select>
+          <button type="button" id="btn-labinbox-refresh" class="btn-ghost">تحديث</button>
+        </div>
+        <div id="labinbox-list"></div>
+        <div id="labinbox-detail"></div>
+      </section>
+
+      <!-- ===== أرشيف المختبر ===== -->
+      <section id="view-labarch" class="view hidden">
+        <h2 class="section-title">أرشيف المختبر — الطلبات المقبولة</h2>
+        <div class="lab-actions-bar lab-no-print">
+          <input type="search" id="labarch-search" placeholder="البحث برقم الترخيص أو رقم الأرشيف أو اسم المقاول...">
+          <button type="button" id="btn-labarch-refresh" class="btn-ghost">تحديث</button>
+        </div>
+        <div id="labarch-list" class="lab-arch-table-wrap"></div>
+      </section>
+
+      <!-- ===== أرشيف المقاول ===== -->
+      <section id="view-cararch" class="view hidden">
+        <h2 class="section-title">أرشيف المقاول — طلباتي المقبولة</h2>
+        <div class="lab-actions-bar lab-no-print">
+          <input type="search" id="cararch-search" placeholder="البحث برقم الترخيص أو رقم الأرشيف...">
+          <button type="button" id="btn-cararch-refresh" class="btn-ghost">تحديث</button>
+        </div>
+        <div id="cararch-list" class="lab-arch-table-wrap"></div>
+      </section>
+
+      <!-- ===== إحصائيات الرفض ===== -->
+      <section id="view-labstats" class="view hidden">
+        <h2 class="section-title">إحصائيات الطلبات — أكثر المقاولين رفضاً وملاحظات المختبر عليهم</h2>
+        <div id="labstats-body"></div>
+      </section>
+
+      <!-- ===== إدارة المستخدمين (الصلاحية الكاملة فقط) ===== -->
+      <section id="view-accounts" class="view hidden">
+        <h2 class="section-title">إدارة المستخدمين والصلاحيات</h2>
+        <div class="lab-note">من هنا تُضاف أسماء المقاولين و مشرفي المختبر المسموح لهم بالدخول. كلمة المرور الافتراضية للحسابين الجديدَين هي الأرقام من 1 إلى 7 (1234567)، ويُربط الحساب تلقائياً بأول تسجيل دخول للمالك. يمكن إضافة العشرات — حتى أكثر من 70 مقاولاً.</div>
+        <div class="lab-acc-form lab-no-print">
+          <label>الاسم الكامل <input type="text" id="acc-new-name" placeholder="مثال: مؤسسة النخيل للمقاولات"></label>
+          <label>نوع الحساب
+            <select id="acc-new-role">
+              <option value="contractor">مقاول — صفحة إضافة الرخص فقط</option>
+              <option value="lab">مشرف المختبر — صفحات المختبر فقط</option>
+              <option value="full">صلاحية كاملة — كل الصفحات</option>
+            </select>
+          </label>
+          <button type="button" id="btn-acc-add" class="btn-primary">+ إضافة</button>
+          <button type="button" id="btn-acc-resync" class="btn-ghost" title="تحديث صلاحيات كل الطلبات المحفوظة لتشمل المستخدمين الحاليين">مزامنة صلاحيات الطلبات</button>
+        </div>
+        <div id="accounts-list" class="lab-arch-table-wrap"></div>
       </section>
 
     </main>
@@ -2886,6 +3188,8 @@ async function initSession() {
   catch (e) { try { console.error("bindEvents:", e); } catch (ignore) {} }
   try {
     currentUser = await api("/account");
+    // الأقسام الجديدة: تحديد دور المستخدم من سجل الحسابات قبل فتح التطبيق
+    if (window.__labReady && typeof labResolveRole === "function") { try { await labResolveRole(); } catch (eLab) {} }
     await enterApp();
   } catch (e) {
     setTimeout(() => {
@@ -2901,6 +3205,16 @@ async function enterApp() {
   $("app").classList.remove("hidden");
   $("user-name").textContent = currentUser.name || currentUser.email || "";
   $("report-author").value = currentUser.name || "";
+  // الأقسام الجديدة: المقاول ومشرف المختبر يوجهان لوحدات المختبر ولا يجلبان بيانات المشاريع
+  if (window.__labReady && typeof labRole === "function" && labRole()) {
+    if (labRole() !== "full") {
+      await labEnterApp();
+      return;
+    }
+    // الصلاحية الكاملة: تُضاف تبويبات الأقسام الجديدة إلى التبويبات الأصلية
+    if (typeof buildLabNav === "function") buildLabNav();
+    if (typeof labBindOnce === "function") labBindOnce();
+  }
   await refreshData(true);
   // فحص حقلي الإحداثيات في السحابة (بلا انتظار — لا يعطل فتح التطبيق)
   checkGeoSchema();
@@ -2948,6 +3262,11 @@ let loginBusy = false;
 async function doLogin(ev) {
   if (ev && ev.preventDefault) ev.preventDefault();
   if (loginBusy) return;
+  // الأقسام الجديدة: دخول المقاول ومشرف المختبر عبر وحدة الصلاحيات
+  if (window.__labReady && typeof labDoLogin === "function") {
+    const lr = typeof loginRole === "function" ? loginRole() : "emp";
+    if (lr && lr !== "emp") return labDoLogin(ev, lr);
+  }
   const name = $("login-email").value.trim();
   const typed = $("login-password").value;
   const errBox = $("login-error");
@@ -3019,6 +3338,8 @@ async function doLogin(ev) {
       }
     }
     currentUser = await api("/account");
+    // الأقسام الجديدة: تحديد دور الموظف الكامل وتسجيله في سجل الحسابات قبل الفتح
+    if (window.__labReady && typeof labResolveRole === "function") { try { await labResolveRole(); } catch (eLab) {} }
     await enterApp();
   } catch (e) {
     // أي خطأ غير متوقع يظهر للموظف بنص واضح — لا فشل صامت (سبب مشكلة الجوال السابقة)
@@ -3379,6 +3700,10 @@ async function fetchTests() {
 }
 
 async function refreshData(silent) {
+  // الأقسام الجديدة: المقاول ومشرف المختبر يجلبان بيانات المختبر فقط
+  if (window.__labReady && typeof labRole === "function" && labRole() && labRole() !== "full") {
+    return labRefreshData(silent);
+  }
   if (!silent) toast("جارٍ التحديث من السحابة...");
   syncBusy(true);
   try {
@@ -8785,5 +9110,1766 @@ window.addEventListener("unhandledrejection", (ev) => {
 initSession();
 
   </script>
+<script>
+/* ============================================================
+   الأقسام الجديدة — متابعة جودة المشاريع
+   نظام صلاحيات ثلاثي (موظف كامل / مقاول / مشرف مختبر)
+   + قسم فحص مراحل إعادة الطبقات بأرشيفه وتنبيهاته وإحصائياته
+   العزل على مستوى قاعدة البيانات عبر صلاحيات المستند ودالة lab-gate
+   ============================================================ */
+
+// ========================= الثوابت =========================
+const LAB_REQ_COL = "lab_requests";       // جدول طلبات فحص الطبقات
+const ACC_COL = "accounts";               // جدول سجل الحسابات والأدوار
+const LAB_FN_ID = "lab-gate";             // دالة ختم الصلاحيات
+const LAB_DEFAULT_PASS = "1234567";       // كلمة مرور المقاول ومشرف المختبر (من 1 إلى 7)
+const LAB_RECEIVER_NAME = "أحمد سعيد";     // اسم المستلم الثابت في الاستلام النهائي
+// شعار عبدالكريم (يسار الترويسة) — يُستبدل بالشعار الرسمي عند توفيره
+const LAB_KARIM_LOGO = "";
+// توقيع المستلم أحمد سعيد — يُستبدل بالتوقيع عند توفيره (يظهر بالضغط على الخانة)
+const LAB_RECEIVER_SIGN = "";
+// أنواع الفحص التسعة وفق المخطط
+const LAB_TYPES = ["رمل", "ردميات", "أساس", "خرسانة", "رش", "أسفلت", "كشط", "بلاط", "انترلوك"];
+
+// حالات الطلب: draft مسودة — submitted مرسل للمختبر — accepted مقبول — rejected مرفوض
+const LAB_STATUS_AR = { draft: "مسودة", submitted: "بانتظار المختبر", accepted: "مقبول", rejected: "مرفوض" };
+const LAB_STATUS_CLS = { draft: "st-draft", submitted: "st-submitted", accepted: "st-accepted", rejected: "st-rejected" };
+
+// الصفحات المسموحة لكل دور
+const LAB_ROLE_VIEWS = {
+  full: ["dashboard", "projects", "tests", "reports", "labreq", "labinbox", "labarch", "cararch", "labstats", "accounts"],
+  contractor: ["labreq", "cararch"],
+  lab: ["labinbox", "labarch", "labstats"],
+};
+const LAB_DEFAULT_VIEW = { full: "dashboard", contractor: "labreq", lab: "labinbox" };
+
+// ========================= الحالة =========================
+let __labRole = "";               // full — contractor — lab
+let labRequests = [];             // الطلبات الظاهرة للمستخدم الحالي
+let labAccounts = [];             // صفوف سجل الحسابات
+let labDraft = null;              // الطلب تحت التحرير في صفحة المقاول
+let labDraftFiles = [];           // ملفات جديدة مختارة لم تُرفع بعد
+let labDraftStamp = null;         // ختم مهندس جديد (ملف)
+let labReviewId = null;           // معرف الطلب المفتوح للمراجعة في صفحة المختبر
+let labPollTimer = null;
+let labSeenKey = "";
+let labBeepedIds = {};
+
+// ========================= أدوات الدور =========================
+function labRole() { return __labRole; }
+
+function loginRole() { return window.__loginRole || "emp"; }
+
+function normLabName(s) { return typeof normName === "function" ? normName(s) : String(s || "").trim(); }
+
+// تخطيط آمن لأخطاء جلب الطلبات (حماية جدول العرض من الاختفاء)
+function labStatusChip(status) {
+  const st = LAB_STATUS_AR[status] || status || "";
+  return '<span class="lr-status ' + (LAB_STATUS_CLS[status] || "") + '">' + esc(st) + "</span>";
+}
+
+function labDateAr(v) {
+  const s = String(v || "").slice(0, 10);
+  return s || "—";
+}
+
+function labNowIso() { return new Date().toISOString(); }
+
+// تسجيل حدث في سجل الطلب مع تقليم أقدم الأحداث عند الامتلاء (حد الحقل 2300 حرف)
+function labPushHistory(doc, act) {
+  try {
+    let h = doc.history || [];
+    if (typeof h === "string") { try { h = JSON.parse(h || "[]"); } catch (e) { h = []; } }
+    if (!Array.isArray(h)) h = [];
+    h.push({ t: labNowIso().slice(0, 19), by: (currentUser && currentUser.name) || "", act: act });
+    let txt = JSON.stringify(h);
+    while (txt.length > 2200 && h.length > 1) { h.shift(); txt = JSON.stringify(h); }
+    doc.history = txt;
+  } catch (e) { /* لا يعطل الحفظ أبداً */ }
+}
+
+// نداء دالة الختم السحابية (lab-gate)
+async function labCallGate(action, requestId) {
+  const res = await api("/functions/" + LAB_FN_ID + "/executions", {
+    method: "POST",
+    body: { async: false, body: JSON.stringify({ action: action, requestId: requestId || "" }) },
+  });
+  let out = null;
+  try { out = res && res.responseBody ? JSON.parse(res.responseBody) : null; } catch (e) { out = null; }
+  if (!out) throw new Error("تعذر تنفيذ إجراء الصلاحيات في السحابة");
+  if (!out.ok) throw new Error(out.error || "تعذر تنفيذ إجراء الصلاحيات");
+  return out;
+}
+
+// ========================= شاشة الدخول: تبويبات نوع الحساب =========================
+function setLoginRole(role) {
+  window.__loginRole = role;
+  document.querySelectorAll(".login-role").forEach((b) => b.classList.toggle("active", b.dataset.lrole === role));
+  const input = $("login-email");
+  const pass = $("login-password");
+  const label = document.querySelector('label[for="login-email"]');
+  const passLabel = document.querySelector('label[for="login-password"]');
+  const note = document.querySelector(".login-note");
+  if (!input) return;
+  if (role === "contractor") {
+    if (label) label.textContent = "اسم المقاول";
+    input.placeholder = "مثال: مؤسسة النخيل للمقاولات";
+    if (passLabel) passLabel.textContent = "كلمة المرور";
+    if (pass) { pass.placeholder = "الأرقام من 1 إلى 7"; pass.inputMode = "numeric"; }
+    if (note) note.textContent = "دخول المقاول — صفحة إضافة الرخص وطلب فحص الطبقات فقط. إن لم يكن اسمك مضافاً بعد فاطلب من المسؤول إضافته من صفحة إدارة المستخدمين";
+    input.removeAttribute("list");
+  } else if (role === "lab") {
+    if (label) label.textContent = "اسم مشرف المختبر";
+    input.placeholder = "مثال: أحمد سعيد";
+    if (passLabel) passLabel.textContent = "كلمة المرور";
+    if (pass) { pass.placeholder = "الأرقام من 1 إلى 7"; pass.inputMode = "numeric"; }
+    if (note) note.textContent = "دخول مشرف المختبر — صفحات المختبر الجديدة فقط (الاستلام والأرشيف والإحصائيات)";
+    input.removeAttribute("list");
+  } else {
+    if (label) label.textContent = "اسم الموظف";
+    input.placeholder = "مثال: ماجد";
+    if (passLabel) passLabel.textContent = "الرقم الوظيفي";
+    if (pass) { pass.placeholder = "الرقم الوظيفي (7 أرقام)"; pass.inputMode = "numeric"; }
+    if (note) note.textContent = "الدخول باسم الموظف والرقم الوظيفي — الدخول متاح للموظفين المصرّح لهم فقط";
+    input.setAttribute("list", "emp-names");
+  }
+}
+
+function bindLoginRoles() {
+  document.querySelectorAll(".login-role").forEach((b) => {
+    b.addEventListener("click", () => {
+      $("login-error").classList.add("hidden");
+      setLoginRole(b.dataset.lrole || "emp");
+    });
+  });
+}
+
+// ========================= دخول المقاول ومشرف المختبر =========================
+async function labDoLogin(ev, role) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  if (loginBusy) return;
+  const name = $("login-email").value.trim();
+  const typed = $("login-password").value;
+  const errBox = $("login-error");
+  const btn = $("btn-login");
+  errBox.classList.add("hidden");
+  const fail = (msg) => { errBox.textContent = msg; errBox.classList.remove("hidden"); };
+
+  if (!name) { fail("اكتب الاسم أولاً"); return; }
+  if (!typed) { fail("اكتب كلمة المرور"); return; }
+
+  // كلمات المرور المقبولة: الافتراضية (1 إلى 7) أو كلمة شخصية غيّرها المالك سابقاً
+  const attempts = (typed === LAB_DEFAULT_PASS) ? [LAB_DEFAULT_PASS + "wq"] : [typed, typed + "wq"];
+  const email = nameToEmail(name);
+  if (!email) { fail("اكتب الاسم بشكل صحيح"); return; }
+
+  loginBusy = true;
+  btn.disabled = true;
+  btn.textContent = "جارٍ الدخول...";
+  try {
+    // إنهاء أي جلسة قائمة قبل الدخول (تبديل المستخدم على نفس الجهاز)
+    try { await api("/account/sessions/current", { method: "DELETE", pass401: true }); } catch (eDel) {}
+    clearFallback();
+    let logged = false;
+    let lastErr = null;
+    for (let ai = 0; ai < attempts.length; ai++) {
+      try {
+        await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: email, password: attempts[ai] } });
+        logged = true;
+        break;
+      } catch (e) {
+        lastErr = e;
+        const badCreds = e.status === 401 || e.code === "user_invalid_credentials";
+        if (!badCreds) break;
+      }
+    }
+    if (!logged) {
+      const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials");
+      if (!badCreds) { fail((lastErr && lastErr.message) || "تعذر الدخول — أعد المحاولة"); return; }
+      // الحساب غير موجود بعد → إنشاؤه تلقائياً بكلمة المرور الافتراضية ثم الدخول
+      try {
+        await api("/account", { method: "POST", body: { userId: uid(), email: email, password: LAB_DEFAULT_PASS + "wq", name: name } });
+        await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: email, password: LAB_DEFAULT_PASS + "wq" } });
+        logged = true;
+      } catch (e2) {
+        if (e2.code === "user_already_exists") {
+          fail("تعذر الدخول — الاسم مسجل بكلمة مرور أخرى (كلمة المرور الافتراضية هي الأرقام من 1 إلى 7، أو استخدم كلمة مرورك الشخصية)");
+        } else {
+          fail(e2.message || translateError(e2));
+        }
+        return;
+      }
+    }
+    currentUser = await api("/account");
+
+    // التحقق من سجل الحسابات: الاسم مسجل بدور مطابق ونشط؟
+    let mine = null;
+    try { labAccounts = await labFetchAccounts(); } catch (eAcc) { labAccounts = []; }
+    const nName = normLabName(currentUser.name || name);
+    for (const a of labAccounts) { if (normLabName(a.name) === nName) { mine = a; break; } }
+    if (!mine) {
+      try { await api("/account/sessions/current", { method: "DELETE", pass401: true }); } catch (eOut) {}
+      clearFallback();
+      fail("هذا الاسم غير مسجل في المنصة — اطلب من المسؤول إضافة الاسم من صفحة إدارة المستخدمين ثم سجّل الدخول من جديد");
+      return;
+    }
+    if (mine.role !== role) {
+      try { await api("/account/sessions/current", { method: "DELETE", pass401: true }); } catch (eOut) {}
+      clearFallback();
+      fail(mine.role === "full"
+        ? "هذا الاسم مسجل كموظف إدارة — استخدم تبويب «موظف الإدارة» للدخول"
+        : "هذا الاسم مسجل بنوع حساب مختلف — اختر التبويب الصحيح");
+      return;
+    }
+    if (String(mine.active || "yes") === "no") {
+      try { await api("/account/sessions/current", { method: "DELETE", pass401: true }); } catch (eOut) {}
+      clearFallback();
+      fail("هذا الحساب موقوف حالياً — راجع المسؤول");
+      return;
+    }
+    // ربط معرف المستخدم بالسجل عند أول دخول (يتيح منحه صلاحيات الطلبات لاحقاً)
+    if (!mine.userId) {
+      try {
+        await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents/" + mine.$id, {
+          method: "PATCH", body: { data: { userId: currentUser.$id } },
+        });
+        // حساب كامل أو مختبر جديد: مزامنة صلاحيات الطلبات المحفوظة تلقائياً لمنحه رؤيتها
+        if (mine.role === "lab" || mine.role === "full") {
+          try { await labCallGate("resync"); toast("تم ربط حسابك ومزامنة صلاحيات الطلبات المحفوظة"); } catch (eRes) {}
+        }
+      } catch (eLink) { /* يعاد الربط عند الدخول القادم */ }
+    }
+    __labRole = role;
+    await enterApp();
+  } catch (e) {
+    fail(translateError(e));
+  } finally {
+    loginBusy = false;
+    btn.disabled = false;
+    btn.textContent = "تسجيل الدخول";
+  }
+}
+
+// تحديد الدور عند وجود جلسة قائمة (فتح الصفحة بعد تسجيل دخول سابق)
+async function labResolveRole() {
+  const nm = currentUser && (currentUser.name || "");
+  // الموظفون المصرّح لهم في القائمة الثابتة = صلاحية كاملة مباشرة
+  if (typeof findEmployee === "function" && findEmployee(nm)) { __labRole = "full"; await labSyncMyRow("full"); return; }
+  try { labAccounts = await labFetchAccounts(); } catch (e) { labAccounts = []; }
+  const nName = normLabName(nm);
+  let mine = null;
+  for (const a of labAccounts) { if (normLabName(a.name) === nName) { mine = a; break; } }
+  if (mine && String(mine.active || "yes") !== "no" && (mine.role === "contractor" || mine.role === "lab" || mine.role === "full")) {
+    __labRole = mine.role;
+    if (!mine.userId && currentUser) {
+      try {
+        await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents/" + mine.$id, {
+          method: "PATCH", body: { data: { userId: currentUser.$id } },
+        });
+        if (mine.role === "lab" || mine.role === "full") {
+          try { await labCallGate("resync"); } catch (eRes) {}
+        }
+      } catch (e2) {}
+    }
+    return;
+  }
+  // مستخدم بلا دور معروف: لا وصول لأي صفحة — إنهاء الجلسة برسالة واضحة
+  __labRole = "";
+  try { await api("/account/sessions/current", { method: "DELETE", pass401: true }); } catch (e3) {}
+  clearFallback();
+  alert("حسابك غير معرّف في سجل صلاحيات المنصة — راجع المسؤول لإضافة اسمك ثم سجّل الدخول من جديد");
+  location.reload();
+}
+
+// الموظف الكامل يسجل نفسه في سجل الحسابات (إن لم يوجد) ويحدّث معرفه — يخدم ختم الصلاحيات
+async function labSyncMyRow(role) {
+  try {
+    if (!labAccounts.length) { try { labAccounts = await labFetchAccounts(); } catch (e) { return; } }
+    const nName = normLabName(currentUser.name || "");
+    let mine = null;
+    for (const a of labAccounts) { if (normLabName(a.name) === nName) { mine = a; break; } }
+    if (!mine) {
+      await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents", {
+        method: "POST",
+        body: { documentId: uid(), data: { name: currentUser.name || "", role: role || "full", userId: currentUser.$id, active: "yes", note: "حساب موظف", createdAt: labNowIso().slice(0, 19) } },
+      });
+    } else if (!mine.userId) {
+      await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents/" + mine.$id, {
+        method: "PATCH", body: { data: { userId: currentUser.$id } },
+      });
+    }
+  } catch (e) { /* تحديث صامت — لا يعطل الدخول */ }
+}
+
+// ========================= جلب البيانات =========================
+async function labFetchAccounts() {
+  const out = [];
+  let offset = 0;
+  for (;;) {
+    const res = await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents?limit=100&offset=" + offset);
+    out.push(...(res.documents || []));
+    if (!res.documents || res.documents.length < 100) break;
+    offset += 100;
+  }
+  return out;
+}
+
+async function labFetchRequests() {
+  const out = [];
+  let offset = 0;
+  for (;;) {
+    const res = await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents?limit=100&offset=" + offset);
+    out.push(...(res.documents || []));
+    if (!res.documents || res.documents.length < 100) break;
+    offset += 100;
+  }
+  out.sort((a, b) => String(b.$createdAt || "").localeCompare(String(a.$createdAt || "")));
+  return out;
+}
+
+// تحويل صف الطلب من السحابة إلى الشكل الداخلي
+function labMapDoc(d) {
+  let tests = [];
+  try { tests = d.tests ? JSON.parse(d.tests) : []; } catch (e) { tests = []; }
+  if (!Array.isArray(tests)) tests = [];
+  let atts = [];
+  try { atts = d.attachments ? JSON.parse(d.attachments) : []; } catch (e) { atts = []; }
+  if (!Array.isArray(atts)) atts = [];
+  let fin = {};
+  try { fin = d.finalSection ? JSON.parse(d.finalSection) : {}; } catch (e) { fin = {}; }
+  if (!fin || typeof fin !== "object") fin = {};
+  let history = [];
+  try { history = d.history ? JSON.parse(d.history) : []; } catch (e) { history = []; }
+  if (!Array.isArray(history)) history = [];
+  return {
+    id: d.$id,
+    licenseNumber: d.licenseNumber || "",
+    contractorName: d.contractorName || "",
+    ownerEntity: d.ownerEntity || "",
+    attachments: atts,
+    tests: tests,
+    totalLength: d.totalLength || "",
+    engineerName: d.engineerName || "",
+    stampFileId: d.stampFileId || "",
+    finalSection: fin,
+    status: d.status || "draft",
+    archiveNo: d.archiveNo || "",
+    createdByName: d.createdByName || "",
+    createdById: d.createdById || "",
+    updatedByName: d.updatedByName || "",
+    createdAt: d.$createdAt || "",
+    updatedAt: d.$updatedAt || "",
+    history: history,
+    _raw: d,
+  };
+}
+
+async function labRefreshData(silent) {
+  if (!silent) toast("جارٍ التحديث من السحابة...");
+  syncBusy(true);
+  try {
+    labRequests = (await labFetchRequests()).map(labMapDoc);
+    try { labAccounts = await labFetchAccounts(); } catch (eAcc) {}
+    // إعادة رسم الصفحة الظاهرة فقط
+    const cur = labActiveView();
+    if (cur === "labreq") renderLabReqPage();
+    if (cur === "labinbox") renderLabInbox();
+    if (cur === "labarch") renderLabArch();
+    if (cur === "cararch") renderCarArch();
+    if (cur === "labstats") renderLabStats();
+    if (cur === "accounts") renderAccounts();
+    labUpdateBadges();
+  } catch (e) {
+    if (e.code === "user_session_not_found") { showLoginAgain(); return; }
+    toast(e.message, true);
+  } finally {
+    syncBusy(false);
+  }
+}
+
+// ========================= التنقل والصلاحيات على الصفحات =========================
+let labCurView = "";
+
+function labActiveView() { return labCurView; }
+
+function labAllowed(viewId) {
+  const allowed = LAB_ROLE_VIEWS[__labRole] || [];
+  return allowed.indexOf(viewId) !== -1;
+}
+
+// بناء التبويبات حسب الدور — قوائم الموظفين الأصليية تظل كما هي للصلاحية الكاملة
+function buildLabNav() {
+  const tabs = document.getElementById("tabs");
+  if (!tabs) return;
+  // إزالة تبويبات الوحدة السابقة إن وجدت (إعادة بناء نظيفة)
+  tabs.querySelectorAll(".tab[data-lab]").forEach((t) => t.remove());
+  const isFull = __labRole === "full";
+  // إظهار/إخفاء التبويبات الأصلية
+  tabs.querySelectorAll(".tab[data-view]").forEach((t) => {
+    const v = t.dataset.view;
+    t.style.display = isFull || LAB_ROLE_VIEWS[__labRole].indexOf(v) === -1 ? "" : "";
+    t.style.display = (LAB_ROLE_VIEWS[__labRole].indexOf(v) !== -1) ? "" : "none";
+  });
+  const defs = {
+    full: [
+      ["labreq", "طلب فحص الطبقات"],
+      ["labinbox", "طلبات المختبر", "labinbox"],
+      ["labarch", "أرشيف المختبر"],
+      ["cararch", "أرشيف المقاول"],
+      ["labstats", "إحصائيات الرفض"],
+      ["accounts", "إدارة المستخدمين"],
+    ],
+    contractor: [
+      ["labreq", "طلب فحص الطبقات", "labreq"],
+      ["cararch", "أرشيف المقاول"],
+    ],
+    lab: [
+      ["labinbox", "طلبات المختبر", "labinbox"],
+      ["labarch", "أرشيف المختبر"],
+      ["labstats", "إحصائيات الرفض"],
+    ],
+  };
+  const list = defs[__labRole] || [];
+  list.forEach(([id, label, badge]) => {
+    const b = document.createElement("button");
+    b.className = "tab";
+    b.dataset.view = id;
+    if (id === "labreq" || id === "cararch") b.dataset.lab = "c";
+    else b.dataset.lab = "l";
+    b.innerHTML = esc(label) + (badge ? '<span class="tab-badge hidden" id="tab-badge-' + id + '">0</span>' : "");
+    tabs.appendChild(b);
+  });
+}
+
+// التبديل بين الصفحات مع حماية الصلاحيات (حتى بالروابط المباشرة)
+function switchLabView(viewId) {
+  if (!labAllowed(viewId)) {
+    toast("لا تملك صلاحية الوصول إلى هذه الصفحة", true);
+    viewId = LAB_DEFAULT_VIEW[__labRole] || "dashboard";
+  }
+  labCurView = viewId;
+  document.querySelectorAll("#tabs .tab").forEach((t) => t.classList.toggle("active", t.dataset.view === viewId));
+  // إخفاء كل الأقسام ثم إظهار المطلوبة (يشمل أقسام المنصة الأصلية والأقسام الجديدة)
+  document.querySelectorAll("#main .view").forEach((sec) => {
+    const id = (sec.id || "").replace("view-", "");
+    sec.classList.toggle("hidden", id !== viewId);
+  });
+  try {
+    if (location.hash !== "#view-" + viewId) history.replaceState(null, "", "#view-" + viewId);
+  } catch (e) {}
+  // تحديثات خاصة بكل صفحة
+  if (viewId === "labreq") renderLabReqPage();
+  if (viewId === "labinbox") renderLabInbox();
+  if (viewId === "labarch") renderLabArch();
+  if (viewId === "cararch") renderCarArch();
+  if (viewId === "labstats") renderLabStats();
+  if (viewId === "accounts") renderAccounts();
+}
+
+// حماية الروابط المباشرة: أي تغيير في الهاش يتحقق من الصلاحية
+function bindLabRouter() {
+  const check = () => {
+    if (!__labRole) return;
+    const m = String(location.hash || "").match(/^#view-([a-z]+)$/);
+    if (m) {
+      if (labAllowed(m[1])) switchLabView(m[1]);
+      else switchLabView(LAB_DEFAULT_VIEW[__labRole] || "dashboard");
+    }
+  };
+  window.addEventListener("hashchange", check);
+}
+
+// فتح التطبيق حسب الدور بعد تسجيل الدخول
+async function labEnterApp() {
+  if (!__labRole) return;
+  buildLabNav();
+  bindLabRouter();
+  // عناصر الوحدة المرتبطة مرة واحدة
+  labBindOnce();
+  const fromHash = String(location.hash || "").match(/^#view-([a-z]+)$/);
+  const target = (fromHash && labAllowed(fromHash[1])) ? fromHash[1] : (LAB_DEFAULT_VIEW[__labRole] || "dashboard");
+  labSeenKey = "lab-seen-" + __labRole + "-" + normLabName(currentUser && currentUser.name);
+  // مزامنة صلاحيات الطلبات عند الدخول (موقوتة كل 10 دقائق) — تضمن رؤية المستخدمين الجدد للطلبات السابقة
+  try {
+    const rsKey = "lab-resync-" + normLabName(currentUser && currentUser.name);
+    const last = parseInt(localStorage.getItem(rsKey) || "0", 10) || 0;
+    if ((__labRole === "lab" || __labRole === "full") && Date.now() - last > 10 * 60 * 1000) {
+      localStorage.setItem(rsKey, String(Date.now()));
+      try { await labCallGate("resync"); } catch (eRes) {}
+    }
+  } catch (eR2) {}
+  switchLabView(target);
+  await labRefreshData(true);
+  labStartPolling();
+  labUpdateBadges();
+}
+
+// ========================= الصلاحيات الحية (التنبيهات) =========================
+function labUpdateBadges() {
+  const isLabSide = __labRole === "lab" || (__labRole === "full");
+  const isContractor = __labRole === "contractor";
+  // عداد الطلبات الجديدة لمستلم الطلب بالمختبر
+  if (isLabSide) {
+    const el = $("tab-badge-labinbox");
+    if (el) {
+      const n = labRequests.filter((d) => d.status === "submitted").length;
+      el.textContent = String(n);
+      el.classList.toggle("hidden", !n);
+    }
+  }
+  if (isContractor) {
+    const el = $("tab-badge-labreq");
+    if (el) {
+      const me = normLabName(currentUser && currentUser.name);
+      const n = labRequests.filter((d) => normLabName(d.createdByName) === me && (d.status === "accepted" || d.status === "rejected")).length;
+      el.textContent = String(n);
+      el.classList.toggle("hidden", !n);
+    }
+  }
+}
+
+function labBeep() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const beep = (at) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + at);
+      g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + at + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + 0.22);
+      o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + 0.25);
+    };
+    beep(0); beep(0.3);
+    setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1200);
+  } catch (e) {}
+}
+
+function labStartPolling() {
+  if (labPollTimer) clearInterval(labPollTimer);
+  labPollTimer = setInterval(() => { if (!document.hidden) labPoll(); }, 35000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && __labRole) labPoll(); });
+}
+
+async function labPoll() {
+  if (!__labRole) return;
+  try {
+    const rows = (await labFetchRequests()).map(labMapDoc);
+    const prev = {};
+    labRequests.forEach((d) => { prev[d.id] = d; });
+    labRequests = rows;
+    if (labAccounts.length === 0) { try { labAccounts = await labFetchAccounts(); } catch (e) {} }
+    // تنبيه مستلم الطلب بالطلبات الجديدة المرسلة
+    if (__labRole === "lab" || __labRole === "full") {
+      const seenSub = {};
+      try { Object.assign(seenSub, JSON.parse(localStorage.getItem(labSeenKey + "-sub") || "{}")); } catch (e) {}
+      let fresh = 0;
+      rows.forEach((d) => {
+        if (d.status === "submitted" && !seenSub[d.id]) { seenSub[d.id] = 1; fresh++; }
+      });
+      if (fresh) {
+        localStorage.setItem(labSeenKey + "-sub", JSON.stringify(seenSub));
+        toast("يوجد " + fresh + " طلب جديد بانتظار مراجعة المختبر");
+        labBeep();
+        if (labCurView === "labinbox") renderLabInbox(true);
+      }
+      labUpdateBadges();
+    }
+    // تنبيه المقاول بقرار المختبر
+    if (__labRole === "contractor") {
+      const me = normLabName(currentUser && currentUser.name);
+      const seen = {};
+      try { Object.assign(seen, JSON.parse(localStorage.getItem(labSeenKey) || "{}")); } catch (e) {}
+      let decided = 0;
+      rows.forEach((d) => {
+        if (normLabName(d.createdByName) !== me) return;
+        if (d.status === "accepted" || d.status === "rejected") {
+          const stamp = d.updatedAt || d.createdAt;
+          if (seen[d.id] !== stamp) { seen[d.id] = stamp; decided++; }
+        }
+      });
+      if (decided) {
+        localStorage.setItem(labSeenKey, JSON.stringify(seen));
+        toast("وصل قرار المختبر على " + decided + " من طلباتك — افتح صفحة طلب فحص الطبقات للاطلاع");
+        labBeep();
+        if (labCurView === "labreq") renderLabReqPage();
+      }
+      labUpdateBadges();
+    }
+  } catch (e) { /* صامت — تقطع مؤقت في الاتصال لا يعطل العمل */ }
+}
+</script>
+<script>
+/* ============================================================
+   الأقسام الجديدة — الجزء الثاني: صفحة المقاول، المختبر، الأرشيف،
+   الإحصائيات، إدارة المستخدمين، الطباعة وPDF
+   ============================================================ */
+
+// ========================= أدوات العرض =========================
+// منع تعديل الحقول حسب الوضع: edit تحرير المقاول — review مراجعة المختبر — view/print
+function labCanEditContractor(doc) {
+  return doc && (doc.status === "draft" || doc.status === "rejected");
+}
+function labReadOnlyAttr(doc, mode, which) {
+  // which: c حقول المقاول — l حقول المختبر
+  if (mode === "view" || mode === "print") return " disabled";
+  if (mode === "review") return which === "l" ? "" : " disabled";
+  const editable = !doc || labCanEditContractor(doc);
+  if (!editable) return " disabled";
+  return which === "c" ? "" : " disabled";
+}
+
+// صف جدول الفحص لنوع واحد
+function labTestRowHtml(type, doc, mode) {
+  const row = ((doc && doc.tests) || []).find((t) => t.type === type) || {};
+  const checked = !!row.type;
+  const offCls = checked ? "" : " lr-off";
+  const cRO = labReadOnlyAttr(doc, mode, "c");
+  const lRO = labReadOnlyAttr(doc, mode, "l");
+  const lenRO = checked ? cRO : " disabled";
+  const decShow = mode === "view" || mode === "print";
+  let decCell;
+  if (decShow) {
+    decCell = row.decision
+      ? '<span class="lr-dec-badge ' + (row.decision === "قبول" ? "acc" : "rej") + '">' + esc(row.decision) + "</span>"
+      : '<span style="color:var(--muted)">—</span>';
+  } else {
+    decCell =
+      '<div class="lr-dec">' +
+      '<label><input type="radio" name="lrdec-' + esc(type) + '" value="قبول" data-lr-dec="' + esc(type) + '"' + (row.decision === "قبول" ? " checked" : "") + lRO + "> قبول</label>" +
+      '<label><input type="radio" name="lrdec-' + esc(type) + '" value="رفض" data-lr-dec="' + esc(type) + '"' + (row.decision === "رفض" ? " checked" : "") + lRO + "> رفض</label>" +
+      "</div>";
+  }
+  let cmtCell;
+  if (decShow) {
+    cmtCell = row.comment ? '<div class="lr-cmt-show">' + esc(row.comment) + "</div>" : '<span style="color:var(--muted)">—</span>';
+  } else {
+    cmtCell = '<textarea data-lr-cmt="' + esc(type) + '" placeholder="تعليق المختبر (يفتح عند اختيار القرار)"' + (row.decision ? lRO : " disabled") + ">" + esc(row.comment || "") + "</textarea>";
+  }
+  return (
+    '<tr data-lr-row="' + esc(type) + '" class="' + offCls.trim() + '">' +
+    '<td class="lr-type-cell"><label><input type="checkbox" data-lr-check="' + esc(type) + '"' + (checked ? " checked" : "") + cRO + "> " + esc(type) + "</label></td>" +
+    '<td><input type="number" step="0.01" min="0" data-lr-len="' + esc(type) + '" value="' + esc(row.length || "") + '" placeholder="0"' + lenRO + "></td>" +
+    '<td><input type="number" step="0.01" min="0" data-lr-depth="' + esc(type) + '" value="' + esc(row.depth || "") + '" placeholder="0"' + lenRO + "></td>" +
+    '<td class="lr-lab-cell">' + decCell + "</td>" +
+    '<td class="lr-cmt-cell">' + cmtCell + "</td>" +
+    "</tr>"
+  );
+}
+
+// شرائح ملفات الترخيص (المرفقات)
+function labFilesHtml(doc, mode) {
+  const atts = (doc && doc.attachments) || [];
+  const showMode = mode === "view" || mode === "print";
+  const canDel = mode === "edit" && labCanEditContractor(doc);
+  let html = '<div class="lr-files-row">';
+  atts.forEach((a, i) => {
+    const isImg = String(a.type || "").indexOf("image/") === 0;
+    html += '<span class="lr-file-chip" data-lr-att="' + i + '">' +
+      '<span class="fc-name">' + esc(a.name || "ملف") + "</span>" +
+      (isImg ? '<a href="#" data-lr-att-view="' + i + '" title="عرض">عرض</a>' : '<a href="#" data-lr-att-open="' + i + '" title="فتح">فتح</a>') +
+      (canDel ? '<button type="button" data-lr-att-del="' + i + '" title="إزالة">✕</button>' : "") +
+      "</span>";
+  });
+  if (!atts.length && showMode) html += '<span style="color:var(--muted);font-size:12.5px">لا توجد مرفقات</span>';
+  if (canDel) {
+    html += '<button type="button" class="btn-ghost" id="lr-att-add" style="padding:6px 13px;font-size:12.5px">+ إضافة ملف (صورة أو PDF)</button>';
+    html += '<div class="lr-upload-hint">حتى 5 ملفات (صور أو PDF) — اختياري. تُحفظ مع الطلب وتظهر للمختبر وفي الأرشيف.</div>';
+  }
+  html += "</div>";
+  return html;
+}
+
+// خانة ختم/توقيع مهندس المشروع (صورة حية من جهاز المقاول)
+function labStampHtml(doc, mode) {
+  const ro = mode !== "edit" || !labCanEditContractor(doc);
+  let inner;
+  if (labDraftStamp && labDraftStamp.preview) {
+    inner = '<img src="' + labDraftStamp.preview + '" alt="ختم مهندس المشروع">';
+  } else if (doc && doc.stampFileId) {
+    const url = ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + doc.stampFileId + "/view?project=" + PROJECT_ID;
+    inner = '<img data-img="' + esc(url) + '" alt="ختم مهندس المشروع">';
+  } else {
+    inner = ro ? '<span style="color:var(--muted)">— لا يوجد ختم —</span>' : "اضغط لإضافة ختم مهندس المشروع (صورة حية من جهازك)";
+  }
+  return '<div class="lr-stamp-slot"' + (ro ? ' style="cursor:default"' : "") + ' id="lr-stamp-slot">' + inner + "</div>" +
+    '<input type="file" id="lr-stamp-input" accept="image/*" capture="environment" class="visually-hidden">';
+}
+
+// خانة توقيع المستلم — يظهر التوقيع بالضغط على الخانة (يُستبدل بالصورة الحقيقية عند توفيرها)
+function labSignHtml(doc, mode) {
+  const fin = (doc && doc.finalSection) || {};
+  const shown = !!fin.signShown;
+  let inner;
+  if (LAB_RECEIVER_SIGN) {
+    inner = '<img src="' + LAB_RECEIVER_SIGN + '" alt="توقيع المستلم">';
+  } else {
+    inner = shown ? '<span style="color:var(--earth-dark);font-weight:800">تم التوقيع — أحمد سعيد</span>' : "التوقيع — يظهر بالضغط على الخانة";
+  }
+  const clickable = mode === "review" && !shown;
+  return '<div class="lr-sign-slot' + (shown ? " lr-sign-shown" : "") + '"' + (clickable ? ' id="lr-sign-slot" title="اضغط لإظهار التوقيع"' : "") + ">" + inner + "</div>";
+}
+
+// الترويسة الرسمية الكاملة — القلب المشترك لكل الصفحات والطباعة وPDF
+function labLetterheadHtml(doc, mode) {
+  const d = doc || {};
+  const viewMode = mode === "view" || mode === "print";
+  const karimLogo = LAB_KARIM_LOGO
+    ? '<img class="lr-logo-img" src="' + LAB_KARIM_LOGO + '" alt="شعار عبدالكريم">'
+    : '<div class="lr-logo-ph">شعار عبدالكريم<br>(يُستبدل بالشعار الرسمي)</div>';
+  const fin = d.finalSection || {};
+  const finRO = mode === "review" ? "" : " disabled";
+  const title = viewMode && d.archiveNo
+    ? "استلام فحص مراحل إعادة الطبقات — رقم الأرشيف: " + esc(d.archiveNo)
+    : "استلام فحص مراحل إعادة الطبقات";
+
+  return (
+    '<div class="lab-letter">' +
+    '<div class="lr-head">' +
+      '<div class="lr-logo-box">' + karimLogo + "</div>" +
+      '<div class="lr-logo-center"><img class="lr-logo-img" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء"></div>' +
+      '<div class="lr-kingdom">المملكة العربية السعودية<br>وزارة البلديات والإسكان<br>أمانة الأحساء</div>' +
+    "</div>" +
+    '<div class="lr-title">' + title + "</div>" +
+
+    '<div class="lr-table-wrap"><table class="lr-table">' +
+    "<thead><tr><th style=\"min-width:130px\">رقم الترخيص</th><th style=\"min-width:170px\">اسم المقاول</th><th style=\"min-width:170px\">اسم الجهة المالكة</th><th style=\"min-width:250px\">رفع ملفات (صور أو PDF — حتى 5، غير إلزامي)</th></tr></thead>" +
+    "<tbody><tr>" +
+      '<td><input type="text" id="lr-license" value="' + esc(d.licenseNumber || "") + '" placeholder="رقم الترخيص"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
+      '<td><input type="text" id="lr-contractor" value="' + esc(d.contractorName || "") + '" placeholder="اسم المقاول"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
+      '<td><input type="text" id="lr-owner" value="' + esc(d.ownerEntity || "") + '" placeholder="اسم الجهة المالكة"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
+      '<td id="lr-files-cell">' + labFilesHtml(d, mode) + "</td>" +
+    "</tr></tbody></table></div>" +
+
+    '<div class="lr-table-wrap"><table class="lr-table">' +
+    "<thead><tr><th>نوع الفحص</th><th>الطول (م)</th><th>العمق (م)</th><th>المختبر</th><th>التعليق</th></tr></thead>" +
+    "<tbody>" + LAB_TYPES.map((t) => labTestRowHtml(t, d, mode)).join("") + "</tbody>" +
+    "</table></div>" +
+
+    '<div class="lr-below">' +
+      '<div class="lr-total-box"><span>الطول الكلي للحفر في الترخيص ……….</span><input type="number" step="0.01" min="0" id="lr-total" value="' + esc(d.totalLength || "") + '" placeholder="الطول الكلي"' + labReadOnlyAttr(d, mode, "c") + "></div>" +
+      '<div class="lr-eng-box">' +
+        '<div class="lr-eng-title">مهندس المشروع</div>' +
+        '<div class="lr-eng-row"><b>الاسم:</b><input type="text" id="lr-eng-name" value="' + esc(d.engineerName || "") + '"' + labReadOnlyAttr(d, mode, "c") + "></div>" +
+        '<div class="lr-eng-row"><b>التوقيع:</b>' + labStampHtml(d, mode) + "</div>" +
+        '<div class="lr-eng-row"><b>التاريخ:</b><input type="date" id="lr-eng-date" value="' + esc(fin.engDate || "") + '"' + labReadOnlyAttr(d, mode, "c") + "></div>" +
+      "</div>" +
+    "</div>" +
+
+    '<div class="lr-final">' +
+      '<div class="lr-final-title">استلام نهائي للتصريح</div>' +
+      '<div class="lr-final-row"><b>تاريخ تسليم الشهادة للأمانة ……….</b><input type="date" id="lr-final-delivery" value="' + esc(fin.deliveryDate || "") + '"' + finRO + "></div>" +
+      '<div class="lr-final-row"><b>اسم المستلم:</b><span style="font-weight:800">' + esc(LAB_RECEIVER_NAME) + "</span></div>" +
+      '<div class="lr-final-row"><b>التوقيع:</b>' + labSignHtml(d, mode) + "</div>" +
+      '<div class="lr-final-row"><b>التاريخ:</b><input type="date" id="lr-final-date" value="' + esc(fin.date || "") + '"' + finRO + "></div>" +
+      (mode === "edit" ? '<div style="font-size:11.5px;color:var(--muted);margin-top:6px">هذا القسم خاص بالمختبر — لا يستطيع المقاول الكتابة فيه، ويظهر له بعد إقرار الطلب.</div>' : "") +
+    "</div>" +
+  "</div>");
+}
+
+// ========================= صفحة المقاول =========================
+function labNewDraft() {
+  labDraft = {
+    id: null, licenseNumber: "", contractorName: __labRole === "contractor" ? ((currentUser && currentUser.name) || "") : "",
+    ownerEntity: "", attachments: [], tests: [], totalLength: "", engineerName: "", stampFileId: "",
+    finalSection: {}, status: "draft", archiveNo: "", createdByName: (currentUser && currentUser.name) || "",
+    createdById: "", createdAt: "", updatedAt: "", history: [],
+  };
+  labDraftFiles = [];
+  labDraftStamp = null;
+}
+
+function renderLabReqPage() {
+  const me = normLabName(currentUser && currentUser.name);
+  const q = ($("labreq-search") && $("labreq-search").value.trim()) || "";
+  let mine = labRequests.filter((d) => __labRole === "full" || normLabName(d.createdByName) === me);
+  if (q) mine = mine.filter((d) => String(d.licenseNumber || "").indexOf(q) !== -1);
+  const listEl = $("labreq-my-list");
+  if (listEl) {
+    listEl.innerHTML = mine.length
+      ? mine.map((d) =>
+          '<div class="lab-req-item" data-lr-open="' + d.id + '">' +
+          '<span class="li-lic">ترخيص: ' + esc(d.licenseNumber || "—") + "</span>" +
+          '<span class="li-meta">' + esc(d.contractorName || "") + (d.archiveNo ? " — أرشيف: " + esc(d.archiveNo) : "") + "</span>" +
+          '<span class="li-spacer"></span>' + labStatusChip(d.status) +
+          "</div>").join("")
+      : '<div class="empty">لا توجد طلبات بعد — املأ النموذج بالأسفل ثم احفظ وأرسل للمختبر</div>';
+  }
+  const body = $("labreq-form-body");
+  if (!body) return;
+  if (!labDraft) labNewDraft();
+  renderLabDraft();
+}
+
+function renderLabDraft() {
+  const body = $("labreq-form-body");
+  if (!body || !labDraft) return;
+  const d = labDraft;
+  let alertHtml = "";
+  if (d.status === "submitted") {
+    alertHtml = '<div class="lr-alert warn">الطلب مُرسل للمختبر بانتظار القرار — لا يمكن التعديل الآن. سيعود إليك قرار المختبر (قبول أو رفض مع التعليقات) تلقائياً مع التنبيه.</div>';
+  } else if (d.status === "accepted") {
+    alertHtml = '<div class="lr-alert ok">الطلب مقبول من المختبر' + (d.archiveNo ? " — رقم الأرشيف: <b>" + esc(d.archiveNo) + "</b>" : "") + ' — احفظه PDF أو اطبعه، وقد أُرشف تلقائياً في أرشيف المقاول وأرشيف المختبر.</div>';
+  } else if (d.status === "rejected") {
+    const rejComments = (d.tests || []).filter((t) => t.decision === "رفض" && t.comment).map((t) => "• " + t.type + ": " + t.comment);
+    alertHtml = '<div class="lr-alert bad"><b>الطلب مرفوض من المختبر — راجع سبب الرفض ثم عدّل وأعد الإرسال:</b><br>' +
+      (rejComments.length ? rejComments.map((c) => esc(c)).join("<br>") : "راجع تعليقات المختبر في جدول الفحص أدناه") + "</div>";
+  } else if (d.id) {
+    alertHtml = '<div class="lr-alert warn">مسودة محفوظة — أكمل البيانات ثم «حفظ وإرسال للمختبر» عند الجاهزية.</div>';
+  }
+  let actionsHtml;
+  if (d.status === "accepted") {
+    actionsHtml =
+      '<button type="button" class="btn-primary" id="lr-btn-pdf">حفظ PDF</button>' +
+      '<button type="button" class="btn-gold" id="lr-btn-print">طباعة</button>' +
+      '<button type="button" class="btn-ghost" id="lr-btn-new-after">طلب جديد</button>';
+  } else if (d.status === "submitted") {
+    actionsHtml =
+      '<button type="button" class="btn-ghost" id="lr-btn-revert-draft">إعادة إلى مسودة</button>' +
+      '<button type="button" class="btn-ghost" id="lr-btn-new-after">طلب جديد</button>';
+  } else {
+    actionsHtml =
+      '<button type="button" class="btn-ghost" id="lr-btn-save">حفظ (مسودة)</button>' +
+      '<button type="button" class="btn-primary" id="lr-btn-send">حفظ وإرسال للمختبر</button>' +
+      '<button type="button" class="btn-ghost" id="lr-btn-new-after">طلب جديد</button>' +
+      (d.id ? '<button type="button" class="mini-btn danger" id="lr-btn-delete" style="padding:9px 14px">حذف المسودة</button>' : "");
+  }
+  body.innerHTML =
+    alertHtml +
+    labLetterheadHtml(d, "edit") +
+    '<div class="lr-form-actions lab-no-print">' + actionsHtml + "</div>" +
+    (d.status === "submitted" ? '<div class="lr-locked-note lab-no-print">ملاحظة: عمودا «المختبر» و«التعليق» وقسم «الاستلام النهائي» يملؤهما مستلم الطلب بالمختبر — تظهر لك للقراءة فقط.</div>' : "");
+  resolveImagesIn(body);
+}
+
+// أحداث صفحة المقاول — تربط مرة واحدة بالتفويض
+function labBindReqEvents() {
+  const formBody = $("labreq-form-body");
+  if (formBody && formBody.dataset.labBound !== "1") {
+    formBody.dataset.labBound = "1";
+    formBody.addEventListener("change", (e) => {
+      const chk = e.target.closest("[data-lr-check]");
+      if (chk) {
+        const type = chk.dataset.lrCheck;
+        const row = formBody.querySelector('[data-lr-row="' + type + '"]');
+        if (row) {
+          row.classList.toggle("lr-off", !chk.checked);
+          row.querySelectorAll("[data-lr-len],[data-lr-depth]").forEach((inp) => { inp.disabled = !chk.checked; if (!chk.checked) inp.value = ""; });
+        }
+        return;
+      }
+      const dec = e.target.closest("[data-lr-dec]");
+      if (dec) {
+        const type = dec.dataset.lrDec;
+        const cmt = formBody.querySelector('[data-lr-cmt="' + type + '"]');
+        if (cmt) cmt.disabled = false;
+      }
+    });
+    formBody.addEventListener("click", (e) => {
+      const slot = e.target.closest("#lr-stamp-slot");
+      if (slot && !slot.querySelector("img") && labCanEditContractor(labDraft)) {
+        const inp = $("lr-stamp-input");
+        if (inp) { inp.onchange = () => { const f = inp.files && inp.files[0]; if (f) { labDraftStamp = { file: f, preview: URL.createObjectURL(f) }; renderLabDraft(); } inp.value = ""; }; inp.click(); }
+        return;
+      }
+      if (e.target.closest("#lr-att-add")) { labPickAttachment(); return; }
+      const delAtt = e.target.closest("[data-lr-att-del]");
+      if (delAtt) {
+        const idx = parseInt(delAtt.dataset.lrAttDel, 10);
+        if (labDraft && labDraft.attachments[idx]) { labDraft.attachments.splice(idx, 1); renderLabDraft(); }
+        return;
+      }
+      const viewAtt = e.target.closest("[data-lr-att-view]");
+      if (viewAtt && labDraft) { labViewAttachment(labDraft.attachments[parseInt(viewAtt.dataset.lrAttView, 10)]); return; }
+      const openAtt = e.target.closest("[data-lr-att-open]");
+      if (openAtt && labDraft) { labOpenAttachment(labDraft.attachments[parseInt(openAtt.dataset.lrAttOpen, 10)]); return; }
+      if (e.target.closest("#lr-btn-new-after")) { labNewDraft(); renderLabReqPage(); return; }
+      if (e.target.closest("#lr-btn-save")) { labSaveDraft(false); return; }
+      if (e.target.closest("#lr-btn-send")) { labSaveDraft(true); return; }
+      if (e.target.closest("#lr-btn-revert-draft")) { labRevertToDraft(); return; }
+      if (e.target.closest("#lr-btn-delete")) { labDeleteDraft(); return; }
+      if (e.target.closest("#lr-btn-pdf")) { labPrintDoc(labDraft, "pdf"); return; }
+      if (e.target.closest("#lr-btn-print")) { labPrintDoc(labDraft, "print"); return; }
+    });
+  }
+  const search = $("labreq-search");
+  if (search && search.dataset.labBound !== "1") {
+    search.dataset.labBound = "1";
+    search.addEventListener("input", () => renderLabReqPage());
+  }
+  const listEl = $("labreq-my-list");
+  if (listEl && listEl.dataset.labBound !== "1") {
+    listEl.dataset.labBound = "1";
+    listEl.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-lr-open]");
+      if (item) labOpenDraftById(item.dataset.lrOpen);
+    });
+  }
+  const newBtn = $("btn-labreq-new");
+  if (newBtn && newBtn.dataset.labBound !== "1") {
+    newBtn.dataset.labBound = "1";
+    newBtn.addEventListener("click", () => { labNewDraft(); renderLabReqPage(); try { $("labreq-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} });
+  }
+}
+
+function labOpenDraftById(id) {
+  const d = labRequests.find((x) => x.id === id);
+  if (!d) return;
+  if (__labRole === "contractor") {
+    const me = normLabName(currentUser && currentUser.name);
+    if (normLabName(d.createdByName) !== me) { toast("هذا الطلب ليس من طلباتك", true); return; }
+  }
+  labDraft = JSON.parse(JSON.stringify(d));
+  labDraftFiles = [];
+  labDraftStamp = null;
+  renderLabReqPage();
+  try { $("labreq-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+}
+
+// اختيار ملفات المرفقات (حتى 5 — صور أو PDF)
+function labPickAttachment() {
+  if (!labDraft) return;
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = "image/*,application/pdf";
+  inp.multiple = true;
+  inp.addEventListener("change", () => {
+    const files = Array.prototype.slice.call(inp.files || []);
+    files.forEach((f) => {
+      if (labDraft.attachments.length + labDraftFiles.length >= 5) { toast("الحد الأقصى 5 ملفات للطلب الواحد", true); return; }
+      if (labDraftFiles.some((x) => x.name === f.name && x.size === f.size)) return;
+      labDraftFiles.push(f);
+    });
+    renderLabDraft();
+  });
+  inp.click();
+}
+
+// عرض مرفق صورة بالحجم الكامل
+async function labViewAttachment(a) {
+  if (!a) return;
+  try {
+    const blob = await apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + a.id + "/view");
+    const url = URL.createObjectURL(blob);
+    if (typeof ensureLightbox === "function") {
+      ensureLightbox();
+      $("lb-img").src = url;
+      $("lb-label").textContent = a.name || "";
+      $("lightbox-overlay").classList.remove("hidden");
+    } else {
+      window.open(url, "_blank");
+    }
+  } catch (e) { toast("تعذر عرض الملف", true); }
+}
+
+// فتح مرفق PDF في تبويب جديد
+async function labOpenAttachment(a) {
+  if (!a) return;
+  try {
+    const blob = await apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + a.id + "/view");
+    window.open(URL.createObjectURL(blob), "_blank");
+  } catch (e) { toast("تعذر فتح الملف", true); }
+}
+
+// جمع بيانات النموذج
+function labCollectDraft() {
+  const val = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+  const d = labDraft;
+  d.licenseNumber = val("lr-license");
+  d.contractorName = val("lr-contractor");
+  d.ownerEntity = val("lr-owner");
+  d.totalLength = val("lr-total");
+  d.engineerName = val("lr-eng-name");
+  const fin = d.finalSection || {};
+  fin.engDate = val("lr-eng-date");
+  d.finalSection = fin;
+  const tests = [];
+  document.querySelectorAll("#labreq-form-body [data-lr-check]").forEach((chk) => {
+    if (!chk.checked) return;
+    const type = chk.dataset.lrCheck;
+    const lenEl = document.querySelector('#labreq-form-body [data-lr-len="' + type + '"]');
+    const depEl = document.querySelector('#labreq-form-body [data-lr-depth="' + type + '"]');
+    const decEl = document.querySelector('#labreq-form-body [data-lr-dec="' + type + '"]:checked');
+    const cmtEl = document.querySelector('#labreq-form-body [data-lr-cmt="' + type + '"]');
+    const prev = (d.tests || []).find((t) => t.type === type) || {};
+    tests.push({
+      type: type,
+      length: lenEl ? lenEl.value.trim() : "",
+      depth: depEl ? depEl.value.trim() : "",
+      decision: decEl ? decEl.value : (prev.decision || ""),
+      comment: cmtEl ? cmtEl.value.trim() : (prev.comment || ""),
+    });
+  });
+  d.tests = tests;
+  return d;
+}
+
+// حفظ المسودة أو الإرسال للمختبر
+async function labSaveDraft(andSend) {
+  if (!labDraft) return;
+  labCollectDraft();
+  const d = labDraft;
+  if (!d.licenseNumber) { toast("اكتب رقم الترخيص أولاً", true); return; }
+  if (!d.contractorName) { toast("اكتب اسم المقاول", true); return; }
+  if (!d.tests.length) { toast("اختر نوع الفحص المطلوب واحداً على الأقل", true); return; }
+  if (andSend) {
+    const ok = confirm("تأكيد الإرسال للمختبر؟\n\nرقم الترخيص: " + d.licenseNumber + "\nأنواع الفحص: " + d.tests.map((t) => t.type).join("، ") + "\n\nبعد الإرسال ينتقل الطلب لمستلم الطلب بالمختبر ولا يمكن التعديل حتى يرد القرار.");
+    if (!ok) return;
+  }
+  syncBusy(true);
+  const btn = document.getElementById(andSend ? "lr-btn-send" : "lr-btn-save");
+  const old = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = andSend ? "جارٍ الإرسال..." : "جارٍ الحفظ..."; }
+  try {
+    for (const f of labDraftFiles) {
+      const fid = await uploadImage(f);
+      d.attachments.push({ id: fid, name: f.name || "ملف", type: f.type || "", size: f.size || 0 });
+    }
+    labDraftFiles = [];
+    if (labDraftStamp) {
+      const sid = await uploadImage(labDraftStamp.file);
+      d.stampFileId = sid;
+      labDraftStamp = null;
+    }
+    labPushHistory(d, andSend ? "إرسال الطلب للمختبر" : "حفظ مسودة");
+    const payload = {
+      data: {
+        licenseNumber: d.licenseNumber,
+        contractorName: d.contractorName,
+        ownerEntity: d.ownerEntity || "",
+        attachments: JSON.stringify(d.attachments || []),
+        tests: JSON.stringify(d.tests || []),
+        totalLength: d.totalLength || "",
+        engineerName: d.engineerName || "",
+        stampFileId: d.stampFileId || "",
+        finalSection: JSON.stringify(d.finalSection || {}),
+        status: andSend ? "submitted" : "draft",
+        createdByName: d.createdByName || (currentUser && currentUser.name) || "",
+        createdById: d.createdById || (currentUser && currentUser.$id) || "",
+        updatedByName: (currentUser && currentUser.name) || "",
+        history: d.history || "[]",
+      },
+    };
+    let saved;
+    if (d.id) {
+      saved = await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents/" + d.id, { method: "PATCH", body: payload });
+    } else {
+      // صلاحيات المستند عند الإنشاء: المالك فقط — يُختم للمختبر عبر دالة lab-gate عند الإرسال
+      const myId = (currentUser && currentUser.$id) || "";
+      payload.documentId = uid();
+      payload.permissions = ['read("user:' + myId + '")', 'update("user:' + myId + '")', 'delete("user:' + myId + '")'];
+      saved = await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents", { method: "POST", body: payload });
+    }
+    d.id = saved.$id;
+    d.createdAt = saved.$createdAt || d.createdAt;
+    if (andSend) {
+      try {
+        await labCallGate("stamp", d.id);
+      } catch (eGate) {
+        toast("أُرسل الطلب لكن تعذر تفعيل صلاحيات المختبر تلقائياً — أعد الإرسال بعد لحظات أو راجع المسؤول", true);
+      }
+    }
+    toast(andSend ? "تم إرسال الطلب للمختبر — سيعود إليك القرار مع التعليقات تلقائياً" : "تم حفظ المسودة بنجاح");
+    await labRefreshData(true);
+    const fresh = labRequests.find((x) => x.id === d.id);
+    if (fresh) { labDraft = JSON.parse(JSON.stringify(fresh)); labDraftFiles = []; labDraftStamp = null; }
+    renderLabDraft();
+    labUpdateBadges();
+  } catch (e) {
+    toast(e.message || "تعذر الحفظ — حاول من جديد", true);
+  } finally {
+    syncBusy(false);
+    if (btn) { btn.disabled = false; btn.textContent = old; }
+  }
+}
+
+// إعادة طلب مُرسل إلى مسودة (قبل مراجعة المختبر)
+async function labRevertToDraft() {
+  if (!labDraft || labDraft.status !== "submitted") return;
+  const ok = confirm("إعادة الطلب إلى مسودة للتعديل قبل أن يراجعه المختبر؟");
+  if (!ok) return;
+  try {
+    labPushHistory(labDraft, "إعادة إلى مسودة");
+    await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents/" + labDraft.id, {
+      method: "PATCH", body: { data: { status: "draft", updatedByName: (currentUser && currentUser.name) || "" } },
+    });
+    toast("أعيد الطلب إلى مسودة — يمكنك التعديل الآن");
+    await labRefreshData(true);
+    const fresh = labRequests.find((x) => x.id === labDraft.id);
+    if (fresh) labDraft = JSON.parse(JSON.stringify(fresh));
+    renderLabDraft();
+  } catch (e) { toast(e.message || "تعذر التعديل — ربما بدأ المختبر بالمراجعة", true); }
+}
+
+// حذف مسودة
+async function labDeleteDraft() {
+  if (!labDraft || !labDraft.id || labDraft.status !== "draft") return;
+  const ok = confirm("حذف هذه المسودة نهائياً؟");
+  if (!ok) return;
+  try {
+    await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents/" + labDraft.id, { method: "DELETE" });
+    toast("حُذفت المسودة");
+    labNewDraft();
+    await labRefreshData(true);
+    renderLabReqPage();
+  } catch (e) { toast(e.message || "تعذر الحذف", true); }
+}
+</script>
+<script>
+/* ============================================================
+   الأقسام الجديدة — الجزء الثالث: المختبر والأرشيف والإحصائيات
+   وإدارة المستخدمين والطباعة وPDF والتشغيل
+   ============================================================ */
+
+// ========================= صفحة طلبات المختبر =========================
+function renderLabInbox(keepDetail) {
+  const q = ($("labinbox-search") && $("labinbox-search").value.trim()) || "";
+  const f = ($("labinbox-filter") && $("labinbox-filter").value) || "submitted";
+  let rows = labRequests.slice();
+  if (f !== "all") rows = rows.filter((d) => d.status === f);
+  if (q) rows = rows.filter((d) => (d.licenseNumber || "").indexOf(q) !== -1 || (d.contractorName || "").indexOf(q) !== -1 || (d.archiveNo || "").indexOf(q) !== -1);
+  const listEl = $("labinbox-list");
+  if (listEl) {
+    listEl.innerHTML = rows.length
+      ? '<table class="lab-arch"><thead><tr><th>رقم الترخيص</th><th>اسم المقاول</th><th>الجهة المالكة</th><th>أنواع الفحص</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>' +
+        rows.map((d) =>
+          '<tr' + (d.status === "submitted" ? ' class="lr-row-new"' : "") + '>' +
+          "<td>" + esc(d.licenseNumber || "—") + "</td>" +
+          "<td>" + esc(d.contractorName || "") + "</td>" +
+          "<td>" + esc(d.ownerEntity || "—") + "</td>" +
+          "<td>" + esc((d.tests || []).map((t) => t.type).join("، ") || "—") + "</td>" +
+          "<td>" + labStatusChip(d.status) + "</td>" +
+          '<td><button type="button" class="mini-btn" data-lr-review="' + d.id + '">' + (d.status === "submitted" ? "مراجعة وإقرار" : "عرض الطلب") + "</button></td>" +
+          "</tr>").join("") +
+        "</tbody></table>"
+      : '<div class="empty">لا توجد طلبات مطابقة — عندما يرسل المقاول طلباً جديداً سيظهر هنا مع تنبيه</div>';
+  }
+  if (!keepDetail) {
+    const det = $("labinbox-detail");
+    if (det && labReviewId && !rows.some((r) => r.id === labReviewId)) { labReviewId = null; det.innerHTML = ""; }
+  }
+}
+
+// فتح طلب للمراجعة في صفحة المختبر
+function labOpenReview(id) {
+  const d = labRequests.find((x) => x.id === id);
+  if (!d) { toast("لم يُعثر على الطلب — حدّث القائمة", true); return; }
+  labReviewId = id;
+  const det = $("labinbox-detail");
+  if (!det) return;
+  const isDecided = d.status === "accepted" || d.status === "rejected";
+  const canReview = (__labRole === "lab" || __labRole === "full");
+  let header =
+    '<div class="lab-actions-bar lab-no-print">' +
+    '<button type="button" class="btn-ghost" id="lr-close-review">إغلاق المراجعة</button>' +
+    '<span class="li-spacer"></span>' + labStatusChip(d.status) +
+    (d.archiveNo ? '<span class="li-meta">رقم الأرشيف: ' + esc(d.archiveNo) + "</span>" : "") +
+    "</div>";
+  let actions = "";
+  if (canReview && !isDecided) {
+    actions =
+      '<div class="lr-form-actions lab-no-print">' +
+      '<button type="button" class="btn-primary" id="lr-btn-decide">إرسال القرار للمقاول</button>' +
+      '<span class="li-meta" style="align-self:center">اختر قبول أو رفض لكل نوع فحص مع كتابة التعليق — ثم أرسل القرار.</span>' +
+      "</div>";
+  } else if (isDecided) {
+    const rej = (d.tests || []).some((t) => t.decision === "رفض");
+    actions = '<div class="lr-locked-note lab-no-print">القرار أُرسل للمقاول' + (d.status === "accepted" && d.archiveNo ? " — رقم الأرشيف: " + esc(d.archiveNo) : "") + ".</div>";
+  }
+  det.innerHTML = header + labLetterheadHtml(d, "review") + actions;
+  resolveImagesIn(det);
+  try { det.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+}
+
+// حساب القرار النهائي وإرساله للمقاول
+async function labSendDecision() {
+  const d = labRequests.find((x) => x.id === labReviewId);
+  if (!d) { toast("افتح الطلب أولاً من القائمة", true); return; }
+  const det = $("labinbox-detail");
+  if (!det) return;
+  // جمع قرارات المختبر من النموذج
+  const tests = (d.tests || []).map((t) => {
+    const decEl = det.querySelector('[data-lr-dec="' + t.type + '"]:checked');
+    const cmtEl = det.querySelector('[data-lr-cmt="' + t.type + '"]');
+    return {
+      type: t.type,
+      length: t.length || "",
+      depth: t.depth || "",
+      decision: decEl ? decEl.value : t.decision || "",
+      comment: cmtEl ? cmtEl.value.trim() : t.comment || "",
+    };
+  });
+  const undec = tests.filter((t) => !t.decision);
+  if (undec.length) { toast("اختر قبول أو رفض لكل نوع: " + undec.map((t) => t.type).join("، "), true); return; }
+  const fin = d.finalSection || {};
+  const del = det.querySelector("#lr-final-delivery");
+  const fd = det.querySelector("#lr-final-date");
+  fin.deliveryDate = del ? del.value : (fin.deliveryDate || "");
+  fin.date = fd ? fd.value : (fin.date || "");
+  fin.receiverName = LAB_RECEIVER_NAME;
+  // توقيع المستلم: يظهر بالضغط على الخانة
+  const signSlot = det.querySelector("#lr-sign-slot");
+  if (signSlot) fin.signShown = true;
+  const anyRej = tests.some((t) => t.decision === "رفض");
+  const ok = confirm(anyRej
+    ? "تأكيد إرسال القرار: الطلب سيُرفض ويُعاد للمقاول للتعديل وإعادة الإرسال."
+    : "تأكيد إرسال القرار: القبول النهائي — يُمنح رقم أرشيف ويُحفظ في أرشيف المختبر وأرشيف المقاول.");
+  if (!ok) return;
+  syncBusy(true);
+  const btn = document.getElementById("lr-btn-decide");
+  const old = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "جارٍ إرسال القرار..."; }
+  try {
+    let archiveNo = d.archiveNo || "";
+    if (!anyRej && !archiveNo) archiveNo = await labNextArchiveNo();
+    labPushHistory(d, anyRej ? "قرار المختبر: رفض" : "قرار المختبر: قبول (أرشيف " + archiveNo + ")");
+    await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents/" + d.id, {
+      method: "PATCH",
+      body: {
+        data: {
+          tests: JSON.stringify(tests),
+          finalSection: JSON.stringify(fin),
+          status: anyRej ? "rejected" : "accepted",
+          archiveNo: archiveNo,
+          updatedByName: (currentUser && currentUser.name) || "",
+          history: d.history || "[]",
+        },
+      },
+    });
+    // الرفض: فتح الطلب للتعديل لدى المقاول عبر دالة الصلاحيات
+    if (anyRej) {
+      try { await labCallGate("release", d.id); } catch (eR) { toast("أُرسل الرفض لكن تعذر فتح الطلب للتعديل تلقائياً — استخدم «مزامنة صلاحيات الطلبات»", true); }
+    }
+    toast(anyRej ? "أُرسل القرار للمقاول — الطلب مرفوض وللتعديل وإعادة الإرسال" : "تم القبول النهائي — رقم الأرشيف: " + archiveNo);
+    await labRefreshData(true);
+    const fresh = labRequests.find((x) => x.id === d.id);
+    if (fresh) { labReviewId = d.id; labOpenReview(d.id); }
+    labUpdateBadges();
+  } catch (e) {
+    toast(e.message || "تعذر إرسال القرار", true);
+  } finally {
+    syncBusy(false);
+    if (btn) { btn.disabled = false; btn.textContent = old; }
+  }
+}
+
+// رقم الأرشيف التسلسلي السنوي: 2026-001
+async function labNextArchiveNo() {
+  const year = String(new Date().getFullYear());
+  let max = 0;
+  labRequests.forEach((d) => {
+    const m = String(d.archiveNo || "").match(/^(\d{4})-(\d+)$/);
+    if (m && m[1] === year) max = Math.max(max, parseInt(m[2], 10) || 0);
+  });
+  return year + "-" + String(max + 1).padStart(3, "0");
+}
+
+// ========================= الأرشيفان =========================
+function labArchTableHtml(rows, withOps) {
+  if (!rows.length) return '<div class="empty">لا توجد طلبات مؤرشفة بعد — تُنقل الطلبات هنا تلقائياً عند القبول النهائي من المختبر</div>';
+  return '<table class="lab-arch"><thead><tr>' +
+    "<th>رقم الأرشيف</th><th>رقم الترخيص</th><th>اسم المقاول</th><th>الجهة المالكة</th><th>أنواع الفحص</th><th>تاريخ الطلب</th><th>الملفات</th><th>الإجراءات</th>" +
+    "</tr></thead><tbody>" +
+    rows.map((d) =>
+      "<tr>" +
+      '<td class="lab-arch-no">' + esc(d.archiveNo || "—") + "</td>" +
+      "<td>" + esc(d.licenseNumber || "—") + "</td>" +
+      "<td>" + esc(d.contractorName || "") + "</td>" +
+      "<td>" + esc(d.ownerEntity || "—") + "</td>" +
+      "<td>" + esc((d.tests || []).map((t) => t.type).join("، ") || "—") + "</td>" +
+      "<td>" + labDateAr(d.createdAt) + "</td>" +
+      "<td>" + ((d.attachments || []).length || "0") + "</td>" +
+      '<td><div class="lab-arch-ops">' +
+        '<button type="button" class="mini-btn" data-lr-view="' + d.id + '">عرض</button>' +
+        '<button type="button" class="mini-btn" data-lr-pdf="' + d.id + '">PDF</button>' +
+        '<button type="button" class="mini-btn" data-lr-print="' + d.id + '">طباعة</button>' +
+        ((d.attachments || []).length ? '<button type="button" class="mini-btn" data-lr-atts="' + d.id + '">تنزيل الملفات</button>' : "") +
+      "</div></td>" +
+      "</tr>").join("") +
+    "</tbody></table>";
+}
+
+function renderLabArch() {
+  const q = ($("labarch-search") && $("labarch-search").value.trim()) || "";
+  let rows = labRequests.filter((d) => d.status === "accepted");
+  if (q) rows = rows.filter((d) => (d.licenseNumber || "").indexOf(q) !== -1 || (d.contractorName || "").indexOf(q) !== -1 || (d.archiveNo || "").indexOf(q) !== -1);
+  const el = $("labarch-list");
+  if (el) el.innerHTML = labArchTableHtml(rows, true);
+}
+
+function renderCarArch() {
+  const me = normLabName(currentUser && currentUser.name);
+  const q = ($("cararch-search") && $("cararch-search").value.trim()) || "";
+  let rows = labRequests.filter((d) => d.status === "accepted" && (__labRole === "full" || normLabName(d.createdByName) === me));
+  if (q) rows = rows.filter((d) => (d.licenseNumber || "").indexOf(q) !== -1 || (d.archiveNo || "").indexOf(q) !== -1);
+  const el = $("cararch-list");
+  if (el) el.innerHTML = labArchTableHtml(rows, true);
+}
+
+// ========================= نافذة عرض الطلب المؤرشف =========================
+function labOpenViewModal(id) {
+  const d = labRequests.find((x) => x.id === id);
+  if (!d) { toast("لم يُعثر على الطلب", true); return; }
+  let ov = document.getElementById("lab-view-overlay");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "lab-view-overlay";
+    ov.className = "overlay hidden";
+    document.body.appendChild(ov);
+    ov.addEventListener("click", (e) => {
+      if (e.target === ov) { ov.classList.add("hidden"); ov.innerHTML = ""; }
+      const btn = e.target.closest("[data-lab-view-close]");
+      if (btn) { ov.classList.add("hidden"); ov.innerHTML = ""; }
+      const pdf = e.target.closest("[data-lab-view-pdf]");
+      if (pdf) labPrintDoc(labRequests.find((x) => x.id === pdf.dataset.labViewPdf), "pdf");
+      const pr = e.target.closest("[data-lab-view-print]");
+      if (pr) labPrintDoc(labRequests.find((x) => x.id === pr.dataset.labViewPrint), "print");
+      const vw = e.target.closest("[data-lab-att-view]");
+      if (vw) {
+        const doc = labRequests.find((x) => x.id === vw.dataset.labDoc);
+        const a = doc && doc.attachments[parseInt(vw.dataset.labAttView, 10)];
+        if (a) { String(a.type || "").indexOf("image/") === 0 ? labViewAttachment(a) : labOpenAttachment(a); }
+      }
+    });
+  }
+  const atts = (d.attachments || []).map((a, i) =>
+    '<span class="lr-file-chip"><span class="fc-name">' + esc(a.name || "ملف") + "</span>" +
+    '<a href="#" data-lab-att-view="' + i + '" data-lab-doc="' + d.id + '">' + (String(a.type || "").indexOf("image/") === 0 ? "عرض" : "فتح") + "</a></span>").join("");
+  ov.innerHTML =
+    '<div class="modal">' +
+    '<h3>عرض الطلب المؤرشف ' + (d.archiveNo ? "— رقم الأرشيف: " + esc(d.archiveNo) : "") + "</h3>" +
+    labLetterheadHtml(d, "view") +
+    '<div class="lr-form-actions lab-no-print">' +
+    '<button type="button" class="btn-primary" data-lab-view-pdf="' + d.id + '">حفظ PDF</button>' +
+    '<button type="button" class="btn-gold" data-lab-view-print="' + d.id + '">طباعة</button>' +
+    '<button type="button" class="btn-ghost" data-lab-view-close="1">إغلاق</button>' +
+    "</div></div>";
+  ov.classList.remove("hidden");
+  resolveImagesIn(ov);
+}
+
+// تنزيل كل مرفقات الطلب كملفات مستقلة
+async function labDownloadAttachments(id) {
+  const d = labRequests.find((x) => x.id === id);
+  if (!d || !(d.attachments || []).length) { toast("لا توجد ملفات مرفقة", true); return; }
+  syncBusy(true);
+  let done = 0;
+  try {
+    for (const a of d.attachments) {
+      try {
+        const blob = await apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + a.id + "/view");
+        const aEl = document.createElement("a");
+        aEl.href = URL.createObjectURL(blob);
+        aEl.download = (a.name || "ملف").replace(/[\\\/:*?"<>|]/g, " ");
+        document.body.appendChild(aEl);
+        aEl.click();
+        document.body.removeChild(aEl);
+        done++;
+      } catch (e) {}
+      await new Promise((r) => setTimeout(r, 450));
+    }
+    toast("تم تنزيل " + done + " ملف إلى مجلد التنزيلات");
+  } finally { syncBusy(false); }
+}
+
+// ========================= الطباعة وPDF =========================
+function labBuildPrintPages(doc) {
+  let area = document.getElementById("lab-print-area");
+  if (!area) {
+    area = document.createElement("div");
+    area.id = "lab-print-area";
+    document.body.appendChild(area);
+  }
+  const d = labMapDoc(doc._raw || doc);
+  area.innerHTML = '<div class="lab-print-page">' +
+    labLetterheadHtml(d, "print") +
+    '<div style="margin-top:14px;font-size:11px;color:#6B7280;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">' +
+    "<span>متابعة جودة المشاريع — أمانة الأحساء" + (d.archiveNo ? " — رقم الأرشيف: " + esc(d.archiveNo) : "") + "</span>" +
+    "<span>تاريخ الطلب: " + labDateAr(d.createdAt) + (d.updatedByName ? " — آخر تحديث: " + esc(d.updatedByName) : "") + "</span>" +
+    "</div></div>";
+  resolveImagesIn(area);
+  return area;
+}
+
+// طباعة أو تصدير PDF للطلب
+async function labPrintDoc(doc, how) {
+  if (!doc) { toast("افتح الطلب أولاً", true); return; }
+  syncBusy(true);
+  try {
+    await new Promise((r) => setTimeout(r, 150));
+    const area = labBuildPrintPages(doc);
+    // تثبيت الصور الخارجية (الشعار والختم) قبل الطباعة
+    for (const img of area.querySelectorAll("img[src^='http']")) {
+      try {
+        const fileId = (img.getAttribute("src") || "").match(/\/files\/([^\/?]+)/);
+        if (fileId && fileId[1] !== "logo-ahsa") {
+          const blob = await apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + fileId[1] + "/view");
+          img.src = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(blob); });
+        }
+      } catch (e) {}
+    }
+    await new Promise((r) => setTimeout(r, 250));
+    if (how === "pdf") {
+      await labExportPdf();
+    } else if (isMobileDevice()) {
+      labShowPrintBar();
+      toast("جاهز للطباعة — صدّر PDF أو اطبع من الشريط أسفل الشاشة");
+    } else {
+      document.body.classList.add("lab-printing");
+      setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove("lab-printing"), 900); }, 200);
+    }
+  } finally { syncBusy(false); }
+}
+
+// شريط الطباعة للجوال
+function labShowPrintBar() {
+  let bar = document.getElementById("lab-print-bar");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "lab-print-bar";
+    bar.style.cssText = "position:fixed;right:14px;left:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:12px;background:#1B2A4E;color:#FAF5E9;border:1.5px solid #C9A961;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(27,42,78,.45);font-size:13.5px";
+    bar.innerHTML =
+      '<div style="flex:1"><b style="color:#C9A961">الطلب جاهز</b> — صدّره PDF أو اطبعه</div>' +
+      '<button type="button" id="lab-pdf-now" style="border:none;cursor:pointer;background:#C9A961;color:#1B2A4E;font-weight:bold;font-family:inherit;font-size:14px;padding:11px 20px;border-radius:10px">تصدير PDF</button>' +
+      '<button type="button" id="lab-print-now" style="border:1.5px solid #C9A961;cursor:pointer;background:transparent;color:#FAF5E9;font-weight:bold;font-family:inherit;font-size:14px;padding:10px 18px;border-radius:10px">طباعة</button>';
+    document.body.appendChild(bar);
+    bar.querySelector("#lab-pdf-now").addEventListener("click", async () => {
+      bar.style.display = "none";
+      await labExportPdf();
+      bar.style.display = "flex";
+    });
+    bar.querySelector("#lab-print-now").addEventListener("click", () => {
+      document.body.classList.add("lab-printing");
+      window.print();
+      setTimeout(() => document.body.classList.remove("lab-printing"), 900);
+    });
+  }
+  bar.style.display = "flex";
+}
+
+// تصدير PDF (نفس أسلوب تقارير المنصة: html2canvas + jsPDF)
+async function labExportPdf() {
+  const pages = Array.prototype.slice.call(document.querySelectorAll("#lab-print-area .lab-print-page"));
+  if (!pages.length) { toast("افتح الطلب أولاً", true); return; }
+  syncBusy(true);
+  let fixStyle = null;
+  try {
+    toast("جارٍ تصدير ملف PDF — لحظات...");
+    if (typeof loadScriptOnce === "function") {
+      await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+      await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    }
+    fixStyle = document.createElement("style");
+    fixStyle.textContent = "#lab-print-area .lab-print-page{width:794px !important;max-width:794px !important}";
+    document.head.appendChild(fixStyle);
+    const jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+    if (!jsPDFCtor) throw new Error("تعذر تجهيز مكتبة PDF");
+    const pdf = new jsPDFCtor({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
+    const PW = 210, PH = 297;
+    for (let i = 0; i < pages.length; i++) {
+      const canvas = await html2canvas(pages[i], { scale: 2, backgroundColor: "#FFFFFF", useCORS: true, logging: false });
+      const img = canvas.toDataURL("image/jpeg", 0.92);
+      const imgH = PW * canvas.height / canvas.width;
+      if (i > 0) pdf.addPage();
+      let offset = 0, first = true;
+      while (offset < imgH - 0.5) {
+        if (!first) pdf.addPage();
+        pdf.addImage(img, "JPEG", 0, -(offset), PW, imgH);
+        offset += PH;
+        first = false;
+      }
+    }
+    const doc = labDraft && labDraft.id === "" ? labDraft : null;
+    const lic = (pages[0].querySelector("#lr-license") || {}).value || "";
+    const fname = "طلب-فحص-طبقات-" + (lic || "بدون-رقم").replace(/[\\\/:*?"<>|]/g, "-") + ".pdf";
+    pdf.save(fname);
+    toast("تم تصدير ملف PDF بنجاح — تجده في التنزيلات");
+  } catch (e) {
+    toast(e.message || "تعذر تصدير PDF", true);
+  } finally {
+    if (fixStyle && fixStyle.parentNode) fixStyle.parentNode.removeChild(fixStyle);
+    syncBusy(false);
+  }
+}
+
+// ========================= إحصائيات الرفض =========================
+function renderLabStats() {
+  const el = $("labstats-body");
+  if (!el) return;
+  const total = labRequests.length;
+  const nSub = labRequests.filter((d) => d.status === "submitted").length;
+  const nAcc = labRequests.filter((d) => d.status === "accepted").length;
+  const nRej = labRequests.filter((d) => d.status === "rejected").length;
+  // عدد الرفض لكل مقاول + ملاحظات المختبر
+  const byC = {};
+  labRequests.forEach((d) => {
+    const name = d.contractorName || "بدون اسم";
+    if (!byC[name]) byC[name] = { total: 0, rej: 0, notes: [] };
+    byC[name].total++;
+    // الرفض يُحتسب من الحالة الحالية ومن السجل التاريخي (رفض ثم قبول يبقى محسوباً)
+    const histRej = (d.history || []).filter((h) => String(h.act || "").indexOf("قرار المختبر: رفض") !== -1).length;
+    if (d.status === "rejected") byC[name].rej++;
+    else if (histRej) byC[name].rej += histRej;
+    (d.tests || []).forEach((t) => {
+      if (t.decision === "رفض" && t.comment) {
+        byC[name].notes.push({ lic: d.licenseNumber, type: t.type, comment: t.comment, date: labDateAr(d.updatedAt || d.createdAt), by: d.updatedByName });
+      }
+    });
+    (d.history || []).forEach((h) => {
+      if (String(h.act || "").indexOf("قرار المختبر: رفض") !== -1) {
+        byC[name].notes.push({ lic: d.licenseNumber, type: "—", comment: "رفض سابق في السجل: " + String(h.act || ""), date: labDateAr(h.t), by: h.by || "المختبر" });
+      }
+    });
+  });
+  const list = Object.keys(byC).map((k) => Object.assign({ name: k }, byC[k])).sort((a, b) => b.rej - a.rej || b.total - a.total);
+  const maxRej = Math.max(1, ...list.map((x) => x.rej));
+  const W = Math.min(860, 700), rowH = 34, barH = 20;
+  const chartH = list.length * rowH + 40;
+  let bars = "";
+  list.forEach((x, i) => {
+    const y = 24 + i * rowH;
+    const w = Math.round((x.rej / maxRej) * (W - 260));
+    bars += '<text x="' + (W - 10) + '" y="' + (y + 15) + '" text-anchor="end" font-size="13" fill="#1B2A4E" font-weight="700">' + esc(x.name) + (x.rej ? " (" + x.rej + " رفض)" : "") + "</text>";
+    bars += '<rect x="' + (W - 240) + '" y="' + (y + 3) + '" width="' + Math.max(w, x.rej ? 4 : 0) + '" height="' + barH + '" rx="5" fill="' + (x.rej ? "#9B2C2C" : "#E3D9BF") + '"/>';
+    if (x.rej) bars += '<text x="' + (W - 244) + '" y="' + (y + 18) + '" text-anchor="end" font-size="12" fill="#9B2C2C" font-weight="800">' + x.rej + "</text>";
+  });
+  const chart = '<svg viewBox="0 0 ' + W + " " + chartH + '" width="100%" style="display:block" role="img" aria-label="أكثر المقاولين رفضاً">' + bars + "</svg>";
+  const notes = [];
+  list.forEach((x) => {
+    x.notes.forEach((n) => {
+      notes.push('<div class="lab-note-item"><b>' + esc(x.name) + "</b> — ترخيص " + esc(n.lic || "—") + " / " + esc(n.type) + " — " + esc(n.date) + " (" + esc(n.by || "المختبر") + ")<br>" + esc(n.comment) + "</div>");
+    });
+  });
+  el.innerHTML =
+    '<div class="lab-kpis">' +
+    '<div class="stat-card stat-total"><span class="stat-num">' + total + '</span><span class="stat-label">إجمالي الطلبات</span></div>' +
+    '<div class="stat-card stat-gold"><span class="stat-num">' + nSub + '</span><span class="stat-label">بانتظار المراجعة</span></div>' +
+    '<div class="stat-card stat-pass"><span class="stat-num">' + nAcc + '</span><span class="stat-label">مقبولة</span></div>' +
+    '<div class="stat-card stat-fail"><span class="stat-num">' + nRej + '</span><span class="stat-label">مرفوضة</span></div>' +
+    "</div>" +
+    '<div class="lab-chart-box"><h3 style="margin:0 0 10px;color:#1B2A4E;font-size:15px">أكثر المقاولين رفضاً لطلباتهم</h3>' + chart + "</div>" +
+    '<div class="lab-chart-box"><h3 style="margin:0 0 10px;color:#1B2A4E;font-size:15px">ملاحظات المختبر على المقاولين (' + notes.length + ')</h3>' +
+    (notes.length ? '<div class="lab-notes-list">' + notes.join("") + "</div>" : '<div class="empty">لا توجد ملاحظات رفض بعد</div>') +
+    "</div>";
+}
+
+// ========================= إدارة المستخدمين =========================
+async function renderAccounts() {
+  if (__labRole !== "full") return;
+  const el = $("accounts-list");
+  if (!el) return;
+  try { labAccounts = await labFetchAccounts(); } catch (e) { /* آخر نسخة */ }
+  const rows = labAccounts.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ar"));
+  el.innerHTML = rows.length
+    ? '<table class="lab-accounts"><thead><tr><th>الاسم</th><th>الدور</th><th>الحالة</th><th>الحساب السحابي</th><th>تغيير الدور</th><th>إجراءات</th></tr></thead><tbody>' +
+      rows.map((a) => {
+        const roleAr = { full: "صلاحية كاملة", contractor: "مقاول", lab: "مشرف مختبر" }[a.role] || a.role;
+        const active = String(a.active || "yes") !== "no";
+        return "<tr>" +
+          "<td style=\"font-weight:800;color:#1B2A4E\">" + esc(a.name) + "</td>" +
+          '<td><span class="role-chip ' + esc(a.role) + '">' + esc(roleAr) + "</span></td>" +
+          "<td>" + (active ? '<span class="lr-status st-accepted">نشط</span>' : '<span class="lr-status st-rejected">موقوف</span>') + "</td>" +
+          "<td>" + (a.userId ? '<span style="color:#1D6B3C;font-weight:700">مرتبط</span>' : '<span style="color:#7A5A00">غير مسجل دخول بعد</span>') + "</td>" +
+          '<td><select data-acc-role="' + a.$id + '" style="padding:5px 8px;border:1.5px solid #C9A961;border-radius:8px;font-family:inherit">' +
+            ["full", "contractor", "lab"].map((r) => '<option value="' + r + '"' + (a.role === r ? " selected" : "") + ">" + ({ full: "صلاحية كاملة", contractor: "مقاول", lab: "مشرف مختبر" }[r]) + "</option>").join("") +
+          "</select></td>" +
+          '<td><div class="lab-arch-ops">' +
+            '<button type="button" class="mini-btn" data-acc-toggle="' + a.$id + '">' + (active ? "إيقاف" : "تنشيط") + "</button>" +
+            '<button type="button" class="mini-btn danger" data-acc-del="' + a.$id + '">إزالة</button>' +
+          "</div></td>" +
+          "</tr>";
+      }).join("") +
+      "</tbody></table>"
+    : '<div class="empty">لا توجد حسابات</div>';
+}
+
+// ========================= الربط الشامل مرة واحدة =========================
+function labBindOnce() {
+  bindLoginRoles();
+  labBindReqEvents();
+  labBindInboxEvents();
+  labBindArchEvents();
+  labBindAccountsEvents();
+  // حماية تبويبات المنصة الأصلية عن المقاول ومشرف المختبر
+  document.getElementById("tabs").addEventListener("click", (e) => {
+    const tab = e.target.closest("#tabs .tab");
+    if (!tab) return;
+    const v = tab.dataset.view;
+    if (!v) return;
+    if (!labAllowed(v)) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      toast("لا تملك صلاحية الوصول إلى هذه الصفحة", true);
+      switchLabView(LAB_DEFAULT_VIEW[__labRole] || "dashboard");
+      return;
+    }
+    // التبديل يشمل الأقسام الجديدة أيضاً (المعالج الأصلي يتعامل مع الأربعة الأصلية فقط)
+    if (["labreq", "labinbox", "labarch", "cararch", "labstats", "accounts"].indexOf(v) !== -1) {
+      switchLabView(v);
+    }
+  }, true);
+}
+
+function labBindInboxEvents() {
+  const search = $("labinbox-search");
+  if (search && search.dataset.labBound !== "1") { search.dataset.labBound = "1"; search.addEventListener("input", () => renderLabInbox()); }
+  const filter = $("labinbox-filter");
+  if (filter && filter.dataset.labBound !== "1") { filter.dataset.labBound = "1"; filter.addEventListener("change", () => renderLabInbox()); }
+  const ref = $("btn-labinbox-refresh");
+  if (ref && ref.dataset.labBound !== "1") { ref.dataset.labBound = "1"; ref.addEventListener("click", () => labRefreshData(false)); }
+  const list = $("labinbox-list");
+  if (list && list.dataset.labBound !== "1") {
+    list.dataset.labBound = "1";
+    list.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lr-review]");
+      if (btn) labOpenReview(btn.dataset.lrReview);
+    });
+  }
+  const det = $("labinbox-detail");
+  if (det && det.dataset.labBound !== "1") {
+    det.dataset.labBound = "1";
+    det.addEventListener("change", (e) => {
+      // فتح خانة التعليق عند اختيار القرار (قبول أو رفض)
+      const dec = e.target.closest("[data-lr-dec]");
+      if (dec) {
+        const type = dec.dataset.lrDec;
+        const cmt = det.querySelector('[data-lr-cmt="' + type + '"]');
+        if (cmt) cmt.disabled = false;
+      }
+    });
+    det.addEventListener("click", (e) => {
+      if (e.target.closest("#lr-close-review")) { labReviewId = null; det.innerHTML = ""; return; }
+      if (e.target.closest("#lr-btn-decide")) { labSendDecision(); return; }
+      const signSlot = e.target.closest("#lr-sign-slot");
+      if (signSlot) {
+        // التوقيع يظهر بالضغط على الخانة (يُستبدل بالصورة الحقيقية عند توفيرها)
+        signSlot.classList.add("lr-sign-shown");
+        signSlot.innerHTML = '<span style="color:var(--earth-dark);font-weight:800">تم التوقيع — أحمد سعيد</span>';
+        return;
+      }
+    });
+  }
+}
+
+function labBindArchEvents() {
+  const pairs = [["labarch-search", renderLabArch], ["cararch-search", renderCarArch]];
+  pairs.forEach(([id, fn]) => {
+    const s = $(id);
+    if (s && s.dataset.labBound !== "1") { s.dataset.labBound = "1"; s.addEventListener("input", fn); }
+  });
+  const r1 = $("btn-labarch-refresh");
+  if (r1 && r1.dataset.labBound !== "1") { r1.dataset.labBound = "1"; r1.addEventListener("click", () => labRefreshData(false)); }
+  const r2 = $("btn-cararch-refresh");
+  if (r2 && r2.dataset.labBound !== "1") { r2.dataset.labBound = "1"; r2.addEventListener("click", () => labRefreshData(false)); }
+  ["labarch-list", "cararch-list"].forEach((id) => {
+    const el = $(id);
+    if (el && el.dataset.labBound !== "1") {
+      el.dataset.labBound = "1";
+      el.addEventListener("click", (e) => {
+        const view = e.target.closest("[data-lr-view]");
+        if (view) { labOpenViewModal(view.dataset.lrView); return; }
+        const pdf = e.target.closest("[data-lr-pdf]");
+        if (pdf) { labPrintDoc(labRequests.find((x) => x.id === pdf.dataset.lrPdf), "pdf"); return; }
+        const pr = e.target.closest("[data-lr-print]");
+        if (pr) { labPrintDoc(labRequests.find((x) => x.id === pr.dataset.lrPrint), "print"); return; }
+        const atts = e.target.closest("[data-lr-atts]");
+        if (atts) labDownloadAttachments(atts.dataset.lrAtts);
+      });
+    }
+  });
+}
+
+function labBindAccountsEvents() {
+  const add = $("btn-acc-add");
+  if (add && add.dataset.labBound !== "1") {
+    add.dataset.labBound = "1";
+    add.addEventListener("click", async () => {
+      const name = ($("acc-new-name") && $("acc-new-name").value.trim()) || "";
+      const role = ($("acc-new-role") && $("acc-new-role").value) || "contractor";
+      if (!name) { toast("اكتب اسم الحساب", true); return; }
+      if (labAccounts.some((a) => normLabName(a.name) === normLabName(name))) { toast("هذا الاسم مضاف مسبقاً", true); return; }
+      syncBusy(true);
+      try {
+        await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents", {
+          method: "POST",
+          body: { documentId: uid(), data: { name: name, role: role, userId: "", active: "yes", note: "", createdAt: labNowIso().slice(0, 19) } },
+        });
+        toast("أُضيف الحساب — الدخول باسمه وكلمة المرور من 1 إلى 7 (1234567)");
+        if ($("acc-new-name")) $("acc-new-name").value = "";
+        // المستخدمون الجدد (كامل/مختبر) يحتاجون صلاحيات الطلبات السابقة — مزامنة تلقائية
+        if (role === "full" || role === "lab") {
+          try {
+            const r = await labCallGate("resync");
+            if (r && r.ok) toast("تمت مزامنة صلاحيات الطلبات المحفوظة تلقائياً");
+          } catch (eR) { toast("أضِف الحساب ثم استخدم «مزامنة صلاحيات الطلبات» لمنحه الطلبات السابقة", true); }
+        }
+        await renderAccounts();
+      } catch (e) {
+        toast(e.message || "تعذر إضافة الحساب", true);
+      } finally { syncBusy(false); }
+    });
+  }
+  const resync = $("btn-acc-resync");
+  if (resync && resync.dataset.labBound !== "1") {
+    resync.dataset.labBound = "1";
+    resync.addEventListener("click", async () => {
+      syncBusy(true);
+      try {
+        const r = await labCallGate("resync");
+        toast(r && r.ok ? "تمت مزامنة صلاحيات " + (r.done || 0) + " طلباً محفوظاً" : "تعذرت المزامنة", r && r.ok);
+      } catch (e) { toast(e.message || "تعذرت المزامنة", true); }
+      finally { syncBusy(false); }
+    });
+  }
+  const list = $("accounts-list");
+  if (list && list.dataset.labBound !== "1") {
+    list.dataset.labBound = "1";
+    list.addEventListener("click", async (e) => {
+      const tog = e.target.closest("[data-acc-toggle]");
+      if (tog) {
+        const acc = labAccounts.find((a) => a.$id === tog.dataset.accToggle);
+        if (!acc) return;
+        const newActive = String(acc.active || "yes") === "no" ? "yes" : "no";
+        try {
+          await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents/" + acc.$id, { method: "PATCH", body: { data: { active: newActive } } });
+          toast(newActive === "no" ? "أُوقف الحساب — لن يستطيع الدخول" : "أُعيد تنشيط الحساب");
+          await renderAccounts();
+        } catch (er) { toast(er.message || "تعذر التنفيذ", true); }
+        return;
+      }
+      const del = e.target.closest("[data-acc-del]");
+      if (del) {
+        const acc = labAccounts.find((a) => a.$id === del.dataset.accDel);
+        if (!acc) return;
+        if (!confirm("إزالة «" + acc.name + "» من قائمة الدخول؟ (لن يستطيع الدخول للمنصة)")) return;
+        try {
+          await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents/" + acc.$id, { method: "DELETE" });
+          toast("أُزيل الحساب من قائمة الدخول");
+          await renderAccounts();
+        } catch (er) { toast(er.message || "تعذر الإزالة", true); }
+      }
+    });
+    list.addEventListener("change", async (e) => {
+      const sel = e.target.closest("[data-acc-role]");
+      if (!sel) return;
+      const acc = labAccounts.find((a) => a.$id === sel.dataset.accRole);
+      if (!acc) return;
+      try {
+        await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents/" + acc.$id, { method: "PATCH", body: { data: { role: sel.value } } });
+        toast("تم تحديث دور «" + acc.name + "» — استخدم «مزامنة صلاحيات الطلبات» لتحديث الطلبات السابقة");
+        await renderAccounts();
+      } catch (er) { toast(er.message || "تعذر التحديث", true); }
+    });
+  }
+}
+
+// ========================= التشغيل =========================
+window.__labReady = true;
+bindLoginRoles();
+</script>
 </body>
 </html>
+

@@ -2330,6 +2330,9 @@ input.lic-locked, textarea.lic-locked {
     .lab-print-page .lab-letter { box-shadow: none; border: none; padding: 0; }
     .lab-print-page table.lr-table th, .lab-print-page table.lr-table td { font-size: 12px; padding: 6px 8px; }
     .lab-print-page input, .lab-print-page textarea { border: none !important; background: transparent !important; padding: 0 !important; font-weight: 700; }
+    /* النص الثابت الذي يحل مكان الحقول داخل صفحة الطباعة/PDF — نفس شكل الحقول بلا إطار */
+    .lab-print-page .lr-tx { display: inline-block; font-family: inherit; font-weight: 700; color: var(--navy-dark); min-height: 1em; font-size: 13.5px; }
+    .lab-print-page .lr-tx-check { font-weight: 800; font-size: 14px; }
     @media print {
       body.lab-printing #app, body.lab-printing #splash, body.lab-printing #toast,
       body.lab-printing #print-bar, body.lab-printing .overlay { display: none !important; }
@@ -9776,17 +9779,19 @@ function labTestRowHtml(type, doc, mode) {
 function labFilesHtml(doc, mode) {
   const atts = (doc && doc.attachments) || [];
   const showMode = mode === "view" || mode === "print";
+  const printMode = mode === "print";
   const canDel = mode === "edit" && labCanEditContractor(doc);
   let html = '<div class="lr-files-row">';
   atts.forEach((a, i) => {
     const isImg = String(a.type || "").indexOf("image/") === 0;
     html += '<span class="lr-file-chip" data-lr-att="' + i + '">' +
       '<span class="fc-name">' + esc(a.name || "ملف") + "</span>" +
-      (isImg ? '<a href="#" data-lr-att-view="' + i + '" title="عرض">عرض</a>' : '<a href="#" data-lr-att-open="' + i + '" title="فتح">فتح</a>') +
+      // في الورقة المطبوعة/PDF تظهر أسماء الملفات فقط دون روابط أو أزرار
+      (printMode ? "" : (isImg ? '<a href="#" data-lr-att-view="' + i + '" title="عرض">عرض</a>' : '<a href="#" data-lr-att-open="' + i + '" title="فتح">فتح</a>')) +
       (canDel ? '<button type="button" data-lr-att-del="' + i + '" title="إزالة">✕</button>' : "") +
       "</span>";
   });
-  if (!atts.length && showMode) html += '<span style="color:var(--muted);font-size:12.5px">لا توجد مرفقات</span>';
+  if (!atts.length && showMode) html += '<span style="color:var(--muted);font-size:12.5px">' + (printMode ? "—" : "لا توجد مرفقات") + "</span>";
   if (canDel) {
     html += '<button type="button" class="btn-ghost" id="lr-att-add" style="padding:6px 13px;font-size:12.5px">+ إضافة ملف (صورة أو PDF)</button>';
     html += '<div class="lr-upload-hint">حتى 5 ملفات (صور أو PDF) — اختياري. تُحفظ مع الطلب وتظهر للمختبر وفي الأرشيف.</div>';
@@ -9819,7 +9824,10 @@ function labSignHtml(doc, mode) {
   if (LAB_RECEIVER_SIGN) {
     inner = '<img src="' + LAB_RECEIVER_SIGN + '" alt="توقيع المستلم">';
   } else {
-    inner = shown ? '<span style="color:var(--earth-dark);font-weight:800">تم التوقيع — أحمد سعيد</span>' : "التوقيع — يظهر بالضغط على الخانة";
+    // في العرض والطباعة/PDF لغة تفاعلية لا مكان لها — شرطة رسمية بدل «يظهر بالضغط على الخانة»
+    inner = shown
+      ? '<span style="color:var(--earth-dark);font-weight:800">تم التوقيع — أحمد سعيد</span>'
+      : (mode === "view" || mode === "print" ? '<span style="color:var(--muted)">—</span>' : "التوقيع — يظهر بالضغط على الخانة");
   }
   const clickable = mode === "review" && !shown;
   return '<div class="lr-sign-slot' + (shown ? " lr-sign-shown" : "") + '"' + (clickable ? ' id="lr-sign-slot" title="اضغط لإظهار التوقيع"' : "") + ">" + inner + "</div>";
@@ -9848,7 +9856,7 @@ function labLetterheadHtml(doc, mode) {
     '<div class="lr-title">' + title + "</div>" +
 
     '<div class="lr-table-wrap"><table class="lr-table">' +
-    "<thead><tr><th style=\"min-width:130px\">رقم الترخيص</th><th style=\"min-width:170px\">اسم المقاول</th><th style=\"min-width:170px\">اسم الجهة المالكة</th><th style=\"min-width:250px\">رفع ملفات (صور أو PDF — حتى 5، غير إلزامي)</th></tr></thead>" +
+    "<thead><tr><th style=\"min-width:130px\">رقم الترخيص</th><th style=\"min-width:170px\">اسم المقاول</th><th style=\"min-width:170px\">اسم الجهة المالكة</th><th style=\"min-width:250px\">" + (viewMode ? "المرفقات" : "رفع ملفات (صور أو PDF — حتى 5، غير إلزامي)") + "</th></tr></thead>" +
     "<tbody><tr>" +
       '<td><input type="text" id="lr-license" value="' + esc(d.licenseNumber || "") + '" placeholder="رقم الترخيص"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
       '<td><input type="text" id="lr-contractor" value="' + esc(d.contractorName || "") + '" placeholder="اسم المقاول"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
@@ -10427,7 +10435,6 @@ function labArchTableHtml(rows, withOps) {
         '<button type="button" class="mini-btn" data-lr-view="' + d.id + '">عرض</button>' +
         '<button type="button" class="mini-btn" data-lr-pdf="' + d.id + '">PDF</button>' +
         '<button type="button" class="mini-btn" data-lr-print="' + d.id + '">طباعة</button>' +
-        ((d.attachments || []).length ? '<button type="button" class="mini-btn" data-lr-atts="' + d.id + '">تنزيل الملفات</button>' : "") +
       "</div></td>" +
       "</tr>").join("") +
     "</tbody></table>";
@@ -10495,30 +10502,6 @@ function labOpenViewModal(id) {
   resolveImagesIn(ov);
 }
 
-// تنزيل كل مرفقات الطلب كملفات مستقلة
-async function labDownloadAttachments(id) {
-  const d = labRequests.find((x) => x.id === id);
-  if (!d || !(d.attachments || []).length) { toast("لا توجد ملفات مرفقة", true); return; }
-  syncBusy(true);
-  let done = 0;
-  try {
-    for (const a of d.attachments) {
-      try {
-        const blob = await apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + a.id + "/view");
-        const aEl = document.createElement("a");
-        aEl.href = URL.createObjectURL(blob);
-        aEl.download = (a.name || "ملف").replace(/[\\\/:*?"<>|]/g, " ");
-        document.body.appendChild(aEl);
-        aEl.click();
-        document.body.removeChild(aEl);
-        done++;
-      } catch (e) {}
-      await new Promise((r) => setTimeout(r, 450));
-    }
-    toast("تم تنزيل " + done + " ملف إلى مجلد التنزيلات");
-  } finally { syncBusy(false); }
-}
-
 // ========================= الطباعة وPDF =========================
 function labBuildPrintPages(doc) {
   let area = document.getElementById("lab-print-area");
@@ -10534,6 +10517,26 @@ function labBuildPrintPages(doc) {
     "<span>متابعة جودة المشاريع — أمانة الأحساء" + (d.archiveNo ? " — رقم الأرشيف: " + esc(d.archiveNo) : "") + "</span>" +
     "<span>تاريخ الطلب: " + labDateAr(d.createdAt) + (d.updatedByName ? " — آخر تحديث: " + esc(d.updatedByName) : "") + "</span>" +
     "</div></div>";
+  // استبدال الحقول بنصوص ثابتة قبل التصوير — html2canvas لا يرسم قيم الحقول (input/textarea) بشكل موثوق
+  // والمظهر الناتج مطابق لأن CSS يجعل الحقول داخل صفحة الطباعة نصاً عادياً بلا إطار
+  area.querySelectorAll("input, textarea").forEach((inp) => {
+    if (inp.type === "file") { inp.remove(); return; }
+    const span = document.createElement("span");
+    span.className = "lr-tx";
+    if (inp.id) span.id = inp.id;
+    if (inp.type === "checkbox") {
+      span.classList.add("lr-tx-check");
+      span.textContent = inp.checked ? "✓" : "\u00A0";
+    } else {
+      let val = String(inp.value || "");
+      if (inp.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        const p = val.split("-");
+        val = p[2] + "/" + p[1] + "/" + p[0];
+      }
+      span.textContent = val || "\u00A0";
+    }
+    inp.replaceWith(span);
+  });
   resolveImagesIn(area);
   return area;
 }
@@ -10594,10 +10597,11 @@ function labShowPrintBar() {
   bar.style.display = "flex";
 }
 
-// تصدير PDF (نفس أسلوب تقارير المنصة: html2canvas + jsPDF)
+// تصدير PDF (نفس أسلوب تقارير المنصة: html2canvas + jsPDF) — صفحات A4 بنفس تصميم الترويسة
 async function labExportPdf() {
   const pages = Array.prototype.slice.call(document.querySelectorAll("#lab-print-area .lab-print-page"));
   if (!pages.length) { toast("افتح الطلب أولاً", true); return; }
+  const areaEl = document.getElementById("lab-print-area");
   syncBusy(true);
   let fixStyle = null;
   try {
@@ -10609,31 +10613,47 @@ async function labExportPdf() {
     fixStyle = document.createElement("style");
     fixStyle.textContent = "#lab-print-area .lab-print-page{width:794px !important;max-width:794px !important}";
     document.head.appendChild(fixStyle);
+    // إظهار منطقة الطباعة خارج الشاشة أثناء التصوير — html2canvas لا يصوّر العناصر المخفية بـ display:none
+    // فتخرج صفحات الـ PDF فارغة، وإظهارها خارج الشاشة يجعل الالتقاط مطابقاً للتصميم الظاهر
+    if (areaEl) areaEl.style.cssText = "display:block;position:absolute;top:0;left:-12000px;width:794px;z-index:-1;pointer-events:none;";
+    await new Promise((r) => setTimeout(r, 90));
     const jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
     if (!jsPDFCtor) throw new Error("تعذر تجهيز مكتبة PDF");
     const pdf = new jsPDFCtor({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
-    const PW = 210, PH = 297;
+    const PW = 210, PH = 297; // مقاس A4 بالملليمتر
     for (let i = 0; i < pages.length; i++) {
       const canvas = await html2canvas(pages[i], { scale: 2, backgroundColor: "#FFFFFF", useCORS: true, logging: false });
       const img = canvas.toDataURL("image/jpeg", 0.92);
       const imgH = PW * canvas.height / canvas.width;
       if (i > 0) pdf.addPage();
-      let offset = 0, first = true;
-      while (offset < imgH - 0.5) {
-        if (!first) pdf.addPage();
-        pdf.addImage(img, "JPEG", 0, -(offset), PW, imgH);
-        offset += PH;
-        first = false;
+      if (imgH <= PH) {
+        // المحتوى أقصر من ورقة A4 — يوضع كما هو بأعلى الصفحة
+        pdf.addImage(img, "JPEG", 0, 0, PW, imgH);
+      } else if (PH / imgH >= 0.62) {
+        // المحتوى أطول قليلاً من A4 — تصغير متناسب ليخرج المستند كاملاً في صفحة A4 واحدة بنفس التصميم دون تقطيع
+        const sc = PH / imgH;
+        pdf.addImage(img, "JPEG", (PW - PW * sc) / 2, 0, PW * sc, PH);
+      } else {
+        // محتوى ضخم جداً — تقطيع على عدة صفحات A4
+        let offset = 0, first = true;
+        while (offset < imgH - 0.5) {
+          if (!first) pdf.addPage();
+          pdf.addImage(img, "JPEG", 0, -(offset), PW, imgH);
+          offset += PH;
+          first = false;
+        }
       }
     }
-    const doc = labDraft && labDraft.id === "" ? labDraft : null;
-    const lic = (pages[0].querySelector("#lr-license") || {}).value || "";
+    const licEl = pages[0].querySelector("#lr-license");
+    const lic = licEl ? String(licEl.value || licEl.textContent || "").trim() : "";
     const fname = "طلب-فحص-طبقات-" + (lic || "بدون-رقم").replace(/[\\\/:*?"<>|]/g, "-") + ".pdf";
     pdf.save(fname);
     toast("تم تصدير ملف PDF بنجاح — تجده في التنزيلات");
   } catch (e) {
     toast(e.message || "تعذر تصدير PDF", true);
   } finally {
+    // إخفاء منطقة الطباعة من جديد بعد انتهاء التصوير
+    if (areaEl) areaEl.style.cssText = "";
     if (fixStyle && fixStyle.parentNode) fixStyle.parentNode.removeChild(fixStyle);
     syncBusy(false);
   }
@@ -10821,8 +10841,6 @@ const r1 = $("btn-labarch-refresh");
         if (pdf) { labPrintDoc(labRequests.find((x) => x.id === pdf.dataset.lrPdf), "pdf"); return; }
         const pr = e.target.closest("[data-lr-print]");
         if (pr) { labPrintDoc(labRequests.find((x) => x.id === pr.dataset.lrPrint), "print"); return; }
-        const atts = e.target.closest("[data-lr-atts]");
-        if (atts) labDownloadAttachments(atts.dataset.lrAtts);
       });
     }
   });

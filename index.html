@@ -2434,6 +2434,199 @@ input.lic-locked, textarea.lic-locked {
       .lr-below { flex-direction: column; }
     }
 
+    /* ===== خدمة طلب إلغاء الرخصة + إعادة تصميم جدول الفحص بهوية النموذج ===== */
+    .lc-section { background: var(--white); border: 1.5px solid var(--earth-pale); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+    .lab-letter .lc-section { box-shadow: none; }
+    .lc-section.lc-lab { border-color: var(--gold); }
+    .lc-section-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14.5px; font-weight: 800; color: var(--navy); border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 12px; }
+    .lc-section-title .lc-auto { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .lc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 12px; }
+    .lc-grid-form { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .lc-wide { grid-column: 1 / -1; }
+    .lc-field { background: var(--cream); border: 1.5px solid var(--earth-pale); border-radius: 10px; padding: 8px 11px; min-height: 58px; }
+    .lc-flabel { display: block; font-size: 11.5px; font-weight: 700; color: var(--earth-dark); margin-bottom: 3px; }
+    .lc-fvalue { display: block; font-size: 14px; font-weight: 800; color: var(--navy-dark); word-break: break-word; line-height: 1.7; }
+    .lc-fvalue i { color: var(--muted); font-weight: 500; }
+    .lc-pre .lc-fvalue { white-space: pre-wrap; font-weight: 600; }
+    .lc-in { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--earth-dark); }
+    .lc-in input, .lc-in select, .lc-in textarea { padding: 9px 11px; border: 1.6px solid var(--gold); border-radius: 9px; font-family: inherit; font-size: 13.5px; background: var(--white); color: var(--navy-dark); }
+    .lc-in input:disabled, .lc-in select:disabled, .lc-in textarea:disabled { background: var(--earth-pale); color: var(--muted); border-color: #8a8a8a; }
+    .lc-in textarea { min-height: 84px; resize: vertical; line-height: 1.8; }
+    .lc-in small { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .lc-sign-row { flex-direction: row; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .lc-sign-row > span { min-width: 180px; }
+    .lc-sign-slot { flex: 1; min-width: 220px; min-height: 74px; border: 2px dashed var(--gold); border-radius: 10px; background: var(--white); display: flex; align-items: center; justify-content: center; cursor: default; padding: 6px; }
+    .lc-sign-slot[id] { cursor: pointer; }
+    .lc-sign-slot img { max-height: 110px; max-width: 100%; object-fit: contain; }
+    .lc-sign-shown { border-style: solid; border-color: var(--navy); }
+    .lc-sign-ph { font-size: 12px; color: var(--muted); }
+    .lc-license-sel { width: 100%; padding: 11px 13px; border: 2px solid var(--navy); border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 700; background: var(--white); color: var(--navy-dark); margin-bottom: 12px; }
+    .lc-upload { border: 1.6px dashed var(--gold); border-radius: 10px; padding: 10px; background: var(--cream); }
+    .lc-upload-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .lc-files { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lc-files .lr-att-chip { background: var(--white); }
+    .lc-upload-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+    .lc-muted { color: var(--muted); font-size: 12.5px; }
+    .lc-pending { border-style: dashed; }
+    .lc-decision { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 14px; border: 2px solid; }
+    .lc-decision.approve { color: #1D6B3C; border-color: #1D6B3C; background: #EAF6EF; }
+    .lc-decision.reject { color: #9B2C2C; border-color: #9B2C2C; background: #FBECEC; }
+    .lc-decision.lc-pending { color: #7A5A00; border-color: var(--gold); background: #FDF6E3; }
+    .lc-history { display: flex; flex-direction: column; gap: 6px; }
+    .lc-history-item { font-size: 12.5px; color: var(--earth-dark); background: var(--cream); border-inline-start: 3px solid var(--gold); padding: 6px 10px; border-radius: 8px; line-height: 1.8; }
+    .lc-history-item b { color: var(--navy); }
+    .lc-doc-meta-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: -2px 0 14px; padding: 8px 12px; background: var(--cream); border: 1.5px solid var(--earth-pale); border-radius: 10px; font-size: 12.5px; color: var(--earth-dark); }
+    .lc-doc-meta-bar .lr-status { font-size: 12px; }
+    .lc-dark .lc-doc-meta-bar { background: rgba(250, 245, 233, .06); border-color: rgba(201, 169, 97, .24); color: #C8D2E8; }
+    .lc-dark .lc-doc-meta-bar .lc-doc-no b { color: var(--cream); }
+    .lab-print-page .lc-doc-meta-bar { background: var(--white); border: 1.5px solid #111111; color: var(--navy-dark); }
+    .lc-doc-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 12.5px; color: var(--earth-dark); }
+    .lc-doc-no b { color: var(--navy); }
+    .lc-review-actions .lc-btn-approve { background: var(--navy); color: var(--cream); border: 2px solid var(--gold); padding: 11px 22px; border-radius: 10px; font-weight: 800; font-family: inherit; font-size: 14px; cursor: pointer; }
+    .lc-review-actions .lc-btn-reject { background: var(--white); color: #9B2C2C; border: 2px solid #9B2C2C; padding: 11px 22px; border-radius: 10px; font-weight: 800; font-family: inherit; font-size: 14px; cursor: pointer; }
+    .lc-review-actions button:disabled { opacity: .55; cursor: wait; }
+    .lc-item-rej { border-inline-start: 4px solid #9B2C2C; background: #FFF7F7; }
+    /* طلب الإلغاء المتأخر 3 أيام: صف أحمر نابض + لافتة + صوت عالٍ */
+    .lc-overdue td { background: #FDE8E8 !important; color: #7A1B1B; }
+    tr.lc-overdue { animation: lcPulse 1.4s ease-in-out infinite; outline: 2.5px solid #C53030; outline-offset: -2.5px; }
+    @keyframes lcPulse { 0%, 100% { outline-color: #C53030; } 50% { outline-color: #FFB4B4; } }
+    .lc-overdue-tag { display: inline-block; font-size: 11px; font-weight: 800; color: #fff; background: #C53030; border-radius: 10px; padding: 2px 8px; margin-top: 4px; }
+    .lc-alarm { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #7A1B1B; color: #fff; border: 2px solid #C53030; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-weight: 700; line-height: 1.8; }
+    .lc-alarm button { background: #fff; color: #7A1B1B; border: none; border-radius: 9px; padding: 8px 14px; font-weight: 800; font-family: inherit; cursor: pointer; }
+    .lc-arch-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--navy); color: var(--cream); border-radius: 12px; padding: 11px 14px; margin: 14px 0 10px; }
+    .lc-arch-head h3 { margin: 0; font-size: 14.5px; color: var(--gold-light); }
+    .lc-arch-head span { font-size: 12.5px; }
+    .lc-map-link { font-size: 12px; color: var(--navy); text-decoration: underline; font-weight: 700; }
+    .lc-modal { max-width: 980px; }
+    .lc-sec-sub { font-size: 13px; font-weight: 800; color: var(--navy); margin: 12px 0 8px; border-bottom: 1px solid var(--earth-pale); padding-bottom: 5px; }
+    .lc-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .lc-gal-item { background: var(--cream); border: 1.5px solid var(--earth-pale); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .lc-gal-item img { width: 100%; height: 110px; object-fit: contain; background: #fff; border-radius: 6px; }
+    .lc-signs .lc-gal-item img { height: 90px; }
+    .lc-gal-file { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; background: var(--navy); color: var(--gold-light); font-weight: 800; border-radius: 6px; }
+    .lc-gal-name { font-size: 11.5px; color: var(--earth-dark); font-weight: 700; text-align: center; word-break: break-word; }
+    .lc-print-foot { margin-top: 14px; font-size: 11px; color: #6B7280; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .lc-print-page .lc-section { break-inside: avoid; }
+    /* جدول أنواع الفحص المعاد تصميمه: نوع الفحص قائمة منسدلة، وأعمدة الطول والعمق أضيق */
+    table.lr-table th.lr-col-type { min-width: 190px; }
+    table.lr-table th.lr-col-len, table.lr-table th.lr-col-depth { width: 92px; min-width: 92px; max-width: 110px; }
+    table.lr-table td.lr-len-cell, table.lr-table td.lr-depth-cell { width: 92px; min-width: 92px; max-width: 110px; padding: 6px 4px; }
+    table.lr-table td.lr-len-cell input, table.lr-table td.lr-depth-cell input { min-width: 0; width: 100%; padding: 6px 5px; font-size: 13px; }
+    table.lr-table td.lr-type-cell select { width: 100%; min-width: 170px; padding: 7px 9px; border: 1.6px solid #111111; border-radius: 8px; font-family: inherit; font-size: 13.5px; background: var(--white); color: var(--navy-dark); font-weight: 700; }
+    table.lr-table td.lr-type-cell select:disabled { background: var(--earth-pale); color: var(--muted); border-color: #8a8a8a; }
+    table.lr-table td.lr-type-cell b { font-size: 13.5px; }
+    table.lr-table td.lr-rm-cell { width: 40px; }
+    table.lr-table td.lr-rm-cell button { border: 1.5px solid #9B2C2C; color: #9B2C2C; background: #fff; border-radius: 8px; width: 30px; height: 30px; cursor: pointer; font-weight: 800; font-size: 13px; }
+    .lr-add-row { margin-top: 8px; padding: 8px 14px; font-size: 13px; }
+    .lr-title-sub { display: block; font-size: 11.5px; color: var(--earth-dark); font-weight: 600; margin-top: 4px; }
+    @media (max-width: 640px) {
+      .lc-grid, .lc-grid-form { grid-template-columns: 1fr; }
+      .lc-sign-row { flex-direction: column; align-items: stretch; }
+      .lc-sign-slot { min-width: 0; width: 100%; }
+      .lc-doc-meta { align-items: flex-start; }
+      .lc-gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      .lc-map-link, .lc-upload-btns, .lc-alarm { display: none !important; }
+      .lab-print-page .lc-section { border-color: #111111; }
+      .lab-print-page .lc-field { border-color: #CCCCCC; }
+      .lab-print-page .lc-sign-slot { border: 1.5px solid #111111 !important; background: #fff !important; }
+      .lab-print-page .lc-overdue-tag { display: none; }
+    }
+    /* ===== هوية كحلية مطابقة للوحة الإحصائيات: النموذجان على الشاشة =====
+       (الطباعة وPDF يبقيان بالتصميم الورقي الأبيض — الصنف lc-dark لا يُضاف في وضع print) */
+    .lab-letter.lc-dark {
+      background: linear-gradient(165deg, #14213C 0%, #1B2A4E 55%, #223354 100%);
+      border: 1px solid rgba(201, 169, 97, .38); border-radius: 18px; box-shadow: 0 12px 32px rgba(18, 35, 63, .28);
+      color: var(--cream); color-scheme: dark;
+    }
+    .lc-dark .lr-head { border-bottom-color: rgba(201, 169, 97, .28); }
+    .lc-dark .lr-head .lr-kingdom { color: var(--cream); }
+    .lc-dark .lr-logo-ph { color: var(--cream); border-color: rgba(201, 169, 97, .5); }
+    .lc-dark .lr-title { color: var(--cream); background: rgba(201, 169, 97, .14); border-color: rgba(201, 169, 97, .5); }
+    .lc-dark .lr-title-sub { color: #9FB0D0; }
+    .lc-dark .lc-section { background: rgba(250, 245, 233, .05); border-color: rgba(201, 169, 97, .2); }
+    .lc-dark .lc-section.lc-lab { border-color: rgba(201, 169, 97, .45); }
+    .lc-dark .lc-section-title { color: var(--cream); border-bottom-color: var(--gold); }
+    .lc-dark .lc-section-title .lc-auto { color: #9FB0D0; }
+    .lc-dark .lc-field { background: rgba(250, 245, 233, .06); border-color: rgba(201, 169, 97, .24); }
+    .lc-dark .lc-flabel { color: #9FB0D0; }
+    .lc-dark .lc-fvalue { color: var(--cream); }
+    .lc-dark .lc-fvalue i { color: #6F7FA3; }
+    .lc-dark .lc-in { color: #C8D2E8; }
+    .lc-dark .lc-in small { color: #9FB0D0; }
+    .lc-dark .lc-in input, .lc-dark .lc-in select, .lc-dark .lc-in textarea { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
+    .lc-dark .lc-in input::placeholder, .lc-dark .lc-in textarea::placeholder { color: #7F90B5; }
+    .lc-dark .lc-in input:disabled, .lc-dark .lc-in select:disabled, .lc-dark .lc-in textarea:disabled { background: rgba(250, 245, 233, .04); color: #8A99BB; border-color: rgba(201, 169, 97, .2); }
+    .lc-dark select option { background: #1B2A4E; color: var(--cream); }
+    .lc-dark .lc-license-sel { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: var(--gold); }
+    .lc-dark .lc-sign-slot { background: rgba(250, 245, 233, .06); border-color: rgba(201, 169, 97, .6); }
+    .lc-dark .lc-sign-slot.lc-sign-shown { background: var(--white); border-color: var(--gold); }
+    .lc-dark .lc-sign-ph { color: #8A99BB; }
+    .lc-dark .lc-upload { background: rgba(250, 245, 233, .05); border-color: rgba(201, 169, 97, .5); }
+    .lc-dark .lc-files .lr-att-chip { background: rgba(250, 245, 233, .08); border-color: rgba(201, 169, 97, .3); color: var(--cream); }
+    .lc-dark .lc-muted, .lc-dark .lc-upload-note { color: #9FB0D0; }
+    .lc-dark .lc-history-item { background: rgba(250, 245, 233, .06); color: #C8D2E8; border-inline-start-color: var(--gold); }
+    .lc-dark .lc-history-item b { color: var(--cream); }
+    .lc-dark .lc-doc-meta { color: #C8D2E8; }
+    .lc-dark .lc-doc-no b { color: var(--cream); }
+    .lc-dark .lc-decision.approve { background: rgba(62, 142, 110, .22); border-color: #5DBB95; color: #8FE3C0; }
+    .lc-dark .lc-decision.reject { background: rgba(192, 86, 74, .22); border-color: #E08A7E; color: #F6B8B0; }
+    .lc-dark .lc-decision.lc-pending { background: rgba(201, 169, 97, .16); border-color: var(--gold); color: var(--gold-light); }
+    .lc-dark .lc-map-link { color: var(--gold-light); }
+    /* عناصر استمارة الفحص على اللوحة الكحلية */
+    .lc-dark .lr-table-wrap { background: rgba(250, 245, 233, .04); border: 1px solid rgba(201, 169, 97, .2); border-radius: 12px; padding: 6px; }
+    .lc-dark table.lr-table { background: transparent; }
+    .lc-dark table.lr-table th { background: rgba(201, 169, 97, .18); color: var(--cream); border-color: rgba(201, 169, 97, .35); }
+    .lc-dark table.lr-table td { border-color: rgba(201, 169, 97, .28); color: var(--cream); }
+    .lc-dark table.lr-table td.lr-type-cell { background: rgba(250, 245, 233, .05); }
+    .lc-dark table.lr-table tr.lr-off td { color: #7F90B5; }
+    .lc-dark table.lr-table input[type="number"], .lc-dark table.lr-table input[type="text"] { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
+    .lc-dark table.lr-table input:disabled, .lc-dark table.lr-table textarea:disabled { background: rgba(250, 245, 233, .03); color: #7F90B5; border-color: rgba(201, 169, 97, .18); }
+    .lc-dark table.lr-table td.lr-type-cell select { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
+    .lc-dark table.lr-table td.lr-type-cell select:disabled { background: rgba(250, 245, 233, .03); color: #7F90B5; }
+    .lc-dark table.lr-table textarea { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
+    .lc-dark table.lr-table td.lr-lab-cell label { color: var(--cream); }
+    .lc-dark table.lr-table td.lr-rm-cell button { background: transparent; color: #F6B8B0; border-color: #E08A7E; }
+    .lc-dark .lr-dec-badge.acc { color: #8FE3C0; border-color: #5DBB95; background: rgba(62, 142, 110, .22); }
+    .lc-dark .lr-dec-badge.rej { color: #F6B8B0; border-color: #E08A7E; background: rgba(192, 86, 74, .22); }
+    .lc-dark .lr-cmt-show { color: var(--cream); }
+    .lc-dark .lr-att-add { background: rgba(201, 169, 97, .14); color: var(--gold-light); border-color: rgba(201, 169, 97, .55); }
+    .lc-dark .lr-att-add:hover { background: rgba(201, 169, 97, .28); color: var(--cream); }
+    .lc-dark .lr-att-chip { background: rgba(250, 245, 233, .08); border-color: rgba(201, 169, 97, .3); color: var(--cream); }
+    .lc-dark .lr-att-chip .at-name { color: var(--cream); }
+    .lc-dark .lr-att-chip img { background: var(--white); }
+    .lc-dark .lr-att-mandatory { color: #F0B4A8; }
+    .lc-dark .lr-att-dl { color: var(--gold-light); }
+    .lc-dark .lr-below .lr-total-box, .lc-dark .lr-eng-box, .lc-dark .lr-final { background: rgba(250, 245, 233, .05); border-color: rgba(201, 169, 97, .24); color: var(--cream); }
+    .lc-dark .lr-eng-box .lr-eng-title, .lc-dark .lr-final .lr-final-title { color: var(--cream); }
+    .lc-dark .lr-eng-row b, .lc-dark .lr-final-row b { color: #C8D2E8; }
+    .lc-dark .lr-final .lr-final-row { color: var(--cream); }
+    .lc-dark .lr-total-box input, .lc-dark .lr-eng-box input[type="text"], .lc-dark .lr-eng-box input[type="date"],
+    .lc-dark .lr-final input[type="date"], .lc-dark .lr-final input[type="text"] { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
+    .lc-dark .lr-total-box input:disabled, .lc-dark .lr-eng-box input:disabled, .lc-dark .lr-final input:disabled { background: rgba(250, 245, 233, .03); color: #7F90B5; border-color: rgba(201, 169, 97, .18); }
+    .lc-dark .lr-stamp-slot, .lc-dark .lr-sign-slot { background: rgba(250, 245, 233, .06); border-color: rgba(201, 169, 97, .6); color: #C8D2E8; }
+    .lc-dark .lr-stamp-slot img, .lc-dark .lr-sign-slot img { background: var(--white); border-radius: 6px; }
+    .lc-dark .lr-sign-slot.lr-sign-shown { background: var(--white); }
+    .lc-dark .lr-add-row { color: var(--cream); border-color: var(--gold); }
+    .lc-dark .lr-add-row:hover { background: rgba(201, 169, 97, .18); }
+    .lc-dark [style*="color:var(--muted)"] { color: #8A99BB !important; }
+    /* التنبيهات فوق النموذجين على اللوحة الكحلية (خارج الاستمارة المطبوعة) */
+    #lc-form-body .lr-alert, #labreq-form-body .lr-alert { background: #14213C; box-shadow: 0 6px 18px rgba(18, 35, 63, .18); }
+    #lc-form-body .lr-alert.ok, #labreq-form-body .lr-alert.ok { border-color: rgba(93, 187, 149, .55); color: #CFEFE0; }
+    #lc-form-body .lr-alert.warn, #labreq-form-body .lr-alert.warn { border-color: rgba(201, 169, 97, .55); color: #F1E6C8; }
+    #lc-form-body .lr-alert.bad, #labreq-form-body .lr-alert.bad { border-color: rgba(224, 138, 126, .6); color: #FADDD8; }
+    #lc-form-body .lr-alert .btn-primary, #labreq-form-body .lr-alert .btn-primary { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+    #lc-form-body .lr-alert .btn-ghost, #labreq-form-body .lr-alert .btn-ghost { color: var(--cream); border-color: rgba(201, 169, 97, .6); }
+    #lc-form-body .lr-alert .btn-ghost[style*="#9B2C2C"] { color: #F6B8B0 !important; border-color: #E08A7E !important; }
+    #lc-form-body .lr-locked-note, #labreq-form-body .lr-locked-note { background: #14213C; color: #C8D2E8; }
+    /* نافذة العرض والمعرض بنفس اللوحة الكحلية */
+    .lc-modal { background: linear-gradient(165deg, #14213C 0%, #1B2A4E 60%, #223354 100%); }
+    .lc-modal > h3 { color: var(--cream) !important; }
+    .lc-modal .lc-sec-sub { color: var(--cream); border-bottom-color: rgba(201, 169, 97, .3); }
+    .lc-modal .btn-primary { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+    .lc-modal .btn-ghost { color: var(--cream); border-color: var(--gold); }
+    .lc-modal .lr-form-actions .li-meta { color: #9FB0D0; }
     /* طباعة الصفحات الجديدة داخل منطقة الطباعة تُخفي أدوات العرض */
     @media print {
       .lab-no-print, .lab-actions-bar, .lr-form-actions { display: none !important; }
@@ -2638,10 +2831,10 @@ input.lic-locked, textarea.lic-locked {
         <div id="labreq-alert-area"></div>
         <div class="lab-actions-bar lab-no-print">
           <span id="labreq-count" class="lr-status st-draft" style="font-size:12.5px;white-space:normal">عدد طلباتك: 0</span>
-          <input type="search" id="labreq-search" placeholder="البحث في طلباتي برقم الترخيص...">
+          <select id="labreq-drafts" title="فتح مسودة محفوظة أو طلب مرفوض للتعديل — قائمة طلباتك الكاملة في أرشيفك «طلباتي»"><option value="">— مسوداتي المحفوظة —</option></select>
           <button type="button" id="btn-labreq-new" class="btn-primary">+ طلب جديد</button>
+          <button type="button" id="btn-cancel-new" class="btn-gold">طلب إلغاء رخصة</button>
         </div>
-        <div id="labreq-my-list" class="lab-req-list lab-no-print"></div>
         <div id="labreq-form-body"></div>
       </section>
 
@@ -2674,6 +2867,7 @@ input.lic-locked, textarea.lic-locked {
           <input type="search" id="labarch-search" placeholder="البحث برقم الترخيص أو رقم الأرشيف أو اسم المقاول...">
           <button type="button" id="btn-labarch-refresh" class="btn-ghost">تحديث</button>
         </div>
+        <div id="labarch-cancel-box"></div>
         <div id="labarch-list" class="lab-arch-table-wrap"></div>
       </section>
 
@@ -2689,7 +2883,40 @@ input.lic-locked, textarea.lic-locked {
           <input type="search" id="cararch-search" placeholder="البحث برقم الترخيص أو رقم الأرشيف...">
           <button type="button" id="btn-cararch-refresh" class="btn-ghost">تحديث</button>
         </div>
+        <div id="cararch-cancel-box"></div>
         <div id="cararch-list" class="lab-arch-table-wrap"></div>
+      </section>
+
+      <!-- ===== طلب إلغاء الرخصة (المقاول) ===== -->
+      <section id="view-cancelreq" class="view hidden">
+        <h2 class="section-title">طلب إلغاء رخصة — اختر رخصتك المسجلة وسُحبت بياناتها تلقائياً</h2>
+        <div class="lab-note">تُسحب بيانات الرخصة (رقم الطلب، المقاول، رقم الرخصة ونوعها وتاريخها، الاستشاري، الجهة المالكة، رخصة بلدي، صاحب الرخصة، نوع الشبكة، فترة العمل، الموقع والإحداثيات) تلقائياً من رخصك المسجلة في المنصة. تكتب أنت أسباب الإلغاء وتوقّع وترفع صور الموقع والمستندات، ثم ترسل الطلب إلى المختبر. بعد الاعتماد يعود إليك النموذج المعتمد PDF وللطباعة ويُحفظ في أرشيفك «الرخص الملغاة».</div>
+        <div id="lc-alert-area"></div>
+        <div class="lab-actions-bar lab-no-print">
+          <span id="lc-count" class="lr-status st-draft" style="font-size:12.5px;white-space:normal">طلبات الإلغاء: 0</span>
+          <button type="button" id="btn-lc-new" class="btn-gold">+ طلب إلغاء رخصة جديد</button>
+        </div>
+        <div id="lc-my-list" class="lab-req-list lab-no-print"></div>
+        <div id="lc-form-body"></div>
+      </section>
+
+      <!-- ===== طلبات إلغاء الرخص (مراجعة المختبر) ===== -->
+      <section id="view-cancelinbox" class="view hidden">
+        <h2 class="section-title">طلبات إلغاء الرخص — مراجعة المختبر</h2>
+        <div class="lab-note">تصل هنا طلبات إلغاء الرخص المرسلة من المقاولين. راجع بيانات الرخصة وأسباب الإلغاء والصور والمرفقات، ثم اعتمد الإلغاء بتوقيعك أو ارفضه بأسباب إلزامية فيعود للمقاول للتعديل وإعادة الإرسال. الطلب الذي يمضي عليه 3 أيام دون مراجعة يظهر بالأحمر مع تنبيه صوتي عالٍ يمكنك إيقافه.</div>
+        <div class="lab-actions-bar lab-no-print">
+          <input type="search" id="lc-inbox-search" placeholder="البحث برقم الرخصة أو رقم الطلب أو اسم المقاول...">
+          <select id="lc-inbox-filter" title="تصفية الحالة">
+            <option value="submitted">بانتظار المراجعة</option>
+            <option value="approved">معتمدة — ملغاة</option>
+            <option value="rejected">مرفوضة</option>
+            <option value="all">الكل</option>
+          </select>
+          <button type="button" id="btn-lc-refresh" class="btn-ghost">تحديث</button>
+        </div>
+        <div id="lc-alarm-banner"></div>
+        <div id="lc-inbox-list"></div>
+        <div id="lc-inbox-detail"></div>
       </section>
 
       <!-- ===== الإحصائيات ===== -->
@@ -9407,7 +9634,7 @@ const LAB_FN_ID = "lab-gate";             // دالة ختم الصلاحيات
 const LAB_DEFAULT_PASS = "1234567";       // كلمة مرور المقاول ومشرف المختبر (من 1 إلى 7)
 const LAB_RECEIVER_NAME = "أحمد سعيد";     // اسم المستلم الثابت في الاستلام النهائي
 // شعار عبدالكريم (يسار الترويسة) — مضمّن داخل الملف (Base64)
-const LAB_KARIM_LOGO = "data:image/png;base64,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";
+const LAB_KARIM_LOGO = "data:image/png;base64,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";
 // توقيع المستلم أحمد سعيد — يُستبدل بالتوقيع عند توفيره (يظهر بالضغط على الخانة)
 const LAB_RECEIVER_SIGN = "";
 // أنواع الفحص التسعة وفق المخطط
@@ -9419,10 +9646,10 @@ const LAB_STATUS_CLS = { draft: "st-draft", submitted: "st-submitted", accepted:
 
 // الصفحات المسموحة لكل دور — المراقب يدخل صفحة المشاريع لإضافة المشاريع فقط
 const LAB_ROLE_VIEWS = {
-  full: ["dashboard", "projects", "tests", "reports", "labreq", "labinbox", "labarch", "cararch", "labstats", "accounts"],
-  contractor: ["labreq", "cararch"],
+  full: ["dashboard", "projects", "tests", "reports", "labreq", "cancelreq", "labinbox", "cancelinbox", "labarch", "cararch", "labstats", "accounts"],
+  contractor: ["labreq", "cancelreq", "cararch"],
   monitor: ["projects"],
-  lab: ["labinbox", "labarch", "labstats"],
+  lab: ["labinbox", "cancelinbox", "labarch", "labstats"],
 };
 const LAB_DEFAULT_VIEW = { full: "dashboard", contractor: "labreq", monitor: "projects", lab: "labinbox" };
 
@@ -9459,6 +9686,7 @@ let labRequests = [];             // الطلبات الظاهرة للمستخ�
 let labAccounts = [];             // صفوف سجل الحسابات
 let labDraft = null;              // الطلب تحت التحرير في صفحة المقاول
 let labDraftStampData = "";       // توقيع مهندس جديد بانتظار الحفظ (صورة حية)
+let labHoldCollect = false;       // إضافة/حذف صف فحص: لا يُعاد جمع الجدول من الشاشة قبل البناء (الصف الجديد ليس فيها بعد)
 let labReviewId = null;           // معرف الطلب المفتوح للمراجعة في صفحة المختبر
 let labPollTimer = null;
 let labSeenKey = "";
@@ -9498,10 +9726,10 @@ function labPushHistory(doc, act) {
 }
 
 // نداء دالة الختم السحابية (lab-gate)
-async function labCallGate(action, requestId) {
+async function labCallGate(action, requestId, collection) {
   const res = await api("/functions/" + LAB_FN_ID + "/executions", {
     method: "POST",
-    body: { async: false, body: JSON.stringify({ action: action, requestId: requestId || "" }) },
+    body: { async: false, body: JSON.stringify({ action: action, requestId: requestId || "", collection: collection || "" }) },
   });
   let out = null;
   try { out = res && res.responseBody ? JSON.parse(res.responseBody) : null; } catch (e) { out = null; }
@@ -9831,6 +10059,7 @@ async function labRefreshData(silent) {
   syncBusy(true);
   try {
     labRequests = (await labFetchRequests()).map(labMapDoc);
+    if (typeof lcRefresh === "function") { try { await lcRefresh(true); } catch (eLc) {} }
     try { labAccounts = await labFetchAccounts(); } catch (eAcc) {}
     // إعادة رسم الصفحة الظاهرة فقط
     const cur = labActiveView();
@@ -9875,7 +10104,9 @@ function buildLabNav() {
   const defs = {
     full: [
       ["labreq", "طلب فحص الطبقات"],
+      ["cancelreq", "إلغاء رخصة", "cancelreq"],
       ["labinbox", "طلبات المختبر", "labinbox"],
+      ["cancelinbox", "طلبات إلغاء الرخص", "cancelinbox"],
       ["labarch", "أرشيف المختبر"],
       ["cararch", "أرشيف المقاول"],
       ["labstats", "الإحصائيات"],
@@ -9883,10 +10114,12 @@ function buildLabNav() {
     ],
     contractor: [
       ["labreq", "طلب فحص الطبقات", "labreq"],
+      ["cancelreq", "إلغاء رخصة", "cancelreq"],
       ["cararch", "طلباتي"],
     ],
     lab: [
       ["labinbox", "طلبات المختبر", "labinbox"],
+      ["cancelinbox", "طلبات إلغاء الرخص", "cancelinbox"],
       ["labarch", "أرشيف المختبر"],
       ["labstats", "الإحصائيات"],
     ],
@@ -9897,7 +10130,7 @@ function buildLabNav() {
     const b = document.createElement("button");
     b.className = "tab";
     b.dataset.view = id;
-    if (id === "labreq" || id === "cararch") b.dataset.lab = "c";
+    if (id === "labreq" || id === "cararch" || id === "cancelreq") b.dataset.lab = "c";
     else b.dataset.lab = "l";
     b.innerHTML = esc(label) + (badge ? '<span class="tab-badge hidden" id="tab-badge-' + id + '">0</span>' : "");
     tabs.appendChild(b);
@@ -9938,6 +10171,11 @@ function switchLabView(viewId) {
   if (viewId === "cararch") renderCarArch();
   if (viewId === "labstats") renderLabStats();
   if (viewId === "accounts") renderAccounts();
+  // خدمة إلغاء الرخص: صفحة المقاول وصفحة المختبر وصندوقا «الرخص الملغاة» في الأرشيفين
+  if (viewId === "cancelreq") { renderCancelReqPage(); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); }
+  if (viewId === "cancelinbox") { renderCancelInbox(); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); try { if (typeof lcCheckAlarm === "function") lcCheckAlarm(); } catch (eA) {} }
+  if (viewId === "cararch") { if (typeof renderCancelArch === "function") renderCancelArch("contractor"); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); }
+  if (viewId === "labarch") { if (typeof renderCancelArch === "function") renderCancelArch("lab"); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); }
 }
 
 // ========================= حارس الصفحات — لا تتراكب صفحتان أبداً =========================
@@ -10034,11 +10272,13 @@ function labUpdateBadges() {
     const el = $("tab-badge-labreq");
     if (el) {
       const me = normLabName(currentUser && currentUser.name);
-      const n = labRequests.filter((d) => normLabName(d.createdByName) === me && (d.status === "accepted" || d.status === "rejected")).length;
+      const n = labRequests.filter((d) => labReqBelongsTo(d, me) && (d.status === "accepted" || d.status === "rejected")).length;
       el.textContent = String(n);
       el.classList.toggle("hidden", !n);
     }
   }
+  // شارات خدمة إلغاء الرخص
+  if (typeof lcUpdateBadges === "function") { try { lcUpdateBadges(); } catch (eLc) {} }
 }
 
 function labBeep() {
@@ -10074,6 +10314,8 @@ async function labPoll() {
     const prev = {};
     labRequests.forEach((d) => { prev[d.id] = d; });
     labRequests = rows;
+    // خدمة إلغاء الرخص: مزامنة طلباتها وتنبيهاتها مع كل دورة
+    if (typeof lcPollSync === "function") { try { await lcPollSync(); } catch (eLc) {} }
     if (labAccounts.length === 0) { try { labAccounts = await labFetchAccounts(); } catch (e) {} }
     // تحديث الصفحة الظاهرة تلقائياً — الجداول مثبتة بالتوقيع فلا يُعاد بناؤها إلا عند تغيّر فعلي
     // (العدد وعمود عدد الطلبات وصفحة الإحصائيات تتجدد مع وصول كل طلب دون ضغط «تحديث»)
@@ -10104,7 +10346,7 @@ async function labPoll() {
       try { Object.assign(seen, JSON.parse(localStorage.getItem(labSeenKey) || "{}")); } catch (e) {}
       let decided = 0;
       rows.forEach((d) => {
-        if (normLabName(d.createdByName) !== me) return;
+        if (!labReqBelongsTo(d, me)) return;
         if (d.status === "accepted" || d.status === "rejected") {
           const stamp = d.updatedAt || d.createdAt;
           if (seen[d.id] !== stamp) { seen[d.id] = stamp; decided++; }
@@ -10142,13 +10384,26 @@ function labReadOnlyAttr(doc, mode, which) {
   return which === "c" ? "" : " disabled";
 }
 
-// صف جدول الفحص لنوع واحد
-function labTestRowHtml(type, doc, mode) {
-  const row = ((doc && doc.tests) || []).find((t) => t.type === type) || {};
-  const checked = !!row.type;
-  const offCls = checked ? "" : " lr-off";
+// صفوف جدول الفحص — نوع الفحص قائمة منسدلة لكل صف (بدل مربعات الاختيار الثابتة)
+// الوضع edit: المقاول يختار النوع ويدخل الطول والعمق ويحذف الصف — العمودان الرابع والخامس للمختبر
+// الوضع review: المختبر يرى النوع نصاً ويختار القرار ويكتب التعليق — الوضع view/print: قراءة فقط
+function labTestRowsHtml(doc, mode) {
+  const rows = ((doc && doc.tests) || []).slice();
+  const editMode = mode === "edit" && (!doc || labCanEditContractor(doc));
+  if (editMode && !rows.length) rows.push({ type: "", length: "", depth: "" });
+  const viewRows = rows.length ? rows : [{ type: "", length: "", depth: "" }];
+  const used = {};
+  viewRows.forEach((t) => { if (t && t.type) used[t.type] = (used[t.type] || 0) + 1; });
+  return viewRows.map((t, i) => labTestRowHtml(t, i, doc, mode, used)).join("");
+}
+
+function labTestRowHtml(row, idx, doc, mode, used) {
+  row = row || {};
+  const editMode = mode === "edit" && (!doc || labCanEditContractor(doc));
   const cRO = labReadOnlyAttr(doc, mode, "c");
   const lRO = labReadOnlyAttr(doc, mode, "l");
+  const checked = !!row.type;
+  const offCls = checked ? "" : "lr-off";
   const lenRO = checked ? cRO : " disabled";
   const decShow = mode === "view" || mode === "print";
   let decCell;
@@ -10159,27 +10414,67 @@ function labTestRowHtml(type, doc, mode) {
   } else {
     decCell =
       '<div class="lr-dec">' +
-      // اسم مجموعة الراديو مميز لكل وضع (rv مراجعة المختبر / ed تحرير المقاول) — النموذجان قد يكونان مرسومين
-      // معاً في الصفحة لصلاحية كاملة، وتشابه الأسماء كان يُلغي اختيار المستخدم في نموذج المراجعة صامتاً
-      '<label><input type="radio" name="lrdec-' + (mode === "review" ? "rv-" : "ed-") + esc(type) + '" value="قبول" data-lr-dec="' + esc(type) + '"' + (row.decision === "قبول" ? " checked" : "") + lRO + "> قبول</label>" +
-      '<label><input type="radio" name="lrdec-' + (mode === "review" ? "rv-" : "ed-") + esc(type) + '" value="رفض" data-lr-dec="' + esc(type) + '"' + (row.decision === "رفض" ? " checked" : "") + lRO + "> رفض</label>" +
+      '<label><input type="radio" name="lrdec-' + (mode === "review" ? "rv-" : "ed-") + idx + '" value="قبول" data-lr-dec="' + idx + '"' + (row.decision === "قبول" ? " checked" : "") + lRO + "> قبول</label>" +
+      '<label><input type="radio" name="lrdec-' + (mode === "review" ? "rv-" : "ed-") + idx + '" value="رفض" data-lr-dec="' + idx + '"' + (row.decision === "رفض" ? " checked" : "") + lRO + "> رفض</label>" +
       "</div>";
   }
   let cmtCell;
   if (decShow) {
     cmtCell = row.comment ? '<div class="lr-cmt-show">' + esc(row.comment) + "</div>" : '<span style="color:var(--muted)">—</span>';
   } else {
-    cmtCell = '<textarea data-lr-cmt="' + esc(type) + '" placeholder="تعليق المختبر (يفتح عند اختيار القرار)"' + (row.decision ? lRO : " disabled") + ">" + esc(row.comment || "") + "</textarea>";
+    cmtCell = '<textarea data-lr-cmt="' + idx + '" placeholder="تعليق المختبر (يفتح عند اختيار القرار)"' + (row.decision ? lRO : " disabled") + ">" + esc(row.comment || "") + "</textarea>";
+  }
+  let typeCell;
+  if (editMode) {
+    typeCell = '<select data-lr-type="' + idx + '"' + cRO + '><option value="">— اختر نوع الفحص —</option>' +
+      LAB_TYPES.map((tp) => {
+        const dup = tp !== row.type && used[tp];
+        return '<option value="' + esc(tp) + '"' + (row.type === tp ? " selected" : "") + (dup ? " disabled" : "") + ">" + esc(tp) + (dup ? " (مُختار في صف آخر)" : "") + "</option>";
+      }).join("") + "</select>";
+  } else {
+    typeCell = "<b>" + esc(row.type || "—") + "</b>";
   }
   return (
-    '<tr data-lr-row="' + esc(type) + '" class="' + offCls.trim() + '">' +
-    '<td class="lr-type-cell"><label><input type="checkbox" data-lr-check="' + esc(type) + '"' + (checked ? " checked" : "") + cRO + "> " + esc(type) + "</label></td>" +
-    '<td><input type="number" step="0.01" min="0" data-lr-len="' + esc(type) + '" value="' + esc(row.length || "") + '" placeholder="0"' + lenRO + "></td>" +
-    '<td><input type="number" step="0.01" min="0" data-lr-depth="' + esc(type) + '" value="' + esc(row.depth || "") + '" placeholder="0"' + lenRO + "></td>" +
+    '<tr data-lr-row="' + idx + '" data-lr-type-fixed="' + esc(row.type || "") + '" class="' + offCls + '">' +
+    '<td class="lr-type-cell">' + typeCell + "</td>" +
+    '<td class="lr-len-cell"><input type="number" step="0.01" min="0" data-lr-len="' + idx + '" value="' + esc(row.length || "") + '" placeholder="0"' + lenRO + "></td>" +
+    '<td class="lr-depth-cell"><input type="number" step="0.01" min="0" data-lr-depth="' + idx + '" value="' + esc(row.depth || "") + '" placeholder="0"' + lenRO + "></td>" +
     '<td class="lr-lab-cell">' + decCell + "</td>" +
     '<td class="lr-cmt-cell">' + cmtCell + "</td>" +
+    (editMode ? '<td class="lr-rm-cell lab-no-print"><button type="button" data-lr-rm="' + idx + '" title="حذف هذا الصف">✕</button></td>' : "") +
     "</tr>"
   );
+}
+
+// تحديث خيارات القوائم: النوع المُختار في صف يُعطَّل في الصفوف الأخرى حتى لا يتكرر
+function labRefreshTypeOptions(container) {
+  const sels = Array.prototype.slice.call(container.querySelectorAll("[data-lr-type]"));
+  const used = {};
+  sels.forEach((s) => { if (s.value) used[s.value] = (used[s.value] || 0) + 1; });
+  sels.forEach((s) => {
+    Array.prototype.forEach.call(s.options, (o) => {
+      if (!o.value) return;
+      o.disabled = o.value !== s.value && !!used[o.value];
+    });
+  });
+}
+
+// قراءة صفوف الجدول من الشاشة — includeEmpty يُبقي الصفوف بلا نوع (للحذف بموضعها الصحيح)
+function labRowsFromDom(includeEmpty) {
+  const rows = [];
+  document.querySelectorAll("#labreq-form-body [data-lr-row]").forEach((tr) => {
+    const i = parseInt(tr.dataset.lrRow, 10) || 0;
+    const sel = tr.querySelector("[data-lr-type]");
+    const type = sel ? sel.value : (tr.dataset.lrTypeFixed || "");
+    const lenEl = tr.querySelector("[data-lr-len]");
+    const depEl = tr.querySelector("[data-lr-depth]");
+    const decEl = tr.querySelector("[data-lr-dec]:checked");
+    const cmtEl = tr.querySelector("[data-lr-cmt]");
+    rows[i] = { type: type, length: lenEl ? lenEl.value.trim() : "", depth: depEl ? depEl.value.trim() : "", decision: decEl ? decEl.value : "", comment: cmtEl ? cmtEl.value.trim() : "" };
+  });
+  const out = [];
+  for (let k = 0; k < rows.length; k++) if (rows[k] && (includeEmpty || rows[k].type)) out.push(rows[k]);
+  return out;
 }
 
 // خانة ملفات الترخيص (الرفع والتنزيل) حُذفت بطلب المستخدم — لا رفع ولا تنزيل للملفات
@@ -10424,7 +10719,7 @@ function labAttEntries(doc) {
   pending.forEach((a) => out.push(Object.assign({ pending: true }, a)));
   return out;
 }
-function labAttachCellHtml(doc, mode) {
+function labAttachBoxHtml(doc, mode) {
   const entries = labAttEntries(doc);
   const editMode = mode === "edit" && (!doc || labCanEditContractor(doc));
   const chips = entries.map((a, i) => {
@@ -10437,9 +10732,9 @@ function labAttachCellHtml(doc, mode) {
     return '<span class="lr-att-chip">' + thumb + '<span class="at-name">' + esc(nm) + (a.pending ? " (جديد)" : "") + "</span>" + dl + rm + "</span>";
   }).join("");
   if (!editMode) {
-    return '<td class="lr-att-cell">' + (entries.length ? '<div class="lr-att-list">' + chips + "</div>" : '<span style="color:var(--muted)">— لا مرفقات —</span>') + "</td>";
+    return (entries.length ? '<div class="lr-att-list">' + chips + "</div>" : '<span style="color:var(--muted)">— لا مرفقات —</span>');
   }
-  return '<td class="lr-att-cell"><div class="lr-att-box">' +
+  return '<div class="lr-att-box">' +
     '<div class="lr-att-btns">' +
       '<button type="button" class="lr-att-add" id="lr-att-pick">+ رفع ملفات أو صور</button>' +
       '<button type="button" class="lr-att-add" id="lr-att-cam">تصوير مباشر</button>' +
@@ -10448,10 +10743,16 @@ function labAttachCellHtml(doc, mode) {
     '<input type="file" id="lr-att-camera" accept="image/*" capture="environment" class="visually-hidden">' +
     '<div class="lr-att-list">' + chips + "</div>" +
     '<div class="lr-att-mandatory">إلزامية قبل الإرسال للمختبر — المرفوع: ' + entries.length + " / " + LAB_MAX_ATTS + "</div>" +
-    "</div></td>";
+    "</div>";
+}
+// الغلاف القديم (خانة جدول) — يُبقى للتوافق مع أي مسار قديم
+function labAttachCellHtml(doc, mode) {
+  return '<td class="lr-att-cell">' + labAttachBoxHtml(doc, mode) + "</td>";
 }
 
 // الترويسة الرسمية الكاملة — القلب المشترك لكل الصفحات والطباعة وPDF
+// التصميم بهوية نموذج إلغاء الرخصة: أقسام مرقمة بإطار ذهبي، شبكة حقول كحلية/ذهبية،
+// جدول فحص بنوع قائمة منسدلة وأعمدة طول وعمق أضيق
 function labLetterheadHtml(doc, mode) {
   const d = doc || {};
   const viewMode = mode === "view" || mode === "print";
@@ -10463,37 +10764,44 @@ function labLetterheadHtml(doc, mode) {
   const title = viewMode && d.archiveNo
     ? "استلام فحص مراحل إعادة الطبقات — رقم الأرشيف: " + esc(d.archiveNo)
     : "استلام فحص مراحل إعادة الطبقات";
+  const cRO = labReadOnlyAttr(d, mode, "c");
+  const canAddRow = mode === "edit" && (!d || labCanEditContractor(d)) && ((d && d.tests) || []).length < LAB_TYPES.length;
 
   return (
-    '<div class="lab-letter">' +
+    '<div class="lab-letter lr-form-v2' + (mode === "print" ? "" : " lc-dark") + '">' +
     '<div class="lr-head">' +
       '<div class="lr-kingdom">المملكة العربية السعودية<br>وزارة البلديات والإسكان<br>أمانة الأحساء</div>' +
       '<div class="lr-logo-center"><img class="lr-logo-img" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء"></div>' +
       '<div class="lr-logo-box">' + karimLogo + "</div>" +
     "</div>" +
-    '<div class="lr-title">' + title + "</div>" +
+    '<div class="lr-title">' + title + '<span class="lr-title-sub">أمانة الأحساء — متابعة جودة المشاريع — نموذج المقاول والمختبر</span></div>' +
 
-    '<div class="lr-table-wrap"><table class="lr-table">' +
-    "<thead><tr><th style=\"min-width:150px\">رقم الترخيص</th><th style=\"min-width:190px\">اسم المقاول</th><th style=\"min-width:190px\">اسم الجهة المالكة</th><th style=\"min-width:260px\">رفع ملفات أو صور (إلزامي — حتى 5)</th></tr></thead>" +
-    "<tbody><tr>" +
-      '<td><input type="text" id="lr-license" value="' + esc(d.licenseNumber || "") + '" placeholder="رقم الترخيص"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
-      '<td><input type="text" id="lr-contractor" value="' + esc(d.contractorName || "") + '" placeholder="اسم المقاول"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
-      '<td><input type="text" id="lr-owner" value="' + esc(d.ownerEntity || "") + '" placeholder="اسم الجهة المالكة"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
-      labAttachCellHtml(d, mode) +
-    "</tr></tbody></table></div>" +
+    '<div class="lc-section">' +
+      '<div class="lc-section-title">أولاً: بيانات الترخيص <span class="lc-auto">رقم الترخيص واسم المقاول والجهة المالكة — ورفع الملفات أو الصور إلزامي قبل الإرسال</span></div>' +
+      '<div class="lc-grid lc-grid-form">' +
+        '<label class="lc-in"><span>رقم الترخيص *</span><input type="text" id="lr-license" value="' + esc(d.licenseNumber || "") + '" placeholder="رقم الترخيص"' + cRO + "></label>" +
+        '<label class="lc-in"><span>اسم المقاول *</span><input type="text" id="lr-contractor" value="' + esc(d.contractorName || "") + '" placeholder="اسم المقاول"' + cRO + "></label>" +
+        '<label class="lc-in"><span>اسم الجهة المالكة</span><input type="text" id="lr-owner" value="' + esc(d.ownerEntity || "") + '" placeholder="اسم الجهة المالكة"' + cRO + "></label>" +
+        '<div class="lc-in lc-wide"><span>رفع ملفات أو صور (إلزامي — حتى ' + LAB_MAX_ATTS + ')</span>' + labAttachBoxHtml(d, mode) + "</div>" +
+      "</div>" +
+    "</div>" +
 
-    '<div class="lr-table-wrap"><table class="lr-table">' +
-    "<thead><tr><th>نوع الفحص</th><th>الطول (م)</th><th>العمق (م)</th><th>المختبر</th><th>التعليق</th></tr></thead>" +
-    "<tbody>" + LAB_TYPES.map((t) => labTestRowHtml(t, d, mode)).join("") + "</tbody>" +
-    "</table></div>" +
+    '<div class="lc-section">' +
+      '<div class="lc-section-title">ثانياً: جدول أنواع الفحص <span class="lc-auto">اختر نوع الفحص من القائمة المنسدلة ثم أدخل الطول والعمق — عمودا المختبر والتعليق يملؤهما المختبر</span></div>' +
+      '<div class="lr-table-wrap"><table class="lr-table lr-tests"><thead><tr>' +
+        '<th class="lr-col-type">نوع الفحص</th><th class="lr-col-len">الطول (م)</th><th class="lr-col-depth">العمق (م)</th><th>المختبر</th><th>التعليق</th>' +
+        (mode === "edit" && (!d || labCanEditContractor(d)) ? '<th class="lr-rm-cell lab-no-print"></th>' : "") +
+      "</tr></thead><tbody>" + labTestRowsHtml(d, mode) + "</tbody></table></div>" +
+      (canAddRow ? '<button type="button" class="btn-ghost lr-add-row lab-no-print" id="lr-add-row">+ إضافة نوع فحص</button>' : "") +
+    "</div>" +
 
     '<div class="lr-below">' +
-      '<div class="lr-total-box"><span>الطول الكلي للحفر في الترخيص ……….</span><input type="number" step="0.01" min="0" id="lr-total" value="' + esc(d.totalLength || "") + '" placeholder="الطول الكلي"' + labReadOnlyAttr(d, mode, "c") + "></div>" +
+      '<div class="lr-total-box"><span>الطول الكلي للحفر في الترخيص ……….</span><input type="number" step="0.01" min="0" id="lr-total" value="' + esc(d.totalLength || "") + '" placeholder="الطول الكلي"' + cRO + "></div>" +
       '<div class="lr-eng-box">' +
         '<div class="lr-eng-title">مهندس المشروع</div>' +
-        '<div class="lr-eng-row"><b>الاسم:</b><input type="text" id="lr-eng-name" value="' + esc(d.engineerName || "") + '"' + labReadOnlyAttr(d, mode, "c") + "></div>" +
+        '<div class="lr-eng-row"><b>الاسم:</b><input type="text" id="lr-eng-name" value="' + esc(d.engineerName || "") + '"' + cRO + "></div>" +
         '<div class="lr-eng-row"><b>التوقيع:</b>' + labStampHtml(d, mode) + "</div>" +
-        '<div class="lr-eng-row"><b>التاريخ:</b><input type="date" id="lr-eng-date" value="' + esc(fin.engDate || "") + '"' + labReadOnlyAttr(d, mode, "c") + "></div>" +
+        '<div class="lr-eng-row"><b>التاريخ:</b><input type="date" id="lr-eng-date" value="' + esc(fin.engDate || "") + '"' + cRO + "></div>" +
       "</div>" +
     "</div>" +
 
@@ -10521,33 +10829,32 @@ function labNewDraft() {
 
 function renderLabReqPage() {
   const me = normLabName(currentUser && currentUser.name);
-  const q = ($("labreq-search") && $("labreq-search").value.trim()) || "";
-  let mine = labRequests.filter((d) => __labRole === "full" || normLabName(d.createdByName) === me);
-  if (q) mine = mine.filter((d) => String(d.licenseNumber || "").indexOf(q) !== -1);
-  // عداد طلبات المقاول فوق القائمة — يتحدث تلقائياً مع كل طلب جديد
+  // عداد طلبات المقاول يطابق الطلبات المدخلة فعلاً: الطلب يُحسب له إذا كان منشئه أو اسم المقاول
+  // في استمارته هو (توحيد العدّ مع صفحة «طلباتي» وعمود عدد الطلبات في الحسابات والإحصائيات)
+  const allMine = labRequests.filter((d) => __labRole === "full" || labReqBelongsTo(d, me));
   const cntEl = $("labreq-count");
   if (cntEl) {
-    const allMine = labRequests.filter((d) => __labRole === "full" || normLabName(d.createdByName) === me);
     cntEl.textContent = "عدد طلباتك: " + allMine.length + " (مسودات: " + allMine.filter((d) => d.status === "draft").length + " — بانتظار: " + allMine.filter((d) => d.status === "submitted").length + " — مقبولة: " + allMine.filter((d) => d.status === "accepted").length + " — مرفوضة: " + allMine.filter((d) => d.status === "rejected").length + ")";
   }
-  const listEl = $("labreq-my-list");
-  if (listEl) {
-    listEl.innerHTML = mine.length
-      ? mine.map((d) =>
-          '<div class="lab-req-item" data-lr-open="' + d.id + '">' +
-          '<span class="li-lic">ترخيص: ' + esc(d.licenseNumber || "—") + "</span>" +
-          '<span class="li-meta">' + esc(d.contractorName || "") + (d.archiveNo ? " — أرشيف: " + esc(d.archiveNo) : "") + "</span>" +
-          '<span class="li-spacer"></span>' + labStatusChip(d.status) +
-          "</div>").join("")
-      : '<div class="empty">لا توجد طلبات بعد — املأ النموذج بالأسفل ثم احفظ وأرسل للمختبر</div>';
-  }
+  // قائمة الطلبات الكاملة حُذفت من هنا بطلب المستخدم — تظهر في أرشيف المقاول «طلباتي» بلا تكرار
+  // ويبقى مفتاح مختصر للمسودات المحفوظة والطلبات المرفوضة (لا تظهر في الأرشيف)
+  labRenderDraftsSelect(allMine);
   const body = $("labreq-form-body");
   if (!body) return;
   if (!labDraft) labNewDraft();
   renderLabDraft();
 }
 
-function renderLabDraft() {
+function labRenderDraftsSelect(allMine) {
+  const sel = $("labreq-drafts");
+  if (!sel) return;
+  const open = (allMine || []).filter((d) => d.status === "draft" || d.status === "rejected");
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">— مسوداتي المحفوظة' + (open.length ? " (" + open.length + ")" : "") + " —</option>" +
+    open.map((d) => '<option value="' + d.id + '"' + (cur === d.id ? " selected" : "") + ">" + esc(d.licenseNumber || "بدون رقم") + " — " + (LAB_STATUS_AR[d.status] || d.status) + (d.archiveNo ? " — أرشيف " + esc(d.archiveNo) : "") + "</option>").join("");
+}
+
+function renderLabDraft(force) {
   const body = $("labreq-form-body");
   if (!body || !labDraft) return;
   // حماية الكتابة الحية: المزامنة التلقائية (كل 30 ثانية) تعيد بناء الاستمارة،
@@ -10558,11 +10865,17 @@ function renderLabDraft() {
   if (freshSame && freshSame.status !== d0.status) {
     labDraft = JSON.parse(JSON.stringify(freshSame));
     labDraftStampData = "";
-  } else if (body.dataset.lrDraftId === String(d0.id || "new") && labCanEditContractor(d0)) {
+  } else if (!labHoldCollect && body.dataset.lrDraftId === String(d0.id || "new") && labCanEditContractor(d0)) {
     try { labCollectDraft(); } catch (ePreserve) {}
   }
+  labHoldCollect = false;
   const d = labDraft;
+  // ثبات البيانات: توقيع لحالة النموذج — إن لم يتغير شيء (لا طلب جديد ولا قرار ولا مرفق ولا توقيع)
+  // لا يُعاد بناء النموذج، فلا تختفي القيم المكتوبة بعد ثوانٍ ولا يقفز التركيز مع المزامنة الدورية
+  const lrSig = [d.id || "new", d.status, d.updatedAt || "", (d.attachments || []).length, (d._pendingAtts || []).length, labDraftStampData ? 1 : 0, (d.tests || []).length].join("|");
+  if (!force && body.dataset.lrSig === lrSig && body.dataset.lrDraftId === String(d.id || "new") && body.querySelector(".lab-letter")) return;
   body.dataset.lrDraftId = String(d.id || "new");
+  body.dataset.lrSig = lrSig;
   // حفظ موضع الكتابة (الحقل وموضع المؤشر) لاستعادته بعد إعادة البناء
   const ae = document.activeElement;
   const inBody = ae && body.contains(ae);
@@ -10663,6 +10976,25 @@ function labBindReqEvents() {
         }
         return;
       }
+      // جدول الفحص الديناميكي: حذف صف أو إضافة صف بنوع فحص من القائمة
+      const rmRow = e.target.closest("[data-lr-rm]");
+      if (rmRow && labDraft) {
+        const i = parseInt(rmRow.dataset.lrRm, 10) || 0;
+        const rows = labRowsFromDom(true);
+        rows.splice(i, 1);
+        labDraft.tests = rows.filter((t) => t.type);
+        labHoldCollect = true;
+        renderLabDraft(true);
+        return;
+      }
+      if (e.target.closest("#lr-add-row") && labDraft) {
+        labCollectDraft();
+        if ((labDraft.tests || []).length >= LAB_TYPES.length) { toast("كل أنواع الفحص مُختارة بالفعل", true); return; }
+        labDraft.tests.push({ type: "", length: "", depth: "" });
+        labHoldCollect = true;
+        renderLabDraft(true);
+        return;
+      }
       // أزرار الطلب المرفوض داخل التنبيه: تعديل أسباب الرفض + إعادة الإرسال للمختبر
       if (e.target.closest("#lr-btn-fix-rej")) {
         const lt = document.querySelector("#labreq-form-body .lab-letter");
@@ -10694,14 +11026,18 @@ function labBindReqEvents() {
         e.target.value = "";
         return;
       }
-      const chk = e.target.closest("[data-lr-check]");
-      if (chk) {
-        const type = chk.dataset.lrCheck;
-        const row = formBody.querySelector('[data-lr-row="' + type + '"]');
+      const typ = e.target.closest("[data-lr-type]");
+      if (typ && labDraft) {
+        const row = typ.closest("tr");
+        const hasType = !!typ.value;
         if (row) {
-          row.classList.toggle("lr-off", !chk.checked);
-          row.querySelectorAll("[data-lr-len],[data-lr-depth]").forEach((inp) => { inp.disabled = !chk.checked; if (!chk.checked) inp.value = ""; });
+          row.classList.toggle("lr-off", !hasType);
+          row.querySelectorAll("[data-lr-len],[data-lr-depth]").forEach((inp) => { inp.disabled = !hasType; if (!hasType) inp.value = ""; });
         }
+        try { labCollectDraft(); } catch (eC) {}
+        labRefreshTypeOptions(formBody);
+        // تحديث توقيع الحالة حتى لا تعيد المزامنةُ الدورية بناءَ النموذج بعد اختيار النوع بلا داعٍ
+        formBody.dataset.lrSig = [labDraft.id || "new", labDraft.status, labDraft.updatedAt || "", (labDraft.attachments || []).length, (labDraft._pendingAtts || []).length, labDraftStampData ? 1 : 0, (labDraft.tests || []).length].join("|");
         return;
       }
       const dec = e.target.closest("[data-lr-dec]");
@@ -10712,17 +11048,12 @@ function labBindReqEvents() {
       }
     });
   }
-  const search = $("labreq-search");
-  if (search && search.dataset.labBound !== "1") {
-    search.dataset.labBound = "1";
-    search.addEventListener("input", () => renderLabReqPage());
-  }
-  const listEl = $("labreq-my-list");
-  if (listEl && listEl.dataset.labBound !== "1") {
-    listEl.dataset.labBound = "1";
-    listEl.addEventListener("click", (e) => {
-      const item = e.target.closest("[data-lr-open]");
-      if (item) labOpenDraftById(item.dataset.lrOpen);
+  // فتح مسودة محفوظة أو طلب مرفوض من القائمة المنسدلة المختصرة
+  const draftsSel = $("labreq-drafts");
+  if (draftsSel && draftsSel.dataset.labBound !== "1") {
+    draftsSel.dataset.labBound = "1";
+    draftsSel.addEventListener("change", () => {
+      if (draftsSel.value) { labOpenDraftById(draftsSel.value); draftsSel.value = ""; }
     });
   }
   const newBtn = $("btn-labreq-new");
@@ -10758,24 +11089,8 @@ function labCollectDraft() {
   const fin = d.finalSection || {};
   fin.engDate = val("lr-eng-date");
   d.finalSection = fin;
-  const tests = [];
-  document.querySelectorAll("#labreq-form-body [data-lr-check]").forEach((chk) => {
-    if (!chk.checked) return;
-    const type = chk.dataset.lrCheck;
-    const lenEl = document.querySelector('#labreq-form-body [data-lr-len="' + type + '"]');
-    const depEl = document.querySelector('#labreq-form-body [data-lr-depth="' + type + '"]');
-    const decEl = document.querySelector('#labreq-form-body [data-lr-dec="' + type + '"]:checked');
-    const cmtEl = document.querySelector('#labreq-form-body [data-lr-cmt="' + type + '"]');
-    const prev = (d.tests || []).find((t) => t.type === type) || {};
-    tests.push({
-      type: type,
-      length: lenEl ? lenEl.value.trim() : "",
-      depth: depEl ? depEl.value.trim() : "",
-      decision: decEl ? decEl.value : (prev.decision || ""),
-      comment: cmtEl ? cmtEl.value.trim() : (prev.comment || ""),
-    });
-  });
-  d.tests = tests;
+  // الصفوف تُقرأ من الشاشة بترتيبها — الصف بلا نوع فحص لا يُحفظ
+  d.tests = labRowsFromDom(false);
   return d;
 }
 
@@ -11004,9 +11319,9 @@ async function labSendDecision() {
   // حماية من إرسال قرار على طلب مُقرر عليه مسبقاً — القرار يُرسل لطلبات بانتظار المراجعة فقط
   if (d.status !== "submitted") { toast("هذا الطلب مُقرر عليه بالفعل — لا يمكن إرسال قرار جديد عليه", true); return; }
   // جمع قرارات المختبر من النموذج
-  const tests = (d.tests || []).map((t) => {
-    const decEl = det.querySelector('[data-lr-dec="' + t.type + '"]:checked');
-    const cmtEl = det.querySelector('[data-lr-cmt="' + t.type + '"]');
+  const tests = (d.tests || []).map((t, i) => {
+    const decEl = det.querySelector('[data-lr-dec="' + i + '"]:checked');
+    const cmtEl = det.querySelector('[data-lr-cmt="' + i + '"]');
     return {
       type: t.type,
       length: t.length || "",
@@ -11111,7 +11426,7 @@ function labRebuildWithScroll(el, html) {
 function labMyReqNumbers(rows) {
   const byC = {};
   labRequests.forEach((d) => {
-    const nm = normLabName(d.createdByName) || "—";
+    const nm = normLabName(d.createdByName) || normLabName(d.contractorName) || "—";
     if (!byC[nm]) byC[nm] = [];
     byC[nm].push(d);
   });
@@ -11180,7 +11495,7 @@ function renderCarArch() {
   const q = ($("cararch-search") && $("cararch-search").value.trim()) || "";
   const fl = ($("cararch-filter") && $("cararch-filter").value) || "all";
   // «طلباتي»: المقاول يتابع كل طلباته — المقبولة والمرفوضة — ويتحقق من قرار المختبر على كل طلب
-  let rows = labRequests.filter((d) => (d.status === "accepted" || d.status === "rejected") && (__labRole === "full" || normLabName(d.createdByName) === me));
+  let rows = labRequests.filter((d) => (d.status === "accepted" || d.status === "rejected") && (__labRole === "full" || labReqBelongsTo(d, me)));
   if (fl === "accepted") rows = rows.filter((d) => d.status === "accepted");
   else if (fl === "rejected") rows = rows.filter((d) => d.status === "rejected");
   if (q) rows = rows.filter((d) => (d.licenseNumber || "").indexOf(q) !== -1 || (d.archiveNo || "").indexOf(q) !== -1);
@@ -11190,7 +11505,7 @@ function renderCarArch() {
     : "أرشيف المقاول — الطلبات المقبولة والمرفوضة";
   const el = $("cararch-list");
   if (!el) return;
-  const mine = __labRole === "contractor" ? labRequests.filter((d) => normLabName(d.createdByName) === me) : null;
+  const mine = __labRole === "contractor" ? labRequests.filter((d) => labReqBelongsTo(d, me)) : null;
   const sig = fl + "|" + q + "|" + JSON.stringify(rows.map((d) => [d.id, d.status, d.updatedAt, d.archiveNo])) + "|" + (mine ? mine.length : labRequests.length);
   if (!labListChanged("cararch", sig)) return;
   labRebuildWithScroll(el, labCountSummary(rows, mine) + labArchTableHtml(rows, true, true));
@@ -11325,10 +11640,12 @@ function labShowPrintBar() {
 }
 
 // تصدير PDF (نفس أسلوب تقارير المنصة: html2canvas + jsPDF) — صفحات A4 بنفس تصميم الترويسة
-async function labExportPdf() {
-  const pages = Array.prototype.slice.call(document.querySelectorAll("#lab-print-area .lab-print-page"));
+async function labExportPdf(opt) {
+  // opt.area: محدد منطقة الطباعة (الافتراضي منطقة طلبات الفحص) — opt.name: اسم ملف PDF
+  const areaSel = (opt && opt.area) || "#lab-print-area";
+  const pages = Array.prototype.slice.call(document.querySelectorAll(areaSel + " .lab-print-page"));
   if (!pages.length) { toast("افتح الطلب أولاً", true); return; }
-  const areaEl = document.getElementById("lab-print-area");
+  const areaEl = document.querySelector(areaSel);
   syncBusy(true);
   let fixStyle = null;
   try {
@@ -11371,9 +11688,9 @@ async function labExportPdf() {
         }
       }
     }
-    const licEl = pages[0].querySelector("#lr-license");
+    const licEl = pages[0].querySelector("#lr-license") || pages[0].querySelector("#lc-license-no");
     const lic = licEl ? String(licEl.value || licEl.textContent || "").trim() : "";
-    const fname = "طلب-فحص-طبقات-" + (lic || "بدون-رقم").replace(/[\\\/:*?"<>|]/g, "-") + ".pdf";
+    const fname = (opt && opt.name) || ("طلب-فحص-طبقات-" + (lic || "بدون-رقم").replace(/[\\\/:*?"<>|]/g, "-") + ".pdf");
     pdf.save(fname);
     toast("تم تصدير ملف PDF بنجاح — تجده في التنزيلات");
   } catch (e) {
@@ -11401,7 +11718,7 @@ function renderLabStats() {
   // إحصاءة لكل مقاول: المقبولة والمرفوضة (الرفض السابق في السجل يبقى محسوباً)
   const byC = {};
   labRequests.forEach((d) => {
-    const name = d.contractorName || "بدون اسم";
+    const name = normLabName(d.contractorName) || normLabName(d.createdByName) || "بدون اسم";
     if (!byC[name]) byC[name] = { total: 0, acc: 0, rej: 0, notes: [] };
     byC[name].total++;
     if (d.status === "accepted") byC[name].acc++;
@@ -11513,9 +11830,15 @@ function renderLabStats() {
 
 // ========================= إدارة المستخدمين =========================
 // عدد طلبات كل حساب (للمقاولين) — يتحدث تلقائياً مع وصول كل طلب جديد (المزامنة التلقائية)
-function labReqCountOf(name) {
+// الطلب يُحسب للمقاول إذا كان منشئه أو اسم المقاول المكتوب في استمارته هو نفسه —
+// توحيد العدّ بين صفحة المقاول وأرشيفه وعمود عدد الطلبات في الحسابات والإحصائيات
+function labReqBelongsTo(d, name) {
   const n = normLabName(name);
-  return labRequests.filter((d) => normLabName(d.createdByName) === n).length;
+  if (!n) return false;
+  return normLabName(d.createdByName) === n || normLabName(d.contractorName) === n;
+}
+function labReqCountOf(name) {
+  return labRequests.filter((d) => labReqBelongsTo(d, name)).length;
 }
 async function renderAccounts() {
   // إدارة المستخدمين لموضي وماجد فقط — أي مستخدم آخر على الصفحة يُعاد تلقائياً لصفحته الافتراضية
@@ -11739,7 +12062,11 @@ async function labExportAll(withImages) {
     const tests = await labExportFetchDocs(TESTS_COLLECTION_ID);
     setP("جُمعت الاختبارات (" + tests.length + ") — جارٍ جمع طلبات فحص الطبقات...", 0, 0);
     const labReqs = await labExportFetchDocs(LAB_REQ_COL);
-    setP("جُمعت الطلبات (" + labReqs.length + ") — جارٍ جمع سجل الحسابات والأدوار...", 0, 0);
+    setP("جُمعت الطلبات (" + labReqs.length + ") — جارٍ جمع طلبات إلغاء الرخص...", 0, 0);
+    // خدمة إلغاء الرخص: مجموعتها جزء من النسخة الاحتياطية الشاملة
+    let cancelReqs = [];
+    try { cancelReqs = await labExportFetchDocs("license_cancellations"); } catch (eLc) { cancelReqs = []; }
+    setP("جُمعت طلبات الإلغاء (" + cancelReqs.length + ") — جارٍ جمع سجل الحسابات والأدوار...", 0, 0);
     const accounts = await labExportFetchDocs(ACC_COL);
 
     let storageFiles = [];
@@ -11760,6 +12087,7 @@ async function labExportAll(withImages) {
         projects: { id: COLLECTION_ID, label: "المشاريع", count: projects.length, documents: projects },
         tests: { id: TESTS_COLLECTION_ID, label: "اختبارات المقاولين", count: tests.length, documents: tests },
         lab_requests: { id: LAB_REQ_COL, label: "طلبات فحص الطبقات", count: labReqs.length, documents: labReqs },
+        license_cancellations: { id: "license_cancellations", label: "طلبات إلغاء الرخص", count: cancelReqs.length, documents: cancelReqs },
         accounts: { id: ACC_COL, label: "سجل الحسابات والأدوار", count: accounts.length, documents: accounts },
       },
       storage: { bucket: BUCKET_ID, count: storageFiles.length, files: storageFiles },
@@ -11783,7 +12111,7 @@ async function labExportAll(withImages) {
         "تاريخ النسخة: " + new Date().toLocaleString("ar-SA") + "\n" +
         "أُنشئت بواسطة: " + meName + "\n\n" +
         "محتوى الملف:\n" +
-        "1) بيانات-المنصة.json — كل مستندات الجداول الأربعة (المشاريع، اختبارات المقاولين، طلبات فحص الطبقات، الحسابات) وقائمة ملفات المستودع خاماً كما في السحابة\n" +
+        "1) بيانات-المنصة.json — كل مستندات الجداول الخمسة (المشاريع، اختبارات المقاولين، طلبات فحص الطبقات، طلبات إلغاء الرخص، الحسابات) وقائمة ملفات المستودع خاماً كما في السحابة\n" +
         "2) مجلد «الصور» — كل صور وملفات مستودع " + BUCKET_ID + " كما نُزّلت من السحابة\n" +
         (dataObj.errors.length ? "3) تعذرات-التنزيل.json — قائمة الملفات التي تعذر تنزيلها مع سبب التعذر\n" : "") +
         "\nملف البيانات بصيغة JSON القياسية يفتح بأي محرر نصوص أو متصفح — تُستخدم النسخة للسجل أو للاستعادة أو للنقل إلى نظام آخر."
@@ -11851,7 +12179,7 @@ function labBindOnce() {
       return;
     }
     // التبديل يشمل الأقسام الجديدة أيضاً (المعالج الأصلي يتعامل مع الأربعة الأصلية فقط)
-    if (["labreq", "labinbox", "labarch", "cararch", "labstats", "accounts"].indexOf(v) !== -1) {
+    if (["labreq", "labinbox", "labarch", "cararch", "labstats", "accounts", "cancelreq", "cancelinbox"].indexOf(v) !== -1) {
       switchLabView(v);
     }
   }, true);
@@ -12112,6 +12440,1344 @@ function labBindAccountsEvents() {
 window.__labReady = true;
 bindLoginRoles();
 </script>
+<script>
+/* ============================================================
+   الأقسام الجديدة — الجزء الرابع: خدمة طلب إلغاء الرخصة
+   دورة كاملة: المقاول يختار رخصته المسجلة وتُسحب بياناتها تلقائياً من
+   قاعدة البيانات → يعبّئ أسباب الإلغاء ويوقّع ويرفع الصور → يرسل إلى
+   المختبر → المختبر يراجع: رفض بأسباب إلزامية يعيد الطلب للمقاول للتعديل
+   وإعادة الإرسال، أو اعتماد بتوقيع المراجع يقفل الطلب ويؤرشفه لدى
+   الطرفين «ملغاة ومعتمدة» مع نموذج PDF وطباعة.
+   المجموعة: license_cancellations في نفس قاعدة بيانات المنصة — كل المراحل
+   مرتبطة بمعرف الرخصة الأصلي (sourceRequestId) ورقم الرخصة.
+   صلاحيات: المقاول يرى طلباته فقط (مالك المستند) — المختبر يرى الطلبات
+   المرسلة إليه بعد ختم الصلاحيات بدالة lab-gate — لا يستطيع المقاول اعتماد
+   طلبه ولا تعديل قرار المختبر أو توقيعه (المستند يُقفل عليه بعد الإرسال).
+   ============================================================ */
+
+// ========================= الثوابت =========================
+const LC_COL = "license_cancellations";   // مجموعة طلبات إلغاء الرخص (نفس قاعدة البيانات)
+const LC_MAX_PHOTOS = 8;                  // الحد الأقصى لصور الموقع بعد انتهاء الأعمال
+const LC_MAX_DOCS = 5;                    // الحد الأقصى للملفات والمستندات المؤيدة
+const LC_OVERDUE_DAYS = 3;                // تنبيه المختبر بعد 3 أيام من وصول الطلب دون مراجعة
+const LC_REASONS = [
+  "انتهاء الأعمال وإتمام الموقع وتنظيفه",
+  "تأخر المشروع وعدم الحاجة إلى الاستمرار في الرخصة",
+  "إلغاء المشروع من الجهة المالكة",
+  "خطأ في بيانات الرخصة أو نطاق الأعمال",
+  "تغيير مسار الشبكة أو نطاق الحفر",
+  "أخرى (اذكر التفاصيل)",
+];
+const LC_STATUS_AR = { draft: "مسودة", submitted: "بانتظار المختبر", rejected: "مرفوض — يحتاج تعديلاً", approved: "ملغاة ومعتمدة" };
+const LC_STATUS_CLS = { draft: "st-draft", submitted: "st-submitted", rejected: "st-rejected", approved: "st-accepted" };
+
+// ========================= الحالة =========================
+let lcProjects = [];        // مشاريع المنصة — مصدر بيانات الرخص الكاملة (الاستشاري، بلدي، الشبكة، فترة العمل، الإحداثيات)
+let lcRequests = [];        // طلبات الإلغاء الظاهرة للمستخدم الحالي حسب صلاحياته
+let lcDraft = null;         // الطلب تحت التحرير لدى المقاول
+let lcDraftSignData = "";   // توقيع المقاول المرسوم بانتظار الحفظ
+let lcReviewId = null;      // الطلب المفتوح للمراجعة لدى المختبر
+let lcReviewSignData = "";  // توقيع المراجع المرسوم بانتظار الاعتماد
+let lcViewId = null;        // الطلب المعروض في نافذة العرض/المعرض
+let lcAlarmTimer = null;    // مؤقت صوت التنبيه المتكرر
+let lcAlarmLast = 0;        // آخر تشغيل للتنبيه الصوتي (منع التكرار المزعج)
+let __lcLoading = null;
+const __lcSigs = {};
+
+// ========================= أدوات عامة =========================
+function lcPad2(n) { return String(n).padStart(2, "0"); }
+function lcToday() { const t = new Date(); return t.getFullYear() + "-" + lcPad2(t.getMonth() + 1) + "-" + lcPad2(t.getDate()); }
+function lcDateAr(v) {
+  const s = String(v || "").slice(0, 10);
+  if (!s) return "—";
+  const p = s.split("-");
+  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : s;
+}
+function lcDateTimeAr(v) {
+  const s = String(v || "");
+  if (!s) return "—";
+  return lcDateAr(s) + (s.length >= 16 ? " " + s.slice(11, 16) : "");
+}
+function lcStatusChip(status) {
+  return '<span class="lr-status ' + (LC_STATUS_CLS[status] || "st-draft") + '">' + esc(LC_STATUS_AR[status] || status) + "</span>";
+}
+function lcParse(s, dflt) {
+  try { const v = typeof s === "string" ? JSON.parse(s) : s; return v == null ? dflt : v; } catch (e) { return dflt; }
+}
+function lcListChanged(key, sig) {
+  const k = key + "|" + (((typeof currentUser !== "undefined" && currentUser) ? currentUser.name : "") || "");
+  if (__lcSigs[k] === sig) return false;
+  __lcSigs[k] = sig;
+  return true;
+}
+function lcMe() { return normLabName(currentUser && currentUser.name); }
+function lcIsMine(name) { return __labRole === "full" || normLabName(name) === lcMe(); }
+function lcMineRequest(d) { return __labRole === "full" || lcIsMine(d.createdByName) || lcIsMine(d.contractorName); }
+function lcCanEdit(d) { return !!d && (d.status === "draft" || d.status === "rejected"); }
+function lcFileUrl(fileId) { return ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + fileId + "/view?project=" + PROJECT_ID; }
+function lcIsImg(a) {
+  const mime = String((a && a.mime) || "");
+  return mime.indexOf("image/") === 0 || /\.(png|jpe?g|gif|webp|bmp)$/i.test(String((a && (a.name || a.url)) || ""));
+}
+
+// تحويل مستند السحابة إلى الشكل الداخلي
+function lcMap(d) {
+  const arr = (v) => { const x = lcParse(v, []); return Array.isArray(x) ? x : []; };
+  return {
+    id: d.$id,
+    licenseNumber: d.licenseNumber || "", sourceRequestId: d.sourceRequestId || "", requestNo: d.requestNo || "",
+    contractorName: d.contractorName || "", licenseType: d.licenseType || "", licenseDate: d.licenseDate || "",
+    consultant: d.consultant || "", ownerEntity: d.ownerEntity || "", baladyLicenseNo: d.baladyLicenseNo || "",
+    licenseHolder: d.licenseHolder || "", networkType: d.networkType || "", workPeriod: d.workPeriod || "",
+    projectLocation: d.projectLocation || "", coordinates: d.coordinates || "",
+    cancelReason: d.cancelReason || "", cancelDetails: d.cancelDetails || "", contractorRep: d.contractorRep || "",
+    submissionDate: d.submissionDate || "", contractorSignFileId: d.contractorSignFileId || "",
+    sitePhotos: arr(d.sitePhotos), attachments: arr(d.attachments),
+    status: d.status || "draft", labNotes: d.labNotes || "", labDecision: d.labDecision || "",
+    labReviewerName: d.labReviewerName || "", labSignFileId: d.labSignFileId || "", approvalDate: d.approvalDate || "",
+    archiveNo: d.archiveNo || "", createdByName: d.createdByName || "", createdById: d.createdById || "",
+    updatedByName: d.updatedByName || "", createdAt: d.$createdAt || "", updatedAt: d.$updatedAt || "",
+    history: arr(d.history), _raw: d,
+  };
+}
+
+// جلب كل طلبات الإلغاء الظاهرة للمستخدم (السحابة تُرجع ما يملك عليه صلاحية القراءة فقط)
+async function lcFetch() {
+  const out = [];
+  let off = 0;
+  for (;;) {
+    const res = await api("/databases/" + DATABASE_ID + "/collections/" + LC_COL + "/documents?limit=100&offset=" + off);
+    const list = res.documents || [];
+    out.push(...list);
+    if (list.length < 100) break;
+    off += 100;
+  }
+  out.sort((a, b) => String(b.$createdAt || "").localeCompare(String(a.$createdAt || "")));
+  return out.map(lcMap);
+}
+
+// جلب مشاريع المنصة لقراءة بيانات الرخص الكاملة (مجموعة المشاريع قابلة للقراءة لكل مستخدمي المنصة)
+async function lcLoadProjects() {
+  if (lcProjects.length) return;
+  const docs = [];
+  let off = 0;
+  for (;;) {
+    const res = await api("/databases/" + DATABASE_ID + "/collections/" + COLLECTION_ID + "/documents?limit=100&offset=" + off);
+    const list = res.documents || [];
+    docs.push(...list);
+    if (list.length < 100) break;
+    off += 100;
+  }
+  lcProjects = docs.map((d) => (typeof mapProjectDoc === "function" ? mapProjectDoc(d) : { id: d.$id, contractorName: d.contractorName || "", projectName: d.projectName || "", location: d.location || "", license: null, latitude: "", longitude: "" }));
+}
+
+async function lcRefresh(silent) {
+  lcRequests = await lcFetch();
+  try { await lcLoadProjects(); } catch (eP) {}
+  const cur = (typeof labCurView !== "undefined") ? labCurView : "";
+  if (cur === "cancelreq") renderCancelReqPage();
+  if (cur === "cancelinbox") renderCancelInbox(true);
+  if (cur === "cararch") renderCancelArch("contractor");
+  if (cur === "labarch") renderCancelArch("lab");
+  lcUpdateBadges();
+}
+function lcEnsureLoaded() {
+  if (lcRequests.length) return Promise.resolve();
+  if (__lcLoading) return __lcLoading;
+  __lcLoading = lcRefresh(true).catch(() => {}).then(() => { __lcLoading = null; });
+  return __lcLoading;
+}
+
+// ========================= رخص المقاول المسجلة في التطبيق =========================
+// المصدران: طلبات فحص الطبقات التي قدّمها المقاول (كل طلب = رخصة مسجلة برقمها)
+// ومشاريعه في جدول المشاريع (بيانات الرخصة الكاملة: النوع والتاريخ والاستشاري
+// والجهة المالكة ورخصة بلدي وصاحب الرخصة ونوع الشبكة وفترة العمل والموقع والإحداثيات).
+// لا تُطلب أي بيانات من المقاول — كل ما هو مسجل يُسحب تلقائياً، وما لم يُسجل يظهر «—».
+// تطابق أسماء المقاول: الاسم الكامل للمنشأة قد يُختصر في الحساب («شركة مستورة» مقابل
+// «شركة مستورة للمقاولات المحدودة») — يُقبل التطابق إذا بدأ أحدهما بالآخر (5 أحرف فأكثر)
+function lcNameClose(a, b) {
+  const x = normLabName(a), y = normLabName(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const s = x.length <= y.length ? x : y;
+  const l = s === x ? y : x;
+  return s.length >= 5 && l.indexOf(s) === 0;
+}
+function lcMyLicenses() {
+  const me = lcMe();
+  const out = [];
+  const byNumber = {};
+  const push = (L) => {
+    const key = L.number || ("x:" + (L.sourceRequestId || out.length));
+    if (byNumber[key]) return byNumber[key];
+    byNumber[key] = L;
+    out.push(L);
+    return L;
+  };
+  // أرقام رخص طلبات المقاول المسجلة — يُقبل المشروع المطابق لأحدها ولو اختلف اسم المنشأة قليلاً
+  const myNumbers = {};
+  (typeof labRequests !== "undefined" && Array.isArray(labRequests) ? labRequests : []).forEach((d) => {
+    if (lcNameClose(d.createdByName, me) || lcNameClose(d.contractorName, me)) {
+      const n = String(d.licenseNumber || "").trim();
+      if (n) myNumbers[n] = true;
+    }
+  });
+  (lcProjects || []).forEach((p) => {
+    const pLic = String((p && p.license && p.license.number) || "").trim();
+    if (!p) return;
+    if (!(lcNameClose(p.contractorName, me) || (__labRole === "full") || (pLic && myNumbers[pLic]))) return;
+    const L = p.license || {};
+    const meta = (L && L.meta && typeof L.meta === "object") ? L.meta : {};
+    const bal = (meta.balady && typeof meta.balady === "object") ? meta.balady : (L && L.balady && typeof L.balady === "object" ? L.balady : {});
+    const summ = (bal && bal.summary && typeof bal.summary === "object") ? bal.summary : bal;
+    const geo = (bal && bal.geo && typeof bal.geo === "object") ? bal.geo : {};
+    const lat = p.latitude || (geo.lat != null ? geo.lat : "");
+    const lng = p.longitude || (geo.lng != null ? geo.lng : "");
+    const start = summ && summ.start ? String(summ.start).slice(0, 10) : "";
+    const end = summ && summ.end ? String(summ.end).slice(0, 10) : "";
+    push({
+      number: String((L && L.number) || "").trim(),
+      contractorName: p.contractorName || (currentUser && currentUser.name) || "",
+      ownerEntity: (L && L.owner) || "",
+      licenseType: (L && L.type) || "",
+      licenseDate: (L && L.date) ? String(L.date).slice(0, 10) : "",
+      consultant: (L && L.consultant) || "",
+      baladyLicenseNo: (L && L.refId) || "",
+      licenseHolder: (summ && summ.holder) || (L && L.recipient) || "",
+      networkType: (summ && summ.network) || "",
+      workPeriod: start && end ? lcDateAr(start) + " — " + lcDateAr(end) : (start ? "من " + lcDateAr(start) : ""),
+      projectLocation: (p.projectName || "") + (p.location ? (p.projectName ? " — " : "") + p.location : ""),
+      coordinates: lat && lng ? (lat + ", " + lng) : "",
+      // ربط كل مراحل طلب الإلغاء بمعرّف الرخصة الأصلي: معرّف المشروع المسجل (برقمه إن كان رقماً كرقم طلب بلدي)
+      sourceRequestId: "proj:" + p.id,
+      requestNo: /^\d+$/.test(String(p.id)) ? String(p.id) : String(p.id || "").slice(0, 40),
+      projectName: p.projectName || "",
+    });
+  });
+  (typeof labRequests !== "undefined" && Array.isArray(labRequests) ? labRequests : []).forEach((d) => {
+    if (!(lcNameClose(d.createdByName, me) || lcNameClose(d.contractorName, me))) return;
+    const num = String(d.licenseNumber || "").trim();
+    const ex = num ? byNumber[num] : null;
+    if (ex) {
+      // طلب فحص الطبقات هو سجل الرخصة الرسمي في المنصة — يُفضَّل معرّفه عند وجوده
+      if (!ex.sourceRequestId || String(ex.sourceRequestId).indexOf("proj:") === 0) { ex.sourceRequestId = d.id; ex.requestNo = ex.requestNo || d.archiveNo || d.id; }
+      if (!ex.ownerEntity && d.ownerEntity) ex.ownerEntity = d.ownerEntity;
+      return;
+    }
+    push({
+      number: num, contractorName: d.contractorName || (currentUser && currentUser.name) || "", ownerEntity: d.ownerEntity || "",
+      licenseType: "", licenseDate: "", consultant: "", baladyLicenseNo: "", licenseHolder: "", networkType: "", workPeriod: "",
+      projectLocation: "", coordinates: "", sourceRequestId: d.id, requestNo: d.archiveNo || d.id, projectName: "",
+    });
+  });
+  return out;
+}
+
+// ========================= المسودة =========================
+function lcNewDraft() {
+  const me = (currentUser && currentUser.name) || "";
+  lcDraft = {
+    id: null, licenseNumber: "", sourceRequestId: "", requestNo: "",
+    contractorName: (__labRole === "contractor" ? me : ""), licenseType: "", licenseDate: "", consultant: "", ownerEntity: "",
+    baladyLicenseNo: "", licenseHolder: "", networkType: "", workPeriod: "", projectLocation: "", coordinates: "",
+    cancelReason: "", cancelDetails: "", contractorRep: "", submissionDate: lcToday(), contractorSignFileId: "",
+    sitePhotos: [], attachments: [], status: "draft", labNotes: "", labDecision: "", labReviewerName: "", labSignFileId: "",
+    approvalDate: "", archiveNo: "", createdByName: me, createdById: (currentUser && currentUser.$id) || "", updatedByName: "",
+    createdAt: "", updatedAt: "", history: [], _pending_photo: [], _pending_doc: [],
+  };
+  lcDraftSignData = "";
+}
+
+function lcCollectDraft() {
+  const d = lcDraft;
+  if (!d) return d;
+  const val = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+  d.cancelReason = val("lc-reason");
+  d.cancelDetails = val("lc-details");
+  d.contractorRep = val("lc-rep");
+  d.submissionDate = val("lc-subdate") || d.submissionDate || lcToday();
+  return d;
+}
+
+function lcApplyLicense(key) {
+  const L = lcMyLicenses().find((x) => (x.number || x.sourceRequestId) === key);
+  if (!L || !lcDraft) return;
+  lcDraft.licenseNumber = L.number || "";
+  lcDraft.sourceRequestId = L.sourceRequestId || "";
+  lcDraft.requestNo = L.requestNo || "";
+  lcDraft.contractorName = L.contractorName || lcDraft.contractorName;
+  lcDraft.licenseType = L.licenseType || "";
+  lcDraft.licenseDate = L.licenseDate || "";
+  lcDraft.consultant = L.consultant || "";
+  lcDraft.ownerEntity = L.ownerEntity || "";
+  lcDraft.baladyLicenseNo = L.baladyLicenseNo || "";
+  lcDraft.licenseHolder = L.licenseHolder || "";
+  lcDraft.networkType = L.networkType || "";
+  lcDraft.workPeriod = L.workPeriod || "";
+  lcDraft.projectLocation = L.projectLocation || "";
+  lcDraft.coordinates = L.coordinates || "";
+  toast("سُحبت بيانات الرخصة تلقائياً من سجلات المنصة — راجعها ثم أكمل أسباب الإلغاء");
+  renderCancelDraft(true);
+}
+
+// ========================= بناء النموذج =========================
+function lcLetterhead(d, mode) {
+  // الترويسة بنفس الترتيب المتفق عليه في نموذج الفحص: نص المملكة يميناً — شعار الأمانة وسطاً — شعار AAM يساراً
+  const aamLogo = LAB_KARIM_LOGO
+    ? '<img class="lr-logo-img" src="' + LAB_KARIM_LOGO + '" alt="شعار AAM">'
+    : "";
+  return '<div class="lr-head">' +
+      '<div class="lr-kingdom">المملكة العربية السعودية<br>وزارة البلديات والإسكان<br>أمانة الأحساء</div>' +
+      '<div class="lr-logo-center"><img class="lr-logo-img" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء"></div>' +
+      '<div class="lr-logo-box">' + aamLogo + "</div>" +
+    "</div>" +
+    // بيانات المستند في شريط مستقل تحت الترويسة حتى لا تزاحم الشعار
+    '<div class="lc-doc-meta-bar">' +
+      (d.archiveNo ? '<span class="lc-doc-no">رقم أرشيف الإلغاء: <b>' + esc(d.archiveNo) + "</b></span>" : "") +
+      '<span class="lc-doc-no">رقم الطلب: <b>' + esc(d.requestNo || "—") + "</b></span>" +
+      "<span>" + lcStatusChip(d.status) + "</span>" +
+    "</div>" +
+    '<div class="lr-title">نموذج طلب إلغاء رخصة<span class="lr-title-sub">أمانة الأحساء — متابعة جودة المشاريع — المقاول والمختبر</span></div>';
+}
+
+function lcField(label, value, id, wide, extraHtml) {
+  const v = String(value == null ? "" : value).trim();
+  const cls = wide === "pre" ? " lc-wide lc-pre" : (wide ? " lc-wide" : "");
+  return '<div class="lc-field' + cls + '"' + (id ? ' id="' + id + '"' : "") + ">" +
+    '<span class="lc-flabel">' + esc(label) + '</span>' +
+    '<span class="lc-fvalue">' + (v ? esc(v) : "<i>—</i>") + (extraHtml || "") + "</span></div>";
+}
+
+// خانة التوقيع — توقيع المقاول يضعه المقاول فقط (وضع التحرير)، وتوقيع المراجع يضعه المختبر فقط (وضع المراجعة)
+function lcSignSlot(d, which, mode) {
+  const fileId = which === "c" ? (d && d.contractorSignFileId) || "" : (d && d.labSignFileId) || "";
+  const live = which === "c" ? lcDraftSignData : lcReviewSignData;
+  let inner;
+  if (live) inner = '<img src="' + live + '" alt="توقيع">';
+  else if (fileId) inner = '<img data-img="' + esc(lcFileUrl(fileId)) + '" alt="توقيع">';
+  else inner = '<span class="lc-sign-ph">— لا يوجد توقيع —</span>';
+  const clickable = (which === "c" && mode === "edit" && lcCanEdit(d)) || (which === "l" && mode === "review");
+  return '<div class="lc-sign-slot' + (live || fileId ? " lc-sign-shown" : "") + '"' +
+    (clickable ? ' id="' + (which === "c" ? "lc-sign-c" : "lc-sign-l") + '" title="اضغط للتوقيع الحي — رسم بالإصبع أو لصق صورة توقيعك من جهازك (Ctrl+V) أو اختيار ملف"' : "") +
+    ">" + inner + "</div>";
+}
+
+function lcFileChip(a, i, kind, editable, noBtns) {
+  const isImg = lcIsImg(a);
+  const fileId = a.fileId || (String(a.url || "").match(/\/files\/([^\/?]+)/) || [])[1] || "";
+  const url = a.url || (fileId ? lcFileUrl(fileId) : "");
+  const thumb = isImg && url ? '<img data-img="' + esc(url) + '" alt="">' : "";
+  const open = (url && !noBtns) ? '<button type="button" class="lr-att-dl" data-lc-file="' + kind + '" data-i="' + i + '" title="' + (isImg ? "عرض بالحجم الكامل" : "فتح أو تنزيل") + '">' + (isImg ? "عرض" : "فتح") + "</button>" : "";
+  const rm = editable ? '<button type="button" data-lc-rm="' + kind + '" data-i="' + i + '" title="إزالة">✕</button>' : "";
+  return '<span class="lr-att-chip">' + thumb + '<span class="at-name">' + esc(a.name || "ملف") + "</span>" + open + rm + "</span>";
+}
+
+function lcUploadBox(d, kind, mode) {
+  const isPhoto = kind === "photo";
+  const list = ((d && (isPhoto ? d.sitePhotos : d.attachments)) || []);
+  const pending = ((d && d["_pending_" + kind]) || []);
+  const editable = mode === "edit" && lcCanEdit(d);
+  const noBtns = mode === "print";
+  const max = isPhoto ? LC_MAX_PHOTOS : LC_MAX_DOCS;
+  const chips = list.map((a, i) => lcFileChip(a, i, kind, editable, noBtns)).join("") +
+    pending.map((a, i) => '<span class="lr-att-chip lc-pending"><span class="at-name">' + esc(a.name || "ملف") + ' (جديد)</span><button type="button" data-lc-prm="' + kind + '" data-i="' + i + '" title="إزالة">✕</button></span>').join("");
+  if (!editable) {
+    return '<div class="lc-files">' + (chips || '<span class="lc-muted">— لا ' + (isPhoto ? "صور" : "ملفات") + " —</span>") + "</div>";
+  }
+  return '<div class="lc-upload">' +
+      '<div class="lc-upload-btns">' +
+        '<button type="button" class="lr-att-add" data-lc-pick="' + kind + '">+ رفع ' + (isPhoto ? "صور" : "ملفات") + "</button>" +
+        (isPhoto ? '<button type="button" class="lr-att-add" data-lc-cam="' + kind + '">تصوير مباشر</button>' : "") +
+      "</div>" +
+      '<input type="file" id="' + (isPhoto ? "lc-photo-input" : "lc-doc-input") + '" accept="' + (isPhoto ? "image/*" : "image/*,.pdf,application/pdf,.doc,.docx") + '" multiple class="visually-hidden">' +
+      (isPhoto ? '<input type="file" id="lc-photo-camera" accept="image/*" capture="environment" class="visually-hidden">' : "") +
+      '<div class="lc-files">' + (chips || '<span class="lc-muted">لم يُرفع شيء بعد</span>') + "</div>" +
+      '<div class="lc-upload-note">المرفوع: ' + (list.length + pending.length) + " / " + max + (isPhoto ? " — إلزامية قبل الإرسال: صورة واحدة على الأقل" : "") + "</div>" +
+    "</div>";
+}
+
+function lcDecisionHtml(d) {
+  if (d.status === "approved" || d.labDecision === "approve") {
+    return '<span class="lc-decision approve">معتمد — ملغاة ومعتمدة' + (d.archiveNo ? " — أرشيف " + esc(d.archiveNo) : "") + "</span>";
+  }
+  if (d.status === "rejected" || d.labDecision === "reject") {
+    return '<span class="lc-decision reject">مرفوض — أُعيد إلى المقاول للتعديل وإعادة الإرسال</span>';
+  }
+  if (d.status === "submitted") return '<span class="lc-decision lc-pending">بانتظار قرار المختبر</span>';
+  return '<span class="lc-muted">— لم يُتخذ قرار بعد —</span>';
+}
+
+function lcHistoryHtml(d) {
+  const h = (d && d.history) || [];
+  if (!h.length) return '<div class="lc-muted">لا أحداث مسجلة بعد</div>';
+  return '<div class="lc-history">' + h.slice().reverse().map((e) =>
+    '<div class="lc-history-item"><b>' + esc(lcDateTimeAr(e.t)) + "</b> — " + esc(e.by || "") + ": " + esc(e.act || "") + "</div>").join("") + "</div>";
+}
+
+function lcLicenseSelectHtml(d) {
+  const list = lcMyLicenses();
+  const cur = d.licenseNumber || d.sourceRequestId || "";
+  const opts = list.map((L) => {
+    const key = L.number || L.sourceRequestId;
+    const label = (L.number || "بدون رقم رخصة") + (L.projectName ? " — " + L.projectName : "") + (L.ownerEntity ? " — " + L.ownerEntity : "");
+    return '<option value="' + esc(key) + '"' + (cur && key === cur ? " selected" : "") + ">" + esc(label) + "</option>";
+  }).join("");
+  return '<select id="lc-license-sel" class="lc-license-sel">' +
+    '<option value="">— اختر الرخصة المراد إلغاؤها من رخصك المسجلة (' + list.length + ") —</option>" + opts + "</select>" +
+    (list.length ? "" : '<div class="lr-alert warn" style="margin-top:8px">لا توجد رخص مسجلة باسمك بعد — أضف طلب فحص طبقات برقم الرخصة أولاً من صفحة «طلب فحص الطبقات» ثم عد لطلب الإلغاء.</div>');
+}
+
+// النموذج الكامل — mode: edit تحرير المقاول — review مراجعة المختبر — view/print قراءة
+function lcFormHtml(d, mode) {
+  const review = mode === "review";
+  const editC = mode === "edit" && lcCanEdit(d);
+  const coords = String(d.coordinates || "");
+  const mapLink = coords ? ' <a class="lc-map-link lab-no-print" href="https://maps.google.com/?q=' + encodeURIComponent(coords) + '" target="_blank" rel="noopener">عرض على الخريطة</a>' : "";
+  const reasonOpts = LC_REASONS.map((r) => '<option value="' + esc(r) + '"' + (d.cancelReason === r ? " selected" : "") + ">" + esc(r) + "</option>").join("");
+  const reviewerDefault = review ? ((currentUser && currentUser.name) || "") : (d.labReviewerName || "");
+  return '<div class="lab-letter lc-form' + (mode === "print" ? "" : " lc-dark") + '">' +
+    lcLetterhead(d, mode) +
+    '<div class="lc-section">' +
+      '<div class="lc-section-title">أولاً: بيانات الرخصة المراد إلغاؤها <span class="lc-auto">تُسحب تلقائياً من رخصك المسجلة في المنصة — لا حاجة لإعادة إدخالها</span></div>' +
+      (editC && !d.id ? lcLicenseSelectHtml(d) : "") +
+      '<div class="lc-grid">' +
+        lcField("رقم الطلب", d.requestNo) +
+        lcField("اسم المقاول", d.contractorName) +
+        lcField("رقم الرخصة", d.licenseNumber, "lc-license-no") +
+        lcField("نوع الرخصة", d.licenseType) +
+        lcField("تاريخ الرخصة", lcDateAr(d.licenseDate)) +
+        lcField("اسم الاستشاري", d.consultant) +
+        lcField("الجهة المالكة", d.ownerEntity) +
+        lcField("رقم الرخصة الرقمية في بلدي", d.baladyLicenseNo) +
+        lcField("صاحب الرخصة", d.licenseHolder) +
+        lcField("نوع الشبكة", d.networkType) +
+        lcField("فترة العمل", d.workPeriod) +
+        lcField("موقع المشروع", d.projectLocation) +
+        lcField("الإحداثيات", coords, "", false, mapLink) +
+      "</div>" +
+    "</div>" +
+    '<div class="lc-section">' +
+      '<div class="lc-section-title">ثانياً: بيانات طلب الإلغاء <span class="lc-auto">يملؤها المقاول — التوقيع يضعه المقاول فقط</span></div>' +
+      '<div class="lc-grid lc-grid-form">' +
+        (editC
+          ? '<label class="lc-in"><span>سبب الإلغاء *</span><select id="lc-reason"><option value="">— اختر سبب الإلغاء —</option>' + reasonOpts + "</select></label>"
+          : lcField("سبب الإلغاء", d.cancelReason)) +
+        (editC
+          ? '<label class="lc-in lc-wide"><span>تفاصيل وأسباب الإلغاء *</span><textarea id="lc-details" placeholder="اشرح تفاصيل وأسباب طلب إلغاء الرخصة">' + esc(d.cancelDetails || "") + "</textarea></label>"
+          : lcField("تفاصيل وأسباب الإلغاء", d.cancelDetails, "", "pre")) +
+        (editC
+          ? '<label class="lc-in"><span>اسم ممثل المقاول *</span><input type="text" id="lc-rep" value="' + esc(d.contractorRep || "") + '" placeholder="اسم المفوض بالتوقيع عن المقاول"></label>' +
+            '<label class="lc-in"><span>تاريخ تقديم الطلب</span><input type="date" id="lc-subdate" value="' + esc(d.submissionDate || lcToday()) + '"></label>'
+          : lcField("اسم ممثل المقاول", d.contractorRep) + lcField("تاريخ تقديم الطلب", lcDateAr(d.submissionDate))) +
+        '<div class="lc-in lc-wide lc-sign-row"><span>توقيع المقاول الإلكتروني' + (editC ? " *" : "") + "</span>" + lcSignSlot(d, "c", mode) +
+          (editC ? '<span class="lc-muted">يضعه المقاول فقط — رسم بالإصبع أو لصق صورة التوقيع من جهازه أو اختيار ملف</span>' : "") + "</div>" +
+        '<div class="lc-in lc-wide"><span>صور الموقع بعد انتهاء الأعمال' + (editC ? " *" : "") + "</span>" + lcUploadBox(d, "photo", mode) + "</div>" +
+        '<div class="lc-in lc-wide"><span>الملفات والمستندات المؤيدة للإلغاء</span>' + lcUploadBox(d, "doc", mode) + "</div>" +
+      "</div>" +
+    "</div>" +
+    '<div class="lc-section lc-lab">' +
+      '<div class="lc-section-title">ثالثاً: مراجعة المختبر <span class="lc-auto">يملؤها المراجع فقط — لا يستطيع المقاول اعتماد طلبه ولا تعديل قرار المختبر أو توقيعه</span></div>' +
+      '<div class="lc-grid lc-grid-form">' +
+        (review
+          ? '<label class="lc-in lc-wide"><span>ملاحظات المختبر ونتيجة المراجعة * <small>(عند الرفض تُعد أسباباً إلزامية يعيدها المقاول مع تعديلاته)</small></span><textarea id="lc-labnotes" placeholder="اكتب نتيجة المراجعة — وعند الرفض اكتب أسباب الرفض والملاحظات المطلوبة من المقاول">' + esc(d.labNotes || "") + "</textarea></label>" +
+            '<label class="lc-in"><span>اسم المراجع * (لاعتماد الإلغاء)</span><input type="text" id="lc-reviewer" value="' + esc(reviewerDefault) + '"></label>' +
+            '<label class="lc-in"><span>تاريخ الاعتماد</span><input type="date" id="lc-approvaldate" value="' + esc(d.approvalDate || lcToday()) + '"></label>' +
+            '<div class="lc-in lc-wide lc-sign-row"><span>توقيع المراجع الإلكتروني * (لاعتماد الإلغاء)</span>' + lcSignSlot(d, "l", mode) +
+              '<span class="lc-muted">يضعه المراجع فقط — رسم أو لصق صورة التوقيع من جهازه أو اختيار ملف</span></div>'
+          : lcField("ملاحظات المختبر ونتيجة المراجعة", d.labNotes, "", "pre") +
+            lcField("اسم المراجع", d.labReviewerName) +
+            lcField("تاريخ الاعتماد", lcDateAr(d.approvalDate)) +
+            '<div class="lc-in lc-wide lc-sign-row"><span>توقيع المراجع</span>' + lcSignSlot(d, "l", mode) + "</div>") +
+        '<div class="lc-in lc-wide"><span>القرار</span>' + lcDecisionHtml(d) + "</div>" +
+      "</div>" +
+    "</div>" +
+    '<div class="lc-section"><div class="lc-section-title">رابعاً: سجل الطلب <span class="lc-auto">كل عملية إرسال ورفض وتعديل واعتماد تُحفظ هنا ولا تُحذف</span></div>' + lcHistoryHtml(d) + "</div>" +
+  "</div>";
+}
+
+function lcAlertHtml(d) {
+  if (d.status === "submitted") {
+    return '<div class="lr-alert warn">الطلب مُرسل إلى المختبر وهو بمرحلة المراجعة — لا يمكن التعديل الآن. يعود إليك قرار المختبر تلقائياً هنا وفي صفحة «طلباتي».</div>';
+  }
+  if (d.status === "approved") {
+    return '<div class="lr-alert ok"><b>الإلغاء معتمد من المختبر — الرخصة «ملغاة ومعتمدة»' + (d.archiveNo ? " — رقم أرشيف الإلغاء: " + esc(d.archiveNo) : "") + "</b>" +
+      (d.labReviewerName ? "<br>المراجع: " + esc(d.labReviewerName) : "") + (d.approvalDate ? " — تاريخ الاعتماد: " + esc(lcDateAr(d.approvalDate)) : "") +
+      '<br>النموذج المعتمد محفوظ في أرشيفك «الرخص الملغاة» — اطّلع عليه أو حمّله PDF أو اطبعه من الأزرار أدناه.</div>';
+  }
+  if (d.status === "rejected") {
+    return '<div class="lr-alert bad"><b>الطلب مرفوض من المختبر — يحتاج إلى تعديل:</b><br>' + esc(d.labNotes || "راجع ملاحظات المختبر") +
+      '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button type="button" class="btn-ghost" id="lc-btn-fix-rej" style="border-color:#9B2C2C;color:#9B2C2C">تعديل أسباب الإلغاء والمرفقات</button>' +
+      '<button type="button" class="btn-primary" id="lc-btn-resend-rej">إعادة الإرسال إلى المختبر</button>' +
+      "</div></div>";
+  }
+  if (d.id) return '<div class="lr-alert warn">مسودة محفوظة — أكمل البيانات ثم «إرسال إلى المختبر» عند الجاهزية.</div>';
+  return "";
+}
+
+function lcActionButtons(d) {
+  if (!lcMineRequest(d)) return "";
+  if (d.status === "approved") {
+    return '<div class="lr-form-actions lab-no-print">' +
+      '<button type="button" class="btn-primary" id="lc-btn-view-approved">عرض نموذج الإلغاء المعتمد</button>' +
+      '<button type="button" class="btn-gold" id="lc-btn-pdf">حفظ وتنزيل PDF</button>' +
+      '<button type="button" class="btn-ghost" id="lc-btn-print">طباعة النموذج</button>' +
+      '<button type="button" class="btn-ghost" id="lc-btn-gallery">عرض المرفقات والصور</button>' +
+      "</div>";
+  }
+  if (d.status === "submitted") return "";
+  const isRej = d.status === "rejected";
+  return '<div class="lr-form-actions lab-no-print">' +
+    '<button type="button" class="btn-ghost" id="lc-btn-save">' + (isRej ? "حفظ التعديلات" : "حفظ الطلب") + "</button>" +
+    '<button type="button" class="btn-primary" id="lc-btn-send">' + (isRej ? "إعادة الإرسال إلى المختبر" : "إرسال إلى المختبر") + "</button>" +
+    (d.id ? '<button type="button" class="mini-btn danger" id="lc-btn-delete" style="padding:9px 14px">حذف المسودة</button>' : "") +
+    "</div>";
+}
+
+// ========================= صفحة المقاول =========================
+function renderCancelReqPage() {
+  const mine = lcRequests.filter((d) => lcMineRequest(d));
+  const cnt = $("lc-count");
+  if (cnt) {
+    cnt.textContent = "طلبات الإلغاء: " + mine.length +
+      " (بانتظار: " + mine.filter((d) => d.status === "submitted").length +
+      " — تحتاج تعديلاً: " + mine.filter((d) => d.status === "rejected").length +
+      " — ملغاة ومعتمدة: " + mine.filter((d) => d.status === "approved").length + ")";
+  }
+  const listEl = $("lc-my-list");
+  if (listEl) {
+    const sig = JSON.stringify(mine.map((d) => [d.id, d.status, d.updatedAt, d.archiveNo]));
+    if (lcListChanged("lc-my", sig)) {
+      listEl.innerHTML = mine.length
+        ? mine.map((d) =>
+            '<div class="lab-req-item' + (d.status === "rejected" ? " lc-item-rej" : "") + '" data-lc-open="' + d.id + '" title="فتح الطلب">' +
+              '<span class="li-lic">رخصة: ' + esc(d.licenseNumber || "—") + "</span>" +
+              '<span class="li-meta">' + esc(d.cancelReason || "بدون سبب") + (d.archiveNo ? " — أرشيف: " + esc(d.archiveNo) : "") + "</span>" +
+              '<span class="li-spacer"></span>' + lcStatusChip(d.status) +
+            "</div>").join("")
+        : '<div class="empty">لا توجد طلبات إلغاء بعد — اضغط «+ طلب إلغاء رخصة جديد» ثم اختر الرخصة من رخصك المسجلة</div>';
+    }
+  }
+  const body = $("lc-form-body");
+  if (!body) return;
+  if (!lcDraft) lcNewDraft();
+  renderCancelDraft();
+}
+
+function renderCancelDraft(force) {
+  const body = $("lc-form-body");
+  if (!body || !lcDraft) return;
+  const d0 = lcDraft;
+  // وصل قرار المختبر على الطلب المفتوح أثناء التحرير → نعرض الحالة الأحدث من السحابة
+  const freshSame = d0.id ? lcRequests.find((x) => x.id === d0.id) : null;
+  if (freshSame && freshSame.status !== d0.status) {
+    lcDraft = JSON.parse(JSON.stringify(freshSame));
+    lcDraft._pending_photo = [];
+    lcDraft._pending_doc = [];
+    lcDraftSignData = "";
+  } else if (body.dataset.lcDraftId === String(d0.id || "new") && lcCanEdit(d0)) {
+    // ثبات البيانات: تجميع ما كتبه المستخدم قبل أي إعادة بناء حتى لا يضيع شيئاً
+    try { lcCollectDraft(); } catch (ePres) {}
+  }
+  const d = lcDraft;
+  const sig = [d.id || "new", d.status, d.updatedAt || "", (d.sitePhotos || []).length, (d.attachments || []).length,
+    (d._pending_photo || []).length, (d._pending_doc || []).length, lcDraftSignData ? 1 : 0].join("|");
+  // لا يُعاد بناء النموذج إن لم يتغير شيء — فلا تختفي البيانات ولا يقفز التركيز أبداً
+  if (!force && body.dataset.lcSig === sig && body.dataset.lcDraftId === String(d.id || "new") && body.querySelector(".lc-form")) return;
+  const ae = document.activeElement;
+  const inBody = ae && body.contains(ae);
+  const aeId = inBody && ae && ae.id ? ae.id : "";
+  const aePos = inBody && ae && typeof ae.selectionStart === "number" ? ae.selectionStart : null;
+  body.dataset.lcDraftId = String(d.id || "new");
+  body.dataset.lcSig = sig;
+  body.innerHTML = lcAlertHtml(d) + lcFormHtml(d, lcCanEdit(d) ? "edit" : "view") + lcActionButtons(d);
+  resolveImagesIn(body);
+  if (aeId) {
+    const el2 = document.getElementById(aeId);
+    if (el2 && !el2.disabled) {
+      try { el2.focus(); if (aePos !== null && typeof el2.setSelectionRange === "function" && el2.value.length >= aePos) el2.setSelectionRange(aePos, aePos); } catch (eF) {}
+    }
+  }
+}
+
+function lcOpenDraft(id) {
+  const d = lcRequests.find((x) => x.id === id);
+  if (!d) { toast("لم يُعثر على الطلب — حدّث الصفحة", true); return; }
+  if (__labRole === "contractor" && !lcMineRequest(d)) { toast("هذا الطلب ليس من طلباتك", true); return; }
+  lcDraft = JSON.parse(JSON.stringify(d));
+  lcDraft._pending_photo = [];
+  lcDraft._pending_doc = [];
+  lcDraftSignData = "";
+  renderCancelReqPage();
+  try { $("lc-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+}
+
+function lcAddPending(kind, fileList) {
+  if (!lcDraft || !fileList || !fileList.length) return;
+  const key = "_pending_" + kind;
+  if (!lcDraft[key]) lcDraft[key] = [];
+  const saved = (kind === "photo" ? lcDraft.sitePhotos : lcDraft.attachments) || [];
+  const max = kind === "photo" ? LC_MAX_PHOTOS : LC_MAX_DOCS;
+  Array.prototype.slice.call(fileList).forEach((f) => {
+    if (saved.length + lcDraft[key].length >= max) { toast("الحد الأقصى " + max + " ملفات — احذف واحداً لإضافة غيره", true); return; }
+    lcDraft[key].push({ file: f, name: f.name || "ملف", mime: f.type || "" });
+  });
+  renderCancelDraft(true);
+}
+
+// ========================= حفظ / إرسال / حذف =========================
+async function lcSaveDraft(andSend) {
+  if (!lcDraft) return;
+  lcCollectDraft();
+  const d = lcDraft;
+  if (!d.licenseNumber && !d.sourceRequestId) { toast("اختر الرخصة المراد إلغاؤها من رخصك المسجلة أولاً", true); return; }
+  if (andSend) {
+    if (!d.cancelReason) { toast("اختر سبب الإلغاء من القائمة", true); return; }
+    if (!d.cancelDetails) { toast("اكتب تفاصيل وأسباب الإلغاء", true); return; }
+    if (!d.contractorRep) { toast("اكتب اسم ممثل المقاول", true); return; }
+    if (!d.contractorSignFileId && !lcDraftSignData) { toast("توقيع المقاول إلزامي قبل الإرسال — اضغط خانة التوقيع ووقّع", true); return; }
+    if (!(d.sitePhotos || []).length && !(d._pending_photo || []).length) { toast("خانة «صور الموقع بعد انتهاء الأعمال» إلزامية قبل الإرسال — ارفع صورة واحدة على الأقل", true); return; }
+    const ok = confirm("تأكيد الإرسال إلى المختبر؟\n\nرقم الرخصة: " + d.licenseNumber + "\nسبب الإلغاء: " + d.cancelReason +
+      "\n\nبعد الإرسال ينتقل الطلب إلى صفحة المختبر للمراجعة، ويُقفل تعديله حتى يعود إليك قرار المختبر (اعتماد أو رفض مع ملاحظات للتعديل).");
+    if (!ok) return;
+  }
+  let prevStatus = d.status;
+  let histLen = (d.history || []).length;
+  syncBusy(true);
+  const btn = document.getElementById(andSend ? "lc-btn-send" : "lc-btn-save");
+  const old = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = andSend ? "جارٍ الإرسال..." : "جارٍ الحفظ..."; }
+  try {
+    // توقيع المقاول الحي: يُرفع كصورة ويُحفظ مع الطلب ويظهر في النموذج والطباعة وPDF
+    if (lcDraftSignData) {
+      const f = labDataUrlToFile(lcDraftSignData, "cancel-sign-" + Date.now() + ".png");
+      if (f) d.contractorSignFileId = await uploadImage(f);
+      lcDraftSignData = "";
+    }
+    // رفع صور الموقع والملفات الجديدة إلى المستودع وربطها بالطلب
+    for (const pa of (d._pending_photo || [])) {
+      const fid = await uploadImage(pa.file);
+      d.sitePhotos = d.sitePhotos || [];
+      d.sitePhotos.push({ fileId: fid, url: lcFileUrl(fid), name: pa.name || (pa.file && pa.file.name) || "صورة", mime: (pa.file && pa.file.type) || "image/*" });
+    }
+    for (const pa of (d._pending_doc || [])) {
+      const fid = await uploadImage(pa.file);
+      d.attachments = d.attachments || [];
+      d.attachments.push({ fileId: fid, url: lcFileUrl(fid), name: pa.name || (pa.file && pa.file.name) || "ملف", mime: (pa.file && pa.file.type) || "" });
+    }
+    d._pending_photo = [];
+    d._pending_doc = [];
+    const wasRejected = d.status === "rejected";
+    prevStatus = d.status;
+    histLen = (d.history || []).length;
+    labPushHistory(d, andSend ? (wasRejected ? "إعادة إرسال طلب الإلغاء إلى المختبر بعد التعديل" : "إرسال طلب الإلغاء إلى المختبر") : "حفظ مسودة طلب الإلغاء");
+    if (andSend) {
+      // جولة مراجعة جديدة: ملاحظات الجولة السابقة تبقى في السجل، ويبدأ القرار من جديد
+      d.status = "submitted";
+      d.labNotes = ""; d.labDecision = ""; d.labReviewerName = ""; d.labSignFileId = ""; d.approvalDate = "";
+    } else if (d.status !== "rejected") {
+      d.status = "draft";
+    }
+    const me = (currentUser && currentUser.name) || "";
+    const payload = {
+      data: {
+        licenseNumber: d.licenseNumber || "", sourceRequestId: d.sourceRequestId || "", requestNo: d.requestNo || "",
+        contractorName: d.contractorName || "", licenseType: d.licenseType || "", licenseDate: d.licenseDate || "",
+        consultant: d.consultant || "", ownerEntity: d.ownerEntity || "", baladyLicenseNo: d.baladyLicenseNo || "",
+        licenseHolder: d.licenseHolder || "", networkType: d.networkType || "", workPeriod: d.workPeriod || "",
+        projectLocation: d.projectLocation || "", coordinates: d.coordinates || "",
+        cancelReason: d.cancelReason || "", cancelDetails: d.cancelDetails || "", contractorRep: d.contractorRep || "",
+        submissionDate: d.submissionDate || lcToday(), contractorSignFileId: d.contractorSignFileId || "",
+        sitePhotos: JSON.stringify(d.sitePhotos || []), attachments: JSON.stringify(d.attachments || []),
+        status: d.status, labNotes: d.labNotes || "", labDecision: d.labDecision || "", labReviewerName: d.labReviewerName || "",
+        labSignFileId: d.labSignFileId || "", approvalDate: d.approvalDate || "", archiveNo: d.archiveNo || "",
+        createdByName: d.createdByName || me, createdById: d.createdById || (currentUser && currentUser.$id) || "",
+        updatedByName: me, history: d.history || "[]",
+      },
+    };
+    let saved;
+    if (d.id) {
+      saved = await api("/databases/" + DATABASE_ID + "/collections/" + LC_COL + "/documents/" + d.id, { method: "PATCH", body: payload });
+    } else {
+      // الصلاحيات عند الإنشاء: المالك (المقاول) فقط — تُختم للمختبر عبر دالة lab-gate عند الإرسال
+      const myId = (currentUser && currentUser.$id) || "";
+      payload.documentId = uid();
+      payload.permissions = ['read("user:' + myId + '")', 'update("user:' + myId + '")', 'delete("user:' + myId + '")'];
+      saved = await api("/databases/" + DATABASE_ID + "/collections/" + LC_COL + "/documents", { method: "POST", body: payload });
+    }
+    d.id = saved.$id;
+    d.createdAt = saved.$createdAt || d.createdAt;
+    if (andSend) {
+      try {
+        await labCallGate("stamp", d.id, LC_COL);
+      } catch (eGate) {
+        toast("أُرسل الطلب لكن تعذر تفعيل صلاحيات المختبر تلقائياً — أعد الإرسال بعد لحظات أو راجع المسؤول", true);
+      }
+    }
+    toast(andSend ? "تم إرسال طلب الإلغاء إلى المختبر — سيعود إليك القرار تلقائياً" : "تم حفظ طلب الإلغاء كمسودة");
+    await lcRefresh(true);
+    const fresh = lcRequests.find((x) => x.id === d.id);
+    if (fresh) { lcDraft = JSON.parse(JSON.stringify(fresh)); lcDraft._pending_photo = []; lcDraft._pending_doc = []; }
+    renderCancelReqPage();
+    lcUpdateBadges();
+  } catch (e) {
+    // فشل الحفظ: تُعاد الحالة والسجل كما كانا حتى يبقى النموذج قابلاً للتعديل والإعادة
+    d.status = prevStatus;
+    if (Array.isArray(d.history) && d.history.length > histLen) d.history = d.history.slice(0, histLen);
+    toast(e.message || "تعذر الحفظ — حاول من جديد", true);
+    try { renderCancelDraft(true); } catch (eR) {}
+  } finally {
+    syncBusy(false);
+    if (btn) { btn.disabled = false; btn.textContent = old; }
+  }
+}
+
+async function lcDeleteDraft() {
+  if (!lcDraft || !lcDraft.id || lcDraft.status !== "draft") return;
+  const docId = lcDraft.id;
+  const licNo = lcDraft.licenseNumber || "";
+  askConfirm("حذف مسودة طلب الإلغاء (رخصة " + licNo + ") نهائياً؟", async () => {
+    try {
+      await api("/databases/" + DATABASE_ID + "/collections/" + LC_COL + "/documents/" + docId, { method: "DELETE" });
+      lcNewDraft();
+      await lcRefresh(true);
+      renderCancelReqPage();
+      toast("حُذفت المسودة");
+    } catch (e) { toast(e.message || "تعذر الحذف", true); }
+  });
+}
+
+// ========================= صفحة المختبر =========================
+function lcOverdueMs(d) { const t = Date.parse(d.updatedAt || d.createdAt || ""); return t ? (Date.now() - t) : 0; }
+function lcOverdue(d) { return d.status === "submitted" && lcOverdueMs(d) >= LC_OVERDUE_DAYS * 86400000; }
+function lcOverdueDays(d) { return Math.floor(lcOverdueMs(d) / 86400000); }
+function lcOverdueList() { return lcRequests.filter((d) => lcOverdue(d)); }
+function lcAlarmStopped(d) { try { return localStorage.getItem("lc-alarm-off-" + d.id) === "1"; } catch (e) { return false; } }
+
+function renderCancelInbox(keepDetail) {
+  const q = ($("lc-inbox-search") && $("lc-inbox-search").value.trim()) || "";
+  const f = ($("lc-inbox-filter") && $("lc-inbox-filter").value) || "submitted";
+  let rows = lcRequests.slice();
+  if (f !== "all") rows = rows.filter((d) => d.status === f);
+  if (q) rows = rows.filter((d) => (d.licenseNumber || "").indexOf(q) !== -1 || (d.contractorName || "").indexOf(q) !== -1 || (d.archiveNo || "").indexOf(q) !== -1 || (d.requestNo || "").indexOf(q) !== -1);
+  const listEl = $("lc-inbox-list");
+  if (listEl) {
+    const sig = f + "|" + q + "|" + JSON.stringify(rows.map((d) => [d.id, d.status, d.updatedAt, lcOverdue(d) ? 1 : 0]));
+    if (lcListChanged("lc-inbox", sig)) {
+      const html = rows.length
+        ? '<table class="lab-arch lc-inbox-table"><thead><tr><th>رقم الرخصة</th><th>رقم الطلب</th><th>اسم المقاول</th><th>سبب الإلغاء</th><th>تاريخ التقديم</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>' +
+          rows.map((d) =>
+            '<tr class="' + (d.status === "submitted" ? "lr-row-new " : "") + (lcOverdue(d) ? "lc-overdue" : "") + '">' +
+              "<td>" + esc(d.licenseNumber || "—") + "</td>" +
+              "<td>" + esc(d.requestNo || "—") + "</td>" +
+              "<td>" + esc(d.contractorName || "") + "</td>" +
+              "<td>" + esc(d.cancelReason || "—") + "</td>" +
+              "<td>" + lcDateAr(d.submissionDate || d.createdAt) + (lcOverdue(d) ? '<br><span class="lc-overdue-tag">متأخر ' + lcOverdueDays(d) + " يوم — تنبيه</span>" : "") + "</td>" +
+              "<td>" + lcStatusChip(d.status) + "</td>" +
+              '<td><button type="button" class="mini-btn" data-lc-review="' + d.id + '">' + (d.status === "submitted" ? "مراجعة واتخاذ القرار" : "عرض الطلب") + "</button></td>" +
+            "</tr>").join("") +
+          "</tbody></table>"
+        : '<div class="empty">لا توجد طلبات إلغاء مطابقة — تصل هنا طلبات المقاولين فور إرسالها مع تنبيه</div>';
+      labRebuildWithScroll(listEl, html);
+    }
+  }
+  if (!keepDetail) {
+    const det = $("lc-inbox-detail");
+    if (det && lcReviewId && !rows.some((r) => r.id === lcReviewId)) { lcReviewId = null; det.innerHTML = ""; }
+  }
+  lcRenderAlarmBanner();
+}
+
+// لافتة التنبيه الحمراء للطلبات المتأخرة 3 أيام مع زر إيقاف التنبيه
+function lcRenderAlarmBanner() {
+  const el = $("lc-alarm-banner");
+  if (!el) return;
+  const od = lcOverdueList().filter((d) => !lcAlarmStopped(d));
+  if (!od.length) { if (el.innerHTML) el.innerHTML = ""; return; }
+  const sig = od.map((d) => d.id).join(",");
+  if (el.dataset.sig === sig) return;
+  el.dataset.sig = sig;
+  el.innerHTML = '<div class="lc-alarm lab-no-print"><span>تنبيه: ' + od.length + " طلب إلغاء مضى عليه 3 أيام أو أكثر دون مراجعة — رخص: " + esc(od.map((d) => d.licenseNumber || "—").join("، ")) + "</span>" +
+    '<button type="button" id="lc-btn-stop-alarm">إيقاف التنبيه</button></div>';
+}
+
+// صوت تنبيه عالٍ — ثلاث نغمات متتالية (أعلى صوتاً من تنبيه الطلبات العادي)
+function lcLoudBeep() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    for (let k = 0; k < 3; k++) {
+      const t0 = ctx.currentTime + k * 0.4;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = "square";
+      o.frequency.setValueAtTime(1250, t0);
+      o.frequency.setValueAtTime(950, t0 + 0.15);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.55, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
+      o.start(t0); o.stop(t0 + 0.34);
+    }
+    setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1800);
+  } catch (e) {}
+}
+
+// فحص التنبيه: يُستدعى عند فتح صفحة إلغاء الرخص وفي كل مزامنة — صوت عالٍ متكرر حتى يوقفه المختبر
+function lcCheckAlarm() {
+  if (__labRole !== "lab" && __labRole !== "full") return;
+  const od = lcOverdueList().filter((d) => !lcAlarmStopped(d));
+  if (!od.length) return;
+  if (Date.now() - lcAlarmLast < 5 * 60 * 1000) return;   // مرة كل 5 دقائق كحد أقصى حتى لا يزعج باستمرار
+  lcAlarmLast = Date.now();
+  lcLoudBeep();
+  if (lcAlarmTimer) { clearInterval(lcAlarmTimer); lcAlarmTimer = null; }
+  let n = 0;
+  lcAlarmTimer = setInterval(() => {
+    n++;
+    if (n >= 4) { clearInterval(lcAlarmTimer); lcAlarmTimer = null; return; }
+    lcLoudBeep();
+  }, 2000);
+}
+function lcStopAlarm() {
+  lcOverdueList().forEach((d) => { try { localStorage.setItem("lc-alarm-off-" + d.id, "1"); } catch (e) {} });
+  if (lcAlarmTimer) { clearInterval(lcAlarmTimer); lcAlarmTimer = null; }
+  const el = $("lc-alarm-banner");
+  if (el) { el.innerHTML = ""; el.dataset.sig = ""; }
+  toast("أُوقف تنبيه الطلبات المتأخرة — يبقى اللون الأحمر على الطلب حتى تتم مراجعته");
+}
+
+function lcOpenReview(id) {
+  const d = lcRequests.find((x) => x.id === id);
+  if (!d) { toast("لم يُعثر على الطلب — حدّث القائمة", true); return; }
+  if (lcReviewId !== id) lcReviewSignData = "";
+  lcReviewId = id;
+  const det = $("lc-inbox-detail");
+  if (!det) return;
+  const canReview = (__labRole === "lab" || __labRole === "full");
+  const isPending = d.status === "submitted";
+  const header = '<div class="lab-actions-bar lab-no-print">' +
+      '<button type="button" class="btn-ghost" id="lc-btn-close">إغلاق المراجعة</button><span class="li-spacer"></span>' + lcStatusChip(d.status) +
+      (d.archiveNo ? '<span class="li-meta">رقم أرشيف الإلغاء: ' + esc(d.archiveNo) + "</span>" : "") +
+      (isPending && lcOverdue(d) ? '<span class="lc-overdue-tag">متأخر ' + lcOverdueDays(d) + " يوم دون مراجعة</span>" : "") +
+    "</div>";
+  let actions;
+  if (canReview && isPending) {
+    actions = '<div class="lr-form-actions lab-no-print lc-review-actions">' +
+        '<button type="button" class="lc-btn-approve" id="lc-btn-approve">اعتماد طلب الإلغاء وتوقيع النموذج</button>' +
+        '<button type="button" class="lc-btn-reject" id="lc-btn-reject">رفض وإعادة إلى المقاول</button>' +
+        '<span class="li-meta" style="align-self:center">الرفض يعيد الطلب للمقاول مع أسبابك فيعدّله ويعيد الإرسال — الاعتماد يقفل الطلب ويؤرشفه «ملغاة ومعتمدة» لدى الطرفين ويعيد النموذج المعتمد للمقاول.</span>' +
+      "</div>";
+  } else {
+    actions = '<div class="lr-locked-note lab-no-print">' +
+      (d.status === "approved" ? "الإلغاء معتمد — النموذج النهائي مُقفل ومؤرشف لدى الطرفين (ملغاة ومعتمدة)."
+        : d.status === "rejected" ? "الطلب مرفوض وأُعيد إلى المقاول للتعديل وإعادة الإرسال."
+        : "هذا الطلب ليس بانتظار المراجعة.") + "</div>" +
+      (d.status !== "submitted" ? '<div class="lr-form-actions lab-no-print">' +
+        '<button type="button" class="btn-primary" data-lc-pdf="' + d.id + '">حفظ PDF</button>' +
+        '<button type="button" class="btn-gold" data-lc-print="' + d.id + '">طباعة</button>' +
+        '<button type="button" class="btn-ghost" data-lc-gallery="' + d.id + '">المرفقات والصور</button>' : "");
+  }
+  det.innerHTML = header + lcFormHtml(d, isPending ? "review" : "view") + actions;
+  resolveImagesIn(det);
+  try { det.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+}
+
+// قرار المختبر: reject (أسباب إلزامية → release يعيد التحرير للمقاول) أو approve (مراجع + توقيع → lock)
+async function lcSendDecision(decision) {
+  const d = lcRequests.find((x) => x.id === lcReviewId);
+  if (!d) { toast("افتح الطلب أولاً من القائمة", true); return; }
+  if (__labRole !== "lab" && __labRole !== "full") { toast("القرار لمراجع المختبر فقط — لا يستطيع المقاول اعتماد طلبه", true); return; }
+  if (d.status !== "submitted") { toast("هذا الطلب ليس بانتظار المراجعة — لا يمكن إرسال قرار جديد عليه", true); return; }
+  const det = $("lc-inbox-detail");
+  if (!det) return;
+  const notesEl = det.querySelector("#lc-labnotes");
+  const revEl = det.querySelector("#lc-reviewer");
+  const dateEl = det.querySelector("#lc-approvaldate");
+  const notes = notesEl ? notesEl.value.trim() : "";
+  const reviewer = revEl ? revEl.value.trim() : "";
+  const apDate = dateEl ? dateEl.value : "";
+  if (!notes) { toast(decision === "reject" ? "اكتب أسباب الرفض والملاحظات — إلزامية قبل الرفض" : "اكتب نتيجة المراجعة — إلزامية قبل الاعتماد", true); return; }
+  if (decision === "approve") {
+    if (!reviewer) { toast("اكتب اسم المراجع", true); return; }
+    if (!lcReviewSignData && !d.labSignFileId) { toast("توقيع المراجع إلزامي لاعتماد الإلغاء — اضغط خانة التوقيع ووقّع", true); return; }
+  }
+  const ok = confirm(decision === "reject"
+    ? "تأكيد رفض طلب الإلغاء؟\n\nرقم الرخصة: " + d.licenseNumber + "\n\nسيعود الطلب إلى المقاول مع أسبابك ليعدّله ويعيد الإرسال. تبقى ملاحظاتك في سجل الطلب."
+    : "تأكيد اعتماد طلب الإلغاء؟\n\nرقم الرخصة: " + d.licenseNumber + "\nالمراجع: " + reviewer + "\n\nيُقفل الطلب نهائياً ويُؤرشف «ملغاة ومعتمدة» لدى الطرفين، ويعود النموذج المعتمد إلى المقاول للاطلاع والتحميل والطباعة.");
+  if (!ok) return;
+  syncBusy(true);
+  const btn = document.getElementById(decision === "reject" ? "lc-btn-reject" : "lc-btn-approve");
+  const old = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "جارٍ إرسال القرار..."; }
+  try {
+    const me = (currentUser && currentUser.name) || "";
+    let signFileId = d.labSignFileId || "";
+    if (lcReviewSignData) {
+      const f = labDataUrlToFile(lcReviewSignData, "lc-lab-sign-" + Date.now() + ".png");
+      if (f) signFileId = await uploadImage(f);
+      lcReviewSignData = "";
+    }
+    let archiveNo = d.archiveNo || "";
+    if (decision === "approve" && !archiveNo) archiveNo = await lcNextArchiveNo();
+    labPushHistory(d, decision === "reject"
+      ? "رفض المختبر طلب الإلغاء — الأسباب: " + notes
+      : "اعتماد المختبر طلب الإلغاء — المراجع: " + reviewer + " (أرشيف " + archiveNo + ")" + (notes ? " — " + notes : ""));
+    await api("/databases/" + DATABASE_ID + "/collections/" + LC_COL + "/documents/" + d.id, {
+      method: "PATCH",
+      body: {
+        data: {
+          status: decision === "reject" ? "rejected" : "approved",
+          labDecision: decision === "reject" ? "reject" : "approve",
+          labNotes: notes,
+          labReviewerName: reviewer || me,
+          labSignFileId: signFileId,
+          approvalDate: decision === "approve" ? (apDate || lcToday()) : "",
+          archiveNo: archiveNo,
+          updatedByName: me,
+          history: d.history || "[]",
+        },
+      },
+    });
+    try {
+      await labCallGate(decision === "reject" ? "release" : "lock", d.id, LC_COL);
+    } catch (eGate) {
+      toast("صدر القرار لكن تعذر تحديث صلاحيات الطلب تلقائياً — استخدم «مزامنة صلاحيات الطلبات»", true);
+    }
+    toast(decision === "reject"
+      ? "رُفض الطلب وأُعيد إلى المقاول مع ملاحظاتك — يظهر له إشعار بأن الطلب يحتاج إلى تعديل"
+      : "تم اعتماد الإلغاء — رقم الأرشيف: " + archiveNo + " — النموذج المعتمد أعيد إلى حساب المقاول");
+    await lcRefresh(true);
+    const fresh = lcRequests.find((x) => x.id === d.id);
+    if (fresh) { lcReviewId = d.id; lcOpenReview(d.id); }
+    renderCancelInbox(true);
+    lcUpdateBadges();
+  } catch (e) {
+    toast(e.message || "تعذر إرسال القرار", true);
+  } finally {
+    syncBusy(false);
+    if (btn) { btn.disabled = false; btn.textContent = old; }
+  }
+}
+
+// رقم أرشيف الإلغاء التسلسلي السنوي: ELG-2026-001 (تسلسل مستقل عن أرشيف طلبات الفحص)
+async function lcNextArchiveNo() {
+  const year = String(new Date().getFullYear());
+  let max = 0;
+  lcRequests.forEach((d) => {
+    const m = String(d.archiveNo || "").match(/^ELG-(\d{4})-(\d+)$/);
+    if (m && m[1] === year) max = Math.max(max, parseInt(m[2], 10) || 0);
+  });
+  return "ELG-" + year + "-" + String(max + 1).padStart(3, "0");
+}
+
+// ========================= أرشيف «الرخص الملغاة» لدى الطرفين =========================
+// يُنقل الطلب هنا بعد اعتماد المختبر فقط — وليس بمجرد تقديم الطلب
+function lcArchTableHtml(rows) {
+  if (!rows.length) return '<div class="empty">لا توجد رخص ملغاة بعد — يُنقل طلب الإلغاء إلى هذا الأرشيف بعد اعتماد المختبر فقط، وليس بمجرد تقديم الطلب</div>';
+  return '<table class="lab-arch lc-arch"><thead><tr>' +
+      "<th>رقم أرشيف الإلغاء</th><th>رقم الرخصة</th><th>رقم الطلب</th><th>اسم المقاول</th><th>سبب الإلغاء</th>" +
+      "<th>تاريخ تقديم الطلب</th><th>تاريخ اعتماد الإلغاء</th><th>المراجع</th><th>قرار المختبر وملاحظاته</th><th>إجراء</th>" +
+    "</tr></thead><tbody>" +
+    rows.map((d) =>
+      "<tr>" +
+        '<td class="lab-arch-no">' + esc(d.archiveNo || "—") + "</td>" +
+        "<td>" + esc(d.licenseNumber || "—") + "</td>" +
+        "<td>" + esc(d.requestNo || "—") + "</td>" +
+        "<td>" + esc(d.contractorName || "") + "</td>" +
+        "<td>" + esc(d.cancelReason || "—") + "</td>" +
+        "<td>" + lcDateAr(d.submissionDate || d.createdAt) + "</td>" +
+        "<td>" + lcDateAr(d.approvalDate) + "</td>" +
+        "<td>" + esc(d.labReviewerName || "—") + "</td>" +
+        '<td style="max-width:260px;font-size:12px;white-space:pre-wrap">' + esc(d.labNotes || "—") + "</td>" +
+        '<td><div class="lab-arch-ops">' +
+          '<button type="button" class="mini-btn" data-lc-view="' + d.id + '">عرض</button>' +
+          '<button type="button" class="mini-btn" data-lc-pdf="' + d.id + '">PDF</button>' +
+          '<button type="button" class="mini-btn" data-lc-print="' + d.id + '">طباعة</button>' +
+          '<button type="button" class="mini-btn" data-lc-gallery="' + d.id + '">المرفقات</button>' +
+        "</div></td>" +
+      "</tr>").join("") +
+    "</tbody></table>";
+}
+
+function renderCancelArch(scope) {
+  const el = $(scope === "contractor" ? "cararch-cancel-box" : "labarch-cancel-box");
+  if (!el) return;
+  const rows = lcRequests.filter((d) => d.status === "approved" && (scope === "lab" || lcMineRequest(d)));
+  const sig = JSON.stringify(rows.map((d) => [d.id, d.status, d.updatedAt, d.archiveNo]));
+  if (!lcListChanged("lc-arch-" + scope, sig)) return;
+  labRebuildWithScroll(el,
+    '<div class="lc-arch-head"><h3>الرخص الملغاة — طلبات الإلغاء المعتمدة</h3><span>العدد: ' + rows.length + " — تُنقل هنا بعد اعتماد المختبر فقط</span></div>" +
+    lcArchTableHtml(rows));
+}
+
+// ========================= نافذة العرض والمعرض =========================
+function lcEnsureOverlay() {
+  let ov = document.getElementById("lc-view-overlay");
+  if (ov) return ov;
+  ov = document.createElement("div");
+  ov.id = "lc-view-overlay";
+  ov.className = "overlay hidden";
+  document.body.appendChild(ov);
+  ov.addEventListener("click", (e) => {
+    if (e.target === ov) { ov.classList.add("hidden"); ov.innerHTML = ""; return; }
+    if (e.target.closest("[data-lc-close]")) { ov.classList.add("hidden"); ov.innerHTML = ""; return; }
+    const pdf = e.target.closest("[data-lc-view-pdf]");
+    if (pdf) { lcPrintDoc(lcRequests.find((x) => x.id === pdf.dataset.lcViewPdf), "pdf"); return; }
+    const pr = e.target.closest("[data-lc-view-print]");
+    if (pr) { lcPrintDoc(lcRequests.find((x) => x.id === pr.dataset.lcViewPrint), "print"); return; }
+    const ga = e.target.closest("[data-lc-view-gallery]");
+    if (ga) { lcOpenGallery(ga.dataset.lcViewGallery); return; }
+    const op = e.target.closest("[data-lc-file]");
+    if (op) {
+      const d = (lcViewId && lcDraft && lcDraft.id === lcViewId) ? lcDraft : lcRequests.find((x) => x.id === lcViewId);
+      if (d) lcOpenFile(d, op.dataset.lcFile, parseInt(op.dataset.i, 10) || 0);
+    }
+  });
+  return ov;
+}
+
+function lcOpenView(id) {
+  const d = lcRequests.find((x) => x.id === id);
+  if (!d) { toast("لم يُعثر على الطلب", true); return; }
+  lcViewId = id;
+  const ov = lcEnsureOverlay();
+  ov.innerHTML = '<div class="modal lc-modal">' +
+      '<h3 style="margin:0 0 12px;color:var(--navy)">نموذج طلب إلغاء رخصة' + (d.status === "approved" ? " — المعتمد" : "") + (d.archiveNo ? " — أرشيف " + esc(d.archiveNo) : "") + "</h3>" +
+      lcFormHtml(d, "view") +
+      '<div class="lr-form-actions lab-no-print" style="margin-top:14px">' +
+        '<button type="button" class="btn-primary" data-lc-view-pdf="' + d.id + '">حفظ وتنزيل PDF</button>' +
+        '<button type="button" class="btn-gold" data-lc-view-print="' + d.id + '">طباعة النموذج</button>' +
+        '<button type="button" class="btn-ghost" data-lc-view-gallery="' + d.id + '">عرض المرفقات والصور</button>' +
+        '<button type="button" class="btn-ghost" data-lc-close="1">إغلاق</button>' +
+      "</div></div>";
+  ov.classList.remove("hidden");
+  resolveImagesIn(ov);
+}
+
+function lcOpenGallery(docOrId) {
+  const d = typeof docOrId === "string" ? lcRequests.find((x) => x.id === docOrId) : docOrId;
+  if (!d) { toast("لم يُعثر على الطلب", true); return; }
+  lcViewId = d.id || null;
+  const photos = d.sitePhotos || [];
+  const docs = d.attachments || [];
+  const item = (a, kind, i) => '<div class="lc-gal-item">' +
+      (lcIsImg(a) ? '<img data-img="' + esc(a.url || lcFileUrl(a.fileId)) + '" alt="">' : '<div class="lc-gal-file">ملف</div>') +
+      '<div class="lc-gal-name">' + esc(a.name || "ملف") + "</div>" +
+      '<button type="button" class="mini-btn" data-lc-file="' + kind + '" data-i="' + i + '">' + (lcIsImg(a) ? "عرض بالحجم الكامل" : "فتح / تنزيل") + "</button>" +
+    "</div>";
+  const ov = lcEnsureOverlay();
+  ov.innerHTML = '<div class="modal lc-modal">' +
+      '<h3 style="margin:0 0 10px;color:var(--navy)">المرفقات والصور — رخصة ' + esc(d.licenseNumber || "—") + "</h3>" +
+      '<div class="lc-sec-sub">صور الموقع بعد انتهاء الأعمال (' + photos.length + ")</div>" +
+      '<div class="lc-gallery">' + (photos.length ? photos.map((a, i) => item(a, "photo", i)).join("") : '<div class="lc-muted">لا صور مرفوعة</div>') + "</div>" +
+      '<div class="lc-sec-sub">الملفات والمستندات المؤيدة (' + docs.length + ")</div>" +
+      '<div class="lc-gallery">' + (docs.length ? docs.map((a, i) => item(a, "doc", i)).join("") : '<div class="lc-muted">لا مستندات مرفوعة</div>') + "</div>" +
+      ((d.contractorSignFileId || d.labSignFileId)
+        ? '<div class="lc-sec-sub">التواقيع</div><div class="lc-gallery lc-signs">' +
+            (d.contractorSignFileId ? '<div class="lc-gal-item"><img data-img="' + esc(lcFileUrl(d.contractorSignFileId)) + '" alt="توقيع المقاول"><div class="lc-gal-name">توقيع المقاول</div></div>' : "") +
+            (d.labSignFileId ? '<div class="lc-gal-item"><img data-img="' + esc(lcFileUrl(d.labSignFileId)) + '" alt="توقيع المراجع"><div class="lc-gal-name">توقيع المراجع</div></div>' : "") +
+          "</div>"
+        : "") +
+      '<div class="lr-form-actions"><button type="button" class="btn-ghost" data-lc-close="1">إغلاق</button></div></div>';
+  ov.classList.remove("hidden");
+  resolveImagesIn(ov);
+}
+
+function lcOpenFile(d, kind, i) {
+  const list = (kind === "photo" ? (d && d.sitePhotos) : (d && d.attachments)) || [];
+  const a = list[i];
+  if (!a) return;
+  const fileId = a.fileId || (String(a.url || "").match(/\/files\/([^\/?]+)/) || [])[1];
+  if (!fileId) { toast("تعذر فتح الملف", true); return; }
+  if (lcIsImg(a)) {
+    apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + fileId + "/view")
+      .then((blob) => { openLightbox(URL.createObjectURL(blob), a.name || "صورة"); })
+      .catch(() => toast("تعذر تحميل الصورة", true));
+    return;
+  }
+  apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + fileId + "/download")
+    .then((blob) => {
+      const u = URL.createObjectURL(blob);
+      if (String(a.mime || "").indexOf("pdf") !== -1 || /\.pdf$/i.test(String(a.name || ""))) {
+        window.open(u, "_blank");
+        setTimeout(() => { try { URL.revokeObjectURL(u); } catch (ig) {} }, 60000);
+        return;
+      }
+      const t = document.createElement("a");
+      t.href = u; t.download = a.name || "ملف";
+      document.body.appendChild(t); t.click(); t.remove();
+      setTimeout(() => { try { URL.revokeObjectURL(u); } catch (ig) {} }, 4000);
+    })
+    .catch(() => toast("تعذر تنزيل الملف", true));
+}
+
+// ========================= PDF والطباعة =========================
+// يُبنى النموذج في منطقة الطباعة المشتركة (#lab-print-area) بنمط القراءة — كل الحقول نصوص ثابتة
+// فلا تنعكس النصوص ولا تختفي الحقول في PDF أو الورق، والتواقيع والصور تُثبَّت قبل التصوير
+function lcBuildPrintPage(doc) {
+  let area = document.getElementById("lab-print-area");
+  if (!area) {
+    area = document.createElement("div");
+    area.id = "lab-print-area";
+    document.body.appendChild(area);
+  }
+  const d = lcMap(doc._raw || doc);
+  area.innerHTML = '<div class="lab-print-page lc-print-page">' + lcFormHtml(d, "print") +
+    '<div class="lc-print-foot">متابعة جودة المشاريع — أمانة الأحساء — نموذج طلب إلغاء رخصة' +
+      (d.archiveNo ? " — رقم أرشيف الإلغاء: " + esc(d.archiveNo) : "") + " — حالة الطلب: " + esc(LC_STATUS_AR[d.status] || d.status) + "</div></div>";
+  area.querySelectorAll("input, textarea, select").forEach((inp) => {
+    const span = document.createElement("span");
+    span.className = "lr-tx";
+    span.textContent = inp.value || "\u00A0";
+    inp.replaceWith(span);
+  });
+  resolveImagesIn(area);
+  return area;
+}
+
+async function lcPrintDoc(doc, how) {
+  if (!doc) { toast("افتح الطلب أولاً", true); return; }
+  syncBusy(true);
+  try {
+    await new Promise((r) => setTimeout(r, 150));
+    const area = lcBuildPrintPage(doc);
+    const imgs = Array.prototype.slice.call(area.querySelectorAll("img[data-img]"));
+    for (const img of imgs) {
+      const fileId = (img.getAttribute("data-img") || "").match(/\/files\/([^\/?]+)/);
+      if (!fileId) continue;
+      try {
+        const blob = await apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + fileId[1] + "/view");
+        img.src = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(blob); });
+      } catch (e) {}
+    }
+    await new Promise((r) => setTimeout(r, 300));
+    if (how === "pdf") {
+      await labExportPdf({ area: "#lab-print-area", name: "طلب-إلغاء-رخصة-" + String(doc.licenseNumber || "بدون-رقم").replace(/[\\\/:*?"<>|]/g, "-") + ".pdf" });
+    } else if (isMobileDevice()) {
+      labShowPrintBar();
+      toast("النموذج جاهز — صدّر PDF أو اطبع من الشريط أسفل الشاشة");
+    } else {
+      document.body.classList.add("lab-printing");
+      setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove("lab-printing"), 900); }, 200);
+    }
+  } finally { syncBusy(false); }
+}
+
+// ========================= الشارات والمزامنة =========================
+function lcUpdateBadges() {
+  if (__labRole === "lab" || __labRole === "full") {
+    const el = $("tab-badge-cancelinbox");
+    if (el) {
+      const n = lcRequests.filter((d) => d.status === "submitted").length;
+      el.textContent = String(n);
+      el.classList.toggle("hidden", !n);
+    }
+  }
+  if (__labRole === "contractor") {
+    const el = $("tab-badge-cancelreq");
+    if (el) {
+      const n = lcRequests.filter((d) => lcMineRequest(d) && d.status === "rejected").length;
+      el.textContent = String(n);
+      el.classList.toggle("hidden", !n);
+    }
+  }
+}
+
+// تُستدعى من المزامنة الدورية (labPoll): تحديث القوائم + تنبيه المختبر بالطلبات الجديدة
+// والمتأخرة + تنبيه المقاول بقرار المختبر
+async function lcPollSync() {
+  const before = {};
+  lcRequests.forEach((d) => { before[d.id] = d; });
+  lcRequests = await lcFetch();
+  const cur = (typeof labCurView !== "undefined") ? labCurView : "";
+  if (cur === "cancelreq") renderCancelReqPage();
+  if (cur === "cancelinbox") renderCancelInbox(true);
+  if (cur === "cararch") renderCancelArch("contractor");
+  if (cur === "labarch") renderCancelArch("lab");
+  if (__labRole === "lab" || __labRole === "full") {
+    const seen = {};
+    try { Object.assign(seen, JSON.parse(localStorage.getItem(labSeenKey + "-lc") || "{}")); } catch (e) {}
+    let fresh = 0;
+    lcRequests.forEach((d) => {
+      if (d.status === "submitted" && !seen[d.id]) { seen[d.id] = 1; if (before[d.id] === undefined || before[d.id].status !== "submitted") fresh++; }
+    });
+    try { localStorage.setItem(labSeenKey + "-lc", JSON.stringify(seen)); } catch (e) {}
+    if (fresh) {
+      toast("وصل " + fresh + " طلب إلغاء رخصة جديد من المقاول — افتح «طلبات إلغاء الرخص» للمراجعة");
+      labBeep();
+    }
+    try { lcCheckAlarm(); } catch (eA) {}
+  }
+  if (__labRole === "contractor") {
+    const seen = {};
+    try { Object.assign(seen, JSON.parse(localStorage.getItem(labSeenKey + "-lcd") || "{}")); } catch (e) {}
+    let decided = 0, needFix = false;
+    lcRequests.forEach((d) => {
+      if (!lcMineRequest(d)) return;
+      if (d.status === "approved" || d.status === "rejected") {
+        const stamp = d.updatedAt || d.createdAt;
+        if (seen[d.id] !== stamp) { seen[d.id] = stamp; decided++; if (d.status === "rejected") needFix = true; }
+      }
+    });
+    if (decided) {
+      try { localStorage.setItem(labSeenKey + "-lcd", JSON.stringify(seen)); } catch (e) {}
+      toast("وصل قرار المختبر على " + decided + " من طلبات إلغاء الرخص" + (needFix ? " — طلب يحتاج إلى تعديل: افتح «إلغاء رخصة»" : " — افتح «إلغاء رخصة» للاطلاع"));
+      labBeep();
+    }
+  }
+  lcUpdateBadges();
+}
+
+// ========================= الربط =========================
+function lcFormClick(e) {
+  if (!lcDraft) return;
+  const t = e.target;
+  if (t.closest("#lc-sign-c") && lcCanEdit(lcDraft)) {
+    labOpenSignPad("توقيع المقاول — رسم أو لصق صورة التوقيع من جهازك", (dataUrl) => { lcDraftSignData = dataUrl; renderCancelDraft(true); });
+    return;
+  }
+  const pick = t.closest("[data-lc-pick]");
+  if (pick) { const inp = $(pick.dataset.lcPick === "photo" ? "lc-photo-input" : "lc-doc-input"); if (inp) inp.click(); return; }
+  const cam = t.closest("[data-lc-cam]");
+  if (cam) { const inp = $("lc-photo-camera"); if (inp) inp.click(); return; }
+  const rm = t.closest("[data-lc-rm]");
+  if (rm && lcCanEdit(lcDraft)) {
+    const key = rm.dataset.lcRm === "photo" ? "sitePhotos" : "attachments";
+    const i = parseInt(rm.dataset.i, 10) || 0;
+    if (lcDraft[key]) lcDraft[key] = lcDraft[key].filter((a, j) => j !== i);
+    renderCancelDraft(true);
+    return;
+  }
+  const prm = t.closest("[data-lc-prm]");
+  if (prm) {
+    const key = "_pending_" + prm.dataset.lcPrm;
+    const i = parseInt(prm.dataset.i, 10) || 0;
+    if (lcDraft[key]) lcDraft[key] = lcDraft[key].filter((a, j) => j !== i);
+    renderCancelDraft(true);
+    return;
+  }
+  const op = t.closest("[data-lc-file]");
+  if (op) { lcCollectDraft(); lcOpenFile(lcDraft, op.dataset.lcFile, parseInt(op.dataset.i, 10) || 0); return; }
+  if (t.closest("#lc-btn-save")) { lcSaveDraft(false); return; }
+  if (t.closest("#lc-btn-send")) { lcSaveDraft(true); return; }
+  if (t.closest("#lc-btn-delete")) { lcDeleteDraft(); return; }
+  if (t.closest("#lc-btn-pdf")) { lcCollectDraft(); lcPrintDoc(lcDraft, "pdf"); return; }
+  if (t.closest("#lc-btn-print")) { lcCollectDraft(); lcPrintDoc(lcDraft, "print"); return; }
+  if (t.closest("#lc-btn-view-approved")) { lcOpenView(lcDraft.id); return; }
+  if (t.closest("#lc-btn-gallery")) { lcCollectDraft(); lcOpenGallery(lcDraft); return; }
+  if (t.closest("#lc-btn-resend-rej")) { lcSaveDraft(true); return; }
+  if (t.closest("#lc-btn-fix-rej")) {
+    try { $("lc-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (er) {}
+    toast("عدّل أسباب الإلغاء والمرفقات في النموذج ثم اضغط «إعادة الإرسال إلى المختبر»");
+    return;
+  }
+}
+
+function lcFormChange(e) {
+  if (!lcDraft) return;
+  const t = e.target;
+  if (t.id === "lc-license-sel") { if (t.value) lcApplyLicense(t.value); return; }
+  if (t.id === "lc-photo-input" || t.id === "lc-photo-camera") { lcAddPending("photo", t.files); t.value = ""; return; }
+  if (t.id === "lc-doc-input") { lcAddPending("doc", t.files); t.value = ""; return; }
+}
+
+function lcBindAll() {
+  const body = $("lc-form-body");
+  if (body && body.dataset.lcBound !== "1") {
+    body.dataset.lcBound = "1";
+    body.addEventListener("click", lcFormClick);
+    body.addEventListener("change", lcFormChange);
+  }
+  const list = $("lc-my-list");
+  if (list && list.dataset.lcBound !== "1") {
+    list.dataset.lcBound = "1";
+    list.addEventListener("click", (e) => { const it = e.target.closest("[data-lc-open]"); if (it) lcOpenDraft(it.dataset.lcOpen); });
+  }
+  const nb = $("btn-lc-new");
+  if (nb && nb.dataset.lcBound !== "1") {
+    nb.dataset.lcBound = "1";
+    nb.addEventListener("click", () => {
+      lcNewDraft(); renderCancelReqPage();
+      try { $("lc-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    });
+  }
+  // زر «طلب إلغاء رخصة» بجوار «+ طلب جديد» في صفحة المقاول — يفتح صفحة الإلغاء بنموذج جديد
+  const cb = $("btn-cancel-new");
+  if (cb && cb.dataset.lcBound !== "1") {
+    cb.dataset.lcBound = "1";
+    cb.addEventListener("click", () => {
+      lcNewDraft();
+      switchLabView("cancelreq");
+      lcEnsureLoaded().then(() => { try { renderCancelReqPage(); } catch (e) {} });
+      try { $("lc-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    });
+  }
+  // صفحة المختبر
+  const s = $("lc-inbox-search");
+  if (s && s.dataset.lcBound !== "1") { s.dataset.lcBound = "1"; s.addEventListener("input", () => renderCancelInbox()); }
+  const f = $("lc-inbox-filter");
+  if (f && f.dataset.lcBound !== "1") { f.dataset.lcBound = "1"; f.addEventListener("change", () => renderCancelInbox()); }
+  const rf = $("btn-lc-refresh");
+  if (rf && rf.dataset.lcBound !== "1") { rf.dataset.lcBound = "1"; rf.addEventListener("click", () => labRefreshData(false)); }
+  const il = $("lc-inbox-list");
+  if (il && il.dataset.lcBound !== "1") {
+    il.dataset.lcBound = "1";
+    il.addEventListener("click", (e) => { const b = e.target.closest("[data-lc-review]"); if (b) lcOpenReview(b.dataset.lcReview); });
+  }
+  const banner = $("lc-alarm-banner");
+  if (banner && banner.dataset.lcBound !== "1") {
+    banner.dataset.lcBound = "1";
+    banner.addEventListener("click", (e) => { if (e.target.closest("#lc-btn-stop-alarm")) lcStopAlarm(); });
+  }
+  const det = $("lc-inbox-detail");
+  if (det && det.dataset.lcBound !== "1") {
+    det.dataset.lcBound = "1";
+    det.addEventListener("click", (e) => {
+      if (e.target.closest("#lc-btn-close")) { lcReviewId = null; lcReviewSignData = ""; det.innerHTML = ""; return; }
+      if (e.target.closest("#lc-btn-approve")) { lcSendDecision("approve"); return; }
+      if (e.target.closest("#lc-btn-reject")) { lcSendDecision("reject"); return; }
+      const signSlot = e.target.closest("#lc-sign-l");
+      if (signSlot) {
+        labOpenSignPad("توقيع المراجع — رسم أو لصق صورة التوقيع من جهازك", (dataUrl) => {
+          lcReviewSignData = dataUrl;
+          signSlot.classList.add("lc-sign-shown");
+          signSlot.innerHTML = '<img src="' + dataUrl + '" alt="توقيع المراجع">';
+        });
+        return;
+      }
+      const p = e.target.closest("[data-lc-pdf]");
+      if (p) { lcPrintDoc(lcRequests.find((x) => x.id === p.dataset.lcPdf), "pdf"); return; }
+      const pr = e.target.closest("[data-lc-print]");
+      if (pr) { lcPrintDoc(lcRequests.find((x) => x.id === pr.dataset.lcPrint), "print"); return; }
+      const g = e.target.closest("[data-lc-gallery]");
+      if (g) { lcOpenGallery(g.dataset.lcGallery); return; }
+      const op = e.target.closest("[data-lc-file]");
+      if (op) { const d = lcRequests.find((x) => x.id === lcReviewId); if (d) lcOpenFile(d, op.dataset.lcFile, parseInt(op.dataset.i, 10) || 0); return; }
+    });
+  }
+  // أرشيفا «الرخص الملغاة» لدى الطرفين
+  ["cararch-cancel-box", "labarch-cancel-box"].forEach((id) => {
+    const el = $(id);
+    if (el && el.dataset.lcBound !== "1") {
+      el.dataset.lcBound = "1";
+      el.addEventListener("click", (e) => {
+        const v = e.target.closest("[data-lc-view]");
+        if (v) { lcOpenView(v.dataset.lcView); return; }
+        const p = e.target.closest("[data-lc-pdf]");
+        if (p) { lcPrintDoc(lcRequests.find((x) => x.id === p.dataset.lcPdf), "pdf"); return; }
+        const pr = e.target.closest("[data-lc-print]");
+        if (pr) { lcPrintDoc(lcRequests.find((x) => x.id === pr.dataset.lcPrint), "print"); return; }
+        const g = e.target.closest("[data-lc-gallery]");
+        if (g) { lcOpenGallery(g.dataset.lcGallery); return; }
+      });
+    }
+  });
+}
+lcBindAll();
+</script>
+
 </body>
 </html>
 

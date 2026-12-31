@@ -2477,8 +2477,6 @@ input.lic-locked, textarea.lic-locked {
     .lc-history-item b { color: var(--navy); }
     .lc-doc-meta-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: -2px 0 14px; padding: 8px 12px; background: var(--cream); border: 1.5px solid var(--earth-pale); border-radius: 10px; font-size: 12.5px; color: var(--earth-dark); }
     .lc-doc-meta-bar .lr-status { font-size: 12px; }
-    .lc-dark .lc-doc-meta-bar { background: rgba(250, 245, 233, .06); border-color: rgba(201, 169, 97, .24); color: #C8D2E8; }
-    .lc-dark .lc-doc-meta-bar .lc-doc-no b { color: var(--cream); }
     .lab-print-page .lc-doc-meta-bar { background: var(--white); border: 1.5px solid #111111; color: var(--navy-dark); }
     .lc-doc-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 12.5px; color: var(--earth-dark); }
     .lc-doc-no b { color: var(--navy); }
@@ -2533,100 +2531,123 @@ input.lic-locked, textarea.lic-locked {
       .lab-print-page .lc-sign-slot { border: 1.5px solid #111111 !important; background: #fff !important; }
       .lab-print-page .lc-overdue-tag { display: none; }
     }
-    /* ===== هوية كحلية مطابقة للوحة الإحصائيات: النموذجان على الشاشة =====
-       (الطباعة وPDF يبقيان بالتصميم الورقي الأبيض — الصنف lc-dark لا يُضاف في وضع print) */
-    .lab-letter.lc-dark {
-      background: linear-gradient(165deg, #14213C 0%, #1B2A4E 55%, #223354 100%);
-      border: 1px solid rgba(201, 169, 97, .38); border-radius: 18px; box-shadow: 0 12px 32px rgba(18, 35, 63, .28);
-      color: var(--cream); color-scheme: dark;
+    /* ===== شاشة بدء المقاول (زرّان) + الورقة الإلكترونية للنموذجين =====
+       الورقة على الشاشة: صفحة عاجي ورقية بترويسة رسمية، عناوين كحلية بخط ذهبي، جداول بإطار بيج
+       رفيع ورأس كحلي، وحقول عاجية بإطار ذهبي هادئ — تُعبّأ إلكترونياً وتُطبع كورقة.
+       (الطباعة وPDF بالتصميم الورقي نفسه — الصنف lc-sheet لا يُضاف في وضع print) */
+    body { background: #F5EFE1; }
+    .lab-launcher { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 22px 0 14px; }
+    .lab-launch-btn { display: flex; align-items: center; gap: 16px; text-align: right; background: var(--navy); color: #FFFFFF; border: 2px solid var(--gold); border-radius: 16px; padding: 20px 22px; cursor: pointer; font-family: inherit; box-shadow: 0 8px 22px rgba(27, 42, 78, .22); transition: transform .15s, box-shadow .15s; }
+    .lab-launch-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(27, 42, 78, .3); }
+    .lab-launch-btn.gold { background: #F7F1E3; color: var(--navy); }
+    .ll-plus { width: 58px; height: 58px; border-radius: 50%; background: var(--gold); color: var(--navy-dark); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; flex-shrink: 0; line-height: 1; }
+    .lab-launch-btn.gold .ll-plus { font-size: 14px; background: var(--navy); color: #FFFFFF; }
+    .ll-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .ll-title { display: block; font-size: 18px; font-weight: 800; }
+    .ll-sub { display: block; font-size: 12.5px; opacity: .9; line-height: 1.7; }
+    .lab-launch-btn.gold .ll-sub { color: var(--earth-dark); opacity: 1; }
+    .lab-launch-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .lab-sheet-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--navy); color: var(--cream); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: 13px; }
+    .lab-sheet-bar b { color: var(--gold-light); }
+    .lab-sheet-bar .li-spacer { flex: 1; }
+    .lab-sheet-bar button { background: transparent; color: var(--cream); border: 1.5px solid var(--gold); border-radius: 9px; padding: 7px 14px; font-family: inherit; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    /* الورقة الإلكترونية: صفحة ورقية عاجية بأبعاد مستند */
+    .lab-letter.lc-sheet { background: #FFFCF4; border: 1px solid #E0D5BC; border-radius: 8px; box-shadow: 0 12px 30px rgba(91, 74, 48, .16); color: var(--navy-dark); padding: 26px 28px 28px; }
+    .lc-sheet .lr-head { border-bottom: 2px solid var(--gold); }
+    .lc-sheet .lr-head .lr-kingdom { color: var(--navy); }
+    .lc-sheet .lr-title { background: var(--earth-pale); color: var(--navy); border: 1.5px solid var(--navy); }
+    .lc-sheet .lr-title-sub { color: var(--earth-dark); }
+    .lc-sheet .lc-doc-meta-bar { background: #F7F1E3; border: 1px solid #E0D5BC; color: var(--earth-dark); }
+    .lc-sheet .lc-doc-meta-bar .lc-doc-no b { color: var(--navy); }
+    .lc-sheet .lc-section { background: transparent; border: none; border-top: 1.5px solid var(--gold-light); border-radius: 0; padding: 14px 0 6px; }
+    .lc-sheet .lc-section.lc-lab { border-top-color: var(--gold); }
+    .lc-sheet .lc-section-title { background: transparent; color: var(--navy); border-bottom: 1.5px solid var(--gold); border-radius: 0; padding: 0 0 7px; margin-bottom: 12px; }
+    .lc-sheet .lc-section-title .lc-auto { color: var(--muted); }
+    .lc-sheet .lc-field { background: #FBF7EC; border: 1.5px solid #E3D9BF; }
+    .lc-sheet .lc-flabel { color: var(--earth-dark); }
+    .lc-sheet .lc-fvalue { color: var(--navy-dark); }
+    .lc-sheet .lc-fvalue i { color: #9A8B6C; }
+    .lc-sheet .lc-in { color: var(--earth-dark); }
+    .lc-sheet .lc-in small { color: var(--muted); }
+    .lc-sheet .lc-in input, .lc-sheet .lc-in select, .lc-sheet .lc-in textarea { background: #FFFDF7; color: var(--navy-dark); border-color: #C9A961; }
+    .lc-sheet .lc-in input::placeholder, .lc-sheet .lc-in textarea::placeholder { color: #A89C84; }
+    .lc-sheet .lc-in input:disabled, .lc-sheet .lc-in select:disabled, .lc-sheet .lc-in textarea:disabled { background: #F1EADA; color: #8A7E68; border-color: #D8CDB4; }
+    .lc-sheet .lc-license-sel { background: #FFFDF7; color: var(--navy-dark); border-color: var(--navy); }
+    .lc-sheet .lc-sign-slot { background: #FBF7EC; border-color: #C9A961; }
+    .lc-sheet .lc-sign-slot.lc-sign-shown { background: #FFFFFF; border-color: var(--navy); }
+    .lc-sheet .lc-sign-ph { color: #9A8B6C; }
+    .lc-sheet .lc-upload { background: #F7F1E3; border-color: #C9A961; }
+    .lc-sheet .lc-files .lr-att-chip { background: #FFFDF7; border-color: #D9C89A; color: var(--navy-dark); }
+    .lc-sheet .lc-muted, .lc-sheet .lc-upload-note { color: var(--earth-dark); }
+    .lc-sheet .lc-history-item { background: #FBF7EC; color: var(--navy-dark); border-inline-start-color: var(--gold); }
+    .lc-sheet .lc-history-item b { color: var(--navy); }
+    .lc-sheet .lc-decision.approve { background: #EAF6EF; border-color: #2E7D5B; color: #1D6B3C; }
+    .lc-sheet .lc-decision.reject { background: #FBECEC; border-color: #9B2C2C; color: #9B2C2C; }
+    .lc-sheet .lc-decision.lc-pending { background: #FBF3DD; border-color: var(--gold); color: #7A5A00; }
+    .lc-sheet .lc-map-link { color: var(--navy); }
+    /* جدول الفحص داخل الورقة: رأس كحلي بنص أبيض، فواصل بيج رمادية رفيعة */
+    .lc-sheet .lr-table-wrap { background: #FBF7EC; border: 1.5px solid #D8CDB4; border-radius: 6px; padding: 4px; }
+    .lc-sheet table.lr-table { background: #FBF7EC; }
+    .lc-sheet table.lr-table th { background: var(--navy); color: #FFFFFF; border-color: #C9A961; }
+    .lc-sheet table.lr-table td { border-color: #D8CDB4; color: var(--navy-dark); background: #FBF7EC; }
+    .lc-sheet table.lr-table td.lr-type-cell { background: #F7F1E3; }
+    .lc-sheet table.lr-table tr.lr-off td { color: #9A8B6C; }
+    .lc-sheet table.lr-table input[type="number"], .lc-sheet table.lr-table input[type="text"] { background: #FFFDF7; color: var(--navy-dark); border-color: #C9A961; }
+    .lc-sheet table.lr-table input:disabled, .lc-sheet table.lr-table textarea:disabled { background: #F1EADA; color: #8A7E68; border-color: #D8CDB4; }
+    .lc-sheet table.lr-table td.lr-type-cell select { background: #FFFDF7; color: var(--navy-dark); border-color: #C9A961; }
+    .lc-sheet table.lr-table td.lr-type-cell select:disabled { background: #F1EADA; color: #8A7E68; }
+    .lc-sheet table.lr-table textarea { background: #FFFDF7; color: var(--navy-dark); border-color: #C9A961; }
+    .lc-sheet table.lr-table td.lr-lab-cell label { color: var(--navy-dark); }
+    .lc-sheet table.lr-table td.lr-rm-cell button { background: #FFFFFF; color: #9B2C2C; border-color: #C53030; }
+    .lc-sheet .lr-dec-badge.acc { color: #1D6B3C; border-color: #2E7D5B; background: #EAF6EF; }
+    .lc-sheet .lr-dec-badge.rej { color: #9B2C2C; border-color: #C53030; background: #FBECEC; }
+    .lc-sheet .lr-cmt-show { color: var(--navy-dark); }
+    .lc-sheet .lr-att-add { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    .lc-sheet .lr-att-add:hover { background: var(--navy-dark); }
+    .lc-sheet .lr-att-chip { background: #FFFDF7; border-color: #D9C89A; color: var(--navy-dark); }
+    .lc-sheet .lr-att-chip .at-name { color: var(--navy-dark); }
+    .lc-sheet .lr-att-chip img { background: #FFFFFF; }
+    .lc-sheet .lr-att-mandatory { color: #9B2C2C; }
+    .lc-sheet .lr-att-dl { color: var(--navy); }
+    .lc-sheet .lr-below .lr-total-box, .lc-sheet .lr-eng-box, .lc-sheet .lr-final { background: #FBF7EC; border: 1.5px solid #D8CDB4; color: var(--navy-dark); }
+    .lc-sheet .lr-eng-box .lr-eng-title, .lc-sheet .lr-final .lr-final-title { color: var(--navy); }
+    .lc-sheet .lr-eng-row b, .lc-sheet .lr-final-row b { color: var(--earth-dark); }
+    .lc-sheet .lr-final .lr-final-row { color: var(--navy-dark); }
+    .lc-sheet .lr-total-box input, .lc-sheet .lr-eng-box input[type="text"], .lc-sheet .lr-eng-box input[type="date"],
+    .lc-sheet .lr-final input[type="date"], .lc-sheet .lr-final input[type="text"] { background: #FFFDF7; color: var(--navy-dark); border-color: #C9A961; }
+    .lc-sheet .lr-total-box input:disabled, .lc-sheet .lr-eng-box input:disabled, .lc-sheet .lr-final input:disabled { background: #F1EADA; color: #8A7E68; border-color: #D8CDB4; }
+    .lc-sheet .lr-stamp-slot, .lc-sheet .lr-sign-slot { background: #FBF7EC; border-color: #C9A961; color: var(--earth-dark); }
+    .lc-sheet .lr-stamp-slot img, .lc-sheet .lr-sign-slot img { background: #FFFFFF; border-radius: 6px; }
+    .lc-sheet .lr-sign-slot.lr-sign-shown { background: #FFFFFF; }
+    .lc-sheet .lr-add-row { color: var(--navy); border-color: var(--navy); background: #FBF7EC; }
+    .lc-sheet .lr-add-row:hover { background: var(--navy); color: #FFFFFF; }
+    .lc-sheet [style*="color:var(--muted)"] { color: #8A7E68 !important; }
+    /* أزرار الحالات: أخضر للاعتماد والنجاح، أحمر للرفض */
+    .lc-review-actions .lc-btn-approve { background: #2E7D5B; color: #FFFFFF; border: 2px solid #C9A961; }
+    .lc-review-actions .lc-btn-reject { background: #9B2C2C; color: #FFFFFF; border: 2px solid #C9A961; }
+    /* التنبيهات فوق الورقتين: مسحات عاجية بحدود الحالة */
+    #lc-form-body .lr-alert, #labreq-form-body .lr-alert { border-radius: 12px; }
+    #lc-form-body .lr-alert.ok, #labreq-form-body .lr-alert.ok { background: #EAF6EF; border-color: #2E7D5B; color: #1D6B3C; }
+    #lc-form-body .lr-alert.warn, #labreq-form-body .lr-alert.warn { background: #FBF3DD; border-color: #C9A961; color: #6B4F12; }
+    #lc-form-body .lr-alert.bad, #labreq-form-body .lr-alert.bad { background: #FBECEC; border-color: #C53030; color: #9B2C2C; }
+    #lc-form-body .lr-alert .btn-primary, #labreq-form-body .lr-alert .btn-primary { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+    #lc-form-body .lr-alert .btn-ghost, #labreq-form-body .lr-alert .btn-ghost { color: var(--navy); border-color: var(--navy); background: transparent; }
+    #lc-form-body .lr-locked-note, #labreq-form-body .lr-locked-note { background: #EFE7D3; color: var(--earth-dark); }
+    /* نافذة العرض والمعرض بخلفية عاجية */
+    .lc-modal { background: #F7F1E3; }
+    .lc-modal .lc-sec-sub { color: var(--navy); border-bottom-color: #D9C89A; }
+    /* جداول وحدة المختبر: عاجي فاتح بدل الأبيض البارد */
+    table.lab-arch, table.lab-accounts { background: #FBF7EC; }
+    table.lab-arch th, table.lab-accounts th { background: var(--navy); color: #FFFFFF; border-color: #C9A961; }
+    table.lab-arch td, table.lab-accounts td { border-color: #E3D9BF; }
+    .lab-chart-box, .lab-note, .lab-export-card, .lab-note-item { background: #FBF7EC; border-color: #E3D9BF; }
+    tr.lc-row-rej td { background: #FFF4F4; }
+    @media (max-width: 640px) {
+      .lab-letter.lc-sheet { padding: 14px 12px 18px; }
+      .lab-launch-btn { padding: 16px; gap: 12px; }
+      .ll-plus { width: 48px; height: 48px; font-size: 28px; }
+      .ll-title { font-size: 16px; }
     }
-    .lc-dark .lr-head { border-bottom-color: rgba(201, 169, 97, .28); }
-    .lc-dark .lr-head .lr-kingdom { color: var(--cream); }
-    .lc-dark .lr-logo-ph { color: var(--cream); border-color: rgba(201, 169, 97, .5); }
-    .lc-dark .lr-title { color: var(--cream); background: rgba(201, 169, 97, .14); border-color: rgba(201, 169, 97, .5); }
-    .lc-dark .lr-title-sub { color: #9FB0D0; }
-    .lc-dark .lc-section { background: rgba(250, 245, 233, .05); border-color: rgba(201, 169, 97, .2); }
-    .lc-dark .lc-section.lc-lab { border-color: rgba(201, 169, 97, .45); }
-    .lc-dark .lc-section-title { color: var(--cream); border-bottom-color: var(--gold); }
-    .lc-dark .lc-section-title .lc-auto { color: #9FB0D0; }
-    .lc-dark .lc-field { background: rgba(250, 245, 233, .06); border-color: rgba(201, 169, 97, .24); }
-    .lc-dark .lc-flabel { color: #9FB0D0; }
-    .lc-dark .lc-fvalue { color: var(--cream); }
-    .lc-dark .lc-fvalue i { color: #6F7FA3; }
-    .lc-dark .lc-in { color: #C8D2E8; }
-    .lc-dark .lc-in small { color: #9FB0D0; }
-    .lc-dark .lc-in input, .lc-dark .lc-in select, .lc-dark .lc-in textarea { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
-    .lc-dark .lc-in input::placeholder, .lc-dark .lc-in textarea::placeholder { color: #7F90B5; }
-    .lc-dark .lc-in input:disabled, .lc-dark .lc-in select:disabled, .lc-dark .lc-in textarea:disabled { background: rgba(250, 245, 233, .04); color: #8A99BB; border-color: rgba(201, 169, 97, .2); }
-    .lc-dark select option { background: #1B2A4E; color: var(--cream); }
-    .lc-dark .lc-license-sel { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: var(--gold); }
-    .lc-dark .lc-sign-slot { background: rgba(250, 245, 233, .06); border-color: rgba(201, 169, 97, .6); }
-    .lc-dark .lc-sign-slot.lc-sign-shown { background: var(--white); border-color: var(--gold); }
-    .lc-dark .lc-sign-ph { color: #8A99BB; }
-    .lc-dark .lc-upload { background: rgba(250, 245, 233, .05); border-color: rgba(201, 169, 97, .5); }
-    .lc-dark .lc-files .lr-att-chip { background: rgba(250, 245, 233, .08); border-color: rgba(201, 169, 97, .3); color: var(--cream); }
-    .lc-dark .lc-muted, .lc-dark .lc-upload-note { color: #9FB0D0; }
-    .lc-dark .lc-history-item { background: rgba(250, 245, 233, .06); color: #C8D2E8; border-inline-start-color: var(--gold); }
-    .lc-dark .lc-history-item b { color: var(--cream); }
-    .lc-dark .lc-doc-meta { color: #C8D2E8; }
-    .lc-dark .lc-doc-no b { color: var(--cream); }
-    .lc-dark .lc-decision.approve { background: rgba(62, 142, 110, .22); border-color: #5DBB95; color: #8FE3C0; }
-    .lc-dark .lc-decision.reject { background: rgba(192, 86, 74, .22); border-color: #E08A7E; color: #F6B8B0; }
-    .lc-dark .lc-decision.lc-pending { background: rgba(201, 169, 97, .16); border-color: var(--gold); color: var(--gold-light); }
-    .lc-dark .lc-map-link { color: var(--gold-light); }
-    /* عناصر استمارة الفحص على اللوحة الكحلية */
-    .lc-dark .lr-table-wrap { background: rgba(250, 245, 233, .04); border: 1px solid rgba(201, 169, 97, .2); border-radius: 12px; padding: 6px; }
-    .lc-dark table.lr-table { background: transparent; }
-    .lc-dark table.lr-table th { background: rgba(201, 169, 97, .18); color: var(--cream); border-color: rgba(201, 169, 97, .35); }
-    .lc-dark table.lr-table td { border-color: rgba(201, 169, 97, .28); color: var(--cream); }
-    .lc-dark table.lr-table td.lr-type-cell { background: rgba(250, 245, 233, .05); }
-    .lc-dark table.lr-table tr.lr-off td { color: #7F90B5; }
-    .lc-dark table.lr-table input[type="number"], .lc-dark table.lr-table input[type="text"] { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
-    .lc-dark table.lr-table input:disabled, .lc-dark table.lr-table textarea:disabled { background: rgba(250, 245, 233, .03); color: #7F90B5; border-color: rgba(201, 169, 97, .18); }
-    .lc-dark table.lr-table td.lr-type-cell select { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
-    .lc-dark table.lr-table td.lr-type-cell select:disabled { background: rgba(250, 245, 233, .03); color: #7F90B5; }
-    .lc-dark table.lr-table textarea { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
-    .lc-dark table.lr-table td.lr-lab-cell label { color: var(--cream); }
-    .lc-dark table.lr-table td.lr-rm-cell button { background: transparent; color: #F6B8B0; border-color: #E08A7E; }
-    .lc-dark .lr-dec-badge.acc { color: #8FE3C0; border-color: #5DBB95; background: rgba(62, 142, 110, .22); }
-    .lc-dark .lr-dec-badge.rej { color: #F6B8B0; border-color: #E08A7E; background: rgba(192, 86, 74, .22); }
-    .lc-dark .lr-cmt-show { color: var(--cream); }
-    .lc-dark .lr-att-add { background: rgba(201, 169, 97, .14); color: var(--gold-light); border-color: rgba(201, 169, 97, .55); }
-    .lc-dark .lr-att-add:hover { background: rgba(201, 169, 97, .28); color: var(--cream); }
-    .lc-dark .lr-att-chip { background: rgba(250, 245, 233, .08); border-color: rgba(201, 169, 97, .3); color: var(--cream); }
-    .lc-dark .lr-att-chip .at-name { color: var(--cream); }
-    .lc-dark .lr-att-chip img { background: var(--white); }
-    .lc-dark .lr-att-mandatory { color: #F0B4A8; }
-    .lc-dark .lr-att-dl { color: var(--gold-light); }
-    .lc-dark .lr-below .lr-total-box, .lc-dark .lr-eng-box, .lc-dark .lr-final { background: rgba(250, 245, 233, .05); border-color: rgba(201, 169, 97, .24); color: var(--cream); }
-    .lc-dark .lr-eng-box .lr-eng-title, .lc-dark .lr-final .lr-final-title { color: var(--cream); }
-    .lc-dark .lr-eng-row b, .lc-dark .lr-final-row b { color: #C8D2E8; }
-    .lc-dark .lr-final .lr-final-row { color: var(--cream); }
-    .lc-dark .lr-total-box input, .lc-dark .lr-eng-box input[type="text"], .lc-dark .lr-eng-box input[type="date"],
-    .lc-dark .lr-final input[type="date"], .lc-dark .lr-final input[type="text"] { background: rgba(250, 245, 233, .08); color: var(--cream); border-color: rgba(201, 169, 97, .45); }
-    .lc-dark .lr-total-box input:disabled, .lc-dark .lr-eng-box input:disabled, .lc-dark .lr-final input:disabled { background: rgba(250, 245, 233, .03); color: #7F90B5; border-color: rgba(201, 169, 97, .18); }
-    .lc-dark .lr-stamp-slot, .lc-dark .lr-sign-slot { background: rgba(250, 245, 233, .06); border-color: rgba(201, 169, 97, .6); color: #C8D2E8; }
-    .lc-dark .lr-stamp-slot img, .lc-dark .lr-sign-slot img { background: var(--white); border-radius: 6px; }
-    .lc-dark .lr-sign-slot.lr-sign-shown { background: var(--white); }
-    .lc-dark .lr-add-row { color: var(--cream); border-color: var(--gold); }
-    .lc-dark .lr-add-row:hover { background: rgba(201, 169, 97, .18); }
-    .lc-dark [style*="color:var(--muted)"] { color: #8A99BB !important; }
-    /* التنبيهات فوق النموذجين على اللوحة الكحلية (خارج الاستمارة المطبوعة) */
-    #lc-form-body .lr-alert, #labreq-form-body .lr-alert { background: #14213C; box-shadow: 0 6px 18px rgba(18, 35, 63, .18); }
-    #lc-form-body .lr-alert.ok, #labreq-form-body .lr-alert.ok { border-color: rgba(93, 187, 149, .55); color: #CFEFE0; }
-    #lc-form-body .lr-alert.warn, #labreq-form-body .lr-alert.warn { border-color: rgba(201, 169, 97, .55); color: #F1E6C8; }
-    #lc-form-body .lr-alert.bad, #labreq-form-body .lr-alert.bad { border-color: rgba(224, 138, 126, .6); color: #FADDD8; }
-    #lc-form-body .lr-alert .btn-primary, #labreq-form-body .lr-alert .btn-primary { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
-    #lc-form-body .lr-alert .btn-ghost, #labreq-form-body .lr-alert .btn-ghost { color: var(--cream); border-color: rgba(201, 169, 97, .6); }
-    #lc-form-body .lr-alert .btn-ghost[style*="#9B2C2C"] { color: #F6B8B0 !important; border-color: #E08A7E !important; }
-    #lc-form-body .lr-locked-note, #labreq-form-body .lr-locked-note { background: #14213C; color: #C8D2E8; }
-    /* نافذة العرض والمعرض بنفس اللوحة الكحلية */
-    .lc-modal { background: linear-gradient(165deg, #14213C 0%, #1B2A4E 60%, #223354 100%); }
-    .lc-modal > h3 { color: var(--cream) !important; }
-    .lc-modal .lc-sec-sub { color: var(--cream); border-bottom-color: rgba(201, 169, 97, .3); }
-    .lc-modal .btn-primary { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
-    .lc-modal .btn-ghost { color: var(--cream); border-color: var(--gold); }
-    .lc-modal .lr-form-actions .li-meta { color: #9FB0D0; }
     /* طباعة الصفحات الجديدة داخل منطقة الطباعة تُخفي أدوات العرض */
     @media print {
       .lab-no-print, .lab-actions-bar, .lr-form-actions { display: none !important; }
@@ -2829,13 +2850,24 @@ input.lic-locked, textarea.lic-locked {
       <!-- ===== طلب فحص مراحل إعادة الطبقات (صفحة المقاول — الترويسة) ===== -->
       <section id="view-labreq" class="view hidden">
         <div id="labreq-alert-area"></div>
-        <div class="lab-actions-bar lab-no-print">
-          <span id="labreq-count" class="lr-status st-draft" style="font-size:12.5px;white-space:normal">عدد طلباتك: 0</span>
-          <select id="labreq-drafts" title="فتح مسودة محفوظة أو طلب مرفوض للتعديل — قائمة طلباتك الكاملة في أرشيفك «طلباتي»"><option value="">— مسوداتي المحفوظة —</option></select>
-          <button type="button" id="btn-labreq-new" class="btn-primary">+ طلب جديد</button>
-          <button type="button" id="btn-cancel-new" class="btn-gold">طلب إلغاء رخصة</button>
+        <!-- شاشة البدء: زرّان فقط ولا جداول — كل زر يفتح ورقة إلكترونية داخل الصفحة -->
+        <div class="lab-launcher lab-no-print" id="lab-launcher">
+          <button type="button" class="lab-launch-btn" id="btn-labreq-new">
+            <span class="ll-plus">+</span>
+            <span class="ll-text"><span class="ll-title">طلب جديد</span><span class="ll-sub">طلب فحص مراحل إعادة الطبقات — يُفتح كورقة إلكترونية تُعبّأ وتُرسل للمختبر</span></span>
+          </button>
+          <button type="button" class="lab-launch-btn gold" id="btn-cancel-new">
+            <span class="ll-plus">إلغاء</span>
+            <span class="ll-text"><span class="ll-title">طلب إلغاء رخصة</span><span class="ll-sub">اختيار الرخصة من رخصك المسجلة وسحب بياناتها تلقائياً — يُفتح كورقة إلكترونية</span></span>
+          </button>
         </div>
+        <div class="lab-launch-meta lab-no-print">
+          <span id="labreq-count" class="lr-status st-draft" style="font-size:12.5px;white-space:normal">عدد طلباتك: 0</span>
+          <select id="labreq-drafts" title="فتح مسودة محفوظة أو طلب مرفوض للتعديل — قائمة طلباتك الكاملة في صفحة «طلباتي»"><option value="">— مسوداتي المحفوظة —</option></select>
+        </div>
+        <div id="lab-sheet-bar"></div>
         <div id="labreq-form-body"></div>
+        <div id="lc-form-body"></div>
       </section>
 
       <!-- ===== طلبات المختبر (استلام فحص المراحل) ===== -->
@@ -2883,21 +2915,9 @@ input.lic-locked, textarea.lic-locked {
           <input type="search" id="cararch-search" placeholder="البحث برقم الترخيص أو رقم الأرشيف...">
           <button type="button" id="btn-cararch-refresh" class="btn-ghost">تحديث</button>
         </div>
+        <div id="cararch-cancel-pending"></div>
         <div id="cararch-cancel-box"></div>
         <div id="cararch-list" class="lab-arch-table-wrap"></div>
-      </section>
-
-      <!-- ===== طلب إلغاء الرخصة (المقاول) ===== -->
-      <section id="view-cancelreq" class="view hidden">
-        <h2 class="section-title">طلب إلغاء رخصة — اختر رخصتك المسجلة وسُحبت بياناتها تلقائياً</h2>
-        <div class="lab-note">تُسحب بيانات الرخصة (رقم الطلب، المقاول، رقم الرخصة ونوعها وتاريخها، الاستشاري، الجهة المالكة، رخصة بلدي، صاحب الرخصة، نوع الشبكة، فترة العمل، الموقع والإحداثيات) تلقائياً من رخصك المسجلة في المنصة. تكتب أنت أسباب الإلغاء وتوقّع وترفع صور الموقع والمستندات، ثم ترسل الطلب إلى المختبر. بعد الاعتماد يعود إليك النموذج المعتمد PDF وللطباعة ويُحفظ في أرشيفك «الرخص الملغاة».</div>
-        <div id="lc-alert-area"></div>
-        <div class="lab-actions-bar lab-no-print">
-          <span id="lc-count" class="lr-status st-draft" style="font-size:12.5px;white-space:normal">طلبات الإلغاء: 0</span>
-          <button type="button" id="btn-lc-new" class="btn-gold">+ طلب إلغاء رخصة جديد</button>
-        </div>
-        <div id="lc-my-list" class="lab-req-list lab-no-print"></div>
-        <div id="lc-form-body"></div>
       </section>
 
       <!-- ===== طلبات إلغاء الرخص (مراجعة المختبر) ===== -->
@@ -9646,8 +9666,8 @@ const LAB_STATUS_CLS = { draft: "st-draft", submitted: "st-submitted", accepted:
 
 // الصفحات المسموحة لكل دور — المراقب يدخل صفحة المشاريع لإضافة المشاريع فقط
 const LAB_ROLE_VIEWS = {
-  full: ["dashboard", "projects", "tests", "reports", "labreq", "cancelreq", "labinbox", "cancelinbox", "labarch", "cararch", "labstats", "accounts"],
-  contractor: ["labreq", "cancelreq", "cararch"],
+  full: ["dashboard", "projects", "tests", "reports", "labreq", "labinbox", "cancelinbox", "labarch", "cararch", "labstats", "accounts"],
+  contractor: ["labreq", "cararch"],
   monitor: ["projects"],
   lab: ["labinbox", "cancelinbox", "labarch", "labstats"],
 };
@@ -10104,7 +10124,6 @@ function buildLabNav() {
   const defs = {
     full: [
       ["labreq", "طلب فحص الطبقات"],
-      ["cancelreq", "إلغاء رخصة", "cancelreq"],
       ["labinbox", "طلبات المختبر", "labinbox"],
       ["cancelinbox", "طلبات إلغاء الرخص", "cancelinbox"],
       ["labarch", "أرشيف المختبر"],
@@ -10114,8 +10133,7 @@ function buildLabNav() {
     ],
     contractor: [
       ["labreq", "طلب فحص الطبقات", "labreq"],
-      ["cancelreq", "إلغاء رخصة", "cancelreq"],
-      ["cararch", "طلباتي"],
+      ["cararch", "طلباتي", "cararch"],
     ],
     lab: [
       ["labinbox", "طلبات المختبر", "labinbox"],
@@ -10130,7 +10148,7 @@ function buildLabNav() {
     const b = document.createElement("button");
     b.className = "tab";
     b.dataset.view = id;
-    if (id === "labreq" || id === "cararch" || id === "cancelreq") b.dataset.lab = "c";
+    if (id === "labreq" || id === "cararch") b.dataset.lab = "c";
     else b.dataset.lab = "l";
     b.innerHTML = esc(label) + (badge ? '<span class="tab-badge hidden" id="tab-badge-' + id + '">0</span>' : "");
     tabs.appendChild(b);
@@ -10172,9 +10190,8 @@ function switchLabView(viewId) {
   if (viewId === "labstats") renderLabStats();
   if (viewId === "accounts") renderAccounts();
   // خدمة إلغاء الرخص: صفحة المقاول وصفحة المختبر وصندوقا «الرخص الملغاة» في الأرشيفين
-  if (viewId === "cancelreq") { renderCancelReqPage(); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); }
   if (viewId === "cancelinbox") { renderCancelInbox(); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); try { if (typeof lcCheckAlarm === "function") lcCheckAlarm(); } catch (eA) {} }
-  if (viewId === "cararch") { if (typeof renderCancelArch === "function") renderCancelArch("contractor"); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); }
+  if (viewId === "cararch") { if (typeof renderCancelArch === "function") renderCancelArch("contractor"); if (typeof renderCancelPending === "function") renderCancelPending(); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); }
   if (viewId === "labarch") { if (typeof renderCancelArch === "function") renderCancelArch("lab"); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); }
 }
 
@@ -10768,7 +10785,7 @@ function labLetterheadHtml(doc, mode) {
   const canAddRow = mode === "edit" && (!d || labCanEditContractor(d)) && ((d && d.tests) || []).length < LAB_TYPES.length;
 
   return (
-    '<div class="lab-letter lr-form-v2' + (mode === "print" ? "" : " lc-dark") + '">' +
+    '<div class="lab-letter lr-form-v2' + (mode === "print" ? "" : " lc-sheet") + '">' +
     '<div class="lr-head">' +
       '<div class="lr-kingdom">المملكة العربية السعودية<br>وزارة البلديات والإسكان<br>أمانة الأحساء</div>' +
       '<div class="lr-logo-center"><img class="lr-logo-img" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء"></div>' +
@@ -10836,13 +10853,35 @@ function renderLabReqPage() {
   if (cntEl) {
     cntEl.textContent = "عدد طلباتك: " + allMine.length + " (مسودات: " + allMine.filter((d) => d.status === "draft").length + " — بانتظار: " + allMine.filter((d) => d.status === "submitted").length + " — مقبولة: " + allMine.filter((d) => d.status === "accepted").length + " — مرفوضة: " + allMine.filter((d) => d.status === "rejected").length + ")";
   }
-  // قائمة الطلبات الكاملة حُذفت من هنا بطلب المستخدم — تظهر في أرشيف المقاول «طلباتي» بلا تكرار
-  // ويبقى مفتاح مختصر للمسودات المحفوظة والطلبات المرفوضة (لا تظهر في الأرشيف)
   labRenderDraftsSelect(allMine);
-  const body = $("labreq-form-body");
-  if (!body) return;
-  if (!labDraft) labNewDraft();
-  renderLabDraft();
+  const lBody = $("labreq-form-body");
+  const cBody = $("lc-form-body");
+  if (!lBody || !cBody) return;
+  const launcher = $("lab-launcher");
+  const meta = document.querySelector(".lab-launch-meta");
+  const bar = $("lab-sheet-bar");
+  const sheetOpen = !!(labDraft || (typeof lcDraft !== "undefined" && lcDraft));
+  // شاشة البدء: زرّان فقط ولا جداول — تُخفى عند فتح ورقة وتعود عند إغلاقها
+  if (launcher) launcher.classList.toggle("hidden", sheetOpen);
+  if (meta) meta.classList.toggle("hidden", sheetOpen);
+  if (!sheetOpen) {
+    if (bar) bar.innerHTML = "";
+    lBody.dataset.lrDraftId = "none"; lBody.dataset.lrSig = ""; lBody.innerHTML = "";
+    cBody.dataset.lcDraftId = "none"; cBody.dataset.lcSig = ""; cBody.innerHTML = "";
+    return;
+  }
+  const closeBtn = '<span class="li-spacer"></span><button type="button" id="lab-sheet-close">إغلاق الورقة والعودة</button>';
+  if (labDraft) {
+    // ورقة إلكترونية لطلب فحص طبقات — تُفتح بعد «+ طلب جديد» أو فتح مسودة/طلب مرفوض
+    cBody.dataset.lcDraftId = "none"; cBody.dataset.lcSig = ""; cBody.innerHTML = "";
+    if (bar) bar.innerHTML = '<div class="lab-sheet-bar"><b>ورقة إلكترونية:</b> طلب فحص مراحل إعادة الطبقات' + (labDraft.licenseNumber ? " — ترخيص " + esc(labDraft.licenseNumber) : " (جديدة)") + closeBtn + "</div>";
+    renderLabDraft();
+  } else {
+    // ورقة إلكترونية لطلب إلغاء رخصة — تُفتح بعد «طلب إلغاء رخصة» أو من «طلباتي»
+    lBody.dataset.lrDraftId = "none"; lBody.dataset.lrSig = ""; lBody.innerHTML = "";
+    if (bar) bar.innerHTML = '<div class="lab-sheet-bar"><b>ورقة إلكترونية:</b> طلب إلغاء رخصة' + (lcDraft.licenseNumber ? " — ترخيص " + esc(lcDraft.licenseNumber) : "") + closeBtn + "</div>";
+    renderCancelDraft();
+  }
 }
 
 function labRenderDraftsSelect(allMine) {
@@ -11059,7 +11098,7 @@ function labBindReqEvents() {
   const newBtn = $("btn-labreq-new");
   if (newBtn && newBtn.dataset.labBound !== "1") {
     newBtn.dataset.labBound = "1";
-    newBtn.addEventListener("click", () => { labNewDraft(); renderLabReqPage(); try { $("labreq-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} });
+    newBtn.addEventListener("click", () => { lcDraft = null; lcDraftSignData = ""; labNewDraft(); renderLabReqPage(); try { $("labreq-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} });
   }
 }
 
@@ -11215,7 +11254,9 @@ async function labDeleteDraft() {
   askConfirm("حذف هذه المسودة نهائياً (ترخيص " + licNo + ")؟ يمكنك التراجع خلال لحظات بعد الحذف.", async () => {
     try {
       await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents/" + docId, { method: "DELETE" });
-      labNewDraft();
+      // بعد الحذف يعود جدول الاستلام مخفياً حتى يضغط المستخدم «+ طلب جديد»
+      labDraft = null;
+      labDraftStampData = "";
       await labRefreshData(true);
       renderLabReqPage();
       showUndoBar("حُذفت المسودة (ترخيص " + licNo + ") — للتراجع اضغط زر التراجع", async () => {
@@ -12179,7 +12220,7 @@ function labBindOnce() {
       return;
     }
     // التبديل يشمل الأقسام الجديدة أيضاً (المعالج الأصلي يتعامل مع الأربعة الأصلية فقط)
-    if (["labreq", "labinbox", "labarch", "cararch", "labstats", "accounts", "cancelreq", "cancelinbox"].indexOf(v) !== -1) {
+    if (["labreq", "labinbox", "labarch", "cararch", "labstats", "accounts", "cancelinbox"].indexOf(v) !== -1) {
       switchLabView(v);
     }
   }, true);
@@ -12575,9 +12616,9 @@ async function lcRefresh(silent) {
   lcRequests = await lcFetch();
   try { await lcLoadProjects(); } catch (eP) {}
   const cur = (typeof labCurView !== "undefined") ? labCurView : "";
-  if (cur === "cancelreq") renderCancelReqPage();
+  if (cur === "labreq") renderLabReqPage();
   if (cur === "cancelinbox") renderCancelInbox(true);
-  if (cur === "cararch") renderCancelArch("contractor");
+  if (cur === "cararch") { renderCancelArch("contractor"); renderCancelPending(); }
   if (cur === "labarch") renderCancelArch("lab");
   lcUpdateBadges();
 }
@@ -12835,7 +12876,7 @@ function lcFormHtml(d, mode) {
   const mapLink = coords ? ' <a class="lc-map-link lab-no-print" href="https://maps.google.com/?q=' + encodeURIComponent(coords) + '" target="_blank" rel="noopener">عرض على الخريطة</a>' : "";
   const reasonOpts = LC_REASONS.map((r) => '<option value="' + esc(r) + '"' + (d.cancelReason === r ? " selected" : "") + ">" + esc(r) + "</option>").join("");
   const reviewerDefault = review ? ((currentUser && currentUser.name) || "") : (d.labReviewerName || "");
-  return '<div class="lab-letter lc-form' + (mode === "print" ? "" : " lc-dark") + '">' +
+  return '<div class="lab-letter lc-form' + (mode === "print" ? "" : " lc-sheet") + '">' +
     lcLetterhead(d, mode) +
     '<div class="lc-section">' +
       '<div class="lc-section-title">أولاً: بيانات الرخصة المراد إلغاؤها <span class="lc-auto">تُسحب تلقائياً من رخصك المسجلة في المنصة — لا حاجة لإعادة إدخالها</span></div>' +
@@ -12935,33 +12976,36 @@ function lcActionButtons(d) {
 }
 
 // ========================= صفحة المقاول =========================
-function renderCancelReqPage() {
-  const mine = lcRequests.filter((d) => lcMineRequest(d));
-  const cnt = $("lc-count");
-  if (cnt) {
-    cnt.textContent = "طلبات الإلغاء: " + mine.length +
-      " (بانتظار: " + mine.filter((d) => d.status === "submitted").length +
-      " — تحتاج تعديلاً: " + mine.filter((d) => d.status === "rejected").length +
-      " — ملغاة ومعتمدة: " + mine.filter((d) => d.status === "approved").length + ")";
-  }
-  const listEl = $("lc-my-list");
-  if (listEl) {
-    const sig = JSON.stringify(mine.map((d) => [d.id, d.status, d.updatedAt, d.archiveNo]));
-    if (lcListChanged("lc-my", sig)) {
-      listEl.innerHTML = mine.length
-        ? mine.map((d) =>
-            '<div class="lab-req-item' + (d.status === "rejected" ? " lc-item-rej" : "") + '" data-lc-open="' + d.id + '" title="فتح الطلب">' +
-              '<span class="li-lic">رخصة: ' + esc(d.licenseNumber || "—") + "</span>" +
-              '<span class="li-meta">' + esc(d.cancelReason || "بدون سبب") + (d.archiveNo ? " — أرشيف: " + esc(d.archiveNo) : "") + "</span>" +
-              '<span class="li-spacer"></span>' + lcStatusChip(d.status) +
-            "</div>").join("")
-        : '<div class="empty">لا توجد طلبات إلغاء بعد — اضغط «+ طلب إلغاء رخصة جديد» ثم اختر الرخصة من رخصك المسجلة</div>';
-    }
-  }
-  const body = $("lc-form-body");
-  if (!body) return;
-  if (!lcDraft) lcNewDraft();
-  renderCancelDraft();
+function renderCancelSheet() { if (lcDraft) renderCancelDraft(); }
+
+// طلبات إلغاء الرخص غير المعتمدة (مسودة / مرسلة / مرفوضة) في صفحة «طلباتي» —
+// المعتمدة تُعرض في قسم «الرخص الملغاة» أسفلها، والورقة تُفتح من هنا للتعديل أو الإرسال
+function renderCancelPending() {
+  const el = $("cararch-cancel-pending");
+  if (!el) return;
+  const rows = lcRequests.filter((d) => lcMineRequest(d) && d.status !== "approved");
+  const sig = JSON.stringify(rows.map((d) => [d.id, d.status, d.updatedAt, d.labDecision]));
+  if (!lcListChanged("lc-pending", sig)) return;
+  const html = rows.length
+    ? '<div class="lc-arch-head"><h3>طلبات إلغاء الرخص — قيد الإجراء</h3><span>العدد: ' + rows.length +
+        " — بانتظار المختبر: " + rows.filter((d) => d.status === "submitted").length +
+        " — تحتاج تعديلاً: " + rows.filter((d) => d.status === "rejected").length + "</span></div>" +
+      '<table class="lab-arch lc-arch"><thead><tr><th>رقم الرخصة</th><th>رقم الطلب</th><th>سبب الإلغاء</th><th>تاريخ التقديم</th><th>الحالة</th><th>ملاحظات المختبر</th><th>إجراء</th></tr></thead><tbody>' +
+      rows.map((d) =>
+        '<tr class="' + (d.status === "rejected" ? "lc-row-rej" : "") + '">' +
+          "<td>" + esc(d.licenseNumber || "—") + "</td>" +
+          "<td>" + esc(d.requestNo || "—") + "</td>" +
+          "<td>" + esc(d.cancelReason || "—") + "</td>" +
+          "<td>" + lcDateAr(d.submissionDate || d.createdAt) + "</td>" +
+          "<td>" + lcStatusChip(d.status) + "</td>" +
+          '<td style="max-width:240px;font-size:12px;white-space:pre-wrap">' + esc(d.labNotes || "—") + "</td>" +
+          '<td><button type="button" class="mini-btn" data-lc-open="' + d.id + '">' +
+            (d.status === "rejected" ? "تعديل وإعادة الإرسال" : d.status === "draft" ? "إكمال الورقة" : "عرض الورقة") +
+          "</button></td>" +
+        "</tr>").join("") +
+      "</tbody></table>"
+    : "";
+  labRebuildWithScroll(el, html);
 }
 
 function renderCancelDraft(force) {
@@ -13008,7 +13052,10 @@ function lcOpenDraft(id) {
   lcDraft._pending_photo = [];
   lcDraft._pending_doc = [];
   lcDraftSignData = "";
-  renderCancelReqPage();
+  // الورقة تُفتح داخل صفحة المقاول (تبويب طلب فحص الطبقات) — تُغلق ورقة الفحص إن كانت مفتوحة
+  labDraft = null;
+  labDraftStampData = "";
+  switchLabView("labreq");
   try { $("lc-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
 }
 
@@ -13118,7 +13165,7 @@ async function lcSaveDraft(andSend) {
     await lcRefresh(true);
     const fresh = lcRequests.find((x) => x.id === d.id);
     if (fresh) { lcDraft = JSON.parse(JSON.stringify(fresh)); lcDraft._pending_photo = []; lcDraft._pending_doc = []; }
-    renderCancelReqPage();
+    renderLabReqPage();
     lcUpdateBadges();
   } catch (e) {
     // فشل الحفظ: تُعاد الحالة والسجل كما كانا حتى يبقى النموذج قابلاً للتعديل والإعادة
@@ -13139,9 +13186,11 @@ async function lcDeleteDraft() {
   askConfirm("حذف مسودة طلب الإلغاء (رخصة " + licNo + ") نهائياً؟", async () => {
     try {
       await api("/databases/" + DATABASE_ID + "/collections/" + LC_COL + "/documents/" + docId, { method: "DELETE" });
-      lcNewDraft();
+      // بعد الحذف تعود شاشة البدء (زرّان) حتى يضغط المستخدم زر ورقة جديدة
+      lcDraft = null;
+      lcDraftSignData = "";
       await lcRefresh(true);
-      renderCancelReqPage();
+      renderLabReqPage();
       toast("حُذفت المسودة");
     } catch (e) { toast(e.message || "تعذر الحذف", true); }
   });
@@ -13576,7 +13625,7 @@ function lcUpdateBadges() {
     }
   }
   if (__labRole === "contractor") {
-    const el = $("tab-badge-cancelreq");
+    const el = $("tab-badge-cararch");
     if (el) {
       const n = lcRequests.filter((d) => lcMineRequest(d) && d.status === "rejected").length;
       el.textContent = String(n);
@@ -13592,9 +13641,9 @@ async function lcPollSync() {
   lcRequests.forEach((d) => { before[d.id] = d; });
   lcRequests = await lcFetch();
   const cur = (typeof labCurView !== "undefined") ? labCurView : "";
-  if (cur === "cancelreq") renderCancelReqPage();
+  if (cur === "labreq") renderLabReqPage();
   if (cur === "cancelinbox") renderCancelInbox(true);
-  if (cur === "cararch") renderCancelArch("contractor");
+  if (cur === "cararch") { renderCancelArch("contractor"); renderCancelPending(); }
   if (cur === "labarch") renderCancelArch("lab");
   if (__labRole === "lab" || __labRole === "full") {
     const seen = {};
@@ -13690,17 +13739,22 @@ function lcBindAll() {
     body.addEventListener("click", lcFormClick);
     body.addEventListener("change", lcFormChange);
   }
-  const list = $("lc-my-list");
-  if (list && list.dataset.lcBound !== "1") {
-    list.dataset.lcBound = "1";
-    list.addEventListener("click", (e) => { const it = e.target.closest("[data-lc-open]"); if (it) lcOpenDraft(it.dataset.lcOpen); });
+  // «طلباتي»: فتح ورقة طلب الإلغاء للتعديل/الإرسال/العرض
+  const pend = $("cararch-cancel-pending");
+  if (pend && pend.dataset.lcBound !== "1") {
+    pend.dataset.lcBound = "1";
+    pend.addEventListener("click", (e) => { const it = e.target.closest("[data-lc-open]"); if (it) lcOpenDraft(it.dataset.lcOpen); });
   }
-  const nb = $("btn-lc-new");
-  if (nb && nb.dataset.lcBound !== "1") {
-    nb.dataset.lcBound = "1";
-    nb.addEventListener("click", () => {
-      lcNewDraft(); renderCancelReqPage();
-      try { $("lc-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  // إغلاق الورقة المفتوحة والعودة إلى شاشة البدء (زرّان)
+  const sheetBar = $("lab-sheet-bar");
+  if (sheetBar && sheetBar.dataset.lcBound !== "1") {
+    sheetBar.dataset.lcBound = "1";
+    sheetBar.addEventListener("click", (e) => {
+      if (!e.target.closest("#lab-sheet-close")) return;
+      labDraft = null; labDraftStampData = "";
+      lcDraft = null; lcDraftSignData = "";
+      renderLabReqPage();
+      try { $("lab-launcher").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (eS) {}
     });
   }
   // زر «طلب إلغاء رخصة» بجوار «+ طلب جديد» في صفحة المقاول — يفتح صفحة الإلغاء بنموذج جديد
@@ -13708,9 +13762,11 @@ function lcBindAll() {
   if (cb && cb.dataset.lcBound !== "1") {
     cb.dataset.lcBound = "1";
     cb.addEventListener("click", () => {
+      // زر «طلب إلغاء رخصة» يفتح الورقة الإلكترونية داخل صفحة المقاول نفسها
+      labDraft = null; labDraftStampData = "";
       lcNewDraft();
-      switchLabView("cancelreq");
-      lcEnsureLoaded().then(() => { try { renderCancelReqPage(); } catch (e) {} });
+      renderLabReqPage();
+      lcEnsureLoaded().then(() => { try { renderLabReqPage(); } catch (e) {} });
       try { $("lc-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
     });
   }

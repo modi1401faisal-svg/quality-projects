@@ -691,7 +691,13 @@ textarea { resize: vertical; }
   body { background: var(--white); }
   #splash, #login-screen, #topbar, #tabs, .report-tools, .toolbar,
   #toast, #modal-overlay, #confirm-overlay { display: none !important; }
-  #app, #main, #view-reports, .report-pages { display: block !important; }
+  /* قواعد طباعة التقرير مقيّدة بصنف report-printing على الجسم — يُضاف قبل فتح لوحة الطباعة
+     ويُزال بعدها مباشرة. بدون هذا القيد كانت القاعدة القديمة تجبر صفحة التقارير على
+     الظهور في أي طباعة من أي صفحة أخرى فتختلط الصفحات داخل ملف PDF */
+  body.report-printing #app, body.report-printing #main,
+  body.report-printing #view-reports, body.report-printing .report-pages { display: block !important; }
+  /* أثناء طباعة التقرير: كل الصفحات الأخرى ممنوعة من الطباعة حتى لو كانت ظاهرة على الشاشة */
+  body.report-printing #main .view:not(#view-reports) { display: none !important; }
   .report-pages { margin: 0; }
   .report-page {
     box-shadow: none !important;
@@ -2353,6 +2359,18 @@ input.lic-locked, textarea.lic-locked {
     .role-chip.monitor { color: #7A5A00; border-color: var(--gold); background: #FDF6E3; }
     .role-chip.lab { color: #1D6B3C; border-color: #1D6B3C; background: #EAF6EF; }
 
+    /* ===== النسخة الاحتياطية الشاملة — تنزيل كل البيانات ملفاً واحداً بضغطة واحدة ===== */
+    .lab-export-card { background: var(--white); border: 1.5px solid var(--gold); border-radius: 14px; padding: 16px 18px; margin-top: 16px; }
+    .lab-export-card h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; color: var(--navy); }
+    .lab-export-card p { margin: 0 0 12px; font-size: 12.5px; line-height: 1.95; color: var(--muted); }
+    .lab-export-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .lab-export-actions button:disabled { opacity: .55; cursor: wait; }
+    .lab-export-bar { height: 10px; background: var(--cream); border: 1px solid var(--earth-pale); border-radius: 999px; overflow: hidden; flex: 1; min-width: 160px; }
+    .lab-export-bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--navy), var(--gold)); transition: width .3s; }
+    #export-progress { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+    #export-progress.hidden { display: none; }
+    #export-status { font-size: 12.5px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+
     /* ===== شريط التراجع بعد الحذف ===== */
     #undo-bar {
       position: fixed; right: 50%; transform: translateX(50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
@@ -2691,7 +2709,7 @@ input.lic-locked, textarea.lic-locked {
               <option value="contractor">مقاول — صفحة إضافة الرخص فقط</option>
               <option value="monitor">مراقب — صفحة المشاريع فقط</option>
               <option value="lab">مشرف المختبر — صفحات المختبر فقط</option>
-              <option value="full">صلاحية كاملة — كل الصفحات</option>
+              <option value="full">صلاحية كاملة — كل الصفحات (إدارة المستخدمين لموضي وماجد فقط)</option>
             </select>
           </label>
           <label>كلمة المرور (اخترها أنت) <input type="text" id="acc-new-pass" placeholder="اكتب كلمة المرور — الافتراضية: 1234567" autocomplete="off"></label>
@@ -2699,6 +2717,20 @@ input.lic-locked, textarea.lic-locked {
           <button type="button" id="btn-acc-resync" class="btn-ghost" title="تحديث صلاحيات كل الطلبات المحفوظة لتشمل المستخدمين الحاليين">مزامنة صلاحيات الطلبات</button>
         </div>
         <div id="accounts-list" class="lab-arch-table-wrap"></div>
+
+        <!-- ===== النسخة الاحتياطية الشاملة: تنزيل كل بيانات المنصة ملفاً واحداً بضغطة واحدة ===== -->
+        <div class="lab-export-card lab-no-print">
+          <h3>نسخة احتياطية شاملة — كل بيانات المنصة ملفاً واحداً</h3>
+          <p>تنزيل كل ما هو محفوظ في سحابة Appwrite بضغطة واحدة: جدول المشاريع، وجدول اختبارات المقاولين، وجدول طلبات فحص الطبقات، وجدول الحسابات والأدوار، مع كل صور وملفات المستودع. الزر الأول يجمع كل ذلك في ملف مضغوط واحد (ZIP) يحوي ملف البيانات ومجلد الصور كاملةً، والزر الثاني ينزّل ملف البيانات فقط (JSON) بسرعة وبدون الصور — مفيد على الجوالات ذات الذاكرة المحدودة.</p>
+          <div class="lab-export-actions">
+            <button type="button" id="btn-export-zip" class="btn-primary">تنزيل كل البيانات مع الصور — ملف ZIP واحد</button>
+            <button type="button" id="btn-export-json" class="btn-ghost">تنزيل البيانات فقط — JSON (بدون الصور)</button>
+          </div>
+          <div id="export-progress" class="hidden">
+            <div class="lab-export-bar"><i id="export-bar-fill"></i></div>
+            <span id="export-status">جارٍ التجهيز...</span>
+          </div>
+        </div>
       </section>
 
     </main>
@@ -3350,15 +3382,11 @@ async function enterApp() {
   $("app").classList.remove("hidden");
   $("user-name").textContent = currentUser.name || currentUser.email || "";
   $("report-author").value = currentUser.name || "";
-  // الأقسام الجديدة: المقاول ومشرف المختبر يوجهان لوحدات المختبر ولا يجلبان بيانات المشاريع
+  // الأقسام الجديدة: كل الأدوار — بما فيها الصلاحية الكاملة — تفتح عبر مسار واحد
+  // يضبط الصفحة الظاهرة والهاش والتبويبات والمزامنة، فلا تبقى صفحة قديمة ظاهرة أسفل صفحة أخرى أبداً
   if (window.__labReady && typeof labRole === "function" && labRole()) {
-    if (labRole() !== "full") {
-      await labEnterApp();
-      return;
-    }
-    // الصلاحية الكاملة: تُضاف تبويبات الأقسام الجديدة إلى التبويبات الأصلية
-    if (typeof buildLabNav === "function") buildLabNav();
-    if (typeof labBindOnce === "function") labBindOnce();
+    await labEnterApp();
+    return;
   }
   await refreshData(true);
   // فحص حقلي الإحداثيات في السحابة (بلا انتظار — لا يعطل فتح التطبيق)
@@ -3440,6 +3468,13 @@ async function doLogin(ev) {
   if (isJob) attempts = [employeePass(emp), REAL_PASSWORD];       // الرقم الوظيفي (حساب جديد أو قديم)
   else if (isGate) attempts = [REAL_PASSWORD];                    // الكلمة العامة القديمة كما كانت
   else attempts = [typed];                                        // كلمة مرور شخصية (8 أحرف فأكثر)
+  // أصحاب الصلاحية الكاملة: تُضاف كل كلمات مرورهم المقبولة — قد يكون حسابهم السحابي
+  // مُنشئاً سابقاً من تبويب مقاول/مراقب بكلمة المرور الافتراضية، فيدخلون بها من تبويب الموظف
+  if (typeof isFullAdmin === "function" && isFullAdmin(emp)) {
+    [employeePass(emp), REAL_PASSWORD, LAB_DEFAULT_PASS + "wq"].forEach((p) => {
+      if (attempts.indexOf(p) === -1) attempts.push(p);
+    });
+  }
 
   loginBusy = true;
   btn.disabled = true;
@@ -3458,12 +3493,13 @@ async function doLogin(ev) {
         break;
       } catch (e) {
         lastErr = e;
-        const badCreds = e.status === 401 || e.code === "user_invalid_credentials";
+        // 400 = كلمة مكتوبة أقصر من 8 أحرف — نتابع الصيغ الموسعة بدل التوقف
+        const badCreds = e.status === 401 || e.code === "user_invalid_credentials" || e.status === 400;
         if (!badCreds) break;    // خطأ آخر (اتصال/معدل) — لا جدوى من المحاولة بكلمة أخرى
       }
     }
     if (!logged) {
-      const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials");
+      const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
       if (!badCreds) { fail((lastErr && lastErr.message) || "تعذر الدخول — أعد المحاولة"); return; }
       // الحساب غير موجود بعد → إنشاؤه تلقائياً بكلمة مرور الرقم الوظيفي ثم الدخول
       const createPass = employeePass(emp);
@@ -6466,6 +6502,16 @@ async function previewReport() {
   }
 }
 
+// فتح لوحة الطباعة للتقارير فقط: يُضاف صنف report-printing إلى الجسم قبل الطباعة ويُزال بعدها
+// — يمنع قواعد @media print من إظهار أي صفحة أخرى داخل ملف PDF مهما كانت الصفحة الظاهرة
+function reportWindowPrint() {
+  try { document.body.classList.add("report-printing"); } catch (e) {}
+  const off = () => { try { document.body.classList.remove("report-printing"); } catch (e2) {} };
+  try { window.addEventListener("afterprint", off, { once: true }); } catch (e) {}
+  setTimeout(off, 3000); // شبكة أمان — بعض متصفحات الجوال لا تُطلق afterprint
+  window.print();
+}
+
 // طباعة / حفظ PDF — تعمل على اللابتوب والجوال
 async function printReport() {
   if (!reportList().length && !reportTests().length) { toast("لا توجد مشاريع أو اختبارات ضمن النطاق المحدد", true); return; }
@@ -6480,8 +6526,8 @@ async function printReport() {
       showPrintBar();
       toast("تم تجهيز التقرير — صدّره PDF أو اطبع من الشريط أسفل الشاشة");
     } else {
-      // اللابتوب: طباعة مباشرة كما في السابق
-      setTimeout(() => window.print(), 350);
+      // اللابتوب: طباعة مباشرة كما في السابق — بصنف report-printing لمنع اختلاط الصفحات
+      setTimeout(reportWindowPrint, 350);
     }
   } catch (e) {
     toast(e.message, true);
@@ -6529,7 +6575,7 @@ function showPrintBar() {
       '<button type="button" class="pb-close" title="إغلاق">✕</button>';
     document.body.appendChild(bar);
     bar.querySelector("#btn-pdf-now").addEventListener("click", exportPdfReport);
-    bar.querySelector("#btn-print-now").addEventListener("click", () => window.print());
+    bar.querySelector("#btn-print-now").addEventListener("click", () => reportWindowPrint());
     bar.querySelector(".pb-close").addEventListener("click", () => { bar.style.display = "none"; });
   }
   bar.style.display = "flex";
@@ -7152,13 +7198,19 @@ function printContractorReport() {
   }
   sel.value = name;
   $("report-images").checked = true;
-  // انتقل إلى تبويب التقارير ثم اطبع
+  // انتقل إلى تبويب التقارير ثم اطبع — مع إخفاء كل الصفحات الأخرى
+  // بما فيها استمارة المقاول وصفحات الوحدة الجديدة حتى لا تبقى ظاهرة أسفل التقرير
   document.querySelectorAll("#tabs .tab").forEach((t) => {
     t.classList.toggle("active", t.dataset.view === "reports");
   });
-  ["dashboard", "projects", "tests", "reports"].forEach((n) => {
-    $("view-" + n).classList.toggle("hidden", n !== "reports");
+  // المبدّل الموحد: يخفي كل صفحات المستند كله ثم يُظهر صفحة التقارير وحدها
+  if (typeof labShowViewOnly === "function") labShowViewOnly("reports");
+  else document.querySelectorAll("#main .view").forEach((sec) => {
+    const id = (sec.id || "").replace("view-", "");
+    sec.classList.toggle("hidden", id !== "reports");
   });
+  // الصفحة النشطة الآن تقارير — تُثبَّت ليعمل حارس الصفحات والمزامنة عليها
+  try { if (typeof labCurView !== "undefined") labCurView = "reports"; } catch (eCv) {}
   printReport();
 }
 
@@ -9035,9 +9087,26 @@ function bindEvents() {
       document.querySelectorAll("#tabs .tab").forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
       const v = tab.dataset.view;
-      ["dashboard", "projects", "tests", "reports"].forEach((name) => {
-        $("view-" + name).classList.toggle("hidden", name !== v);
-      });
+      const origNames = ["dashboard", "projects", "tests", "reports"];
+      // المبدّل الموحد: يخفي كل أقسام المستند كله بالصنف والنمط المباشر ثم يُظهر المطلوبة وحدها
+      if (typeof labShowViewOnly === "function") labShowViewOnly(v);
+      else if (origNames.indexOf(v) !== -1) {
+        // بديل احتياطي إن لم يتوفر المبدّل الموحد (إخفاء الأقسام الأصلية والوحدة الجديدة)
+        document.querySelectorAll("#main .view").forEach((sec) => {
+          const id = (sec.id || "").replace("view-", "");
+          sec.classList.toggle("hidden", id !== v);
+        });
+      }
+      // المزامنة التلقائية وحارس الصفحات تعتمدان على الصفحة الحالية — تُثبَّت مع كل نقرة
+      // خارج الفروع أعلاه حتى تُحدَّث مع المبدّل الموحد أيضاً (كانت داخل الفرع فلا تُنفَّذ)
+      try {
+        if (typeof labCurView !== "undefined") labCurView = v;
+      } catch (eSync) {}
+      // تثبيت الهاش على الصفحة المفتوحة — إعادة تحميل الصفحة تعيد فتح نفس الصفحة
+      // ولا تعود لصفحة قديمة متبقية في الرابط
+      try {
+        if (location.hash !== "#view-" + v) history.replaceState(null, "", "#view-" + v);
+      } catch (eHash) {}
       // تحليلات الملاحظات في صفحة التقارير تتجدد عند كل فتح للتبويب
       if (v === "reports") renderReportsAnalytics();
     });
@@ -9331,6 +9400,33 @@ const LAB_ROLE_VIEWS = {
 };
 const LAB_DEFAULT_VIEW = { full: "dashboard", contractor: "labreq", monitor: "projects", lab: "labinbox" };
 
+// أصحاب الصلاحية الكاملة المصرّح بهم من الإدارة بالاسم الصريح — يدخلون صفحة إدارة
+// المستخدمين ويضيفون الحسابات ويرون كل الصفحات حتى لو كان سجلهم في السحابة ناقصاً
+const FULL_ADMIN_NAMES = ["ماجد", "موضي"];
+function isFullAdmin(name) {
+  const n = normLabName(name);
+  if (!n) return false;
+  // كل الموظفين المصرّح لهم في القائمة الثابتة أصحاب صلاحية كاملة
+  if (typeof findEmployee === "function" && findEmployee(name)) return true;
+  for (let i = 0; i < FULL_ADMIN_NAMES.length; i++) {
+    if (normLabName(FULL_ADMIN_NAMES[i]) === n) return true;
+  }
+  return false;
+}
+
+// إدارة المستخدمين بالاسم الصريح: موضي وماجد فقط — يدخلون صفحة إدارة المستخدمين
+// ويضيفون الحسابات ويغيّرون الأدوار ويصدّرون النسخة الاحتياطية الشاملة.
+// باقي موظفي الإدارة لهم كل الصفحات الأخرى، وصفحة الحسابات لا تظهر لهم إطلاقاً
+const LAB_ACCOUNTS_ADMINS = ["ماجد", "موضي"];
+function isAccountsAdmin(name) {
+  const n = normLabName(name || ((typeof currentUser !== "undefined" && currentUser) ? (currentUser.name || "") : ""));
+  if (!n) return false;
+  for (let i = 0; i < LAB_ACCOUNTS_ADMINS.length; i++) {
+    if (normLabName(LAB_ACCOUNTS_ADMINS[i]) === n) return true;
+  }
+  return false;
+}
+
 // ========================= الحالة =========================
 let __labRole = "";               // full — contractor — lab
 let labRequests = [];             // الطلبات الظاهرة للمستخدم الحالي
@@ -9454,6 +9550,13 @@ async function labDoLogin(ev, role) {
 
   // كلمات المرور المقبولة: الافتراضية (1 إلى 7) أو كلمة شخصية غيّرها المالك سابقاً
   const attempts = (typed === LAB_DEFAULT_PASS) ? [LAB_DEFAULT_PASS + "wq"] : [typed, typed + "wq"];
+  // أصحاب الصلاحية الكاملة المصرّح لهم: تُضاف كلمة مرورهم الوظيفية والافتراضية
+  // للمحاولات حتى يدخلوا من أي تبويب بكلمة مرورهم السحابية أو برقمهم الوظيفي
+  if (typeof isFullAdmin === "function" && isFullAdmin(name)) {
+    const empName = typeof findEmployee === "function" ? findEmployee(name) : "";
+    if (empName && attempts.indexOf(employeePass(empName)) === -1) attempts.push(employeePass(empName));
+    if (attempts.indexOf(LAB_DEFAULT_PASS + "wq") === -1) attempts.push(LAB_DEFAULT_PASS + "wq");
+  }
   const email = nameToEmail(name);
   if (!email) { fail("اكتب الاسم بشكل صحيح"); return; }
 
@@ -9473,17 +9576,22 @@ async function labDoLogin(ev, role) {
         break;
       } catch (e) {
         lastErr = e;
-        const badCreds = e.status === 401 || e.code === "user_invalid_credentials";
+        // 400 = كلمة المرور المكتوبة أقصر من 8 أحرف (مثل الرقم الوظيفي المجرد) —
+        // نتابع المحاولات الأطول بدل التوقف (الصيغة الموسعة +wq هي المقبولة)
+        const badCreds = e.status === 401 || e.code === "user_invalid_credentials" || e.status === 400;
         if (!badCreds) break;
       }
     }
     if (!logged) {
-      const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials");
+      const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
       if (!badCreds) { fail((lastErr && lastErr.message) || "تعذر الدخول — أعد المحاولة"); return; }
-      // الحساب غير موجود بعد → إنشاؤه تلقائياً بكلمة المرور الافتراضية ثم الدخول
+      // الحساب غير موجود بعد → إنشاؤه تلقائياً ثم الدخول — لأصحاب الصلاحية الكاملة
+      // يُنشأ الحساب بكلمة المرور الوظيفية بدل الافتراضية
+      const adminEmp = (typeof isFullAdmin === "function" && isFullAdmin(name) && typeof findEmployee === "function") ? findEmployee(name) : "";
+      const createPass = adminEmp ? employeePass(adminEmp) : LAB_DEFAULT_PASS + "wq";
       try {
-        await api("/account", { method: "POST", body: { userId: uid(), email: email, password: LAB_DEFAULT_PASS + "wq", name: name } });
-        await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: email, password: LAB_DEFAULT_PASS + "wq" } });
+        await api("/account", { method: "POST", body: { userId: uid(), email: email, password: createPass, name: name } });
+        await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: email, password: createPass } });
         logged = true;
       } catch (e2) {
         if (e2.code === "user_already_exists") {
@@ -9495,6 +9603,15 @@ async function labDoLogin(ev, role) {
       }
     }
     currentUser = await api("/account");
+    // أصحاب الصلاحية الكاملة المصرّح لهم (ماجد، موضعي وكل الموظفين) يدخلون مباشرة
+    // بالصلاحية الكاملة من أي تبويب اختاروه بالخطأ — لا يُقبَل بهم كمقاول أو مراقب
+    if (role !== "full" && typeof isFullAdmin === "function" && isFullAdmin(currentUser.name || name)) {
+      __labRole = "full";
+      // تثبيت صلاحيته في سجل الحسابات في الخلفية — تصحيح أي صف قديم بمقاول أو مراقب
+      try { labSyncMyRow("full").catch(function () {}); } catch (eSyncRow) {}
+      await enterApp();
+      return;
+    }
 
     // التحقق من سجل الحسابات: الاسم مسجل بدور مطابق ونشط؟
     let mine = null;
@@ -9547,8 +9664,8 @@ async function labDoLogin(ev, role) {
 // تحديد الدور عند وجود جلسة قائمة (فتح الصفحة بعد تسجيل دخول سابق)
 async function labResolveRole() {
   const nm = currentUser && (currentUser.name || "");
-  // الموظفون المصرّح لهم في القائمة الثابتة = صلاحية كاملة مباشرة
-  if (typeof findEmployee === "function" && findEmployee(nm)) { __labRole = "full"; await labSyncMyRow("full"); return; }
+  // الموظفون المصرّح لهم وأصحاب الصلاحية الكاملة بالاسم الصريح = صلاحية كاملة مباشرة
+  if (typeof isFullAdmin === "function" && isFullAdmin(nm)) { __labRole = "full"; await labSyncMyRow("full"); return; }
   try { labAccounts = await labFetchAccounts(); } catch (e) { labAccounts = []; }
   const nName = normLabName(nm);
   let mine = null;
@@ -9587,9 +9704,11 @@ async function labSyncMyRow(role) {
         method: "POST",
         body: { documentId: uid(), data: { name: currentUser.name || "", role: role || "full", userId: currentUser.$id, active: "yes", note: "حساب موظف", createdAt: labNowIso().slice(0, 19) } },
       });
-    } else if (!mine.userId) {
+    } else if (!mine.userId || (role && mine.role !== role)) {
+      // تصحيح السجل: ربط المعرف إن نقص وتثبيت الدور الصحيح — يصحح مثلاً صف موظف
+      // أُضيف سابقاً بمقاول فيظهر تلقائياً بصلاحية كاملة في إدارة المستخدمين
       await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents/" + mine.$id, {
-        method: "PATCH", body: { data: { userId: currentUser.$id } },
+        method: "PATCH", body: { data: { userId: mine.userId || currentUser.$id, role: role || mine.role || "full" } },
       });
     }
   } catch (e) { /* تحديث صامت — لا يعطل الدخول */ }
@@ -9687,6 +9806,8 @@ let labCurView = "";
 function labActiveView() { return labCurView; }
 
 function labAllowed(viewId) {
+  // صفحة إدارة المستخدمين لموضي وماجد فقط — حتى لو كان الدور صلاحية كاملة
+  if (viewId === "accounts") return typeof isAccountsAdmin === "function" ? isAccountsAdmin() : false;
   const allowed = LAB_ROLE_VIEWS[__labRole] || [];
   return allowed.indexOf(viewId) !== -1;
 }
@@ -9697,11 +9818,9 @@ function buildLabNav() {
   if (!tabs) return;
   // إزالة تبويبات الوحدة السابقة إن وجدت (إعادة بناء نظيفة)
   tabs.querySelectorAll(".tab[data-lab]").forEach((t) => t.remove());
-  const isFull = __labRole === "full";
-  // إظهار/إخفاء التبويبات الأصلية
+  // إظهار/إخفاء التبويبات الأصلية حسب دور المستخدم
   tabs.querySelectorAll(".tab[data-view]").forEach((t) => {
     const v = t.dataset.view;
-    t.style.display = isFull || LAB_ROLE_VIEWS[__labRole].indexOf(v) === -1 ? "" : "";
     t.style.display = (LAB_ROLE_VIEWS[__labRole].indexOf(v) !== -1) ? "" : "none";
   });
   const defs = {
@@ -9723,7 +9842,8 @@ function buildLabNav() {
       ["labstats", "الإحصائيات"],
     ],
   };
-  const list = defs[__labRole] || [];
+  // تبويب إدارة المستخدمين يُضاف لموضي وماجد فقط — الصلاحية بالاسم الصريح
+  const list = (defs[__labRole] || []).filter((d) => d[0] !== "accounts" || (typeof isAccountsAdmin === "function" && isAccountsAdmin()));
   list.forEach(([id, label, badge]) => {
     const b = document.createElement("button");
     b.className = "tab";
@@ -9736,6 +9856,20 @@ function buildLabNav() {
 }
 
 // التبديل بين الصفحات مع حماية الصلاحيات (حتى بالروابط المباشرة)
+// ========================= المبدّل الموحد للصفحات — لا تداخل أبداً =========================
+// يخفي كل أقسام الصفحات في المستند كله بأسلوب مزدوج (صنف hidden + نمط display مباشر)
+// ثم يُظهر الصفحة المطلوبة وحدها. الأسلوب المزدوج يغلق باب أي مسار قديم أو متصفح
+// يتعامل مع الصنف والنمط بشكل مختلف — بالاثنين معاً يستحيل بقاء صفحة ثانية ظاهرة.
+function labShowViewOnly(viewId) {
+  const all = document.querySelectorAll("section[id^='view-']");
+  for (let i = 0; i < all.length; i++) {
+    const id = (all[i].id || "").replace("view-", "");
+    const on = id === viewId;
+    all[i].classList.toggle("hidden", !on);
+    all[i].style.display = on ? "" : "none";
+  }
+}
+
 function switchLabView(viewId) {
   if (!labAllowed(viewId)) {
     toast("لا تملك صلاحية الوصول إلى هذه الصفحة", true);
@@ -9743,11 +9877,8 @@ function switchLabView(viewId) {
   }
   labCurView = viewId;
   document.querySelectorAll("#tabs .tab").forEach((t) => t.classList.toggle("active", t.dataset.view === viewId));
-  // إخفاء كل الأقسام ثم إظهار المطلوبة (يشمل أقسام المنصة الأصلية والأقسام الجديدة)
-  document.querySelectorAll("#main .view").forEach((sec) => {
-    const id = (sec.id || "").replace("view-", "");
-    sec.classList.toggle("hidden", id !== viewId);
-  });
+  // المبدّل الموحد: إخفاء كل أقسام المستند كله ثم إظهار المطلوبة وحدها
+  labShowViewOnly(viewId);
   try {
     if (location.hash !== "#view-" + viewId) history.replaceState(null, "", "#view-" + viewId);
   } catch (e) {}
@@ -9760,8 +9891,37 @@ function switchLabView(viewId) {
   if (viewId === "accounts") renderAccounts();
 }
 
+// ========================= حارس الصفحات — لا تتراكب صفحتان أبداً =========================
+// جولة كل ثانيتين: إن ظهرت أكثر من صفحة في آنٍ واحد من أي مسار (خلل مؤقت، عودة من
+// الكاش، نداء قديم) تُخفى كلها وتُثبّت الصفحة النشطة وحدها — الصفحة النشطة معروفة من labCurView
+function labViewGuard() {
+  if (!__labRole || !labCurView) return;
+  // فرض دائم بلا استثناء: يفحص الصنف والنمط المباشر معاً — أي صفحة غير الصفحة النشطة
+  // تُخفى فوراً بالأسلوبين، والصفحة النشطة وحدها تُفتح بالأسلوبين
+  const views = document.querySelectorAll("section[id^='view-']");
+  for (let i = 0; i < views.length; i++) {
+    const id = (views[i].id || "").replace("view-", "");
+    if (id === labCurView) {
+      views[i].classList.remove("hidden");
+      views[i].style.display = "";
+    } else {
+      views[i].classList.add("hidden");
+      views[i].style.display = "none";
+    }
+  }
+}
+setInterval(labViewGuard, 1200);
+// عند العودة للتطبيق من تطبيق آخر أو تبويب آخر (استعادة من ذاكرة المتصفح)
+// يُفحص ترتيب الصفحات فوراً — لا انتظار لدورة الحارس
+try {
+  window.addEventListener("pageshow", () => { try { labViewGuard(); } catch (ePg) {} });
+} catch (ePgOuter) {}
+
 // حماية الروابط المباشرة: أي تغيير في الهاش يتحقق من الصلاحية
 function bindLabRouter() {
+  // ربط مرة واحدة فقط — كان يعاد ربطه عند كل دخول فيتضاعف المستمعون ويتكرر التنفيذ
+  if (bindLabRouter.__bound) return;
+  bindLabRouter.__bound = true;
   const check = () => {
     if (!__labRole) return;
     const m = String(location.hash || "").match(/^#view-([a-z]+)$/);
@@ -9784,16 +9944,22 @@ async function labEnterApp() {
   const target = (fromHash && labAllowed(fromHash[1])) ? fromHash[1] : (LAB_DEFAULT_VIEW[__labRole] || "dashboard");
   labSeenKey = "lab-seen-" + __labRole + "-" + normLabName(currentUser && currentUser.name);
   // مزامنة صلاحيات الطلبات عند الدخول (موقوتة كل 10 دقائق) — تضمن رؤية المستخدمين الجدد للطلبات السابقة
+  // تُنفَّذ في الخلفية دون انتظار — كان انتظارها يوقف فتح التطبيق ثوانٍ طويلة (بداية الدالة الباردة
+  // في السحابة) ويؤخر ضبط الصفحة الظاهرة، وعند اكتمالها المتأخر كان يعيد فتح الصفحة القديمة فوق اختيار المستخدم
   try {
     const rsKey = "lab-resync-" + normLabName(currentUser && currentUser.name);
     const last = parseInt(localStorage.getItem(rsKey) || "0", 10) || 0;
     if ((__labRole === "lab" || __labRole === "full") && Date.now() - last > 10 * 60 * 1000) {
       localStorage.setItem(rsKey, String(Date.now()));
-      try { await labCallGate("resync"); } catch (eRes) {}
+      try { labCallGate("resync").catch(function () {}); } catch (eRes) {}
     }
   } catch (eR2) {}
   switchLabView(target);
   await labRefreshData(true);
+  // الصلاحية الكاملة: جلب بيانات الصفحات الأصلية أيضاً (لوحة المعلومات، المشاريع، الاختبارات، التقارير)
+  if (__labRole === "full") {
+    try { await refreshData(true); } catch (eFull) {}
+  }
   // المراقب يجلب بيانات المشاريع الأصلية أيضاً — صفحته الوحيدة هي صفحة المشاريع
   if (__labRole === "monitor") {
     try { await refreshData(true); } catch (eM) {}
@@ -11303,7 +11469,11 @@ function labReqCountOf(name) {
   return labRequests.filter((d) => normLabName(d.createdByName) === n).length;
 }
 async function renderAccounts() {
-  if (__labRole !== "full") return;
+  // إدارة المستخدمين لموضي وماجد فقط — أي مستخدم آخر على الصفحة يُعاد تلقائياً لصفحته الافتراضية
+  if (__labRole !== "full" || !(typeof isAccountsAdmin === "function" && isAccountsAdmin())) {
+    if (__labRole && labCurView === "accounts") switchLabView(LAB_DEFAULT_VIEW[__labRole] || "dashboard");
+    return;
+  }
   const el = $("accounts-list");
   if (!el) return;
   try { labAccounts = await labFetchAccounts(); } catch (e) { /* آخر نسخة */ }
@@ -11332,6 +11502,283 @@ async function renderAccounts() {
       }).join("") +
       "</tbody></table>"
     : '<div class="empty">لا توجد حسابات</div>';
+}
+
+// ========================= النسخة الاحتياطية الشاملة — تنزيل كل البيانات ملفاً واحداً =========================
+// زر واحد يجمع: جدول المشاريع + جدول اختبارات المقاولين + جدول طلبات فحص الطبقات
+// + جدول الحسابات + كل ملفات مستودع الصور — في ملف ZIP واحد.
+// كاتب ZIP مكتوب يدوياً داخل الملف — بلا أي مكتبة خارجية، متوافق مع كل برامج فك الضغط.
+
+// ترميز نص إلى بايتات UTF-8 — طريقة متوافقة مع المتصفحات القديمة (لأسماء الملفات العربية)
+function strBytes(s) {
+  const bin = unescape(encodeURIComponent(String(s)));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) & 0xFF;
+  return out;
+}
+
+// جدول CRC32 — صيغة ZIP القياسية
+const ZIP_CRC_TABLE = (function () {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function zipCrc32(u8) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) c = ZIP_CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+// بناء ملف ZIP كامل من قائمة مدخلات [{name, data}] — طريقة التخزين بلا ضغط إضافي
+// (الصور مضغوطة أصلاً) — ترويسة محلية + الدليل المركزي + نهاية الأرشيف
+function zipMake(entries) {
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+  const dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+  for (let i = 0; i < entries.length; i++) {
+    const e = entries[i];
+    const nameB = strBytes(e.name);
+    const crc = zipCrc32(e.data);
+    const localOffset = offset;
+    const head = new Uint8Array(30 + nameB.length);
+    const hv = new DataView(head.buffer);
+    hv.setUint32(0, 0x04034b50, true);
+    hv.setUint16(4, 20, true);
+    hv.setUint16(6, 0x0800, true);   // علم UTF-8 — لأسماء الملفات والمجلدات العربية
+    hv.setUint16(8, 0, true);
+    hv.setUint16(10, dosTime, true);
+    hv.setUint16(12, dosDate, true);
+    hv.setUint32(14, crc, true);
+    hv.setUint32(18, e.data.length, true);
+    hv.setUint32(22, e.data.length, true);
+    hv.setUint16(26, nameB.length, true);
+    hv.setUint16(28, 0, true);
+    head.set(nameB, 30);
+    chunks.push(head); offset += head.length;
+    chunks.push(e.data); offset += e.data.length;
+    const cen = new Uint8Array(46 + nameB.length);
+    const cv = new DataView(cen.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, e.data.length, true);
+    cv.setUint32(24, e.data.length, true);
+    cv.setUint16(28, nameB.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, localOffset, true);
+    cen.set(nameB, 46);
+    central.push(cen);
+  }
+  let cdSize = 0;
+  for (let i = 0; i < central.length; i++) cdSize += central[i].length;
+  const end = new Uint8Array(22);
+  const ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+  const parts = chunks.concat(central);
+  parts.push(end);
+  return new Blob(parts, { type: "application/zip" });
+}
+
+// تحويل Blob إلى بايتات — عبر FileReader ليشتغل على كل المتصفحات حتى القديمة
+function blobToBytes(blob) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(new Uint8Array(fr.result));
+    fr.onerror = () => reject(new Error("تعذر قراءة ملف من السحابة"));
+    fr.readAsArrayBuffer(blob);
+  });
+}
+
+// ختم زمني لأسماء ملفات التنزيل — مثال: 2026-12-31_1430
+function exportStamp() {
+  const d = new Date();
+  const p = (n) => (n < 10 ? "0" + n : "" + n);
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+}
+
+// تشغيل تنزيل الملف في المتصفح
+function labDownloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    try { document.body.removeChild(a); } catch (ignore) {}
+    URL.revokeObjectURL(url);
+  }, 5000);
+}
+
+// جلب كل مستندات جدول مع تجاوز حد الـ100 مستند لكل نداء (تنقّح تلقائي بالصفحات)
+async function labExportFetchDocs(colId) {
+  const docs = [];
+  let offset = 0;
+  for (;;) {
+    const res = await api("/databases/" + DATABASE_ID + "/collections/" + colId + "/documents?limit=100&offset=" + offset);
+    const list = (res && res.documents) || [];
+    for (let i = 0; i < list.length; i++) docs.push(list[i]);
+    const total = (res && res.total) || docs.length;
+    offset += list.length;
+    if (!list.length || offset >= total) break;
+  }
+  return docs;
+}
+
+// حصر كل ملفات مستودع الصور (بيانات الملفات فقط — تنزيل المحتوى لاحقاً ملفاً ملفاً)
+async function labExportListFiles() {
+  const files = [];
+  let offset = 0;
+  for (;;) {
+    const res = await api("/storage/buckets/" + BUCKET_ID + "/files?limit=100&offset=" + offset);
+    const list = (res && res.files) || [];
+    for (let i = 0; i < list.length; i++) files.push(list[i]);
+    const total = (res && res.total) || files.length;
+    offset += list.length;
+    if (!list.length || offset >= total) break;
+  }
+  return files;
+}
+
+// الوظيفة الرئيسية — withImages = true: ملف ZIP شامل بالصور، false: JSON سريع بلا صور
+async function labExportAll(withImages) {
+  // النسخة الاحتياطية الشاملة لموضي وماجد فقط — صفحة إدارة المستخدمين أصلاً لهما وحدهما
+  if (__labRole !== "full" || !(typeof isAccountsAdmin === "function" && isAccountsAdmin())) {
+    toast("هذه الخاصية متاحة لمسؤول إدارة المستخدمين فقط", true); return;
+  }
+  const btnZip = $("btn-export-zip");
+  const btnJson = $("btn-export-json");
+  const prog = $("export-progress");
+  const fill = $("export-bar-fill");
+  const status = $("export-status");
+  const setP = (msg, done, total) => {
+    if (status) status.textContent = msg;
+    if (fill && total > 0) fill.style.width = Math.min(100, Math.round((done / total) * 100)) + "%";
+    else if (fill) fill.style.width = "35%";
+  };
+  if (btnZip) btnZip.disabled = true;
+  if (btnJson) btnJson.disabled = true;
+  if (prog) prog.classList.remove("hidden");
+  try {
+    setP("جارٍ جمع جدول المشاريع من السحابة...", 0, 0);
+    const projects = await labExportFetchDocs(COLLECTION_ID);
+    setP("جُمعت المشاريع (" + projects.length + ") — جارٍ جمع اختبارات المقاولين...", 0, 0);
+    const tests = await labExportFetchDocs(TESTS_COLLECTION_ID);
+    setP("جُمعت الاختبارات (" + tests.length + ") — جارٍ جمع طلبات فحص الطبقات...", 0, 0);
+    const labReqs = await labExportFetchDocs(LAB_REQ_COL);
+    setP("جُمعت الطلبات (" + labReqs.length + ") — جارٍ جمع سجل الحسابات والأدوار...", 0, 0);
+    const accounts = await labExportFetchDocs(ACC_COL);
+
+    let storageFiles = [];
+    if (withImages) {
+      setP("جُمعت الحسابات (" + accounts.length + ") — جارٍ حصر ملفات مستودع الصور...", 0, 0);
+      storageFiles = await labExportListFiles();
+    }
+
+    const meName = (currentUser && currentUser.name) || "";
+    const dataObj = {
+      app: "منصة متابعة جودة المشاريع — أمانة الأحساء",
+      description: "نسخة احتياطية كاملة من كل بيانات المنصة المخزنة في سحابة Appwrite — كل جدول بمستنداته الخام كما هي في السحابة",
+      exportedAt: new Date().toISOString(),
+      exportedBy: { name: meName, role: __labRole },
+      source: { endpoint: ENDPOINT, project: PROJECT_ID, database: DATABASE_ID, bucket: BUCKET_ID },
+      imagesIncluded: !!withImages,
+      collections: {
+        projects: { id: COLLECTION_ID, label: "المشاريع", count: projects.length, documents: projects },
+        tests: { id: TESTS_COLLECTION_ID, label: "اختبارات المقاولين", count: tests.length, documents: tests },
+        lab_requests: { id: LAB_REQ_COL, label: "طلبات فحص الطبقات", count: labReqs.length, documents: labReqs },
+        accounts: { id: ACC_COL, label: "سجل الحسابات والأدوار", count: accounts.length, documents: accounts },
+      },
+      storage: { bucket: BUCKET_ID, count: storageFiles.length, files: storageFiles },
+      errors: [],
+    };
+    const jsonBytes = strBytes(JSON.stringify(dataObj, null, 2));
+
+    if (!withImages) {
+      labDownloadBlob(new Blob([jsonBytes], { type: "application/json" }), "بيانات-المنصة-JSON-" + exportStamp() + ".json");
+      if (status) status.textContent = "اكتمل التنزيل — ملف البيانات (JSON) في مجلد التنزيلات";
+      if (fill) fill.style.width = "100%";
+      toast("تم تنزيل ملف البيانات (JSON) بنجاح");
+      return;
+    }
+
+    const entries = [{ name: "بيانات-المنصة.json", data: jsonBytes }];
+    entries.push({
+      name: "اقرأني.txt",
+      data: strBytes(
+        "نسخة بيانات منصة متابعة جودة المشاريع — أمانة الأحساء\n" +
+        "تاريخ النسخة: " + new Date().toLocaleString("ar-SA") + "\n" +
+        "أُنشئت بواسطة: " + meName + "\n\n" +
+        "محتوى الملف:\n" +
+        "1) بيانات-المنصة.json — كل مستندات الجداول الأربعة (المشاريع، اختبارات المقاولين، طلبات فحص الطبقات، الحسابات) وقائمة ملفات المستودع خاماً كما في السحابة\n" +
+        "2) مجلد «الصور» — كل صور وملفات مستودع " + BUCKET_ID + " كما نُزّلت من السحابة\n" +
+        (dataObj.errors.length ? "3) تعذرات-التنزيل.json — قائمة الملفات التي تعذر تنزيلها مع سبب التعذر\n" : "") +
+        "\nملف البيانات بصيغة JSON القياسية يفتح بأي محرر نصوص أو متصفح — تُستخدم النسخة للسجل أو للاستعادة أو للنقل إلى نظام آخر."
+      ),
+    });
+
+    const total = storageFiles.length;
+    let done = 0;
+    let bytesSum = 0;
+    for (let i = 0; i < storageFiles.length; i++) {
+      const f = storageFiles[i];
+      setP("جارٍ تنزيل الملفات من السحابة: " + (i + 1) + " من " + total + " ...", done, total);
+      try {
+        const blob = await apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + f.$id + "/download");
+        const bytes = await blobToBytes(blob);
+        const safeName = String(f.name || f.$id).replace(/[\\/:*?"<>|#%&{}$!`'+=@;\u0000-\u001F]/g, "_").slice(0, 120) || (f.$id + ".bin");
+        entries.push({ name: "الصور/" + (i + 1) + "-" + safeName, data: bytes });
+        bytesSum += bytes.length;
+      } catch (eFile) {
+        dataObj.errors.push({ fileId: f.$id, name: f.name || "", reason: String((eFile && eFile.message) || eFile) });
+      }
+      done++;
+    }
+    if (dataObj.errors.length) {
+      entries.push({ name: "تعذرات-التنزيل.json", data: strBytes(JSON.stringify(dataObj.errors, null, 2)) });
+    }
+    setP("نُزّل " + total + " ملف (" + Math.round(bytesSum / 1048576) + " ميغابايت) — جارٍ تجهيز الملف المضغوط...", total, total);
+    const zipBlob = zipMake(entries);
+    labDownloadBlob(zipBlob, "بيانات-المنصة-كاملة-" + exportStamp() + ".zip");
+    if (status) status.textContent = "اكتمل التنزيل — الملف الشامل (ZIP) في مجلد التنزيلات";
+    if (fill) fill.style.width = "100%";
+    toast("تم تنزيل كل البيانات في ملف واحد بنجاح" + (dataObj.errors.length ? " (تعذر تنزيل " + dataObj.errors.length + " ملف — مذكورة داخل الملف)" : ""));
+  } catch (err) {
+    const msg = String((err && err.message) || err);
+    toast(msg, true);
+    if (status) status.textContent = "تعذر إكمال النسخة الاحتياطية — " + msg;
+  } finally {
+    if (btnZip) btnZip.disabled = false;
+    if (btnJson) btnJson.disabled = false;
+    setTimeout(() => {
+      if (prog) prog.classList.add("hidden");
+      if (fill) fill.style.width = "0%";
+    }, 8000);
+  }
 }
 
 // ========================= الربط الشامل مرة واحدة =========================
@@ -11482,10 +11929,17 @@ async function labRestoreAdminSession() {
 }
 
 function labBindAccountsEvents() {
+  // أزرار النسخة الاحتياطية الشاملة — تنزيل كل البيانات ملفاً واحداً
+  const exZip = $("btn-export-zip");
+  if (exZip && exZip.dataset.labBound !== "1") { exZip.dataset.labBound = "1"; exZip.addEventListener("click", () => labExportAll(true)); }
+  const exJson = $("btn-export-json");
+  if (exJson && exJson.dataset.labBound !== "1") { exJson.dataset.labBound = "1"; exJson.addEventListener("click", () => labExportAll(false)); }
   const add = $("btn-acc-add");
   if (add && add.dataset.labBound !== "1") {
     add.dataset.labBound = "1";
     add.addEventListener("click", async () => {
+      // إضافة المستخدمين لموضي وماجد فقط — حارس إضافي فوق إخفاء الصفحة نفسها
+      if (!(typeof isAccountsAdmin === "function" && isAccountsAdmin())) { toast("إضافة المستخدمين متاحة لموضي وماجد فقط", true); return; }
       const name = ($("acc-new-name") && $("acc-new-name").value.trim()) || "";
       const role = ($("acc-new-role") && $("acc-new-role").value) || "contractor";
       const passRaw = ($("acc-new-pass") && $("acc-new-pass").value.trim()) || "";
@@ -11543,6 +11997,7 @@ function labBindAccountsEvents() {
   if (resync && resync.dataset.labBound !== "1") {
     resync.dataset.labBound = "1";
     resync.addEventListener("click", async () => {
+      if (!(typeof isAccountsAdmin === "function" && isAccountsAdmin())) { toast("هذه العملية متاحة لموضي وماجد فقط", true); return; }
       syncBusy(true);
       try {
         const r = await labCallGate("resync");

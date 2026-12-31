@@ -2191,7 +2191,8 @@ input.lic-locked, textarea.lic-locked {
     .lab-req-item .li-spacer { flex: 1; }
 
     /* ===== الترويسة الرسمية ===== */
-    .lab-letter { background: var(--white); border: 1.5px solid var(--earth-pale); border-radius: 14px; padding: 18px 20px 22px; box-shadow: 0 2px 12px rgba(27,42,78,.05); }
+    /* الاستمارة الرسمية: حدود سوداء صارمة بمظهر الوثائق الحكومية */
+    .lab-letter { background: var(--white); border: 2px solid #111111; border-radius: 12px; padding: 18px 20px 22px; box-shadow: 0 2px 12px rgba(27,42,78,.05); }
     .lr-head {
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 10px;
       border-bottom: 2.5px solid var(--gold); padding-bottom: 14px; margin-bottom: 18px;
@@ -2208,24 +2209,24 @@ input.lic-locked, textarea.lic-locked {
     /* ملاحظة: letter-spacing محذوف من العنوان — تصدير PDF (html2canvas) يرسم الحروف العربية المتباعدة حرفاً حرفاً فيخرج العنوان مخربطاً بحروف منفصلة */
     .lr-title {
       text-align: center; color: var(--navy); font-size: 17px; font-weight: 900;
-      background: var(--earth-pale); border: 1.5px solid var(--gold); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px;
+      background: var(--earth-pale); border: 2px solid #111111; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px;
     }
 
     /* ===== الجداول الرسمية ===== */
     .lr-table-wrap { overflow-x: auto; margin-bottom: 16px; }
     table.lr-table { width: 100%; border-collapse: collapse; background: var(--white); }
-    table.lr-table th, table.lr-table td { border: 1.5px solid var(--navy-light); padding: 8px 10px; text-align: center; vertical-align: middle; font-size: 13.5px; }
+    table.lr-table th, table.lr-table td { border: 1.6px solid #111111; padding: 8px 10px; text-align: center; vertical-align: middle; font-size: 13.5px; }
     table.lr-table th { background: var(--navy); color: #FAF5E9; font-size: 13px; white-space: nowrap; }
     table.lr-table td.lr-type-cell { text-align: right; white-space: nowrap; background: var(--cream); }
     table.lr-table td.lr-type-cell label { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy-dark); cursor: pointer; }
     table.lr-table tr.lr-off td.lr-type-cell { color: var(--muted); }
-    table.lr-table input[type="number"], table.lr-table input[type="text"] { width: 100%; min-width: 88px; padding: 7px 9px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: inherit; font-size: 13.5px; background: var(--white); color: var(--navy-dark); }
-    table.lr-table input:disabled, table.lr-table textarea:disabled { background: var(--earth-pale); color: var(--muted); border-color: var(--earth-pale); }
+    table.lr-table input[type="number"], table.lr-table input[type="text"] { width: 100%; min-width: 88px; padding: 7px 9px; border: 1.6px solid #111111; border-radius: 8px; font-family: inherit; font-size: 13.5px; background: var(--white); color: var(--navy-dark); }
+    table.lr-table input:disabled, table.lr-table textarea:disabled { background: var(--earth-pale); color: var(--muted); border-color: #8a8a8a; }
     table.lr-table td.lr-lab-cell { min-width: 120px; }
     table.lr-table td.lr-lab-cell .lr-dec { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     table.lr-table td.lr-lab-cell label { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     table.lr-table td.lr-cmt-cell { min-width: 170px; }
-    table.lr-table textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--gold); border-radius: 8px; padding: 6px 9px; font-family: inherit; font-size: 12.5px; resize: vertical; background: var(--white); color: var(--navy-dark); }
+    table.lr-table textarea { width: 100%; min-height: 44px; border: 1.6px solid #111111; border-radius: 8px; padding: 6px 9px; font-family: inherit; font-size: 12.5px; resize: vertical; background: var(--white); color: var(--navy-dark); }
     .lr-dec-badge { font-weight: 800; font-size: 12.5px; padding: 3px 10px; border-radius: 14px; border: 1.5px solid; white-space: nowrap; }
     .lr-dec-badge.acc { color: #1D6B3C; border-color: #1D6B3C; background: #EAF6EF; }
     .lr-dec-badge.rej { color: #9B2C2C; border-color: #9B2C2C; background: #FBECEC; }
@@ -2234,21 +2235,21 @@ input.lic-locked, textarea.lic-locked {
     /* ===== أسفل جدول الفحص: الطول الكلي + مهندس المشروع ===== */
     .lr-below { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; margin-bottom: 16px; }
     .lr-total-box {
-      flex: 1 1 300px; background: var(--cream); border: 1.5px solid var(--gold); border-radius: 10px;
+      flex: 1 1 300px; background: var(--cream); border: 2px solid #111111; border-radius: 10px;
       padding: 12px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
       color: var(--navy); font-weight: 800; font-size: 14px;
     }
-    .lr-total-box input { flex: 1 1 130px; padding: 8px 10px; border: 1.5px solid var(--navy-light); border-radius: 8px; font-family: inherit; font-size: 13.5px; background: var(--white); }
+    .lr-total-box input { flex: 1 1 130px; padding: 8px 10px; border: 1.6px solid #111111; border-radius: 8px; font-family: inherit; font-size: 13.5px; background: var(--white); }
     .lr-eng-box {
-      flex: 1 1 280px; background: var(--white); border: 2px solid var(--navy-light); border-radius: 10px;
+      flex: 1 1 280px; background: var(--white); border: 2px solid #111111; border-radius: 10px;
       padding: 12px 14px; color: var(--navy); font-size: 13.5px;
     }
     .lr-eng-box .lr-eng-title { font-weight: 900; color: var(--navy); margin-bottom: 8px; font-size: 14.5px; }
     .lr-eng-box .lr-eng-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .lr-eng-box .lr-eng-row b { min-width: 62px; }
-    .lr-eng-box input[type="text"], .lr-eng-box input[type="date"] { flex: 1 1 150px; padding: 7px 10px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: inherit; font-size: 13px; background: var(--white); }
+    .lr-eng-box input[type="text"], .lr-eng-box input[type="date"] { flex: 1 1 150px; padding: 7px 10px; border: 1.6px solid #111111; border-radius: 8px; font-family: inherit; font-size: 13px; background: var(--white); }
     .lr-stamp-slot {
-      min-height: 64px; border: 2px dashed var(--gold); border-radius: 10px; background: var(--cream);
+      min-height: 64px; border: 2px dashed #111111; border-radius: 10px; background: var(--cream);
       display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
       color: var(--earth-dark); font-size: 12.5px; font-weight: 700; padding: 8px; text-align: center;
     }
@@ -2256,7 +2257,7 @@ input.lic-locked, textarea.lic-locked {
 
     /* ===== الاستلام النهائي للتصريح ===== */
     .lr-final {
-      border: 2px solid var(--navy-light); border-radius: 12px; background: var(--white);
+      border: 2px solid #111111; border-radius: 12px; background: var(--white);
       padding: 14px 16px; margin-top: 4px;
     }
     .lr-final .lr-final-title {
@@ -2265,14 +2266,35 @@ input.lic-locked, textarea.lic-locked {
     }
     .lr-final .lr-final-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--navy-dark); font-size: 13.5px; }
     .lr-final .lr-final-row b { min-width: 170px; }
-    .lr-final input[type="date"], .lr-final input[type="text"] { padding: 7px 10px; border: 1.5px solid var(--gold); border-radius: 8px; font-family: inherit; font-size: 13px; }
+    .lr-final input[type="date"], .lr-final input[type="text"] { padding: 7px 10px; border: 1.6px solid #111111; border-radius: 8px; font-family: inherit; font-size: 13px; }
     .lr-sign-slot {
-      min-width: 170px; min-height: 52px; border: 2px dashed var(--gold); border-radius: 10px; background: var(--cream);
+      min-width: 170px; min-height: 52px; border: 2px dashed #111111; border-radius: 10px; background: var(--cream);
       display: flex; align-items: center; justify-content: center; color: var(--earth-dark); font-size: 12.5px; font-weight: 700;
       padding: 6px 12px; cursor: default;
     }
     .lr-sign-slot img { max-height: 62px; max-width: 200px; object-fit: contain; }
     .lr-sign-shown { border-style: solid; border-color: var(--navy-light); background: var(--white); }
+
+    /* ===== خانة رفع الملفات والصور الإلزامية داخل الاستمارة ===== */
+    .lr-att-cell { min-width: 240px; text-align: right !important; }
+    .lr-att-box { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+    .lr-att-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .lr-att-add {
+      border: 1.6px solid #111111; background: var(--white); color: var(--navy); font-family: inherit;
+      font-size: 12px; font-weight: 800; border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap;
+    }
+    .lr-att-add:hover { background: #111111; color: #FAF5E9; }
+    .lr-att-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lr-att-chip {
+      display: inline-flex; align-items: center; gap: 6px; background: var(--earth-pale);
+      border: 1.5px solid var(--gold); border-radius: 16px; padding: 3px 10px; font-size: 11.5px; color: var(--earth-dark);
+      max-width: 230px;
+    }
+    .lr-att-chip .at-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; font-weight: 700; }
+    .lr-att-chip img { height: 26px; width: 34px; object-fit: cover; border-radius: 5px; border: 1px solid var(--gold); }
+    .lr-att-chip button { border: none; background: transparent; cursor: pointer; color: #9B2C2C; font-size: 13px; font-family: inherit; padding: 0 2px; line-height: 1; }
+    .lr-att-mandatory { font-size: 11px; color: #9B2C2C; font-weight: 800; }
+    .lr-att-dl { border: none; background: transparent; cursor: pointer; color: var(--navy); font-weight: 800; font-size: 11.5px; font-family: inherit; padding: 0; }
 
     /* ===== رفع ملفات الترخيص ===== */
     .lr-files-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -2328,7 +2350,40 @@ input.lic-locked, textarea.lic-locked {
     .role-chip { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 12px; border: 1.5px solid; white-space: nowrap; }
     .role-chip.full { color: var(--navy); border-color: var(--navy-light); background: #EAF0FA; }
     .role-chip.contractor { color: var(--earth-dark); border-color: var(--earth); background: var(--earth-pale); }
+    .role-chip.monitor { color: #7A5A00; border-color: var(--gold); background: #FDF6E3; }
     .role-chip.lab { color: #1D6B3C; border-color: #1D6B3C; background: #EAF6EF; }
+
+    /* ===== شريط التراجع بعد الحذف ===== */
+    #undo-bar {
+      position: fixed; right: 50%; transform: translateX(50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 9998; display: flex; align-items: center; gap: 12px;
+      background: #1B2A4E; color: #FAF5E9; border: 1.5px solid #C9A961; border-radius: 14px;
+      padding: 11px 16px; box-shadow: 0 10px 30px rgba(27,42,78,.45); font-size: 13.5px; font-weight: 700;
+      max-width: calc(100% - 28px); flex-wrap: wrap;
+    }
+    #undo-bar.hidden { display: none; }
+    #undo-bar #undo-btn {
+      border: none; cursor: pointer; background: #C9A961; color: #1B2A4E; font-weight: 800; font-family: inherit;
+      font-size: 13.5px; padding: 8px 18px; border-radius: 10px;
+    }
+    #undo-bar #undo-close {
+      border: 1.2px solid rgba(201,169,97,.55); background: transparent; color: #FAF5E9; cursor: pointer;
+      font-family: inherit; font-size: 12px; padding: 6px 10px; border-radius: 9px; line-height: 1;
+    }
+
+    /* ===== لوحة التوقيع الحي (رسم بالإصبع/الماوس + لصق صورة التوقيع) ===== */
+    #lab-sign-overlay .modal { max-width: 640px; width: calc(100% - 24px); }
+    .sign-pad-hint { font-size: 12.5px; color: var(--muted); line-height: 1.9; margin-bottom: 10px; }
+    .sign-canvas-wrap { position: relative; border: 2px solid #111111; border-radius: 12px; background: #FFFFFF; overflow: hidden; }
+    #lab-sign-canvas { display: block; width: 100%; height: 230px; touch-action: none; cursor: crosshair; background: #FFFFFF; }
+    .sign-canvas-guide {
+      position: absolute; inset: 0; pointer-events: none; display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 10px; color: #B8B8B8; font-size: 13px; font-weight: 700;
+    }
+    .sign-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .sign-actions .btn-primary, .sign-actions .btn-ghost, .sign-actions .btn-gold { padding: 9px 16px; font-size: 13.5px; }
+    .sign-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.8; }
+    .sign-saved-ok { color: #1D6B3C; font-weight: 800; font-size: 12px; }
 
     /* ===== الطباعة وPDF ===== */
     #lab-print-area { display: none; }
@@ -2336,6 +2391,11 @@ input.lic-locked, textarea.lic-locked {
     .lab-print-page .lab-letter { box-shadow: none; border: none; padding: 0; }
     .lab-print-page table.lr-table th, .lab-print-page table.lr-table td { font-size: 12px; padding: 6px 8px; }
     .lab-print-page input, .lab-print-page textarea { border: none !important; background: transparent !important; padding: 0 !important; font-weight: 700; }
+    /* أزرار الرفع الإضافية تختفي في الطباعة/PDF — تبقى أسماء الملفات والصور المصغّرة فقط */
+    .lab-print-page .lr-att-add { display: none !important; }
+    .lab-print-page .lr-att-chip button { display: none !important; }
+    .lab-print-page .lr-att-mandatory { display: none !important; }
+    .lab-print-page .lr-sign-slot, .lab-print-page .lr-stamp-slot { border-style: solid !important; border-color: #111111 !important; background: var(--white) !important; cursor: default !important; }
     /* النص الثابت الذي يحل مكان الحقول داخل صفحة الطباعة/PDF — نفس شكل الحقول بلا إطار */
     .lab-print-page .lr-tx { display: inline-block; font-family: inherit; font-weight: 700; color: var(--navy-dark); min-height: 1em; font-size: 13.5px; }
     .lab-print-page .lr-tx-check { font-weight: 800; font-size: 14px; }
@@ -2384,6 +2444,7 @@ input.lic-locked, textarea.lic-locked {
       <div class="login-roles" id="login-roles">
         <button type="button" class="login-role active" data-lrole="emp">موظف الإدارة</button>
         <button type="button" class="login-role" data-lrole="contractor">مقاول</button>
+        <button type="button" class="login-role" data-lrole="monitor">مراقب</button>
         <button type="button" class="login-role" data-lrole="lab">مشرف المختبر</button>
       </div>
       <form id="login-form">
@@ -2558,6 +2619,7 @@ input.lic-locked, textarea.lic-locked {
       <section id="view-labreq" class="view hidden">
         <div id="labreq-alert-area"></div>
         <div class="lab-actions-bar lab-no-print">
+          <span id="labreq-count" class="lr-status st-draft" style="font-size:12.5px;white-space:normal">عدد طلباتك: 0</span>
           <input type="search" id="labreq-search" placeholder="البحث في طلباتي برقم الترخيص...">
           <button type="button" id="btn-labreq-new" class="btn-primary">+ طلب جديد</button>
         </div>
@@ -2597,9 +2659,9 @@ input.lic-locked, textarea.lic-locked {
         <div id="labarch-list" class="lab-arch-table-wrap"></div>
       </section>
 
-      <!-- ===== طلباتي فقط (أرشيف المقاول) ===== -->
+      <!-- ===== طلباتي (أرشيف المقاول) ===== -->
       <section id="view-cararch" class="view hidden">
-        <h2 class="section-title" id="cararch-title">طلباتي فقط — تابع قرار المختبر على كل طلب (مقبول أو مرفوض)</h2>
+        <h2 class="section-title" id="cararch-title">طلباتي — تابع قرار المختبر على كل طلب (مقبول أو مرفوض)</h2>
         <div class="lab-actions-bar lab-no-print">
           <select id="cararch-filter" title="تصفية الطلبات حسب الحالة">
             <option value="all">الكل — المقبولة والمرفوضة</option>
@@ -2612,25 +2674,27 @@ input.lic-locked, textarea.lic-locked {
         <div id="cararch-list" class="lab-arch-table-wrap"></div>
       </section>
 
-      <!-- ===== إحصائيات الرفض ===== -->
+      <!-- ===== الإحصائيات ===== -->
       <section id="view-labstats" class="view hidden">
-        <h2 class="section-title">إحصائيات الطلبات — أكثر المقاولين رفضاً وملاحظات المختبر عليهم</h2>
+        <h2 class="section-title">الإحصائيات — الرخص المقبولة والمرفوضة لكل مقاول</h2>
         <div id="labstats-body"></div>
       </section>
 
       <!-- ===== إدارة المستخدمين (الصلاحية الكاملة فقط) ===== -->
       <section id="view-accounts" class="view hidden">
         <h2 class="section-title">إدارة المستخدمين والصلاحيات</h2>
-        <div class="lab-note">من هنا تُضاف أسماء المقاولين و مشرفي المختبر المسموح لهم بالدخول. كلمة المرور الافتراضية للحسابين الجديدَين هي الأرقام من 1 إلى 7 (1234567)، ويُربط الحساب تلقائياً بأول تسجيل دخول للمالك. يمكن إضافة العشرات — حتى أكثر من 70 مقاولاً.</div>
+        <div class="lab-note">من هنا تُضاف أسماء المقاولين والمراقبين ومشرفي المختبر المسموح لهم بالدخول. اختر نوع الحساب ثم اكتب كلمة المرور التي تريدها أنت — تُثبَّت عند الإضافة ويستخدمها المالك للدخول (الافتراضية إن تُركت فارغة: الأرقام من 1 إلى 7). حساب المراقب يدخل صفحة المشاريع لإضافة المشاريع فقط، والمقاول صفحة الرخص فقط، ومشرف المختبر صفحات المختبر. يمكن إضافة العشرات — حتى أكثر من 70 حساباً.</div>
         <div class="lab-acc-form lab-no-print">
           <label>الاسم الكامل <input type="text" id="acc-new-name" placeholder="مثال: مؤسسة النخيل للمقاولات"></label>
           <label>نوع الحساب
             <select id="acc-new-role">
               <option value="contractor">مقاول — صفحة إضافة الرخص فقط</option>
+              <option value="monitor">مراقب — صفحة المشاريع فقط</option>
               <option value="lab">مشرف المختبر — صفحات المختبر فقط</option>
               <option value="full">صلاحية كاملة — كل الصفحات</option>
             </select>
           </label>
+          <label>كلمة المرور (اخترها أنت) <input type="text" id="acc-new-pass" placeholder="اكتب كلمة المرور — الافتراضية: 1234567" autocomplete="off"></label>
           <button type="button" id="btn-acc-add" class="btn-primary">+ إضافة</button>
           <button type="button" id="btn-acc-resync" class="btn-ghost" title="تحديث صلاحيات كل الطلبات المحفوظة لتشمل المستخدمين الحاليين">مزامنة صلاحيات الطلبات</button>
         </div>
@@ -2883,6 +2947,13 @@ input.lic-locked, textarea.lic-locked {
   <!-- رسالة إشعار عائمة -->
   <div id="toast" class="hidden"></div>
 
+  <!-- شريط التراجع: يظهر بعد الحذف ليتيح إعادة الحذف المتراجَع عنه خلال مدة قصيرة -->
+  <div id="undo-bar" class="hidden">
+    <span id="undo-text"></span>
+    <button type="button" id="undo-btn">تراجع</button>
+    <button type="button" id="undo-close" title="إغلاق">✕</button>
+  </div>
+
   <!-- الاتصال بالسحابة يتم مباشرة عبر fetch داخل منطق التطبيق (بدون مكتبات خارجية)
        — لا يوجد أي سكربت خارجي مُعيق هنا حتى يفتح التطبيق فوراً على أي شبكة -->
   <!-- منطق التطبيق -->
@@ -3074,7 +3145,7 @@ function uid() {
 function translateError(err) {
   const code = (err && (err.type || err.code)) || "";
   const map = {
-    user_invalid_credentials: "اسم الموظف أو كلمة المرور غير صحيحة",
+    user_invalid_credentials: "الاسم أو كلمة المرور غير صحيحة",
     user_already_exists: "هذا الاسم مستخدم بالفعل — جرّب الدخول مباشرة",
     user_session_not_found: "انتهت الجلسة — سجّل الدخول من جديد",
     user_unauthorized: "لا تملك صلاحية تنفيذ هذا الإجراء",
@@ -3182,6 +3253,54 @@ function toast(msg, isError) {
   toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
 }
 
+// ========================= خاصية التراجع بعد الحذف =========================
+// بعد كل حذف يظهر شريط سفلي بزر «تراجع» — الضغط عليه يعيد العنصر المحذوف كما كان
+// (المشروع بكل صوره، الاختبار، صورة المشروع، مسودة الطلب، حساب المستخدم)
+// ملفات المستودع المرفقة تُحتفظ بها مؤقتاً خلال مدة التراجع ولا تُمس فوراً
+let undoFn = null;
+let undoHideTimer = null;
+function showUndoBar(msg, fn, ms) {
+  undoFn = fn || null;
+  const bar = $("undo-bar");
+  if (!bar) { if (fn) toast(msg); return; }
+  $("undo-text").textContent = msg;
+  bar.classList.remove("hidden");
+  clearTimeout(undoHideTimer);
+  undoHideTimer = setTimeout(() => { bar.classList.add("hidden"); undoFn = null; }, ms || 9000);
+}
+function bindUndoBar() {
+  const bar = $("undo-bar");
+  if (!bar || bar.dataset.bound === "1") return;
+  bar.dataset.bound = "1";
+  $("undo-btn").addEventListener("click", async () => {
+    const fn = undoFn;
+    bar.classList.add("hidden");
+    undoFn = null;
+    clearTimeout(undoHideTimer);
+    if (fn) { try { await fn(); } catch (e) { toast(e.message || "تعذر التراجع", true); } }
+  });
+  $("undo-close").addEventListener("click", () => {
+    bar.classList.add("hidden");
+    undoFn = null;
+    clearTimeout(undoHideTimer);
+  });
+}
+
+// تنظيف مؤجل لملفات المستودع: تُحذف بعد مدة التراجع إن لم يُعد الحذف
+// (إن تم التراجع يُلغى المؤقت وتبقى الملفات موثقة في السجل المعاد)
+const __pendingCleanup = {};
+function scheduleOrphanCleanup(key, urls, ms) {
+  clearTimeout(__pendingCleanup[key]);
+  __pendingCleanup[key] = setTimeout(() => {
+    delete __pendingCleanup[key];
+    (urls || []).forEach((u) => { try { deleteStorageFile(u); } catch (ignore) {} });
+  }, ms || 12 * 60 * 1000);
+}
+function cancelOrphanCleanup(key) {
+  clearTimeout(__pendingCleanup[key]);
+  delete __pendingCleanup[key];
+}
+
 // مؤشر المزامنة
 function syncBusy(on) {
   const s = $("sync-indicator");
@@ -3254,7 +3373,7 @@ function adaptLoginScreen() {
   input.placeholder = "مثال: ماجد";
   input.autocomplete = "username";
   const label = document.querySelector('label[for="login-email"]');
-  if (label) label.textContent = "اسم الموظف";
+  if (label) label.textContent = "الاسم";
   // قائمة أسماء الموظفين المصرّح لهم — تظهر اقتراحات تلقائية أثناء الكتابة
   if (!$("emp-names")) {
     const dl = document.createElement("datalist");
@@ -3263,11 +3382,11 @@ function adaptLoginScreen() {
     document.body.appendChild(dl);
     input.setAttribute("list", "emp-names");
   }
-  // حقل كلمة المرور: الرقم الوظيفي
+  // حقل كلمة المرور
   const pass = $("login-password");
-  if (pass) { pass.placeholder = "الرقم الوظيفي (7 أرقام)"; pass.inputMode = "numeric"; pass.type = "password"; }
+  if (pass) { pass.placeholder = "اكتب كلمة المرور"; pass.inputMode = "text"; pass.type = "password"; }
   const passLabel = document.querySelector('label[for="login-password"]');
-  if (passLabel) passLabel.textContent = "الرقم الوظيفي";
+  if (passLabel) passLabel.textContent = "كلمة المرور";
   // سطر الإدارة تحت عنوان المنصة في الصفحة الرئيسية (شاشة الدخول)
   const sub = document.querySelector(".login-sub");
   if (sub && !$("login-dept")) {
@@ -3279,10 +3398,10 @@ function adaptLoginScreen() {
     sub.insertAdjacentElement("afterend", dept);
   }
   const note = document.querySelector(".login-note");
-  if (note) note.textContent = "الدخول باسم الموظف والرقم الوظيفي — الدخول متاح للموظفين المصرّح لهم فقط";
+  if (note) note.textContent = "الدخول بالاسم وكلمة المرور — الدخول متاح للمستخدمين المصرّح لهم فقط";
 }
 
-// تسجيل الدخول باسم الموظف (مع إنشاء الحساب تلقائياً أول مرة)
+// تسجيل الدخول بالاسم (مع إنشاء الحساب تلقائياً أول مرة)
 // loginBusy يمنع التنفيذ المزدوج لأن الزر مربوط بحدثي click و submit معاً
 let loginBusy = false;
 async function doLogin(ev) {
@@ -3304,10 +3423,10 @@ async function doLogin(ev) {
     errBox.classList.remove("hidden");
   };
 
-  // الدخول للموظفين المصرّح لهم فقط: الاسم من القائمة وكلمة المرور هي الرقم الوظيفي
+  // الدخول للموظفين المصرّح لهم فقط: الاسم من القائمة وكلمة المرور الرقم الوظيفي
   const emp = findEmployee(name);
   if (!emp) {
-    fail("هذا الاسم غير مصرّح له بالدخول — الدخول باسم الموظفين المسجلين فقط. اطلب من المسؤول إضافة اسمك ورقمك الوظيفي");
+    fail("هذا الاسم غير مصرّح له بالدخول — الدخول للأسماء المسجلة فقط. اطلب من المسؤول إضافة اسمك وكلمة المرور");
     return;
   }
   const email = nameToEmail(emp);
@@ -5652,14 +5771,33 @@ async function doDelete(id) {
   const p = projects.find((x) => x.id === id);
   if (!p) return;
   const imgCount = p.images ? p.images.length : 0;
-  askConfirm('هل تريد حذف المشروع "' + p.projectName + '" نهائياً مع صوره (' + imgCount + " صورة)؟ لا يمكن التراجع.", async () => {
+  askConfirm('هل تريد حذف المشروع "' + p.projectName + '" نهائياً مع صوره (' + imgCount + " صورة)؟ يمكنك التراجع خلال لحظات بعد الحذف.", async () => {
     try {
+      // نسخة كاملة من السجل الأصلي قبل الحذف — تُستخدم لإعادة المشروع عند التراجع
+      let raw = null;
+      try { raw = await api("/databases/" + DATABASE_ID + "/collections/" + COLLECTION_ID + "/documents/" + id, { pass401: true }); } catch (eRaw) {}
       await api("/databases/" + DATABASE_ID + "/collections/" + COLLECTION_ID + "/documents/" + id,
         { method: "DELETE" });
-      for (let i = 0; i < (p.images || []).length; i++) await deleteStorageFile(p.images[i].url);
-      toast("تم حذف المشروع");
+      // ملفات الصور لا تُمس فوراً — تُحتفظ بها خلال مدة التراجع ثم تُنظف تلقائياً
+      const fileUrls = (p.images || []).map((im) => im.url).filter(Boolean);
+      if (fileUrls.length) scheduleOrphanCleanup("proj-" + id, fileUrls);
       await refreshData(true);
       await refreshReportIfOpen();
+      showUndoBar("تم حذف المشروع «" + (p.projectName || "") + "» — للتراجع اضغط زر التراجع", async () => {
+        cancelOrphanCleanup("proj-" + id);
+        if (raw) {
+          const data = Object.assign({}, raw);
+          delete data.$id; delete data.$createdAt; delete data.$updatedAt;
+          delete data.$permissions; delete data.$collectionId; delete data.$databaseId;
+          await api("/databases/" + DATABASE_ID + "/collections/" + COLLECTION_ID + "/documents",
+            { method: "POST", body: { documentId: id, data: data } });
+          toast("تم التراجع — أُعيد المشروع بكل صوره وبياناته");
+        } else {
+          toast("تعذر إعادة المشروع — لم تُحفظ نسخة منه", true);
+        }
+        await refreshData(true);
+        await refreshReportIfOpen();
+      });
     } catch (e) {
       if (e.code === "user_session_not_found") { showLoginAgain(); return; }
       toast(e.message, true);
@@ -6964,19 +7102,34 @@ async function addTest(ev) {
   }
 }
 
-// حذف اختبار
+// حذف اختبار — مع تأكيد وخاصية التراجع
 function deleteTest(id) {
   const t = tests.find((x) => x.id === id);
   if (!t) return;
-  askConfirm('هل تريد حذف الاختبار "' + t.testName + '" للمقاول ' + t.contractorName + "؟", async () => {
+  askConfirm('هل تريد حذف الاختبار "' + t.testName + '" للمقاول ' + t.contractorName + "؟ يمكنك التراجع خلال لحظات بعد الحذف.", async () => {
     try {
+      // نسخة من بيانات الاختبار قبل الحذف — لإعادته عند التراجع
+      let raw = null;
+      try { raw = await api("/databases/" + DATABASE_ID + "/collections/" + TESTS_COLLECTION_ID + "/documents/" + id, { pass401: true }); } catch (eRaw) {}
       await api("/databases/" + DATABASE_ID + "/collections/" + TESTS_COLLECTION_ID + "/documents/" + id,
         { method: "DELETE" });
       // ثبات الجدول: إزالة الصف فوراً من الجدول دون انتظار إعادة الجلب الكامل
       tests = tests.filter((x) => x.id !== id);
       renderTests();
-      toast("تم حذف الاختبار");
       await refreshData(true);
+      showUndoBar("تم حذف الاختبار «" + (t.testName || "") + "» — للتراجع اضغط زر التراجع", async () => {
+        if (raw) {
+          const data = Object.assign({}, raw);
+          delete data.$id; delete data.$createdAt; delete data.$updatedAt;
+          delete data.$permissions; delete data.$collectionId; delete data.$databaseId;
+          await api("/databases/" + DATABASE_ID + "/collections/" + TESTS_COLLECTION_ID + "/documents",
+            { method: "POST", body: { documentId: id, data: data } });
+          toast("تم التراجع — أُعيد الاختبار كما كان");
+        } else {
+          toast("تعذر إعادة الاختبار", true);
+        }
+        await refreshData(true);
+      });
     } catch (e) {
       if (e.code === "user_session_not_found") { showLoginAgain(); return; }
       toast(e.message, true);
@@ -8642,15 +8795,21 @@ function saveImgClass() {
 function askImageDelete(p, idx) {
   const im = (p.images || [])[idx];
   if (!im) return;
-  askConfirm('حذف هذه الصورة نهائياً («' + (im.label || "بدون تصنيف") + '») من مشروع "' + p.projectName + '"؟ بقية صور المشروع لن تتأثر.', async () => {
+  const listBefore = (p.images || []).slice();
+  askConfirm('حذف هذه الصورة نهائياً («' + (im.label || "بدون تصنيف") + '») من مشروع "' + p.projectName + '"؟ بقية صور المشروع لن تتأثر، ويمكن التراجع خلال لحظات.', async () => {
     const list = (p.images || []).filter((im2, i) => i !== idx);
     await patchProjectImages(p, list, "تم حذف الصورة — بقية صور المشروع كما هي");
-    await deleteStorageFile(im.url);
+    // ملف الصورة لا يُحذف فوراً — يُحتفظ به خلال مدة التراجع ثم يُنظف تلقائياً
+    if (im.url) scheduleOrphanCleanup("img-" + p.id + "-" + idx, [im.url]);
     // تنظيف الذواكر المؤقتة للصورة المحذوفة
     if (im.fileId) {
       if (blobCache.has(im.fileId)) { try { URL.revokeObjectURL(blobCache.get(im.fileId)); } catch (e) {} blobCache.delete(im.fileId); }
       reportImgCache.delete(im.fileId);
     }
+    showUndoBar("تم حذف الصورة — للتراجع اضغط زر التراجع", async () => {
+      cancelOrphanCleanup("img-" + p.id + "-" + idx);
+      await patchProjectImages(p, listBefore, "تم التراجع — أُعيدت الصورة إلى مكانها");
+    });
   });
 }
 
@@ -8857,6 +9016,8 @@ function projectNameOptions() {
 function bindEvents() {
   // الدخول والخروج وكلمة المرور
   $("login-form").addEventListener("submit", doLogin);
+  // شريط التراجع بعد الحذف (خاصية التراجع في كل التطبيق)
+  bindUndoBar();
   // ربط مباشر بزر «تسجيل الدخول» لضمان العمل على كل المتصفحات والجوال
   // (doLogin نفسه يمنع التنفيذ المزدوج عبر loginBusy)
   $("btn-login").addEventListener("click", doLogin);
@@ -9161,20 +9322,21 @@ const LAB_TYPES = ["رمل", "ردميات", "أساس", "خرسانة", "رش",
 const LAB_STATUS_AR = { draft: "مسودة", submitted: "بانتظار المختبر", accepted: "مقبول", rejected: "مرفوض" };
 const LAB_STATUS_CLS = { draft: "st-draft", submitted: "st-submitted", accepted: "st-accepted", rejected: "st-rejected" };
 
-// الصفحات المسموحة لكل دور
+// الصفحات المسموحة لكل دور — المراقب يدخل صفحة المشاريع لإضافة المشاريع فقط
 const LAB_ROLE_VIEWS = {
   full: ["dashboard", "projects", "tests", "reports", "labreq", "labinbox", "labarch", "cararch", "labstats", "accounts"],
   contractor: ["labreq", "cararch"],
+  monitor: ["projects"],
   lab: ["labinbox", "labarch", "labstats"],
 };
-const LAB_DEFAULT_VIEW = { full: "dashboard", contractor: "labreq", lab: "labinbox" };
+const LAB_DEFAULT_VIEW = { full: "dashboard", contractor: "labreq", monitor: "projects", lab: "labinbox" };
 
 // ========================= الحالة =========================
 let __labRole = "";               // full — contractor — lab
 let labRequests = [];             // الطلبات الظاهرة للمستخدم الحالي
 let labAccounts = [];             // صفوف سجل الحسابات
 let labDraft = null;              // الطلب تحت التحرير في صفحة المقاول
-let labDraftStamp = null;         // ختم مهندس جديد (ملف)
+let labDraftStampData = "";       // توقيع مهندس جديد بانتظار الحفظ (صورة حية)
 let labReviewId = null;           // معرف الطلب المفتوح للمراجعة في صفحة المختبر
 let labPollTimer = null;
 let labSeenKey = "";
@@ -9240,22 +9402,29 @@ function setLoginRole(role) {
     if (label) label.textContent = "اسم المقاول";
     input.placeholder = "مثال: مؤسسة النخيل للمقاولات";
     if (passLabel) passLabel.textContent = "كلمة المرور";
-    if (pass) { pass.placeholder = "الأرقام من 1 إلى 7"; pass.inputMode = "numeric"; }
+    if (pass) { pass.placeholder = "كلمة المرور التي حددها المسؤول"; pass.inputMode = "text"; }
     if (note) note.textContent = "دخول المقاول — صفحة إضافة الرخص وطلب فحص الطبقات فقط. إن لم يكن اسمك مضافاً بعد فاطلب من المسؤول إضافته من صفحة إدارة المستخدمين";
+    input.removeAttribute("list");
+  } else if (role === "monitor") {
+    if (label) label.textContent = "اسم المراقب";
+    input.placeholder = "مثال: خالد المراقب";
+    if (passLabel) passLabel.textContent = "كلمة المرور";
+    if (pass) { pass.placeholder = "كلمة المرور التي حددها المسؤول"; pass.inputMode = "text"; }
+    if (note) note.textContent = "دخول المراقب — صفحة المشاريع لإضافة المشاريع ومتابعتها فقط. إن لم يكن اسمك مضافاً فاطلب من المسؤول إضافته من صفحة إدارة المستخدمين";
     input.removeAttribute("list");
   } else if (role === "lab") {
     if (label) label.textContent = "اسم مشرف المختبر";
     input.placeholder = "مثال: أحمد سعيد";
     if (passLabel) passLabel.textContent = "كلمة المرور";
-    if (pass) { pass.placeholder = "الأرقام من 1 إلى 7"; pass.inputMode = "numeric"; }
+    if (pass) { pass.placeholder = "كلمة المرور التي حددها المسؤول"; pass.inputMode = "text"; }
     if (note) note.textContent = "دخول مشرف المختبر — صفحات المختبر الجديدة فقط (الاستلام والأرشيف والإحصائيات)";
     input.removeAttribute("list");
   } else {
-    if (label) label.textContent = "اسم الموظف";
+    if (label) label.textContent = "الاسم";
     input.placeholder = "مثال: ماجد";
-    if (passLabel) passLabel.textContent = "الرقم الوظيفي";
-    if (pass) { pass.placeholder = "الرقم الوظيفي (7 أرقام)"; pass.inputMode = "numeric"; }
-    if (note) note.textContent = "الدخول باسم الموظف والرقم الوظيفي — الدخول متاح للموظفين المصرّح لهم فقط";
+    if (passLabel) passLabel.textContent = "كلمة المرور";
+    if (pass) { pass.placeholder = "اكتب كلمة المرور"; pass.inputMode = "text"; }
+    if (note) note.textContent = "الدخول بالاسم وكلمة المرور — الدخول متاح للمستخدمين المصرّح لهم فقط";
     input.setAttribute("list", "emp-names");
   }
 }
@@ -9318,7 +9487,7 @@ async function labDoLogin(ev, role) {
         logged = true;
       } catch (e2) {
         if (e2.code === "user_already_exists") {
-          fail("تعذر الدخول — الاسم مسجل بكلمة مرور أخرى (كلمة المرور الافتراضية هي الأرقام من 1 إلى 7، أو استخدم كلمة مرورك الشخصية)");
+          fail("تعذر الدخول — الاسم مسجل بكلمة مرور أخرى. جرّب كلمة المرور التي حددها المسؤول عند إضافة اسمك، أو كلمة مرورك الشخصية إن غيّرتها سابقاً");
         } else {
           fail(e2.message || translateError(e2));
         }
@@ -9384,7 +9553,7 @@ async function labResolveRole() {
   const nName = normLabName(nm);
   let mine = null;
   for (const a of labAccounts) { if (normLabName(a.name) === nName) { mine = a; break; } }
-  if (mine && String(mine.active || "yes") !== "no" && (mine.role === "contractor" || mine.role === "lab" || mine.role === "full")) {
+  if (mine && String(mine.active || "yes") !== "no" && (mine.role === "contractor" || mine.role === "monitor" || mine.role === "lab" || mine.role === "full")) {
     __labRole = mine.role;
     if (!mine.userId && currentUser) {
       try {
@@ -9541,17 +9710,17 @@ function buildLabNav() {
       ["labinbox", "طلبات المختبر", "labinbox"],
       ["labarch", "أرشيف المختبر"],
       ["cararch", "أرشيف المقاول"],
-      ["labstats", "إحصائيات الرفض"],
+      ["labstats", "الإحصائيات"],
       ["accounts", "إدارة المستخدمين"],
     ],
     contractor: [
       ["labreq", "طلب فحص الطبقات", "labreq"],
-      ["cararch", "طلباتي فقط"],
+      ["cararch", "طلباتي"],
     ],
     lab: [
       ["labinbox", "طلبات المختبر", "labinbox"],
       ["labarch", "أرشيف المختبر"],
-      ["labstats", "إحصائيات الرفض"],
+      ["labstats", "الإحصائيات"],
     ],
   };
   const list = defs[__labRole] || [];
@@ -9625,6 +9794,10 @@ async function labEnterApp() {
   } catch (eR2) {}
   switchLabView(target);
   await labRefreshData(true);
+  // المراقب يجلب بيانات المشاريع الأصلية أيضاً — صفحته الوحيدة هي صفحة المشاريع
+  if (__labRole === "monitor") {
+    try { await refreshData(true); } catch (eM) {}
+  }
   labStartPolling();
   labUpdateBadges();
 }
@@ -9687,6 +9860,12 @@ async function labPoll() {
     labRequests.forEach((d) => { prev[d.id] = d; });
     labRequests = rows;
     if (labAccounts.length === 0) { try { labAccounts = await labFetchAccounts(); } catch (e) {} }
+    // تحديث الصفحة الظاهرة تلقائياً — الجداول مثبتة بالتوقيع فلا يُعاد بناؤها إلا عند تغيّر فعلي
+    // (العدد وعمود عدد الطلبات وصفحة الإحصائيات تتجدد مع وصول كل طلب دون ضغط «تحديث»)
+    const cur = labCurView;
+    if (cur === "labarch") renderLabArch();
+    if (cur === "cararch") renderCarArch();
+    if (cur === "accounts") renderAccounts();
     // تنبيه مستلم الطلب بالطلبات الجديدة المرسلة
     if (__labRole === "lab" || __labRole === "full") {
       const seenSub = {};
@@ -9721,6 +9900,7 @@ async function labPoll() {
         toast("وصل قرار المختبر على " + decided + " من طلباتك — افتح صفحة طلب فحص الطبقات للاطلاع");
         labBeep();
         if (labCurView === "labreq") renderLabReqPage();
+        if (labCurView === "cararch") renderCarArch();
       }
       labUpdateBadges();
     }
@@ -9790,37 +9970,270 @@ function labTestRowHtml(type, doc, mode) {
 // خانة ملفات الترخيص (الرفع والتنزيل) حُذفت بطلب المستخدم — لا رفع ولا تنزيل للملفات
 // في صفحة المقاول ولا لدى مشرف المختبر، وتُحفظ مرفقات الطلبات القديمة في السحابة كما هي
 
-// خانة ختم/توقيع مهندس المشروع (صورة حية من جهاز المقاول)
+// ========================= التوقيع الحي: رسم + لصق صورة التوقيع من الجهاز =========================
+// تحويل صورة التوقيع المرسوم (dataURL) إلى ملف جاهز للرفع إلى المستودع
+function labDataUrlToFile(dataUrl, name) {
+  try {
+    const parts = String(dataUrl).split(",");
+    const mime = (parts[0].match(/data:([^;]+)/) || [])[1] || "image/png";
+    const bin = atob(parts[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new File([arr], name || "signature.png", { type: mime });
+  } catch (e) { return null; }
+}
+
+// حفظ التوقيع الشخصي محلياً على الجهاز — يُعبّأ تلقائياً في المرات القادمة بنقرة واحدة
+function labSavedSignKey() { return "lab-sign-img-" + normLabName((currentUser && currentUser.name) || ""); }
+function labGetSavedSign() { try { return window.localStorage.getItem(labSavedSignKey()) || ""; } catch (e) { return ""; } }
+function labSaveMySign(dataUrl) { try { window.localStorage.setItem(labSavedSignKey(), String(dataUrl || "")); } catch (e) {} }
+
+// لوحة التوقيع الحي المشتركة — تُستخدم لتوقيع مهندس المشروع وتوقيع المستلم (أحمد سعيد):
+// رسم بالإصبع أو الماوس، لصق صورة توقيع منسوخة من الجهاز (Ctrl+V)، اختيار صورة من الملفات
+let labSignCb = null;
+function labOpenSignPad(title, onDone) {
+  labSignCb = onDone || null;
+  let ov = $("lab-sign-overlay");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "lab-sign-overlay";
+    ov.className = "overlay hidden";
+    document.body.appendChild(ov);
+  }
+  const saved = labGetSavedSign();
+  ov.innerHTML =
+    '<div class="modal">' +
+    "<h3>" + esc(title || "لوحة التوقيع الحي") + "</h3>" +
+    '<div class="sign-pad-hint">وقّع بالإصبع أو بالماوس داخل الإطار، أو انسخ صورة توقيعك من جهازك والصقها هنا مباشرة (Ctrl+V)، أو اختر صورة التوقيع من ملفاتك.</div>' +
+    '<div class="sign-canvas-wrap"><canvas id="lab-sign-canvas"></canvas><div class="sign-canvas-guide">وقّع هنا</div></div>' +
+    '<div class="sign-actions">' +
+      '<button type="button" class="btn-primary" id="lab-sign-ok">اعتماد التوقيع</button>' +
+      '<button type="button" class="btn-ghost" id="lab-sign-clear">مسح</button>' +
+      '<button type="button" class="btn-ghost" id="lab-sign-paste">لصق صورة التوقيع</button>' +
+      '<button type="button" class="btn-ghost" id="lab-sign-file">اختيار صورة من الجهاز</button>' +
+      (saved ? '<button type="button" class="btn-gold" id="lab-sign-saved">توقيعي المحفوظ</button>' : "") +
+      '<button type="button" class="btn-ghost" id="lab-sign-cancel">إلغاء</button>' +
+    "</div>" +
+    '<div class="sign-note">يمكنك حفظ توقيعك الشخصي على هذا الجهاز ليُعبّأ تلقائياً في المرات القادمة — ارسم أو الصق توقيعك ثم اضغط «حفظ كتوقيعي الشخصي».</div>' +
+    '<div class="sign-actions">' +
+      '<button type="button" class="btn-ghost" id="lab-sign-save-mine">حفظ كتوقيعي الشخصي على هذا الجهاز</button>' +
+      '<span id="lab-sign-state"></span>' +
+    "</div>" +
+    '<input type="file" id="lab-sign-file-inp" accept="image/*" class="visually-hidden">' +
+    "</div>";
+  ov.classList.remove("hidden");
+  const cv = $("lab-sign-canvas");
+  const ctx = cv.getContext("2d");
+  const guide = ov.querySelector(".sign-canvas-guide");
+  let hasInk = false;
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const rect0 = cv.getBoundingClientRect();
+  cv.width = Math.max(320, Math.round(rect0.width * dpr));
+  cv.height = Math.round(230 * dpr);
+  ctx.scale(dpr, dpr);
+  ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#111111";
+  const cssH = 230;
+  let drawing = false, lastX = 0, lastY = 0;
+  const pos = (e) => {
+    const r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  cv.addEventListener("pointerdown", (e) => {
+    drawing = true; hasInk = true;
+    if (guide) guide.style.display = "none";
+    const p = pos(e); lastX = p.x; lastY = p.y;
+    try { cv.setPointerCapture(e.pointerId); } catch (ignore) {}
+    e.preventDefault();
+  });
+  cv.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke();
+    lastX = p.x; lastY = p.y;
+  });
+  const stopDraw = () => { drawing = false; };
+  cv.addEventListener("pointerup", stopDraw);
+  cv.addEventListener("pointercancel", stopDraw);
+  cv.addEventListener("pointerleave", stopDraw);
+  function drawImageFit(img) {
+    const w0 = cv.width / dpr, h0 = cssH;
+    ctx.clearRect(0, 0, w0, h0);
+    const scale = Math.min((w0 * 0.86) / img.width, (h0 * 0.86) / img.height);
+    const w = img.width * scale, h = img.height * scale;
+    ctx.drawImage(img, (w0 - w) / 2, (h0 - h) / 2, w, h);
+    hasInk = true;
+    if (guide) guide.style.display = "none";
+  }
+  function loadSrc(src) {
+    const im = new Image();
+    im.onload = () => drawImageFit(im);
+    im.src = src;
+  }
+  // لصق صورة التوقيع من الحافظة — يعمل أثناء فتح اللوحة على كل الصفحة
+  const onPaste = (e) => {
+    try {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf("image") === 0) {
+          const f = items[i].getAsFile();
+          if (f) {
+            const fr = new FileReader();
+            fr.onload = () => loadSrc(fr.result);
+            fr.readAsDataURL(f);
+          }
+          e.preventDefault();
+          break;
+        }
+      }
+    } catch (ignore) {}
+  };
+  document.addEventListener("paste", onPaste);
+  const close = () => {
+    document.removeEventListener("paste", onPaste);
+    ov.classList.add("hidden");
+    ov.innerHTML = "";
+    labSignCb = null;
+  };
+  ov.querySelector("#lab-sign-clear").addEventListener("click", () => {
+    ctx.clearRect(0, 0, cv.width / dpr, cssH);
+    hasInk = false;
+    if (guide) guide.style.display = "";
+  });
+  ov.querySelector("#lab-sign-paste").addEventListener("click", async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.read) {
+        const items = await navigator.clipboard.read();
+        for (const it of items) {
+          const tp = (it.types || []).find((t) => t.indexOf("image") === 0);
+          if (tp) {
+            const blob = await it.getType(tp);
+            const fr = new FileReader();
+            fr.onload = () => loadSrc(fr.result);
+            fr.readAsDataURL(blob);
+            return;
+          }
+        }
+        toast("الحافظة لا تحتوي صورة — انسخ صورة التوقيع ثم أعد المحاولة أو اضغط Ctrl+V", true);
+      } else {
+        toast("انسخ صورة التوقيع من جهازك ثم اضغط Ctrl+V داخل اللوحة", true);
+      }
+    } catch (e) {
+      toast("انسخ صورة التوقيع من جهازك ثم اضغط Ctrl+V داخل اللوحة", true);
+    }
+  });
+  ov.querySelector("#lab-sign-file").addEventListener("click", () => {
+    const inp = $("lab-sign-file-inp");
+    if (!inp) return;
+    inp.value = "";
+    inp.onchange = () => {
+      const f = inp.files && inp.files[0];
+      if (f) {
+        const fr = new FileReader();
+        fr.onload = () => loadSrc(fr.result);
+        fr.readAsDataURL(f);
+      }
+    };
+    inp.click();
+  });
+  const savedBtn = ov.querySelector("#lab-sign-saved");
+  if (savedBtn) savedBtn.addEventListener("click", () => { const s = labGetSavedSign(); if (s) loadSrc(s); });
+  ov.querySelector("#lab-sign-save-mine").addEventListener("click", () => {
+    if (!hasInk) { toast("ارسم أو الصق التوقيع أولاً ثم احفظه", true); return; }
+    labSaveMySign(cv.toDataURL("image/png"));
+    const st = $("lab-sign-state");
+    if (st) st.innerHTML = '<span class="sign-saved-ok">حُفظ التوقيع على هذا الجهاز — سيُعبّأ تلقائياً لاحقاً</span>';
+  });
+  ov.querySelector("#lab-sign-cancel").addEventListener("click", close);
+  ov.addEventListener("click", (e) => {
+    if (e.target === ov) { close(); return; }
+    if (e.target.closest("#lab-sign-ok")) {
+      if (!hasInk) { toast("اللوحة فارغة — وقّع أو الصق صورة التوقيع أولاً", true); return; }
+      const dataUrl = cv.toDataURL("image/png");
+      const cb = labSignCb;
+      close();
+      if (cb) cb(dataUrl);
+    }
+  });
+}
+
+// خانة توقيع مهندس المشروع — توقيع حي: رسم بالإصبع/الماوس أو لصق صورة التوقيع من جهاز المقاول
+// (المتغير labDraftStampData معرَّف مع حالات الوحدة أعلاه)
 function labStampHtml(doc, mode) {
   const ro = mode !== "edit" || !labCanEditContractor(doc);
   let inner;
-  if (labDraftStamp && labDraftStamp.preview) {
-    inner = '<img src="' + labDraftStamp.preview + '" alt="ختم مهندس المشروع">';
+  if (labDraftStampData) {
+    inner = '<img src="' + labDraftStampData + '" alt="توقيع مهندس المشروع">';
   } else if (doc && doc.stampFileId) {
     const url = ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + doc.stampFileId + "/view?project=" + PROJECT_ID;
-    inner = '<img data-img="' + esc(url) + '" alt="ختم مهندس المشروع">';
+    inner = '<img data-img="' + esc(url) + '" alt="توقيع مهندس المشروع">';
   } else {
-    inner = ro ? '<span style="color:var(--muted)">— لا يوجد ختم —</span>' : "اضغط لإضافة ختم مهندس المشروع (صورة حية من جهازك)";
+    inner = ro ? '<span style="color:var(--muted)">— لا يوجد توقيع —</span>' : "اضغط للتوقيع الحي — رسم بالإصبع أو لصق صورة التوقيع من جهازك";
   }
-  return '<div class="lr-stamp-slot"' + (ro ? ' style="cursor:default"' : "") + ' id="lr-stamp-slot">' + inner + "</div>" +
-    '<input type="file" id="lr-stamp-input" accept="image/*" capture="environment" class="visually-hidden">';
+  return '<div class="lr-stamp-slot"' + (ro ? ' style="cursor:default"' : "") + ' id="lr-stamp-slot">' + inner + "</div>";
 }
 
-// خانة توقيع المستلم — يظهر التوقيع بالضغط على الخانة (يُستبدل بالصورة الحقيقية عند توفيرها)
+// خانة توقيع المستلم (أحمد سعيد) — توقيع حي يُرفع ويُحفظ مع الطلب ويظهر في الطباعة وPDF
+let labReviewSignData = "";   // توقيع المستلم بانتظار إرسال القرار (صورة حية)
 function labSignHtml(doc, mode) {
   const fin = (doc && doc.finalSection) || {};
   const shown = !!fin.signShown;
   let inner;
-  if (LAB_RECEIVER_SIGN) {
+  if (labReviewSignData) {
+    inner = '<img src="' + labReviewSignData + '" alt="توقيع المستلم">';
+  } else if (fin.signFileId) {
+    const url = ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + fin.signFileId + "/view?project=" + PROJECT_ID;
+    inner = '<img data-img="' + esc(url) + '" alt="توقيع المستلم">';
+  } else if (LAB_RECEIVER_SIGN) {
     inner = '<img src="' + LAB_RECEIVER_SIGN + '" alt="توقيع المستلم">';
   } else {
-    // في العرض والطباعة/PDF لغة تفاعلية لا مكان لها — شرطة رسمية بدل «يظهر بالضغط على الخانة»
     inner = shown
-      ? '<span style="color:var(--earth-dark);font-weight:800">تم التوقيع — أحمد سعيد</span>'
-      : (mode === "view" || mode === "print" ? '<span style="color:var(--muted)">—</span>' : "التوقيع — يظهر بالضغط على الخانة");
+      ? '<span style="color:var(--earth-dark);font-weight:800">تم التوقيع — ' + esc(LAB_RECEIVER_NAME) + "</span>"
+      : (mode === "view" || mode === "print"
+          ? '<span style="color:var(--muted)">—</span>'
+          : (mode === "review"
+              ? "اضغط للتوقيع الحي — رسم أو لصق صورة التوقيع"
+              : '<span style="color:var(--muted)">— توقيع المستلم (يملؤه المختبر بعد الإقرار) —</span>'));
   }
-  const clickable = mode === "review" && !shown;
-  return '<div class="lr-sign-slot' + (shown ? " lr-sign-shown" : "") + '"' + (clickable ? ' id="lr-sign-slot" title="اضغط لإظهار التوقيع"' : "") + ">" + inner + "</div>";
+  const clickable = mode === "review";
+  return '<div class="lr-sign-slot' + (shown || labReviewSignData || fin.signFileId ? " lr-sign-shown" : "") + '"' + (clickable ? ' id="lr-sign-slot" title="اضغط للتوقيع الحي"' : "") + ">" + inner + "</div>";
+}
+
+// ========================= خانة رفع الملفات والصور الإلزامية (حتى 5) =========================
+// بجانب اسم الجهة المالكة في الاستمارة — إلزامية قبل الإرسال للمختبر: ملف أو صورة واحدة على الأقل
+const LAB_MAX_ATTS = 5;
+function labAttEntries(doc) {
+  const saved = ((doc && doc.attachments) || []).filter(Boolean);
+  const pending = ((labDraft && labDraft._pendingAtts) || []).filter(Boolean);
+  const out = [];
+  saved.forEach((a) => out.push(Object.assign({ saved: true }, a)));
+  pending.forEach((a) => out.push(Object.assign({ pending: true }, a)));
+  return out;
+}
+function labAttachCellHtml(doc, mode) {
+  const entries = labAttEntries(doc);
+  const editMode = mode === "edit" && (!doc || labCanEditContractor(doc));
+  const chips = entries.map((a, i) => {
+    const isImg = String(a.mime || "").indexOf("image/") === 0 || /\.(png|jpe?g|gif|webp|bmp)$/i.test(String(a.name || ""));
+    const url = a.url || "";
+    const thumb = isImg && url ? '<img data-img="' + esc(url) + '" alt="">' : "";
+    const dl = (a.saved && url && !isImg) ? '<button type="button" class="lr-att-dl" data-lr-att-dl="' + i + '" title="تنزيل الملف">تنزيل</button>' : "";
+    const rm = editMode ? '<button type="button" data-lr-att-rm="' + i + '" title="إزالة">✕</button>' : "";
+    const nm = a.pendingName || a.name || a.fileName || "ملف";
+    return '<span class="lr-att-chip">' + thumb + '<span class="at-name">' + esc(nm) + (a.pending ? " (جديد)" : "") + "</span>" + dl + rm + "</span>";
+  }).join("");
+  if (!editMode) {
+    return '<td class="lr-att-cell">' + (entries.length ? '<div class="lr-att-list">' + chips + "</div>" : '<span style="color:var(--muted)">— لا مرفقات —</span>') + "</td>";
+  }
+  return '<td class="lr-att-cell"><div class="lr-att-box">' +
+    '<div class="lr-att-btns">' +
+      '<button type="button" class="lr-att-add" id="lr-att-pick">+ رفع ملفات أو صور</button>' +
+      '<button type="button" class="lr-att-add" id="lr-att-cam">تصوير مباشر</button>' +
+    "</div>" +
+    '<input type="file" id="lr-att-input" accept="image/*,.pdf,application/pdf" multiple class="visually-hidden">' +
+    '<input type="file" id="lr-att-camera" accept="image/*" capture="environment" class="visually-hidden">' +
+    '<div class="lr-att-list">' + chips + "</div>" +
+    '<div class="lr-att-mandatory">إلزامية قبل الإرسال للمختبر — المرفوع: ' + entries.length + " / " + LAB_MAX_ATTS + "</div>" +
+    "</div></td>";
 }
 
 // الترويسة الرسمية الكاملة — القلب المشترك لكل الصفحات والطباعة وPDF
@@ -9846,11 +10259,12 @@ function labLetterheadHtml(doc, mode) {
     '<div class="lr-title">' + title + "</div>" +
 
     '<div class="lr-table-wrap"><table class="lr-table">' +
-    "<thead><tr><th style=\"min-width:150px\">رقم الترخيص</th><th style=\"min-width:190px\">اسم المقاول</th><th style=\"min-width:190px\">اسم الجهة المالكة</th></tr></thead>" +
+    "<thead><tr><th style=\"min-width:150px\">رقم الترخيص</th><th style=\"min-width:190px\">اسم المقاول</th><th style=\"min-width:190px\">اسم الجهة المالكة</th><th style=\"min-width:260px\">رفع ملفات أو صور (إلزامي — حتى 5)</th></tr></thead>" +
     "<tbody><tr>" +
       '<td><input type="text" id="lr-license" value="' + esc(d.licenseNumber || "") + '" placeholder="رقم الترخيص"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
       '<td><input type="text" id="lr-contractor" value="' + esc(d.contractorName || "") + '" placeholder="اسم المقاول"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
       '<td><input type="text" id="lr-owner" value="' + esc(d.ownerEntity || "") + '" placeholder="اسم الجهة المالكة"' + labReadOnlyAttr(d, mode, "c") + "></td>" +
+      labAttachCellHtml(d, mode) +
     "</tr></tbody></table></div>" +
 
     '<div class="lr-table-wrap"><table class="lr-table">' +
@@ -9885,9 +10299,9 @@ function labNewDraft() {
     id: null, licenseNumber: "", contractorName: __labRole === "contractor" ? ((currentUser && currentUser.name) || "") : "",
     ownerEntity: "", attachments: [], tests: [], totalLength: "", engineerName: "", stampFileId: "",
     finalSection: {}, status: "draft", archiveNo: "", createdByName: (currentUser && currentUser.name) || "",
-    createdById: "", createdAt: "", updatedAt: "", history: [],
+    createdById: "", createdAt: "", updatedAt: "", history: [], _pendingAtts: [],
   };
-  labDraftStamp = null;
+  labDraftStampData = "";
 }
 
 function renderLabReqPage() {
@@ -9895,6 +10309,12 @@ function renderLabReqPage() {
   const q = ($("labreq-search") && $("labreq-search").value.trim()) || "";
   let mine = labRequests.filter((d) => __labRole === "full" || normLabName(d.createdByName) === me);
   if (q) mine = mine.filter((d) => String(d.licenseNumber || "").indexOf(q) !== -1);
+  // عداد طلبات المقاول فوق القائمة — يتحدث تلقائياً مع كل طلب جديد
+  const cntEl = $("labreq-count");
+  if (cntEl) {
+    const allMine = labRequests.filter((d) => __labRole === "full" || normLabName(d.createdByName) === me);
+    cntEl.textContent = "عدد طلباتك: " + allMine.length + " (مسودات: " + allMine.filter((d) => d.status === "draft").length + " — بانتظار: " + allMine.filter((d) => d.status === "submitted").length + " — مقبولة: " + allMine.filter((d) => d.status === "accepted").length + " — مرفوضة: " + allMine.filter((d) => d.status === "rejected").length + ")";
+  }
   const listEl = $("labreq-my-list");
   if (listEl) {
     listEl.innerHTML = mine.length
@@ -9922,7 +10342,7 @@ function renderLabDraft() {
   const freshSame = d0.id ? labRequests.find((x) => x.id === d0.id) : null;
   if (freshSame && freshSame.status !== d0.status) {
     labDraft = JSON.parse(JSON.stringify(freshSame));
-    labDraftStamp = null;
+    labDraftStampData = "";
   } else if (body.dataset.lrDraftId === String(d0.id || "new") && labCanEditContractor(d0)) {
     try { labCollectDraft(); } catch (ePreserve) {}
   }
@@ -9940,8 +10360,12 @@ function renderLabDraft() {
     alertHtml = '<div class="lr-alert ok">الطلب مقبول من المختبر' + (d.archiveNo ? " — رقم الأرشيف: <b>" + esc(d.archiveNo) + "</b>" : "") + ' — احفظه PDF أو اطبعه، وقد أُرشف تلقائياً في أرشيف المقاول وأرشيف المختبر.</div>';
   } else if (d.status === "rejected") {
     const rejComments = (d.tests || []).filter((t) => t.decision === "رفض" && t.comment).map((t) => "• " + t.type + ": " + t.comment);
-    alertHtml = '<div class="lr-alert bad"><b>الطلب مرفوض من المختبر — راجع سبب الرفض ثم عدّل وأعد الإرسال:</b><br>' +
-      (rejComments.length ? rejComments.map((c) => esc(c)).join("<br>") : "راجع تعليقات المختبر في جدول الفحص أدناه") + "</div>";
+    alertHtml = '<div class="lr-alert bad"><b>الطلب مرفوض من المختبر — راجع أسباب الرفض ثم عدّل الاستمارة وأعد الإرسال للمختبر:</b><br>' +
+      (rejComments.length ? rejComments.map((c) => esc(c)).join("<br>") : "راجع تعليقات المختبر في جدول الفحص أدناه") +
+      '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button type="button" class="btn-ghost" id="lr-btn-fix-rej" style="border-color:#9B2C2C;color:#9B2C2C">تعديل أسباب الرفض</button>' +
+      '<button type="button" class="btn-primary" id="lr-btn-resend-rej">إعادة الإرسال للمختبر</button>' +
+      "</div></div>";
   } else if (d.id) {
     alertHtml = '<div class="lr-alert warn">مسودة محفوظة — أكمل البيانات ثم «حفظ وإرسال للمختبر» عند الجاهزية.</div>';
   }
@@ -9949,17 +10373,15 @@ function renderLabDraft() {
   if (d.status === "accepted") {
     actionsHtml =
       '<button type="button" class="btn-primary" id="lr-btn-pdf">حفظ PDF</button>' +
-      '<button type="button" class="btn-gold" id="lr-btn-print">طباعة</button>' +
-      '<button type="button" class="btn-ghost" id="lr-btn-new-after">طلب جديد</button>';
+      '<button type="button" class="btn-gold" id="lr-btn-print">طباعة</button>';
   } else if (d.status === "submitted") {
     actionsHtml =
-      '<button type="button" class="btn-ghost" id="lr-btn-revert-draft">إعادة إلى مسودة</button>' +
-      '<button type="button" class="btn-ghost" id="lr-btn-new-after">طلب جديد</button>';
+      '<button type="button" class="btn-ghost" id="lr-btn-revert-draft">إعادة إلى مسودة</button>';
   } else {
+    const isRej = d.status === "rejected";
     actionsHtml =
-      '<button type="button" class="btn-ghost" id="lr-btn-save">حفظ (مسودة)</button>' +
-      '<button type="button" class="btn-primary" id="lr-btn-send">حفظ وإرسال للمختبر</button>' +
-      '<button type="button" class="btn-ghost" id="lr-btn-new-after">طلب جديد</button>' +
+      '<button type="button" class="btn-ghost" id="lr-btn-save">' + (isRej ? "تعديل أسباب الرفض وحفظ" : "حفظ (مسودة)") + "</button>" +
+      '<button type="button" class="btn-primary" id="lr-btn-send">' + (isRej ? "إعادة الإرسال للمختبر" : "حفظ وإرسال للمختبر") + "</button>" +
       (d.id ? '<button type="button" class="mini-btn danger" id="lr-btn-delete" style="padding:9px 14px">حذف المسودة</button>' : "");
   }
   body.innerHTML =
@@ -9985,7 +10407,78 @@ function labBindReqEvents() {
   const formBody = $("labreq-form-body");
   if (formBody && formBody.dataset.labBound !== "1") {
     formBody.dataset.labBound = "1";
+    formBody.addEventListener("click", (e) => {
+      // خانة توقيع مهندس المشروع: توقيع حي (رسم أو لصق صورة التوقيع من الجهاز)
+      const slot = e.target.closest("#lr-stamp-slot");
+      if (slot && labCanEditContractor(labDraft)) {
+        labOpenSignPad("توقيع مهندس المشروع — رسم أو لصق صورة التوقيع", (dataUrl) => {
+          labDraftStampData = dataUrl;
+          renderLabDraft();
+        });
+        return;
+      }
+      // خانة المرفقات الإلزامية: رفع ملفات أو صور (حتى 5) أو تصوير مباشر
+      if (e.target.closest("#lr-att-pick")) { const inp = $("lr-att-input"); if (inp) inp.click(); return; }
+      if (e.target.closest("#lr-att-cam")) { const inp = $("lr-att-camera"); if (inp) inp.click(); return; }
+      const attRm = e.target.closest("[data-lr-att-rm]");
+      if (attRm && labDraft) {
+        const i = parseInt(attRm.dataset.lrAttRm, 10) || 0;
+        const savedCount = (labDraft.attachments || []).length;
+        if (i < savedCount) { labDraft.attachments = (labDraft.attachments || []).filter((a, j) => j !== i); }
+        else { const pi = i - savedCount; labDraft._pendingAtts = (labDraft._pendingAtts || []).filter((a, j) => j !== pi); }
+        renderLabDraft();
+        return;
+      }
+      const attDl = e.target.closest("[data-lr-att-dl]");
+      if (attDl && labDraft) {
+        const i = parseInt(attDl.dataset.lrAttDl, 10) || 0;
+        const a = (labDraft.attachments || [])[i];
+        if (a && a.url) {
+          const fileId = (String(a.url).match(/\/files\/([^\/?]+)/) || [])[1];
+          if (fileId) {
+            apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + fileId + "/download")
+              .then((blob) => {
+                const u = URL.createObjectURL(blob);
+                const t = document.createElement("a");
+                t.href = u; t.download = a.name || "ملف"; document.body.appendChild(t); t.click(); t.remove();
+                setTimeout(() => { try { URL.revokeObjectURL(u); } catch (ignore) {} }, 4000);
+              })
+              .catch(() => toast("تعذر تنزيل الملف", true));
+          }
+        }
+        return;
+      }
+      // أزرار الطلب المرفوض داخل التنبيه: تعديل أسباب الرفض + إعادة الإرسال للمختبر
+      if (e.target.closest("#lr-btn-fix-rej")) {
+        const lt = document.querySelector("#labreq-form-body .lab-letter");
+        if (lt) { try { lt.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (eS) {} toast("عدّل أسباب الرفض في جدول الفحص والحقول ثم اضغط «إعادة الإرسال للمختبر»"); }
+        return;
+      }
+      if (e.target.closest("#lr-btn-resend-rej")) { labSaveDraft(true); return; }
+      if (e.target.closest("#lr-btn-save")) { labSaveDraft(false); return; }
+      if (e.target.closest("#lr-btn-send")) { labSaveDraft(true); return; }
+      if (e.target.closest("#lr-btn-revert-draft")) { labRevertToDraft(); return; }
+      if (e.target.closest("#lr-btn-delete")) { labDeleteDraft(); return; }
+      if (e.target.closest("#lr-btn-pdf")) { labPrintDoc(labDraft, "pdf"); return; }
+      if (e.target.closest("#lr-btn-print")) { labPrintDoc(labDraft, "print"); return; }
+    });
+    // اختيار ملفات أو صور المرفقات الإلزامية (حتى 5) — رفع أو تصوير مباشر
+    const addAtts = (fileList) => {
+      if (!labDraft || !fileList || !fileList.length) return;
+      if (!labDraft._pendingAtts) labDraft._pendingAtts = [];
+      const files = Array.prototype.slice.call(fileList);
+      for (const f of files) {
+        if (labAttEntries(labDraft).length >= LAB_MAX_ATTS) { toast("الحد الأقصى " + LAB_MAX_ATTS + " ملفات أو صور — احذف واحداً لإضافة غيره", true); break; }
+        labDraft._pendingAtts.push({ file: f, name: f.name || "ملف", mime: f.type || "" });
+      }
+      renderLabDraft();
+    };
     formBody.addEventListener("change", (e) => {
+      if (e.target && (e.target.id === "lr-att-input" || e.target.id === "lr-att-camera")) {
+        addAtts(e.target.files);
+        e.target.value = "";
+        return;
+      }
       const chk = e.target.closest("[data-lr-check]");
       if (chk) {
         const type = chk.dataset.lrCheck;
@@ -10002,21 +10495,6 @@ function labBindReqEvents() {
         const cmt = formBody.querySelector('[data-lr-cmt="' + type + '"]');
         if (cmt) cmt.disabled = false;
       }
-    });
-    formBody.addEventListener("click", (e) => {
-      const slot = e.target.closest("#lr-stamp-slot");
-      if (slot && !slot.querySelector("img") && labCanEditContractor(labDraft)) {
-        const inp = $("lr-stamp-input");
-        if (inp) { inp.onchange = () => { const f = inp.files && inp.files[0]; if (f) { labDraftStamp = { file: f, preview: URL.createObjectURL(f) }; renderLabDraft(); } inp.value = ""; }; inp.click(); }
-        return;
-      }
-      if (e.target.closest("#lr-btn-new-after")) { labNewDraft(); renderLabReqPage(); return; }
-      if (e.target.closest("#lr-btn-save")) { labSaveDraft(false); return; }
-      if (e.target.closest("#lr-btn-send")) { labSaveDraft(true); return; }
-      if (e.target.closest("#lr-btn-revert-draft")) { labRevertToDraft(); return; }
-      if (e.target.closest("#lr-btn-delete")) { labDeleteDraft(); return; }
-      if (e.target.closest("#lr-btn-pdf")) { labPrintDoc(labDraft, "pdf"); return; }
-      if (e.target.closest("#lr-btn-print")) { labPrintDoc(labDraft, "print"); return; }
     });
   }
   const search = $("labreq-search");
@@ -10047,7 +10525,8 @@ function labOpenDraftById(id) {
     if (normLabName(d.createdByName) !== me) { toast("هذا الطلب ليس من طلباتك", true); return; }
   }
   labDraft = JSON.parse(JSON.stringify(d));
-  labDraftStamp = null;
+  if (!labDraft._pendingAtts) labDraft._pendingAtts = [];
+  labDraftStampData = "";
   renderLabReqPage();
   try { $("labreq-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
 }
@@ -10098,6 +10577,11 @@ async function labSaveDraft(andSend) {
   if (!d.licenseNumber) { toast("اكتب رقم الترخيص أولاً", true); return; }
   if (!d.contractorName) { toast("اكتب اسم المقاول", true); return; }
   if (!d.tests.length) { toast("اختر نوع الفحص المطلوب واحداً على الأقل", true); return; }
+  // خانة رفع الملفات أو الصور إلزامية قبل الإرسال للمختبر — ملف أو صورة واحدة على الأقل
+  if (andSend && !labAttEntries(d).length) {
+    toast("خانة «رفع ملفات أو صور» إلزامية — ارفع ملفاً أو صورة واحدة على الأقل قبل الإرسال", true);
+    return;
+  }
   if (andSend) {
     const ok = confirm("تأكيد الإرسال للمختبر؟\n\nرقم الترخيص: " + d.licenseNumber + "\nأنواع الفحص: " + d.tests.map((t) => t.type).join("، ") + "\n\nبعد الإرسال ينتقل الطلب لمستلم الطلب بالمختبر ولا يمكن التعديل حتى يرد القرار.");
     if (!ok) return;
@@ -10107,10 +10591,20 @@ async function labSaveDraft(andSend) {
   const old = btn ? btn.textContent : "";
   if (btn) { btn.disabled = true; btn.textContent = andSend ? "جارٍ الإرسال..." : "جارٍ الحفظ..."; }
   try {
-    if (labDraftStamp) {
-      const sid = await uploadImage(labDraftStamp.file);
-      d.stampFileId = sid;
-      labDraftStamp = null;
+    // توقيع مهندس المشروع الحي: يُرفع كصورة ويُحفظ مع الطلب ويظهر في الطباعة وPDF
+    if (labDraftStampData) {
+      const f = labDataUrlToFile(labDraftStampData, "signature-" + Date.now() + ".png");
+      if (f) d.stampFileId = await uploadImage(f);
+      labDraftStampData = "";
+    }
+    // رفع الملفات والصور الجديدة للخانة الإلزامية ثم دمجها مع المرفقات المحفوظة
+    if ((d._pendingAtts || []).length) {
+      for (const pa of d._pendingAtts) {
+        const fid = await uploadImage(pa.file);
+        d.attachments = d.attachments || [];
+        d.attachments.push({ fileId: fid, url: ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + fid + "/view?project=" + PROJECT_ID, name: pa.name || (pa.file && pa.file.name) || "ملف", mime: (pa.file && pa.file.type) || pa.mime || "" });
+      }
+      d._pendingAtts = [];
     }
     labPushHistory(d, andSend ? "إرسال الطلب للمختبر" : "حفظ مسودة");
     const payload = {
@@ -10153,7 +10647,7 @@ async function labSaveDraft(andSend) {
     toast(andSend ? "تم إرسال الطلب للمختبر — سيعود إليك القرار مع التعليقات تلقائياً" : "تم حفظ المسودة بنجاح");
     await labRefreshData(true);
     const fresh = labRequests.find((x) => x.id === d.id);
-    if (fresh) { labDraft = JSON.parse(JSON.stringify(fresh)); labDraftStamp = null; }
+    if (fresh) { labDraft = JSON.parse(JSON.stringify(fresh)); if (!labDraft._pendingAtts) labDraft._pendingAtts = []; }
     renderLabDraft();
     labUpdateBadges();
   } catch (e) {
@@ -10182,18 +10676,35 @@ async function labRevertToDraft() {
   } catch (e) { toast(e.message || "تعذر التعديل — ربما بدأ المختبر بالمراجعة", true); }
 }
 
-// حذف مسودة
+// حذف مسودة — مع نافذة تأكيد رسمية وخاصية التراجع بعد الحذف
 async function labDeleteDraft() {
   if (!labDraft || !labDraft.id || labDraft.status !== "draft") return;
-  const ok = confirm("حذف هذه المسودة نهائياً؟");
-  if (!ok) return;
-  try {
-    await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents/" + labDraft.id, { method: "DELETE" });
-    toast("حُذفت المسودة");
-    labNewDraft();
-    await labRefreshData(true);
-    renderLabReqPage();
-  } catch (e) { toast(e.message || "تعذر الحذف", true); }
+  const docId = labDraft.id;
+  const licNo = labDraft.licenseNumber || "";
+  const raw = (labDraft._raw && labDraft._raw.$id === docId) ? labDraft._raw : null;
+  askConfirm("حذف هذه المسودة نهائياً (ترخيص " + licNo + ")؟ يمكنك التراجع خلال لحظات بعد الحذف.", async () => {
+    try {
+      await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents/" + docId, { method: "DELETE" });
+      labNewDraft();
+      await labRefreshData(true);
+      renderLabReqPage();
+      showUndoBar("حُذفت المسودة (ترخيص " + licNo + ") — للتراجع اضغط زر التراجع", async () => {
+        if (!raw) { toast("تعذر إعادة المسودة — لا توجد نسخة محفوظة منها", true); return; }
+        const data = Object.assign({}, raw);
+        for (const k of Object.keys(data)) { if (k.charAt(0) === "$") delete data[k]; }
+        const myId = (currentUser && currentUser.$id) || "";
+        await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents", {
+          method: "POST",
+          body: { documentId: docId, data: data, permissions: ['read("user:' + myId + '")', 'update("user:' + myId + '")', 'delete("user:' + myId + '")'] },
+        });
+        toast("تم التراجع — أُعيدت المسودة كما كانت");
+        await labRefreshData(true);
+        const fresh = labRequests.find((x) => x.id === docId);
+        if (fresh) { labDraft = JSON.parse(JSON.stringify(fresh)); if (!labDraft._pendingAtts) labDraft._pendingAtts = []; }
+        renderLabReqPage();
+      });
+    } catch (e) { toast(e.message || "تعذر الحذف", true); }
+  });
 }
 </script>
 <script>
@@ -10211,19 +10722,24 @@ function renderLabInbox(keepDetail) {
   if (q) rows = rows.filter((d) => (d.licenseNumber || "").indexOf(q) !== -1 || (d.contractorName || "").indexOf(q) !== -1 || (d.archiveNo || "").indexOf(q) !== -1);
   const listEl = $("labinbox-list");
   if (listEl) {
-    listEl.innerHTML = rows.length
-      ? '<table class="lab-arch"><thead><tr><th>رقم الترخيص</th><th>اسم المقاول</th><th>الجهة المالكة</th><th>أنواع الفحص</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>' +
-        rows.map((d) =>
-          '<tr' + (d.status === "submitted" ? ' class="lr-row-new"' : "") + '>' +
-          "<td>" + esc(d.licenseNumber || "—") + "</td>" +
-          "<td>" + esc(d.contractorName || "") + "</td>" +
-          "<td>" + esc(d.ownerEntity || "—") + "</td>" +
-          "<td>" + esc((d.tests || []).map((t) => t.type).join("، ") || "—") + "</td>" +
-          "<td>" + labStatusChip(d.status) + "</td>" +
-          '<td><button type="button" class="mini-btn" data-lr-review="' + d.id + '">' + (d.status === "submitted" ? "مراجعة وإقرار" : "عرض الطلب") + "</button></td>" +
-          "</tr>").join("") +
-        "</tbody></table>"
-      : '<div class="empty">لا توجد طلبات مطابقة — عندما يرسل المقاول طلباً جديداً سيظهر هنا مع تنبيه</div>';
+    // تثبيت الجدول: لا يُعاد البناء إلا عند تغيّر البيانات فعلاً — بلا وميض ولا قفز للتمرير
+    const sig = f + "|" + q + "|" + JSON.stringify(rows.map((d) => [d.id, d.status, d.updatedAt]));
+    if (labListChanged("labinbox", sig)) {
+      const html = rows.length
+        ? '<table class="lab-arch"><thead><tr><th>رقم الترخيص</th><th>اسم المقاول</th><th>الجهة المالكة</th><th>أنواع الفحص</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>' +
+          rows.map((d) =>
+            '<tr' + (d.status === "submitted" ? ' class="lr-row-new"' : "") + '>' +
+            "<td>" + esc(d.licenseNumber || "—") + "</td>" +
+            "<td>" + esc(d.contractorName || "") + "</td>" +
+            "<td>" + esc(d.ownerEntity || "—") + "</td>" +
+            "<td>" + esc((d.tests || []).map((t) => t.type).join("، ") || "—") + "</td>" +
+            "<td>" + labStatusChip(d.status) + "</td>" +
+            '<td><button type="button" class="mini-btn" data-lr-review="' + d.id + '">' + (d.status === "submitted" ? "مراجعة وإقرار" : "عرض الطلب") + "</button></td>" +
+            "</tr>").join("") +
+          "</tbody></table>"
+        : '<div class="empty">لا توجد طلبات مطابقة — عندما يرسل المقاول طلباً جديداً سيظهر هنا مع تنبيه</div>';
+      labRebuildWithScroll(listEl, html);
+    }
   }
   if (!keepDetail) {
     const det = $("labinbox-detail");
@@ -10235,6 +10751,8 @@ function renderLabInbox(keepDetail) {
 function labOpenReview(id) {
   const d = labRequests.find((x) => x.id === id);
   if (!d) { toast("لم يُعثر على الطلب — حدّث القائمة", true); return; }
+  // توقيع المستلم المرسوم للطلب السابق لا يُنقل لطلب آخر
+  if (labReviewId !== id) labReviewSignData = "";
   labReviewId = id;
   const det = $("labinbox-detail");
   if (!det) return;
@@ -10292,9 +10810,17 @@ async function labSendDecision() {
   fin.deliveryDate = del ? del.value : (fin.deliveryDate || "");
   fin.date = fd ? fd.value : (fin.date || "");
   fin.receiverName = LAB_RECEIVER_NAME;
-  // توقيع المستلم: يظهر بالضغط على الخانة
-  const signSlot = det.querySelector("#lr-sign-slot");
-  if (signSlot) fin.signShown = true;
+  // توقيع المستلم الحي: صورة التوقيع المرسوم أو الملصوق تُرفع وتُحفظ مع الطلب
+  if (labReviewSignData) {
+    try {
+      const f = labDataUrlToFile(labReviewSignData, "receiver-sign-" + Date.now() + ".png");
+      if (f) fin.signFileId = await uploadImage(f);
+      fin.signShown = true;
+      labReviewSignData = "";
+    } catch (eSign) { toast("تعذر رفع صورة التوقيع — أعد إرسال القرار", true); }
+  } else if (fin.signShown || fin.signFileId) {
+    fin.signShown = true;
+  }
   const anyRej = tests.some((t) => t.decision === "رفض");
   const rejTypes = tests.filter((t) => t.decision === "رفض").map((t) => t.type).join("، ");
   const accTypes = tests.filter((t) => t.decision === "قبول").map((t) => t.type).join("، ");
@@ -10352,10 +10878,40 @@ async function labNextArchiveNo() {
 }
 
 // ========================= الأرشيفان =========================
-function labArchTableHtml(rows, withOps) {
-  if (!rows.length) return '<div class="empty">لا توجد طلبات مطابقة بعد — تُنقل الطلبات المقبولة هنا تلقائياً عند القبول، وتظهر المرفوضة أيضاً للمراجعة وإعادة الإرسال</div>';
+// توقيع كل جدول للبيانات المعروضة — لا يُعاد بناء الجدول إلا إذا تغيرت البيانات فعلاً
+// (تثبيت الجدولين: لا وميض ولا قفز للتمرير ولا حاجة لضغط «تحديث»)
+const __labListSigs = {};
+function labListChanged(key, sig) {
+  if (__labListSigs[key] === sig) return false;
+  __labListSigs[key] = sig;
+  return true;
+}
+function labRebuildWithScroll(el, html) {
+  if (!el) return;
+  const st = el.scrollTop || 0;
+  el.innerHTML = html;
+  if (st) { try { el.scrollTop = st; } catch (eSkip) {} }
+}
+// ترقيم طلبات كل مقاول: الطلب رقم كذا من إجمالي كذا — يتحدث تلقائياً مع كل طلب جديد
+function labMyReqNumbers(rows) {
+  const byC = {};
+  labRequests.forEach((d) => {
+    const nm = normLabName(d.createdByName) || "—";
+    if (!byC[nm]) byC[nm] = [];
+    byC[nm].push(d);
+  });
+  const out = {};
+  Object.keys(byC).forEach((nm) => {
+    const list = byC[nm].slice().sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+    list.forEach((d, i) => { out[d.id] = { idx: i + 1, total: list.length }; });
+  });
+  return out;
+}
+function labArchTableHtml(rows, withOps, numbering) {
+  if (!rows.length) return '<div class="empty">لا توجد طلبات مطابقة بعد — تُنقل الطلبات هنا تلقائياً عند صدور القرار (مقبول أو مرفوض)</div>';
+  const nums = numbering ? labMyReqNumbers(rows) : null;
   return '<table class="lab-arch"><thead><tr>' +
-    "<th>رقم الأرشيف</th><th>الحالة</th><th>رقم الترخيص</th><th>اسم المقاول</th><th>الجهة المالكة</th><th>أنواع الفحص</th><th>تاريخ الطلب</th><th>الإجراءات</th>" +
+    "<th>رقم الأرشيف</th><th>الحالة</th><th>رقم الترخيص</th><th>اسم المقاول</th><th>الجهة المالكة</th><th>أنواع الفحص</th>" + (numbering ? "<th>عدد الطلبات</th>" : "") + "<th>تاريخ الطلب</th><th>الإجراءات</th>" +
     "</tr></thead><tbody>" +
     rows.map((d) =>
       "<tr>" +
@@ -10365,14 +10921,29 @@ function labArchTableHtml(rows, withOps) {
       "<td>" + esc(d.contractorName || "") + "</td>" +
       "<td>" + esc(d.ownerEntity || "—") + "</td>" +
       "<td>" + esc((d.tests || []).map((t) => t.type).join("، ") || "—") + "</td>" +
+      (numbering && nums[d.id] ? '<td style="font-weight:800;color:var(--navy)">الطلب ' + nums[d.id].idx + " من " + nums[d.id].total + "</td>" : (numbering ? "<td>—</td>" : "")) +
       "<td>" + labDateAr(d.createdAt) + "</td>" +
       '<td><div class="lab-arch-ops">' +
         '<button type="button" class="mini-btn" data-lr-view="' + d.id + '">عرض</button>' +
+        // الطلب المرفوض: المقاول يعدّل أسباب الرفض ويعيد الإرسال للمختبر مباشرة من الأرشيف
+        (d.status === "rejected" && (__labRole === "full" || __labRole === "contractor") ? '<button type="button" class="mini-btn" data-lr-edit="' + d.id + '" title="فتح الاستمارة للتعديل ثم إعادة الإرسال">تعديل وإعادة إرسال</button>' : "") +
         '<button type="button" class="mini-btn" data-lr-pdf="' + d.id + '">PDF</button>' +
         '<button type="button" class="mini-btn" data-lr-print="' + d.id + '">طباعة</button>' +
       "</div></td>" +
       "</tr>").join("") +
     "</tbody></table>";
+}
+// سطر ملخص عدد الطلبات فوق الجدول — يتحدث مع وصول كل طلب (المزامنة التلقائية كل 35 ثانية)
+function labCountSummary(scopeRows, mine) {
+  const st = { draft: 0, submitted: 0, accepted: 0, rejected: 0 };
+  (mine || scopeRows || []).forEach((d) => { if (st[d.status] !== undefined) st[d.status]++; });
+  const total = mine ? mine.length : (scopeRows || []).length;
+  return '<div class="lab-count-chips" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px">' +
+    '<span class="lr-status st-draft" style="font-size:12.5px">إجمالي الطلبات: ' + total + "</span>" +
+    '<span class="lr-status st-submitted" style="font-size:12.5px">بانتظار المختبر: ' + st.submitted + "</span>" +
+    '<span class="lr-status st-accepted" style="font-size:12.5px">مقبولة: ' + st.accepted + "</span>" +
+    '<span class="lr-status st-rejected" style="font-size:12.5px">مرفوضة: ' + st.rejected + "</span>" +
+    "</div>";
 }
 
 function renderLabArch() {
@@ -10383,24 +10954,31 @@ function renderLabArch() {
   else if (fl === "rejected") rows = rows.filter((d) => d.status === "rejected");
   if (q) rows = rows.filter((d) => (d.licenseNumber || "").indexOf(q) !== -1 || (d.contractorName || "").indexOf(q) !== -1 || (d.archiveNo || "").indexOf(q) !== -1);
   const el = $("labarch-list");
-  if (el) el.innerHTML = labArchTableHtml(rows, true);
+  if (!el) return;
+  const sig = fl + "|" + q + "|" + JSON.stringify(rows.map((d) => [d.id, d.status, d.updatedAt, d.archiveNo]));
+  if (!labListChanged("labarch", sig)) return;
+  labRebuildWithScroll(el, labCountSummary(null, labRequests.filter((d) => d.status === "accepted" || d.status === "rejected")) + labArchTableHtml(rows, true));
 }
 
 function renderCarArch() {
   const me = normLabName(currentUser && currentUser.name);
   const q = ($("cararch-search") && $("cararch-search").value.trim()) || "";
   const fl = ($("cararch-filter") && $("cararch-filter").value) || "all";
-  // «طلباتي فقط»: المقاول يتابع كل طلباته — المقبولة والمرفوضة — ويتحقق من قرار المختبر على كل طلب
+  // «طلباتي»: المقاول يتابع كل طلباته — المقبولة والمرفوضة — ويتحقق من قرار المختبر على كل طلب
   let rows = labRequests.filter((d) => (d.status === "accepted" || d.status === "rejected") && (__labRole === "full" || normLabName(d.createdByName) === me));
   if (fl === "accepted") rows = rows.filter((d) => d.status === "accepted");
   else if (fl === "rejected") rows = rows.filter((d) => d.status === "rejected");
   if (q) rows = rows.filter((d) => (d.licenseNumber || "").indexOf(q) !== -1 || (d.archiveNo || "").indexOf(q) !== -1);
   const h2 = document.getElementById("cararch-title");
   if (h2) h2.textContent = __labRole === "contractor"
-    ? "طلباتي فقط — تابع قرار المختبر على كل طلب (مقبول أو مرفوض)"
+    ? "طلباتي — تابع قرار المختبر على كل طلب (مقبول أو مرفوض)"
     : "أرشيف المقاول — الطلبات المقبولة والمرفوضة";
   const el = $("cararch-list");
-  if (el) el.innerHTML = labArchTableHtml(rows, true);
+  if (!el) return;
+  const mine = __labRole === "contractor" ? labRequests.filter((d) => normLabName(d.createdByName) === me) : null;
+  const sig = fl + "|" + q + "|" + JSON.stringify(rows.map((d) => [d.id, d.status, d.updatedAt, d.archiveNo])) + "|" + (mine ? mine.length : labRequests.length);
+  if (!labListChanged("cararch", sig)) return;
+  labRebuildWithScroll(el, labCountSummary(rows, mine) + labArchTableHtml(rows, true, true));
 }
 
 // ========================= نافذة عرض الطلب المؤرشف =========================
@@ -10593,7 +11171,9 @@ async function labExportPdf() {
   }
 }
 
-// ========================= إحصائيات الرفض =========================
+// ========================= الإحصائيات =========================
+// صفحة الإحصائيات بنفس تصميم لوحة المعلومات: لوحة كحلية داكنة، مؤشرات سريعة،
+// دائرة نسبة القبول والرفض، رسم أعمدة المقبولة والمرفوضة لكل مقاول، وملاحظات المختبر
 function renderLabStats() {
   const el = $("labstats-body");
   if (!el) return;
@@ -10601,16 +11181,18 @@ function renderLabStats() {
   const nSub = labRequests.filter((d) => d.status === "submitted").length;
   const nAcc = labRequests.filter((d) => d.status === "accepted").length;
   const nRej = labRequests.filter((d) => d.status === "rejected").length;
-  // عدد الرفض لكل مقاول + ملاحظات المختبر
+  const nDraft = labRequests.filter((d) => d.status === "draft").length;
+  const dateTxt = (() => { try { return todayAr ? todayAr() : ""; } catch (e) { return ""; } })();
+  // إحصاءة لكل مقاول: المقبولة والمرفوضة (الرفض السابق في السجل يبقى محسوباً)
   const byC = {};
   labRequests.forEach((d) => {
     const name = d.contractorName || "بدون اسم";
-    if (!byC[name]) byC[name] = { total: 0, rej: 0, notes: [] };
+    if (!byC[name]) byC[name] = { total: 0, acc: 0, rej: 0, notes: [] };
     byC[name].total++;
-    // الرفض يُحتسب من الحالة الحالية ومن السجل التاريخي (رفض ثم قبول يبقى محسوباً)
-    const histRej = (d.history || []).filter((h) => String(h.act || "").indexOf("قرار المختبر: رفض") !== -1).length;
+    if (d.status === "accepted") byC[name].acc++;
     if (d.status === "rejected") byC[name].rej++;
-    else if (histRej) byC[name].rej += histRej;
+    const histRej = (d.history || []).filter((h) => String(h.act || "").indexOf("قرار المختبر: رفض") !== -1).length;
+    if (d.status !== "rejected" && histRej && !d.history.some((h) => String(h.act || "").indexOf("قرار المختبر: قبول") !== -1)) byC[name].rej += histRej;
     (d.tests || []).forEach((t) => {
       if (t.decision === "رفض" && t.comment) {
         byC[name].notes.push({ lic: d.licenseNumber, type: t.type, comment: t.comment, date: labDateAr(d.updatedAt || d.createdAt), by: d.updatedByName });
@@ -10622,57 +11204,125 @@ function renderLabStats() {
       }
     });
   });
-  const list = Object.keys(byC).map((k) => Object.assign({ name: k }, byC[k])).sort((a, b) => b.rej - a.rej || b.total - a.total);
-  const maxRej = Math.max(1, ...list.map((x) => x.rej));
-  const W = Math.min(860, 700), rowH = 34, barH = 20;
-  const chartH = list.length * rowH + 40;
-  let bars = "";
-  list.forEach((x, i) => {
-    const y = 24 + i * rowH;
-    const w = Math.round((x.rej / maxRej) * (W - 260));
-    bars += '<text x="' + (W - 10) + '" y="' + (y + 15) + '" text-anchor="end" font-size="13" fill="#1B2A4E" font-weight="700">' + esc(x.name) + (x.rej ? " (" + x.rej + " رفض)" : "") + "</text>";
-    bars += '<rect x="' + (W - 240) + '" y="' + (y + 3) + '" width="' + Math.max(w, x.rej ? 4 : 0) + '" height="' + barH + '" rx="5" fill="' + (x.rej ? "#9B2C2C" : "#E3D9BF") + '"/>';
-    if (x.rej) bars += '<text x="' + (W - 244) + '" y="' + (y + 18) + '" text-anchor="end" font-size="12" fill="#9B2C2C" font-weight="800">' + x.rej + "</text>";
-  });
-  const chart = '<svg viewBox="0 0 ' + W + " " + chartH + '" width="100%" style="display:block" role="img" aria-label="أكثر المقاولين رفضاً">' + bars + "</svg>";
+  const list = Object.keys(byC).map((k) => Object.assign({ name: k }, byC[k])).sort((a, b) => (b.acc + b.rej) - (a.acc + a.rej) || b.rej - a.rej);
   const notes = [];
   list.forEach((x) => {
     x.notes.forEach((n) => {
       notes.push('<div class="lab-note-item"><b>' + esc(x.name) + "</b> — ترخيص " + esc(n.lic || "—") + " / " + esc(n.type) + " — " + esc(n.date) + " (" + esc(n.by || "المختبر") + ")<br>" + esc(n.comment) + "</div>");
     });
   });
+
+  // ===== دائرة نسبة القبول والرفض (نفس روح دائرة نتائج الاختبارات في لوحة المعلومات) =====
+  function donutAccRej() {
+    const decided = nAcc + nRej;
+    if (!decided) return '<div class="db-empty">لا توجد قرارات بعد — تُرسم الدائرة تلقائياً عند صدور أول قبول أو رفض</div>';
+    const size = 170, w = 25, c = size / 2, r = c - w / 2 - 2;
+    const frac = nAcc / decided;
+    const seg = (cx, cy, rr, fraction, startRatio, color, sw) => {
+      // قوس دائري بنسبة fraction — نفس أسلوب donutSegment في لوحة المعلومات
+      const a0 = startRatio * 2 * Math.PI - Math.PI / 2;
+      const a1 = a0 + fraction * 2 * Math.PI;
+      const large = fraction > 0.5 ? 1 : 0;
+      const x0 = cx + rr * Math.cos(a0), y0 = cy + rr * Math.sin(a0);
+      const x1 = cx + rr * Math.cos(a1), y1 = cy + rr * Math.sin(a1);
+      return '<path d="M ' + x0.toFixed(2) + " " + y0.toFixed(2) + " A " + rr + " " + rr + " 0 " + large + " 1 " + x1.toFixed(2) + " " + y1.toFixed(2) +
+        '" fill="none" stroke="' + color + '" stroke-width="' + sw + '"><title>' + Math.round(fraction * 100) + "%</title></path>";
+    };
+    let svg = '<div class="db-ring-wrap"><svg viewBox="0 0 ' + size + " " + size + '" width="170" height="170" role="img" aria-label="نسبة القبول والرفض">' +
+      '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="none" stroke="rgba(250,245,233,.10)" stroke-width="' + w + '"/>';
+    if (nAcc) svg += seg(c, c, r, frac, 0, "#3E8E6E", w);
+    if (nRej) svg += seg(c, c, r, 1 - frac, frac, "#C0564A", w);
+    svg += '<text x="' + c + '" y="' + (c - 2) + '" text-anchor="middle" font-size="24" font-weight="800" fill="#FAF5E9">' + (decided ? Math.round((nAcc / decided) * 100) : 0) + "%</text>" +
+      '<text x="' + c + '" y="' + (c + 18) + '" text-anchor="middle" font-size="10.5" fill="#9FB0D0">نسبة القبول</text>' +
+      "</svg></div>" +
+      '<div class="dash-legend" style="justify-content:center">' +
+      '<span class="lg-item"><i class="lg-dot" style="background:#3E8E6E"></i>مقبولة: ' + nAcc + "</span>" +
+      '<span class="lg-item"><i class="lg-dot" style="background:#C0564A"></i>مرفوضة: ' + nRej + "</span>" +
+      "</div>";
+    return svg;
+  }
+
+  // ===== أعمدة المقبولة والمرفوضة لكل مقاول (نفس أسلوب الرسم الكحلي) =====
+  function accRejChart() {
+    if (!list.length) return '<div class="db-empty">لا توجد طلبات بعد — يُرسم المخطط تلقائياً مع أول طلب يُرسل للمختبر</div>';
+    const W = 720, H = Math.max(150, list.length * 40 + 44), barH = 11, rowH = 40;
+    const maxV = Math.max(1, ...list.map((x) => Math.max(x.acc, x.rej)));
+    let svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" style="display:block" role="img" aria-label="المقبولة والمرفوضة لكل مقاول">';
+    svg += '<line x1="64" y1="26" x2="64" y2="' + (H - 26) + '" stroke="rgba(201,169,97,.45)" stroke-width="1.2"/>';
+    list.forEach((x, i) => {
+      const y = 26 + i * rowH + 8;
+      const accW = Math.round((x.acc / maxV) * (W - 250));
+      const rejW = Math.round((x.rej / maxV) * (W - 250));
+      // text-anchor=start مع النص العربي: الحافة اليمنى عند x والنص يمتد يساراً داخل الإطار
+      svg += '<text x="' + (W - 8) + '" y="' + (y + 10) + '" text-anchor="start" font-size="12.5" fill="#FAF5E9" font-weight="700">' + esc(x.name) + " (" + x.total + ' طلب)</text>';
+      // عمود المقبولة (أخضر) وعمود المرفوضة (أحمر) تحت بعضهما لكل مقاول
+      const ax = Math.max(66, 66 + Math.max(accW, rejW) - accW);
+      const rx = Math.max(66, 66 + Math.max(accW, rejW) - rejW);
+      svg += '<rect x="' + ax + '" y="' + y + '" width="' + Math.max(accW, x.acc ? 4 : 0) + '" height="' + barH + '" rx="5" fill="#3E8E6E"><title>مقبولة: ' + x.acc + "</title></rect>";
+      svg += '<text x="' + (ax + Math.max(accW, x.acc ? 4 : 0) + 6) + '" y="' + (y + 9) + '" font-size="11" fill="#5DBB95" font-weight="800">' + (x.acc || "") + "</text>";
+      svg += '<rect x="' + rx + '" y="' + (y + barH + 4) + '" width="' + Math.max(rejW, x.rej ? 4 : 0) + '" height="' + barH + '" rx="5" fill="#C0564A"><title>مرفوضة: ' + x.rej + "</title></rect>";
+      svg += '<text x="' + (rx + Math.max(rejW, x.rej ? 4 : 0) + 6) + '" y="' + (y + barH + 13) + '" font-size="11" fill="#E8A09A" font-weight="800">' + (x.rej || "") + "</text>";
+    });
+    svg += "</svg>";
+    return svg;
+  }
+
   el.innerHTML =
-    '<div class="lab-kpis">' +
-    '<div class="stat-card stat-total"><span class="stat-num">' + total + '</span><span class="stat-label">إجمالي الطلبات</span></div>' +
-    '<div class="stat-card stat-gold"><span class="stat-num">' + nSub + '</span><span class="stat-label">بانتظار المراجعة</span></div>' +
-    '<div class="stat-card stat-pass"><span class="stat-num">' + nAcc + '</span><span class="stat-label">مقبولة</span></div>' +
-    '<div class="stat-card stat-fail"><span class="stat-num">' + nRej + '</span><span class="stat-label">مرفوضة</span></div>' +
-    "</div>" +
-    '<div class="lab-chart-box"><h3 style="margin:0 0 10px;color:#1B2A4E;font-size:15px">أكثر المقاولين رفضاً لطلباتهم</h3>' + chart + "</div>" +
-    '<div class="lab-chart-box"><h3 style="margin:0 0 10px;color:#1B2A4E;font-size:15px">ملاحظات المختبر على المقاولين (' + notes.length + ')</h3>' +
-    (notes.length ? '<div class="lab-notes-list">' + notes.join("") + "</div>" : '<div class="empty">لا توجد ملاحظات رفض بعد</div>') +
+    '<div class="dash-board" style="margin-top:0">' +
+      '<div class="dash-head">' +
+        '<span class="dash-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M5 21V9h4v12H5zm5 0V3h4v18h-4zm5 0v-8h4v8h-4z"/></svg></span>' +
+        "<div>" +
+          '<h3 class="dash-title">لوحة إحصائيات الرخص المقبولة والمرفوضة</h3>' +
+          '<div class="dash-sub">تحصي رخص فحص الطبقات المقبولة والمرفوضة لكل مقاول — تتحدث تلقائياً مع كل طلب وقرار جديد</div>' +
+        "</div>" +
+        '<span class="dash-date">' + esc(dateTxt || "") + "</span>" +
+      "</div>" +
+      '<div class="dash-kpis">' +
+        '<div class="dash-kpi"><span class="dk-icon dk-blue"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11z"/></svg></span><span class="dk-body"><b class="dk-num">' + total + '</b><span class="dk-label">إجمالي الطلبات (الرخص)</span></span></div>' +
+        '<div class="dash-kpi"><span class="dk-icon dk-green"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span><span class="dk-body"><b class="dk-num">' + nAcc + '</b><span class="dk-label">رخص مقبولة</span></span></div>' +
+        '<div class="dash-kpi"><span class="dk-icon dk-earth"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></span><span class="dk-body"><b class="dk-num">' + nRej + '</b><span class="dk-label">رخص مرفوضة</span></span></div>' +
+        '<div class="dash-kpi"><span class="dk-icon dk-gold"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></span><span class="dk-body"><b class="dk-num">' + nSub + '</b><span class="dk-label">بانتظار مراجعة المختبر</span></span></div>' +
+        '<div class="dash-kpi"><span class="dk-icon dk-gold"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2zm4 4h10v2H7V9zm0 4h10v2H7v-2z"/></svg></span><span class="dk-body"><b class="dk-num">' + nDraft + '</b><span class="dk-label">مسودات لم تُرسل بعد</span></span></div>' +
+      "</div>" +
+      '<div class="dash-grid">' +
+        '<div class="dash-card wide"><h4>الرخص المقبولة والمرفوضة لكل مقاول</h4><div class="dc-sub2">الأعمدة الخضراء للمقبولة والحمراء للمرفوضة — مع إجمالي طلبات كل مقاول</div>' +
+          '<div class="dash-legend"><span class="lg-item"><i class="lg-dot" style="background:#3E8E6E"></i>مقبولة</span><span class="lg-item"><i class="lg-dot" style="background:#C0564A"></i>مرفوضة</span></div>' +
+          accRejChart() + "</div>" +
+        '<div class="dash-card"><h4>نسبة القبول والرفض</h4><div class="dc-sub2">نسبة الرخص المقبولة من إجمالي القرارات الصادرة</div>' + donutAccRej() + "</div>" +
+        '<div class="dash-card"><h4>ملاحظات المختبر على المقاولين (' + notes.length + ')</h4><div class="dc-sub2">كل تعليقات الرفض المسجلة على الطلبات</div>' +
+          (notes.length ? '<div class="lab-notes-list" style="max-height:330px;overflow-y:auto">' + notes.join("") + "</div>" : '<div class="db-empty">لا توجد ملاحظات رفض بعد</div>') +
+        "</div>" +
+      "</div>" +
     "</div>";
 }
 
 // ========================= إدارة المستخدمين =========================
+// عدد طلبات كل حساب (للمقاولين) — يتحدث تلقائياً مع وصول كل طلب جديد (المزامنة التلقائية)
+function labReqCountOf(name) {
+  const n = normLabName(name);
+  return labRequests.filter((d) => normLabName(d.createdByName) === n).length;
+}
 async function renderAccounts() {
   if (__labRole !== "full") return;
   const el = $("accounts-list");
   if (!el) return;
   try { labAccounts = await labFetchAccounts(); } catch (e) { /* آخر نسخة */ }
   const rows = labAccounts.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), "ar"));
+  const roleArMap = { full: "صلاحية كاملة", contractor: "مقاول", monitor: "مراقب", lab: "مشرف مختبر" };
   el.innerHTML = rows.length
-    ? '<table class="lab-accounts"><thead><tr><th>الاسم</th><th>الدور</th><th>الحالة</th><th>الحساب السحابي</th><th>تغيير الدور</th><th>إجراءات</th></tr></thead><tbody>' +
+    ? '<table class="lab-accounts"><thead><tr><th>الاسم</th><th>الدور</th><th>عدد طلباته</th><th>الحالة</th><th>الحساب السحابي</th><th>تغيير الدور</th><th>إجراءات</th></tr></thead><tbody>' +
       rows.map((a) => {
-        const roleAr = { full: "صلاحية كاملة", contractor: "مقاول", lab: "مشرف مختبر" }[a.role] || a.role;
+        const roleAr = roleArMap[a.role] || a.role;
         const active = String(a.active || "yes") !== "no";
+        const reqN = a.role === "contractor" || a.role === "monitor" ? labReqCountOf(a.name) : (a.role === "full" ? labRequests.length : 0);
         return "<tr>" +
           "<td style=\"font-weight:800;color:#1B2A4E\">" + esc(a.name) + "</td>" +
           '<td><span class="role-chip ' + esc(a.role) + '">' + esc(roleAr) + "</span></td>" +
+          '<td style="font-weight:800;color:#1B2A4E">' + (a.role === "full" ? "كل الطلبات (" + reqN + ")" : reqN) + "</td>" +
           "<td>" + (active ? '<span class="lr-status st-accepted">نشط</span>' : '<span class="lr-status st-rejected">موقوف</span>') + "</td>" +
           "<td>" + (a.userId ? '<span style="color:#1D6B3C;font-weight:700">مرتبط</span>' : '<span style="color:#7A5A00">غير مسجل دخول بعد</span>') + "</td>" +
           '<td><select data-acc-role="' + a.$id + '" style="padding:5px 8px;border:1.5px solid #C9A961;border-radius:8px;font-family:inherit">' +
-            ["full", "contractor", "lab"].map((r) => '<option value="' + r + '"' + (a.role === r ? " selected" : "") + ">" + ({ full: "صلاحية كاملة", contractor: "مقاول", lab: "مشرف مختبر" }[r]) + "</option>").join("") +
+            ["full", "contractor", "monitor", "lab"].map((r) => '<option value="' + r + '"' + (a.role === r ? " selected" : "") + ">" + roleArMap[r] + "</option>").join("") +
           "</select></td>" +
           '<td><div class="lab-arch-ops">' +
             '<button type="button" class="mini-btn" data-acc-toggle="' + a.$id + '">' + (active ? "إيقاف" : "تنشيط") + "</button>" +
@@ -10744,9 +11394,12 @@ function labBindInboxEvents() {
       if (e.target.closest("#lr-btn-decide")) { labSendDecision(); return; }
       const signSlot = e.target.closest("#lr-sign-slot");
       if (signSlot) {
-        // التوقيع يظهر بالضغط على الخانة (يُستبدل بالصورة الحقيقية عند توفيرها)
-        signSlot.classList.add("lr-sign-shown");
-        signSlot.innerHTML = '<span style="color:var(--earth-dark);font-weight:800">تم التوقيع — أحمد سعيد</span>';
+        // توقيع المستلم الحي: رسم بالإصبع أو لصق صورة التوقيع من الجهاز (أحمد سعيد)
+        labOpenSignPad("توقيع المستلم — " + LAB_RECEIVER_NAME, (dataUrl) => {
+          labReviewSignData = dataUrl;
+          signSlot.classList.add("lr-sign-shown");
+          signSlot.innerHTML = '<img src="' + dataUrl + '" alt="توقيع المستلم">';
+        });
         return;
       }
     });
@@ -10774,6 +11427,20 @@ const r1 = $("btn-labarch-refresh");
       el.addEventListener("click", (e) => {
         const view = e.target.closest("[data-lr-view]");
         if (view) { labOpenViewModal(view.dataset.lrView); return; }
+        // الطلب المرفوض: فتح الاستمارة لصفحة المقاول للتعديل ثم إعادة الإرسال للمختبر
+        const ed = e.target.closest("[data-lr-edit]");
+        if (ed) {
+          const id = ed.dataset.lrEdit;
+          const d = labRequests.find((x) => x.id === id);
+          if (!d) return;
+          if (__labRole === "contractor" && normLabName(d.createdByName) !== normLabName(currentUser && currentUser.name)) {
+            toast("هذا الطلب ليس من طلباتك", true);
+            return;
+          }
+          switchLabView("labreq");
+          labOpenDraftById(id);
+          return;
+        }
         const pdf = e.target.closest("[data-lr-pdf]");
         if (pdf) { labPrintDoc(labRequests.find((x) => x.id === pdf.dataset.lrPdf), "pdf"); return; }
         const pr = e.target.closest("[data-lr-print]");
@@ -10783,6 +11450,37 @@ const r1 = $("btn-labarch-refresh");
   });
 }
 
+// إعادة جلسة المسؤول بعد إنشاء حساب جديد — إنشاء الحساب السحابي ينقل الجلسة مؤقتاً للحساب الجديد
+async function labRestoreAdminSession() {
+  try {
+    const me = await api("/account", { pass401: true });
+    const adminName = (currentUser && currentUser.name) || "";
+    if (me && me.name && normLabName(me.name) === normLabName(adminName)) return;
+    // الجلسة انتقلت للحساب الجديد — إعادة دخول المسؤول بكلماته المعتادة تلقائياً
+    const emp = typeof findEmployee === "function" ? findEmployee(adminName) : "";
+    const attempts = [];
+    if (emp) attempts.push(employeePass(emp));
+    attempts.push(REAL_PASSWORD);
+    let back = false;
+    for (const p of attempts) {
+      try {
+        await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: nameToEmail(adminName), password: p } });
+        back = true;
+        break;
+      } catch (e) {}
+    }
+    if (back) {
+      currentUser = await api("/account");
+    } else {
+      try { currentUser = await api("/account"); } catch (e2) { currentUser = null; }
+      if (!currentUser || normLabName(currentUser.name || "") !== normLabName(adminName)) {
+        toast("تم إنشاء الحساب بنجاح — أعد تسجيل الدخول باسمك لإكمال الإدارة", true);
+        showLoginAgain();
+      }
+    }
+  } catch (e) { /* صامت — يعاد الربط عند الدخول القادم */ }
+}
+
 function labBindAccountsEvents() {
   const add = $("btn-acc-add");
   if (add && add.dataset.labBound !== "1") {
@@ -10790,16 +11488,44 @@ function labBindAccountsEvents() {
     add.addEventListener("click", async () => {
       const name = ($("acc-new-name") && $("acc-new-name").value.trim()) || "";
       const role = ($("acc-new-role") && $("acc-new-role").value) || "contractor";
+      const passRaw = ($("acc-new-pass") && $("acc-new-pass").value.trim()) || "";
       if (!name) { toast("اكتب اسم الحساب", true); return; }
       if (labAccounts.some((a) => normLabName(a.name) === normLabName(name))) { toast("هذا الاسم مضاف مسبقاً", true); return; }
+      // كلمة المرور يحددها المسؤول — إن تُركت فارغة تُستخدم الافتراضية (الأرقام من 1 إلى 7)
+      // المنصة تشترط 8 أحرف فأكثر — تُضاف اللاحقة الثابتة wq لكلمات المرور الأقصر تلقائياً
+      const eff = passRaw || LAB_DEFAULT_PASS;
+      const authPass = eff.length < 8 ? eff + "wq" : eff;
       syncBusy(true);
+      add.disabled = true;
+      const oldTxt = add.textContent;
+      add.textContent = "جارٍ الإضافة...";
       try {
+        // 1) إنشاء الحساب السحابي فوراً بكلمة المرور التي اختارها المسؤول — المالك يدخل بها مباشرة
+        let newUserId = "";
+        let authNote = "";
+        try {
+          const email = nameToEmail(name);
+          if (!email) throw new Error("اكتب اسماً صحيحاً بالحروف (يُشتق منه حساب الدخول)");
+          const nu = await api("/account", { method: "POST", body: { userId: uid(), email: email, password: authPass, name: name } });
+          newUserId = (nu && nu.$id) || "";
+        } catch (eAuth) {
+          if (eAuth.code === "user_already_exists") {
+            // الحساب السحابي موجود من قبل — الدخول سيتم بكلمة المرور السابقة له
+            authNote = "للاسم حساب سحابي سابق — الدخول بكلمة المرور السابقة له (الافتراضية إن لم يغيّرها المالك)";
+          } else {
+            throw eAuth;
+          }
+        }
+        // 2) إعادة جلسة المسؤول تلقائياً بعد إنشاء الحساب
+        await labRestoreAdminSession();
+        // 3) تسجيل الصف في سجل الحسابات والصلاحيات
         await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents", {
           method: "POST",
-          body: { documentId: uid(), data: { name: name, role: role, userId: "", active: "yes", note: "", createdAt: labNowIso().slice(0, 19) } },
+          body: { documentId: uid(), data: { name: name, role: role, userId: newUserId, active: "yes", note: authNote || "كلمة المرور حددها المسؤول عند الإضافة", createdAt: labNowIso().slice(0, 19) } },
         });
-        toast("أُضيف الحساب — الدخول باسمه وكلمة المرور من 1 إلى 7 (1234567)");
+        toast(authNote ? ("أُضيف الحساب — " + authNote) : ("أُضيف الحساب — الدخول باسمه وكلمة المرور التي اخترتها («" + eff + "»)"));
         if ($("acc-new-name")) $("acc-new-name").value = "";
+        if ($("acc-new-pass")) $("acc-new-pass").value = "";
         // المستخدمون الجدد (كامل/مختبر) يحتاجون صلاحيات الطلبات السابقة — مزامنة تلقائية
         if (role === "full" || role === "lab") {
           try {
@@ -10810,7 +11536,7 @@ function labBindAccountsEvents() {
         await renderAccounts();
       } catch (e) {
         toast(e.message || "تعذر إضافة الحساب", true);
-      } finally { syncBusy(false); }
+      } finally { syncBusy(false); add.disabled = false; add.textContent = oldTxt; }
     });
   }
   const resync = $("btn-acc-resync");
@@ -10845,12 +11571,23 @@ function labBindAccountsEvents() {
       if (del) {
         const acc = labAccounts.find((a) => a.$id === del.dataset.accDel);
         if (!acc) return;
-        if (!confirm("إزالة «" + acc.name + "» من قائمة الدخول؟ (لن يستطيع الدخول للمنصة)")) return;
-        try {
-          await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents/" + acc.$id, { method: "DELETE" });
-          toast("أُزيل الحساب من قائمة الدخول");
-          await renderAccounts();
-        } catch (er) { toast(er.message || "تعذر الإزالة", true); }
+        askConfirm("إزالة «" + acc.name + "» من قائمة الدخول؟ (لن يستطيع الدخول للمنصة) — يمكنك التراجع خلال لحظات بعد الإزالة.", async () => {
+          try {
+            await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents/" + acc.$id, { method: "DELETE" });
+            toast("أُزيل الحساب من قائمة الدخول");
+            await renderAccounts();
+            showUndoBar("أُزيل الحساب «" + acc.name + "» — للتراجع اضغط زر التراجع", async () => {
+              const data = Object.assign({}, acc);
+              for (const k of Object.keys(data)) { if (k.charAt(0) === "$") delete data[k]; }
+              await api("/databases/" + DATABASE_ID + "/collections/" + ACC_COL + "/documents", {
+                method: "POST",
+                body: { documentId: acc.$id, data: data },
+              });
+              toast("تم التراجع — أُعيد الحساب إلى قائمة الدخول");
+              await renderAccounts();
+            });
+          } catch (er) { toast(er.message || "تعذر الإزالة", true); }
+        });
       }
     });
     list.addEventListener("change", async (e) => {

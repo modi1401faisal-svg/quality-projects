@@ -3181,7 +3181,8 @@ function translateError(err) {
     user_already_exists: "هذا الاسم مستخدم بالفعل — جرّب الدخول مباشرة",
     user_session_not_found: "انتهت الجلسة — سجّل الدخول من جديد",
     user_unauthorized: "لا تملك صلاحية تنفيذ هذا الإجراء",
-    general_rate_limit_exceeded: "محاولات كثيرة — انتظر لحظة ثم أعد المحاولة",
+    general_rate_limit_exceeded: "طلبات دخول متكررة خلال ثوانٍ قليلة — انتظر دقيقة واحدة ثم اضغط تسجيل الدخول وسيقبل فوراً بلا أي حظر دائم",
+    user_session_already_exists: "الجلسة مفتوحة بالفعل لهذا الحساب — سيتم الدخول مباشرة",
     storage_file_not_found: "الملف غير موجود في السحابة",
     document_missing_attributes: "تعذر الحفظ في السحابة — تحقق من الاتصال وأعد المحاولة",
     general_argument_invalid: "بيانات غير صحيحة — راجع الحقول المدخلة",
@@ -3480,45 +3481,70 @@ async function doLogin(ev) {
   btn.disabled = true;
   btn.textContent = "جارٍ الدخول...";
   try {
-    // إنهاء أي جلسة قائمة صامتاً قبل الدخول — يسمح بتبديل الموظف على نفس الجهاز
-    // (بدونه يفشل الدخول بخطأ «الجلسة نشطة» بعد جلسة سابقة لم تُغلق)
-    try { await api("/account/sessions/current", { method: "DELETE", pass401: true }); } catch (eDel) {}
-    clearFallback();
-    let logged = false;
-    let lastErr = null;
-    for (let ai = 0; ai < attempts.length; ai++) {
-      try {
-        await api("/account/sessions/email", { method: "POST", pass401: true, body: { email, password: attempts[ai] } });
-        logged = true;
-        break;
-      } catch (e) {
-        lastErr = e;
-        // 400 = كلمة مكتوبة أقصر من 8 أحرف — نتابع الصيغ الموسعة بدل التوقف
-        const badCreds = e.status === 401 || e.code === "user_invalid_credentials" || e.status === 400;
-        if (!badCreds) break;    // خطأ آخر (اتصال/معدل) — لا جدوى من المحاولة بكلمة أخرى
+    // الدخول المفتوح بلا أي حد لعدد المرات: إن كانت الجلسة القائمة على هذا الجهاز
+    // لنفس الحساب المطلوب نعيد استخدامها فوراً بلا حذف ولا إنشاء جلسة —
+    // فالتكرار مهما تكرر يفتح التطبيق مباشرة بلا انتظار ولا أي تقييد
+    let me0 = null;
+    try { me0 = await api("/account", { pass401: true }); } catch (eMe) { me0 = null; }
+    if (me0 && me0.email === email) {
+      currentUser = me0;
+    } else {
+      // إنهاء أي جلسة قائمة صامتاً قبل الدخول — يسمح بتبديل الموظف على نفس الجهاز
+      // (بدونه يفشل الدخول بخطأ «الجلسة نشطة» بعد جلسة سابقة لم تُغلق)
+      try { await api("/account/sessions/current", { method: "DELETE", pass401: true }); } catch (eDel) {}
+      clearFallback();
+      let logged = false;
+      let lastErr = null;
+      for (let ai = 0; ai < attempts.length; ai++) {
+        try {
+          await api("/account/sessions/email", { method: "POST", pass401: true, body: { email, password: attempts[ai] } });
+          logged = true;
+          break;
+        } catch (e) {
+          lastErr = e;
+          // «الجلسة موجودة مسبقاً» = كلمة المرور صحيحة والجلسة باقية — نجاح وليس فشلاً
+          if (e.code === "user_session_already_exists") { logged = true; break; }
+          // 400 = كلمة مكتوبة أقصر من 8 أحرف — نتابع الصيغ الموسعة بدل التوقف
+          const badCreds = e.status === 401 || e.code === "user_invalid_credentials" || e.status === 400;
+          if (!badCreds) break;    // خطأ آخر (اتصال/معدل) — لا جدوى من المحاولة بكلمة أخرى
+        }
       }
-    }
-    if (!logged) {
-      const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
-      if (!badCreds) { fail((lastErr && lastErr.message) || "تعذر الدخول — أعد المحاولة"); return; }
-      // الحساب غير موجود بعد → إنشاؤه تلقائياً بكلمة مرور الرقم الوظيفي ثم الدخول
-      const createPass = employeePass(emp);
-      try {
-        await api("/account", { method: "POST", body: { userId: uid(), email, password: createPass, name: emp } });
-        await api("/account/sessions/email", { method: "POST", pass401: true, body: { email, password: createPass } });
-        toast("مرحباً " + emp + "! تم إنشاء حسابك — دخولك مستقبلاً باسمك ورقمك الوظيفي");
-      } catch (e2) {
-        if (e2.code === "user_already_exists") {
+      if (!logged) {
+        const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
+        if (!badCreds) { fail((lastErr && lastErr.message) || "تعذر الدخول — أعد المحاولة"); return; }
+        // الحساب غير موجود بعد → إنشاؤه تلقائياً بكلمة مرور الرقم الوظيفي ثم الدخول.
+        // بعد أول رفض «الحساب موجود» نتذكر ذلك محلياً فلا يتكرر نداء الإنشاء
+        // في كل محاولة — يقلل الطلبات ولا يمنع أي محاولة دخول إضافية
+        const existsKey = "acc-exists-" + email;
+        let knownExists = false;
+        try { knownExists = localStorage.getItem(existsKey) === "1"; } catch (eLs) {}
+        if (!knownExists) {
+          const createPass = employeePass(emp);
+          try {
+            await api("/account", { method: "POST", body: { userId: uid(), email, password: createPass, name: emp } });
+            try { localStorage.setItem(existsKey, "1"); } catch (eLs2) {}
+            await api("/account/sessions/email", { method: "POST", pass401: true, body: { email, password: createPass } });
+            toast("مرحباً " + emp + "! تم إنشاء حسابك — دخولك مستقبلاً باسمك ورقمك الوظيفي");
+          } catch (e2) {
+            if (e2.code === "user_already_exists") {
+              try { localStorage.setItem(existsKey, "1"); } catch (eLs3) {}
+              fail(isJob
+                ? "تعذر الدخول بالرقم الوظيفي — هذا الحساب له كلمة مرور شخصية غيّرها الموظف من زر «كلمة المرور» سابقاً"
+                : "كلمة المرور غير صحيحة");
+            } else {
+              fail(e2.message);
+            }
+            return;
+          }
+        } else {
           fail(isJob
             ? "تعذر الدخول بالرقم الوظيفي — هذا الحساب له كلمة مرور شخصية غيّرها الموظف من زر «كلمة المرور» سابقاً"
             : "كلمة المرور غير صحيحة");
-        } else {
-          fail(e2.message);
+          return;
         }
-        return;
       }
+      currentUser = await api("/account");
     }
-    currentUser = await api("/account");
     // الأقسام الجديدة: تحديد دور الموظف الكامل وتسجيله في سجل الحسابات قبل الفتح
     if (window.__labReady && typeof labResolveRole === "function") { try { await labResolveRole(); } catch (eLab) {} }
     await enterApp();
@@ -9564,45 +9590,68 @@ async function labDoLogin(ev, role) {
   btn.disabled = true;
   btn.textContent = "جارٍ الدخول...";
   try {
-    // إنهاء أي جلسة قائمة قبل الدخول (تبديل المستخدم على نفس الجهاز)
-    try { await api("/account/sessions/current", { method: "DELETE", pass401: true }); } catch (eDel) {}
-    clearFallback();
-    let logged = false;
-    let lastErr = null;
-    for (let ai = 0; ai < attempts.length; ai++) {
-      try {
-        await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: email, password: attempts[ai] } });
-        logged = true;
-        break;
-      } catch (e) {
-        lastErr = e;
-        // 400 = كلمة المرور المكتوبة أقصر من 8 أحرف (مثل الرقم الوظيفي المجرد) —
-        // نتابع المحاولات الأطول بدل التوقف (الصيغة الموسعة +wq هي المقبولة)
-        const badCreds = e.status === 401 || e.code === "user_invalid_credentials" || e.status === 400;
-        if (!badCreds) break;
-      }
-    }
-    if (!logged) {
-      const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
-      if (!badCreds) { fail((lastErr && lastErr.message) || "تعذر الدخول — أعد المحاولة"); return; }
-      // الحساب غير موجود بعد → إنشاؤه تلقائياً ثم الدخول — لأصحاب الصلاحية الكاملة
-      // يُنشأ الحساب بكلمة المرور الوظيفية بدل الافتراضية
-      const adminEmp = (typeof isFullAdmin === "function" && isFullAdmin(name) && typeof findEmployee === "function") ? findEmployee(name) : "";
-      const createPass = adminEmp ? employeePass(adminEmp) : LAB_DEFAULT_PASS + "wq";
-      try {
-        await api("/account", { method: "POST", body: { userId: uid(), email: email, password: createPass, name: name } });
-        await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: email, password: createPass } });
-        logged = true;
-      } catch (e2) {
-        if (e2.code === "user_already_exists") {
-          fail("تعذر الدخول — الاسم مسجل بكلمة مرور أخرى. جرّب كلمة المرور التي حددها المسؤول عند إضافة اسمك، أو كلمة مرورك الشخصية إن غيّرتها سابقاً");
-        } else {
-          fail(e2.message || translateError(e2));
+    // الدخول المفتوح بلا أي حد لعدد المرات: إن كانت الجلسة القائمة على هذا الجهاز
+    // لنفس الحساب المطلوب نعيد استخدامها فوراً بلا حذف ولا إنشاء جلسة —
+    // فالتكرار مهما تكرر يفتح التطبيق مباشرة بلا انتظار ولا أي تقييد
+    let me0 = null;
+    try { me0 = await api("/account", { pass401: true }); } catch (eMe) { me0 = null; }
+    if (me0 && me0.email === email) {
+      currentUser = me0;
+    } else {
+      // إنهاء أي جلسة قائمة قبل الدخول (تبديل المستخدم على نفس الجهاز)
+      try { await api("/account/sessions/current", { method: "DELETE", pass401: true }); } catch (eDel) {}
+      clearFallback();
+      let logged = false;
+      let lastErr = null;
+      for (let ai = 0; ai < attempts.length; ai++) {
+        try {
+          await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: email, password: attempts[ai] } });
+          logged = true;
+          break;
+        } catch (e) {
+          lastErr = e;
+          // «الجلسة موجودة مسبقاً» = كلمة المرور صحيحة والجلسة باقية — نجاح وليس فشلاً
+          if (e.code === "user_session_already_exists") { logged = true; break; }
+          // 400 = كلمة المرور المكتوبة أقصر من 8 أحرف (مثل الرقم الوظيفي المجرد) —
+          // نتابع المحاولات الأطول بدل التوقف (الصيغة الموسعة +wq هي المقبولة)
+          const badCreds = e.status === 401 || e.code === "user_invalid_credentials" || e.status === 400;
+          if (!badCreds) break;
         }
-        return;
       }
+      if (!logged) {
+        const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
+        if (!badCreds) { fail((lastErr && lastErr.message) || "تعذر الدخول — أعد المحاولة"); return; }
+        // الحساب غير موجود بعد → إنشاؤه تلقائياً ثم الدخول — لأصحاب الصلاحية الكاملة
+        // يُنشأ الحساب بكلمة المرور الوظيفية بدل الافتراضية.
+        // بعد أول رفض «الحساب موجود» نتذكر ذلك محلياً فلا يتكرر نداء الإنشاء
+        // في كل محاولة — يقلل الطلبات ولا يمنع أي محاولة دخول إضافية
+        const existsKey = "acc-exists-" + email;
+        let knownExists = false;
+        try { knownExists = localStorage.getItem(existsKey) === "1"; } catch (eLs) {}
+        if (!knownExists) {
+          const adminEmp = (typeof isFullAdmin === "function" && isFullAdmin(name) && typeof findEmployee === "function") ? findEmployee(name) : "";
+          const createPass = adminEmp ? employeePass(adminEmp) : LAB_DEFAULT_PASS + "wq";
+          try {
+            await api("/account", { method: "POST", body: { userId: uid(), email: email, password: createPass, name: name } });
+            try { localStorage.setItem(existsKey, "1"); } catch (eLs2) {}
+            await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: email, password: createPass } });
+            logged = true;
+          } catch (e2) {
+            if (e2.code === "user_already_exists") {
+              try { localStorage.setItem(existsKey, "1"); } catch (eLs3) {}
+              fail("تعذر الدخول — الاسم مسجل بكلمة مرور أخرى. جرّب كلمة المرور التي حددها المسؤول عند إضافة اسمك، أو كلمة مرورك الشخصية إن غيّرتها سابقاً");
+            } else {
+              fail(e2.message || translateError(e2));
+            }
+            return;
+          }
+        } else {
+          fail("تعذر الدخول — الاسم مسجل بكلمة مرور أخرى. جرّب كلمة المرور التي حددها المسؤول عند إضافة اسمك، أو كلمة مرورك الشخصية إن غيّرتها سابقاً");
+          return;
+        }
+      }
+      currentUser = await api("/account");
     }
-    currentUser = await api("/account");
     // أصحاب الصلاحية الكاملة المصرّح لهم (ماجد، موضعي وكل الموظفين) يدخلون مباشرة
     // بالصلاحية الكاملة من أي تبويب اختاروه بالخطأ — لا يُقبَل بهم كمقاول أو مراقب
     if (role !== "full" && typeof isFullAdmin === "function" && isFullAdmin(currentUser.name || name)) {

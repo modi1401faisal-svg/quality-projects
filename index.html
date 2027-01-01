@@ -2670,6 +2670,17 @@ input.lic-locked, textarea.lic-locked {
     .lab-print-page { background: #F5EFE1 !important; padding: 18px !important; }
     .lab-print-page .lab-letter.lc-sheet { padding: 26px 28px 28px !important; border: 1px solid #E0D5BC !important; box-shadow: none !important; border-radius: 8px !important; background: #FFFCF4 !important; }
     .lab-print-page .lc-stamp-rs, .lab-print-page .lc-stamp-rm, .lab-print-page .lc-stamp-tools { display: none !important; }
+    /* الطباعة وPDF: كل قيمة تُطبع داخل مربع مُحدَّد — رقم الترخيص واسم المقاول والجهة المالكة وبقية الحقول */
+    .lab-print-page .lc-in > span.lr-tx { display: block; border: 1.5px solid #B89A5A; border-radius: 8px; padding: 8px 10px; min-height: 38px; background: #FFFDF7; color: var(--navy-dark); font-weight: 700; font-size: 13.5px; line-height: 1.6; }
+    .lab-print-page .lc-in.lc-wide > span.lr-tx { min-height: 60px; white-space: pre-wrap; }
+    .lab-print-page .lr-total-row2 > span.lr-tx, .lab-print-page .lr-total-box > span.lr-tx, .lab-print-page .lr-eng-row > span.lr-tx, .lab-print-page .lr-final-row > span.lr-tx { display: inline-block; border: 1.5px solid #B89A5A; border-radius: 8px; padding: 6px 10px; min-width: 110px; min-height: 32px; background: #FFFDF7; color: var(--navy-dark); font-weight: 700; font-size: 13px; line-height: 1.5; vertical-align: middle; }
+    .lab-print-page .lr-total-row2 > span.lr-tx { min-width: 90px; }
+    .lab-print-page .lr-att-chip { border: 1.5px solid #B89A5A !important; background: #FFFDF7 !important; padding: 5px 9px; border-radius: 8px; }
+    .lab-print-page .lc-grid, .lab-print-page .lc-grid-form { gap: 10px 12px; }
+    /* تثبيت ورقة A4: عرض الورقة ثابت ولا يتأثر بطول البيانات — الصفحات الزائدة تُقص على حدود A4 */
+    .lab-print-page.lc-sheet, .lab-print-page { width: 794px !important; max-width: 794px !important; min-height: 1123px; }
+    .lab-print-page .lc-section { break-inside: avoid; page-break-inside: avoid; }
+    @media print { .lab-print-page.lc-sheet, .lab-print-page { width: 100% !important; max-width: 100% !important; min-height: 0; } }
     /* طباعة الصفحات الجديدة داخل منطقة الطباعة تُخفي أدوات العرض */
     @media print {
       .lab-no-print, .lab-actions-bar, .lr-form-actions { display: none !important; }

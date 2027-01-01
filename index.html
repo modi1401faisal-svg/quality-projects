@@ -2648,6 +2648,28 @@ input.lic-locked, textarea.lic-locked {
       .ll-plus { width: 48px; height: 48px; font-size: 28px; }
       .ll-title { font-size: 16px; }
     }
+    /* ===== الأختام الحرة داخل الورقة: كل جهة تضع ختمها وتحركه وتغير حجمه، ويُحفظ الموضع ===== */
+    .lab-letter.lc-sheet { position: relative; }
+    .lc-stamp { position: absolute; z-index: 5; line-height: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
+    .lc-stamp img { width: 100%; height: auto; display: block; }
+    .lc-stamp.lc-stamp-edit { cursor: move; outline: 2px dashed #C9A961; outline-offset: 2px; }
+    .lc-stamp-rs { position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--navy); border: 2px solid #FFFFFF; cursor: nwse-resize; }
+    .lc-stamp-rm { position: absolute; left: -9px; top: -9px; width: 22px; height: 22px; border-radius: 50%; background: #9B2C26; color: #FFFFFF; border: 2px solid #FFFFFF; cursor: pointer; font-size: 11px; line-height: 1; padding: 0; font-family: inherit; }
+    .lc-stamp-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 12px; color: var(--earth-dark); }
+    .lc-stamp-hint { font-size: 11.5px; color: var(--muted); }
+    .lab-print-page .lc-stamp { outline: none !important; }
+    /* صندوق «الملاحظات» داخل ورقة الفحص ووقت التسليم للاستشاري */
+    .lr-total-row2 { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; flex-wrap: wrap; }
+    .lr-total-row2 input[type="time"] { flex: 0 0 120px; padding: 7px 10px; border: 1.6px solid #C9A961; border-radius: 8px; font-family: inherit; font-size: 13.5px; background: #FFFDF7; color: var(--navy-dark); }
+    /* قائمة المسودات في صفحة الفحص: فتح وحذف بجانب كل مسودة */
+    .lab-drafts-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
+    .lab-draft-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #FBF7EC; border: 1.5px solid #E3D9BF; border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+    .ldr-lic { font-weight: 800; color: var(--navy); }
+    .ldr-empty { font-size: 12.5px; color: var(--muted); }
+    /* طباعة الورقة بنفس تصميم التطبيق */
+    .lab-print-page { background: #F5EFE1 !important; padding: 18px !important; }
+    .lab-print-page .lab-letter.lc-sheet { padding: 26px 28px 28px !important; border: 1px solid #E0D5BC !important; box-shadow: none !important; border-radius: 8px !important; background: #FFFCF4 !important; }
+    .lab-print-page .lc-stamp-rs, .lab-print-page .lc-stamp-rm, .lab-print-page .lc-stamp-tools { display: none !important; }
     /* طباعة الصفحات الجديدة داخل منطقة الطباعة تُخفي أدوات العرض */
     @media print {
       .lab-no-print, .lab-actions-bar, .lr-form-actions { display: none !important; }
@@ -2863,7 +2885,7 @@ input.lic-locked, textarea.lic-locked {
         </div>
         <div class="lab-launch-meta lab-no-print">
           <span id="labreq-count" class="lr-status st-draft" style="font-size:12.5px;white-space:normal">عدد طلباتك: 0</span>
-          <select id="labreq-drafts" title="فتح مسودة محفوظة أو طلب مرفوض للتعديل — قائمة طلباتك الكاملة في صفحة «طلباتي»"><option value="">— مسوداتي المحفوظة —</option></select>
+          <div id="labreq-drafts-list" class="lab-drafts-list" title="مسوداتك المحفوظة والطلبات المرفوضة — قائمة طلباتك الكاملة في صفحة «طلباتي»"></div>
         </div>
         <div id="lab-sheet-bar"></div>
         <div id="labreq-form-body"></div>
@@ -9707,6 +9729,20 @@ let labAccounts = [];             // صفوف سجل الحسابات
 let labDraft = null;              // الطلب تحت التحرير في صفحة المقاول
 let labDraftStampData = "";       // توقيع مهندس جديد بانتظار الحفظ (صورة حية)
 let labHoldCollect = false;       // إضافة/حذف صف فحص: لا يُعاد جمع الجدول من الشاشة قبل البناء (الصف الجديد ليس فيها بعد)
+// الطلب المرفوض لا يُعاد إرساله للمختبر إلا بعد تعديل فعلي — بصمة المحتوى عند الفتح تُقارن عند الإرسال
+let labRejectedHash = "";
+function labDraftHash(d) {
+  return JSON.stringify([d.licenseNumber, d.contractorName, d.ownerEntity, d.totalLength, d.engineerName,
+    (d.tests || []).map((t) => [t.type, t.length, t.depth]), (d.attachments || []).length, (d._pendingAtts || []).length,
+    (d.stampFileId || labDraftStampData) ? 1 : 0, d.stampC ? [d.stampC.id, d.stampC.x, d.stampC.y, d.stampC.w] : null]);
+}
+function labResendAllowed() { return !labDraft || labDraft.status !== "rejected" || labDraftHash(labDraft) !== labRejectedHash; }
+function labUpdateResendState() {
+  if (!labDraft || labDraft.status !== "rejected") return;
+  try { labCollectDraft(); } catch (e) {}
+  const dis = !labResendAllowed();
+  ["lr-btn-send", "lr-btn-resend-rej"].forEach((id) => { const b = document.getElementById(id); if (b) { b.disabled = dis; b.title = dis ? "عدّل الاستمارة أولاً ثم أعد الإرسال" : ""; } });
+}
 let labReviewId = null;           // معرف الطلب المفتوح للمراجعة في صفحة المختبر
 let labPollTimer = null;
 let labSeenKey = "";
@@ -10061,6 +10097,9 @@ function labMapDoc(d) {
     totalLength: d.totalLength || "",
     engineerName: d.engineerName || "",
     stampFileId: d.stampFileId || "",
+    stampC: lcParse(d.contractorStamp, null),
+    stampL: lcParse(d.labStamp, null),
+    labNotes: d.labNotes || "",
     finalSection: fin,
     status: d.status || "draft",
     archiveNo: d.archiveNo || "",
@@ -10354,6 +10393,14 @@ async function labPoll() {
         labBeep();
         if (labCurView === "labinbox") renderLabInbox(true);
       }
+      // تنبيه الطلبات المتأخرة 3 أيام التي لم يفتحها المستلم بعد — الأحمر يزول عند فتح الطلب
+      const odOpen = labRequests.filter((x) => labOverdue(x));
+      if (odOpen.length && Date.now() - labOverdueLast > 5 * 60 * 1000) {
+        labOverdueLast = Date.now();
+        toast("تنبيه: " + odOpen.length + " طلباً مضى عليه 3 أيام دون مراجعة — افتح «طلبات المختبر» (الطلب المعلَّم بالأحمر)");
+        labBeep();
+        if (labCurView === "labinbox") renderLabInbox(true);
+      }
       labUpdateBadges();
     }
     // تنبيه المقاول بقرار المختبر
@@ -10518,7 +10565,7 @@ function labSaveMySign(dataUrl) { try { window.localStorage.setItem(labSavedSign
 // لوحة التوقيع الحي المشتركة — تُستخدم لتوقيع مهندس المشروع وتوقيع المستلم (أحمد سعيد):
 // رسم بالإصبع أو الماوس، لصق صورة توقيع منسوخة من الجهاز (Ctrl+V)، اختيار صورة من الملفات
 let labSignCb = null;
-function labOpenSignPad(title, onDone) {
+function labOpenSignPad(title, onDone, initialSrc) {
   labSignCb = onDone || null;
   let ov = $("lab-sign-overlay");
   if (!ov) {
@@ -10559,6 +10606,20 @@ function labOpenSignPad(title, onDone) {
   cv.height = Math.round(230 * dpr);
   ctx.scale(dpr, dpr);
   ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#111111";
+  // عرض التوقيع الحالي على اللوحة عند فتحها حتى يكون «المسح» مسحاً فعلياً للتوقيع القائم
+  // (صورة حية dataURL أو ملف محفوظ في المستودع يُجلب بالجلسة)
+  if (initialSrc) {
+    if (String(initialSrc).indexOf("data:") === 0) {
+      loadSrc(initialSrc);
+    } else {
+      const fid0 = (String(initialSrc).match(/\/files\/([^\/?]+)/) || [])[1];
+      if (fid0) {
+        apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + fid0 + "/view")
+          .then((blob) => { const fr0 = new FileReader(); fr0.onload = () => loadSrc(fr0.result); fr0.readAsDataURL(blob); })
+          .catch(() => {});
+      }
+    }
+  }
   const cssH = 230;
   let drawing = false, lastX = 0, lastY = 0;
   const pos = (e) => {
@@ -10674,9 +10735,15 @@ function labOpenSignPad(title, onDone) {
   ov.addEventListener("click", (e) => {
     if (e.target === ov) { close(); return; }
     if (e.target.closest("#lab-sign-ok")) {
-      if (!hasInk) { toast("اللوحة فارغة — وقّع أو الصق صورة التوقيع أولاً", true); return; }
-      const dataUrl = cv.toDataURL("image/png");
       const cb = labSignCb;
+      // اللوحة فارغة بعد «المسح» = طلب إزالة التوقيع الحالي (إعادة توقيع أو تركه فارغاً)
+      if (!hasInk) {
+        const okEmpty = confirm("اللوحة فارغة — هل تريد إزالة التوقيع الحالي؟");
+        close();
+        if (okEmpty && cb) cb("");
+        return;
+      }
+      const dataUrl = cv.toDataURL("image/png");
       close();
       if (cb) cb(dataUrl);
     }
@@ -10785,7 +10852,7 @@ function labLetterheadHtml(doc, mode) {
   const canAddRow = mode === "edit" && (!d || labCanEditContractor(d)) && ((d && d.tests) || []).length < LAB_TYPES.length;
 
   return (
-    '<div class="lab-letter lr-form-v2' + (mode === "print" ? "" : " lc-sheet") + '">' +
+    '<div class="lab-letter lr-form-v2 lc-sheet">' +
     '<div class="lr-head">' +
       '<div class="lr-kingdom">المملكة العربية السعودية<br>وزارة البلديات والإسكان<br>أمانة الأحساء</div>' +
       '<div class="lr-logo-center"><img class="lr-logo-img" src="' + LOGO_URL + '" alt="شعار أمانة الأحساء"></div>' +
@@ -10812,8 +10879,19 @@ function labLetterheadHtml(doc, mode) {
       (canAddRow ? '<button type="button" class="btn-ghost lr-add-row lab-no-print" id="lr-add-row">+ إضافة نوع فحص</button>' : "") +
     "</div>" +
 
+    // صندوق «الملاحظات» لمستلم المختبر — يكتبها في المراجعة وتظهر للمقاول بعد القرار وفي الطباعة
+    '<div class="lc-section">' +
+      '<div class="lc-section-title">ثالثاً: الملاحظات <span class="lc-auto">' + (mode === "review" ? "يكتبها مستلم المختبر عند المراجعة" : "ملاحظات مستلم المختبر") + "</span></div>" +
+      '<div class="lc-grid lc-grid-form">' +
+        (mode === "review"
+          ? '<label class="lc-in lc-wide"><span>الملاحظات</span><textarea id="lr-lab-notes" placeholder="اكتب الملاحظات على هذا الطلب هنا">' + esc(d.labNotes || "") + "</textarea></label>"
+          : lcField("الملاحظات", d.labNotes, "", "pre")) +
+      "</div></div>" +
+
     '<div class="lr-below">' +
-      '<div class="lr-total-box"><span>الطول الكلي للحفر في الترخيص ……….</span><input type="number" step="0.01" min="0" id="lr-total" value="' + esc(d.totalLength || "") + '" placeholder="الطول الكلي"' + cRO + "></div>" +
+      '<div class="lr-total-box"><span>الطول الكلي للحفر في الترخيص ……….</span><input type="number" step="0.01" min="0" id="lr-total" value="' + esc(d.totalLength || "") + '" placeholder="الطول الكلي"' + cRO + ">" +
+        // تحت جملة الطول الكلي: وقت تسليم الشهادة للاستشاري من المقاول (ساعة ودقيقة)
+        '<div class="lr-total-row2"><span>وقت تسليمها للاستشاري من المقاول (س)…(د)..</span><input type="time" id="lr-consultant-time" value="' + esc(fin.consultantTime || "") + '"' + cRO + "></div></div>" +
       '<div class="lr-eng-box">' +
         '<div class="lr-eng-title">مهندس المشروع</div>' +
         '<div class="lr-eng-row"><b>الاسم:</b><input type="text" id="lr-eng-name" value="' + esc(d.engineerName || "") + '"' + cRO + "></div>" +
@@ -10830,6 +10908,11 @@ function labLetterheadHtml(doc, mode) {
       '<div class="lr-final-row"><b>التاريخ:</b><input type="date" id="lr-final-date" value="' + esc(fin.date || "") + '"' + finRO + "></div>" +
       (mode === "edit" ? '<div style="font-size:11.5px;color:var(--muted);margin-top:6px">هذا القسم خاص بالمختبر — لا يستطيع المقاول الكتابة فيه، ويظهر له بعد إقرار الطلب.</div>' : "") +
     "</div>" +
+    // الأختام: كل جهة تضع ختمها بحرية داخل الورقة — ختم المقاول يحرّكه المقاول فقط في وضع التحرير،
+    // وختم المختبر يحرّكه المراجع فقط في وضع المراجعة، ويُحفظ الموضع والحجم ويظهران في الطباعة وPDF
+    lcStampToolsHtml("lab", d, mode) +
+    lcStampLayerHtml(d.stampC, "c", mode === "edit" && (!d || labCanEditContractor(d))) +
+    lcStampLayerHtml(d.stampL, "l", mode === "review") +
   "</div>");
 }
 
@@ -10837,7 +10920,7 @@ function labLetterheadHtml(doc, mode) {
 function labNewDraft() {
   labDraft = {
     id: null, licenseNumber: "", contractorName: __labRole === "contractor" ? ((currentUser && currentUser.name) || "") : "",
-    ownerEntity: "", attachments: [], tests: [], totalLength: "", engineerName: "", stampFileId: "",
+    ownerEntity: "", attachments: [], tests: [], totalLength: "", engineerName: "", stampFileId: "", stampC: null, stampL: null, labNotes: "",
     finalSection: {}, status: "draft", archiveNo: "", createdByName: (currentUser && currentUser.name) || "",
     createdById: "", createdAt: "", updatedAt: "", history: [], _pendingAtts: [],
   };
@@ -10885,12 +10968,61 @@ function renderLabReqPage() {
 }
 
 function labRenderDraftsSelect(allMine) {
-  const sel = $("labreq-drafts");
-  if (!sel) return;
+  const list = $("labreq-drafts-list");
+  if (!list) return;
   const open = (allMine || []).filter((d) => d.status === "draft" || d.status === "rejected");
-  const cur = sel.value;
-  sel.innerHTML = '<option value="">— مسوداتي المحفوظة' + (open.length ? " (" + open.length + ")" : "") + " —</option>" +
-    open.map((d) => '<option value="' + d.id + '"' + (cur === d.id ? " selected" : "") + ">" + esc(d.licenseNumber || "بدون رقم") + " — " + (LAB_STATUS_AR[d.status] || d.status) + (d.archiveNo ? " — أرشيف " + esc(d.archiveNo) : "") + "</option>").join("");
+  const sig = JSON.stringify(open.map((d) => [d.id, d.status, d.updatedAt, d.archiveNo]));
+  if (list.dataset.sig === sig) return;
+  list.dataset.sig = sig;
+  list.innerHTML = open.length
+    ? open.map((d) =>
+        '<div class="lab-draft-row">' +
+          '<span class="ldr-lic">رخصة ' + esc(d.licenseNumber || "بدون رقم") + "</span>" +
+          labStatusChip(d.status) +
+          (d.archiveNo ? '<span class="li-meta">أرشيف ' + esc(d.archiveNo) + "</span>" : "") +
+          '<span class="li-spacer"></span>' +
+          (d.status === "draft"
+            ? '<button type="button" class="mini-btn" data-lr-open-draft="' + d.id + '">فتح</button>' +
+              '<button type="button" class="mini-btn danger" data-lr-del-draft="' + d.id + '">حذف</button>'
+            : '<button type="button" class="mini-btn" data-lr-open-draft="' + d.id + '">تعديل وإعادة الإرسال</button>') +
+        "</div>").join("")
+    : '<div class="ldr-empty">لا توجد مسودات محفوظة — اضغط «طلب جديد» لبدء ورقة، وتابع قرار المختبر على طلباتك في «طلباتي»</div>';
+}
+
+// حذف مسودة من قائمة المسودات (للمقاول صاحبها)
+async function labDeleteDraftById(id) {
+  const d = labRequests.find((x) => x.id === id);
+  if (!d) { toast("لم يُعثر على المسودة", true); return; }
+  if (__labRole === "contractor" && normLabName(d.createdByName) !== normLabName(currentUser && currentUser.name)) { toast("هذه المسودة ليست من طلباتك", true); return; }
+  askConfirm("حذف مسودة (ترخيص " + (d.licenseNumber || "بدون رقم") + ") نهائياً؟", async () => {
+    try {
+      await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents/" + id, { method: "DELETE" });
+      if (labDraft && labDraft.id === id) { labDraft = null; labDraftStampData = ""; }
+      await labRefreshData(true);
+      renderLabReqPage();
+      toast("حُذفت المسودة");
+    } catch (e) { toast(e.message || "تعذر الحذف", true); }
+  });
+}
+
+// حذف طلب من الأرشيفين وكل ملفاته — لموضي وماجد فقط
+async function labDeleteRequest(id) {
+  if (!(typeof isAccountsAdmin === "function" && isAccountsAdmin())) { toast("حذف الطلبات لموضي وماجد فقط", true); return; }
+  const d = labRequests.find((x) => x.id === id);
+  if (!d) return;
+  askConfirm("حذف الطلب (ترخيص " + (d.licenseNumber || "—") + (d.archiveNo ? " — أرشيف " + d.archiveNo : "") + ") وكل ملفاته نهائياً؟", async () => {
+    try {
+      const files = [];
+      (d.attachments || []).forEach((a) => { const f = a.fileId || (String(a.url || "").match(/\/files\/([^\/?]+)/) || [])[1]; if (f) files.push(f); });
+      [d.stampFileId, d.finalSection && d.finalSection.signFileId, d.stampC && d.stampC.id, d.stampL && d.stampL.id].forEach((f) => { if (f) files.push(f); });
+      for (const f of files) { try { await api("/storage/buckets/" + BUCKET_ID + "/files/" + f, { method: "DELETE" }); } catch (e) {} }
+      await api("/databases/" + DATABASE_ID + "/collections/" + LAB_REQ_COL + "/documents/" + id, { method: "DELETE" });
+      if (labDraft && labDraft.id === id) { labDraft = null; labDraftStampData = ""; }
+      toast("حُذف الطلب وملفاته");
+      await labRefreshData(true);
+      renderLabReqPage();
+    } catch (e) { toast(e.message || "تعذر الحذف — قد لا تملك صلاحية الحذف على هذا الطلب", true); }
+  });
 }
 
 function renderLabDraft(force) {
@@ -10904,6 +11036,7 @@ function renderLabDraft(force) {
   if (freshSame && freshSame.status !== d0.status) {
     labDraft = JSON.parse(JSON.stringify(freshSame));
     labDraftStampData = "";
+    labRejectedHash = labDraft.status === "rejected" ? labDraftHash(labDraft) : "";
   } else if (!labHoldCollect && body.dataset.lrDraftId === String(d0.id || "new") && labCanEditContractor(d0)) {
     try { labCollectDraft(); } catch (ePreserve) {}
   }
@@ -10929,9 +11062,10 @@ function renderLabDraft(force) {
     const rejComments = (d.tests || []).filter((t) => t.decision === "رفض" && t.comment).map((t) => "• " + t.type + ": " + t.comment);
     alertHtml = '<div class="lr-alert bad"><b>الطلب مرفوض من المختبر — راجع أسباب الرفض ثم عدّل الاستمارة وأعد الإرسال للمختبر:</b><br>' +
       (rejComments.length ? rejComments.map((c) => esc(c)).join("<br>") : "راجع تعليقات المختبر في جدول الفحص أدناه") +
+      (d.labNotes ? "<br>• الملاحظات: " + esc(d.labNotes) : "") +
       '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
       '<button type="button" class="btn-ghost" id="lr-btn-fix-rej" style="border-color:#9B2C2C;color:#9B2C2C">تعديل أسباب الرفض</button>' +
-      '<button type="button" class="btn-primary" id="lr-btn-resend-rej">إعادة الإرسال للمختبر</button>' +
+      '<button type="button" class="btn-primary" id="lr-btn-resend-rej"' + (labResendAllowed() ? "" : " disabled") + '>إعادة الإرسال للمختبر</button>' +
       "</div></div>";
   } else if (d.id) {
     alertHtml = '<div class="lr-alert warn">مسودة محفوظة — أكمل البيانات ثم «حفظ وإرسال للمختبر» عند الجاهزية.</div>';
@@ -10948,7 +11082,7 @@ function renderLabDraft(force) {
     const isRej = d.status === "rejected";
     actionsHtml =
       '<button type="button" class="btn-ghost" id="lr-btn-save">' + (isRej ? "تعديل أسباب الرفض وحفظ" : "حفظ (مسودة)") + "</button>" +
-      '<button type="button" class="btn-primary" id="lr-btn-send">' + (isRej ? "إعادة الإرسال للمختبر" : "حفظ وإرسال للمختبر") + "</button>" +
+      '<button type="button" class="btn-primary" id="lr-btn-send"' + (labResendAllowed() ? "" : " disabled") + '>' + (isRej ? "إعادة الإرسال للمختبر" : "حفظ وإرسال للمختبر") + "</button>" +
       (d.id ? '<button type="button" class="mini-btn danger" id="lr-btn-delete" style="padding:9px 14px">حذف المسودة</button>' : "");
   }
   body.innerHTML =
@@ -10979,9 +11113,11 @@ function labBindReqEvents() {
       const slot = e.target.closest("#lr-stamp-slot");
       if (slot && labCanEditContractor(labDraft)) {
         labOpenSignPad("توقيع مهندس المشروع — رسم أو لصق صورة التوقيع", (dataUrl) => {
+          // المسح (dataUrl فارغ) يزيل التوقيع الحالي محلياً ويُثبت عند الحفظ
           labDraftStampData = dataUrl;
-          renderLabDraft();
-        });
+          if (!dataUrl && labDraft) labDraft.stampFileId = "";
+          renderLabDraft(true);
+        }, labDraftStampData || ((labDraft && labDraft.stampFileId) ? (ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + labDraft.stampFileId + "/view?project=" + PROJECT_ID) : ""));
         return;
       }
       // خانة المرفقات الإلزامية: رفع ملفات أو صور (حتى 5) أو تصوير مباشر
@@ -11087,12 +11223,21 @@ function labBindReqEvents() {
       }
     });
   }
-  // فتح مسودة محفوظة أو طلب مرفوض من القائمة المنسدلة المختصرة
-  const draftsSel = $("labreq-drafts");
-  if (draftsSel && draftsSel.dataset.labBound !== "1") {
-    draftsSel.dataset.labBound = "1";
-    draftsSel.addEventListener("change", () => {
-      if (draftsSel.value) { labOpenDraftById(draftsSel.value); draftsSel.value = ""; }
+  // حالة إعادة الإرسال للمطلب المرفوض تتحدث مع كل تعديل في الاستمارة
+  if (formBody && formBody.dataset.resendBound !== "1") {
+    formBody.dataset.resendBound = "1";
+    formBody.addEventListener("input", () => labUpdateResendState());
+    formBody.addEventListener("change", () => labUpdateResendState());
+  }
+  // قائمة المسودات: فتح أو حذف كل مسودة بجانبها
+  const draftsList = $("labreq-drafts-list");
+  if (draftsList && draftsList.dataset.labBound !== "1") {
+    draftsList.dataset.labBound = "1";
+    draftsList.addEventListener("click", (e) => {
+      const op = e.target.closest("[data-lr-open-draft]");
+      if (op) { labOpenDraftById(op.dataset.lrOpenDraft); return; }
+      const del = e.target.closest("[data-lr-del-draft]");
+      if (del) labDeleteDraftById(del.dataset.lrDelDraft);
     });
   }
   const newBtn = $("btn-labreq-new");
@@ -11112,6 +11257,7 @@ function labOpenDraftById(id) {
   labDraft = JSON.parse(JSON.stringify(d));
   if (!labDraft._pendingAtts) labDraft._pendingAtts = [];
   labDraftStampData = "";
+  labRejectedHash = labDraft.status === "rejected" ? labDraftHash(labDraft) : "";
   renderLabReqPage();
   try { $("labreq-form-body").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
 }
@@ -11127,6 +11273,7 @@ function labCollectDraft() {
   d.engineerName = val("lr-eng-name");
   const fin = d.finalSection || {};
   fin.engDate = val("lr-eng-date");
+  fin.consultantTime = val("lr-consultant-time");
   d.finalSection = fin;
   // الصفوف تُقرأ من الشاشة بترتيبها — الصف بلا نوع فحص لا يُحفظ
   d.tests = labRowsFromDom(false);
@@ -11138,6 +11285,8 @@ async function labSaveDraft(andSend) {
   if (!labDraft) return;
   labCollectDraft();
   const d = labDraft;
+  // الطلب المرفوض لا يُعاد إرساله قبل تعديل فعلي في الاستمارة
+  if (andSend && d.status === "rejected" && !labResendAllowed()) { toast("عدّل الاستمارة أولاً (بيانات أو مرفقات أو توقيع أو ختم) ثم أعد الإرسال للمختبر", true); return; }
   if (andSend) {
     // جولة مراجعة جديدة: قرار المختبر السابق (قبول/رفض وتعليقاته) لا ينتقل مع الطلب المُعاد إرساله
     // حتى تصل المراجعة للمختبر نظيفة تماماً فيقرر من جديد على التعديلات الجديدة دون تأثر بالقرار القديم
@@ -11186,6 +11335,7 @@ async function labSaveDraft(andSend) {
         totalLength: d.totalLength || "",
         engineerName: d.engineerName || "",
         stampFileId: d.stampFileId || "",
+        contractorStamp: JSON.stringify(d.stampC || null),
         finalSection: JSON.stringify(d.finalSection || {}),
         status: andSend ? "submitted" : "draft",
         createdByName: d.createdByName || (currentUser && currentUser.name) || "",
@@ -11285,6 +11435,14 @@ async function labDeleteDraft() {
    ============================================================ */
 
 // ========================= صفحة طلبات المختبر =========================
+// الطلب المرسل الذي مضى عليه 3 أيام دون مراجعة يظهر بالأحمر مع تنبيه —
+// ويزول الأحمر بمجرد أن يفتحه المستلم في المختبر لمراجعته
+let labOverdueLast = 0;
+function labOverdueMs(d) { const t = Date.parse(d.updatedAt || d.createdAt || ""); return t ? (Date.now() - t) : 0; }
+function labOverdueOpenedMap() { try { const o = JSON.parse(localStorage.getItem(labSeenKey + "-ovd") || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+function labOverdue(d) { return d.status === "submitted" && labOverdueMs(d) >= 3 * 86400000 && !labOverdueOpenedMap()[d.id]; }
+function labMarkOpened(d) { try { const o = labOverdueOpenedMap(); o[d.id] = 1; localStorage.setItem(labSeenKey + "-ovd", JSON.stringify(o)); } catch (e) {} }
+
 function renderLabInbox(keepDetail) {
   const q = ($("labinbox-search") && $("labinbox-search").value.trim()) || "";
   const f = ($("labinbox-filter") && $("labinbox-filter").value) || "submitted";
@@ -11294,17 +11452,17 @@ function renderLabInbox(keepDetail) {
   const listEl = $("labinbox-list");
   if (listEl) {
     // تثبيت الجدول: لا يُعاد البناء إلا عند تغيّر البيانات فعلاً — بلا وميض ولا قفز للتمرير
-    const sig = f + "|" + q + "|" + JSON.stringify(rows.map((d) => [d.id, d.status, d.updatedAt]));
+    const sig = f + "|" + q + "|" + JSON.stringify(rows.map((d) => [d.id, d.status, d.updatedAt, labOverdue(d) ? 1 : 0]));
     if (labListChanged("labinbox", sig)) {
       const html = rows.length
         ? '<table class="lab-arch"><thead><tr><th>رقم الترخيص</th><th>اسم المقاول</th><th>الجهة المالكة</th><th>أنواع الفحص</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>' +
           rows.map((d) =>
-            '<tr' + (d.status === "submitted" ? ' class="lr-row-new"' : "") + '>' +
+            '<tr class="' + (d.status === "submitted" ? "lr-row-new " : "") + (labOverdue(d) ? "lc-overdue" : "") + '">' +
             "<td>" + esc(d.licenseNumber || "—") + "</td>" +
             "<td>" + esc(d.contractorName || "") + "</td>" +
             "<td>" + esc(d.ownerEntity || "—") + "</td>" +
             "<td>" + esc((d.tests || []).map((t) => t.type).join("، ") || "—") + "</td>" +
-            "<td>" + labStatusChip(d.status) + "</td>" +
+            "<td>" + labStatusChip(d.status) + (labOverdue(d) ? '<br><span class="lc-overdue-tag">متأخر ' + Math.floor(labOverdueMs(d) / 86400000) + " يوم — افتحه للمراجعة</span>" : "") + "</td>" +
             '<td><button type="button" class="mini-btn" data-lr-review="' + d.id + '">' + (d.status === "submitted" ? "مراجعة وإقرار" : "عرض الطلب") + "</button></td>" +
             "</tr>").join("") +
           "</tbody></table>"
@@ -11325,6 +11483,8 @@ function labOpenReview(id) {
   // توقيع المستلم المرسوم للطلب السابق لا يُنقل لطلب آخر
   if (labReviewId !== id) labReviewSignData = "";
   labReviewId = id;
+  // فتح الطلب المتأخّر يُنهي تنبيهه الأحمر — بقي حتى يفتحه المستلم للمراجعة
+  if (labOverdue(d)) { labMarkOpened(d); setTimeout(() => { try { renderLabInbox(true); } catch (e) {} }, 300); }
   const det = $("labinbox-detail");
   if (!det) return;
   const isDecided = d.status === "accepted" || d.status === "rejected";
@@ -11413,6 +11573,8 @@ async function labSendDecision() {
         data: {
           tests: JSON.stringify(tests),
           finalSection: JSON.stringify(fin),
+          labStamp: JSON.stringify(d.stampL || null),
+          labNotes: (det.querySelector("#lr-lab-notes") ? det.querySelector("#lr-lab-notes").value.trim() : (d.labNotes || "")),
           status: anyRej ? "rejected" : "accepted",
           archiveNo: archiveNo,
           updatedByName: (currentUser && currentUser.name) || "",
@@ -11500,6 +11662,8 @@ function labArchTableHtml(rows, withOps, numbering) {
         (d.status === "rejected" && (__labRole === "full" || __labRole === "contractor") ? '<button type="button" class="mini-btn" data-lr-edit="' + d.id + '" title="فتح الاستمارة للتعديل ثم إعادة الإرسال">تعديل وإعادة إرسال</button>' : "") +
         '<button type="button" class="mini-btn" data-lr-pdf="' + d.id + '">PDF</button>' +
         '<button type="button" class="mini-btn" data-lr-print="' + d.id + '">طباعة</button>' +
+        // الحذف من الأرشيف لموضي وماجد فقط
+        (typeof isAccountsAdmin === "function" && isAccountsAdmin() ? '<button type="button" class="mini-btn danger" data-lr-del="' + d.id + '" title="حذف الطلب وملفاته — لموضي وماجد فقط">حذف</button>' : "") +
       "</div></td>" +
       "</tr>").join("") +
     "</tbody></table>";
@@ -12260,11 +12424,19 @@ function labBindInboxEvents() {
       const signSlot = e.target.closest("#lr-sign-slot");
       if (signSlot) {
         // توقيع المستلم الحي: رسم بالإصبع أو لصق صورة التوقيع من الجهاز (أحمد سعيد)
+        const dNow = labRequests.find((x) => x.id === labReviewId);
         labOpenSignPad("توقيع المستلم — " + LAB_RECEIVER_NAME, (dataUrl) => {
           labReviewSignData = dataUrl;
+          if (!dataUrl) {
+            // المسح يزيل التوقيع المحفوظ للطلب الحالي ويعيد الخانة فارغة
+            if (dNow && dNow.finalSection) { dNow.finalSection.signFileId = ""; dNow.finalSection.signShown = false; }
+            signSlot.classList.remove("lr-sign-shown");
+            signSlot.innerHTML = "اضغط للتوقيع الحي — رسم أو لصق صورة التوقيع";
+            return;
+          }
           signSlot.classList.add("lr-sign-shown");
           signSlot.innerHTML = '<img src="' + dataUrl + '" alt="توقيع المستلم">';
-        });
+        }, labReviewSignData || ((dNow && dNow.finalSection && dNow.finalSection.signFileId) ? (ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + dNow.finalSection.signFileId + "/view?project=" + PROJECT_ID) : ""));
         return;
       }
     });
@@ -12310,6 +12482,8 @@ const r1 = $("btn-labarch-refresh");
         if (pdf) { labPrintDoc(labRequests.find((x) => x.id === pdf.dataset.lrPdf), "pdf"); return; }
         const pr = e.target.closest("[data-lr-print]");
         if (pr) { labPrintDoc(labRequests.find((x) => x.id === pr.dataset.lrPrint), "print"); return; }
+        const dl = e.target.closest("[data-lr-del]");
+        if (dl) { labDeleteRequest(dl.dataset.lrDel); return; }
       });
     }
   });
@@ -12555,6 +12729,20 @@ function lcMe() { return normLabName(currentUser && currentUser.name); }
 function lcIsMine(name) { return __labRole === "full" || normLabName(name) === lcMe(); }
 function lcMineRequest(d) { return __labRole === "full" || lcIsMine(d.createdByName) || lcIsMine(d.contractorName); }
 function lcCanEdit(d) { return !!d && (d.status === "draft" || d.status === "rejected"); }
+// الطلب المرفوض لا يُعاد إرساله إلا بعد تعديل فعلي — بصمة المحتوى عند الفتح تُقارن عند الإرسال
+let lcRejectedHash = "";
+function lcDraftHash(d) {
+  return JSON.stringify([d.cancelReason, d.cancelDetails, d.contractorRep, d.submissionDate,
+    (d.sitePhotos || []).length, (d.attachments || []).length, (d._pending_photo || []).length, (d._pending_doc || []).length,
+    (d.contractorSignFileId || lcDraftSignData) ? 1 : 0, d.contractorStamp ? [d.contractorStamp.id, d.contractorStamp.x, d.contractorStamp.y, d.contractorStamp.w] : null]);
+}
+function lcResendAllowed() { return !lcDraft || lcDraft.status !== "rejected" || lcDraftHash(lcDraft) !== lcRejectedHash; }
+function lcUpdateResendState() {
+  if (!lcDraft || lcDraft.status !== "rejected") return;
+  try { lcCollectDraft(); } catch (e) {}
+  const dis = !lcResendAllowed();
+  ["lc-btn-send", "lc-btn-resend-rej"].forEach((id) => { const b = document.getElementById(id); if (b) { b.disabled = dis; b.title = dis ? "عدّل الورقة أولاً ثم أعد الإرسال" : ""; } });
+}
 function lcFileUrl(fileId) { return ENDPOINT + "/storage/buckets/" + BUCKET_ID + "/files/" + fileId + "/view?project=" + PROJECT_ID; }
 function lcIsImg(a) {
   const mime = String((a && a.mime) || "");
@@ -12573,6 +12761,7 @@ function lcMap(d) {
     projectLocation: d.projectLocation || "", coordinates: d.coordinates || "",
     cancelReason: d.cancelReason || "", cancelDetails: d.cancelDetails || "", contractorRep: d.contractorRep || "",
     submissionDate: d.submissionDate || "", contractorSignFileId: d.contractorSignFileId || "",
+    contractorStamp: lcParse(d.contractorStamp, null), labStamp: lcParse(d.labStamp, null),
     sitePhotos: arr(d.sitePhotos), attachments: arr(d.attachments),
     status: d.status || "draft", labNotes: d.labNotes || "", labDecision: d.labDecision || "",
     labReviewerName: d.labReviewerName || "", labSignFileId: d.labSignFileId || "", approvalDate: d.approvalDate || "",
@@ -12721,7 +12910,7 @@ function lcNewDraft() {
     id: null, licenseNumber: "", sourceRequestId: "", requestNo: "",
     contractorName: (__labRole === "contractor" ? me : ""), licenseType: "", licenseDate: "", consultant: "", ownerEntity: "",
     baladyLicenseNo: "", licenseHolder: "", networkType: "", workPeriod: "", projectLocation: "", coordinates: "",
-    cancelReason: "", cancelDetails: "", contractorRep: "", submissionDate: lcToday(), contractorSignFileId: "",
+    cancelReason: "", cancelDetails: "", contractorRep: "", submissionDate: lcToday(), contractorSignFileId: "", contractorStamp: null, labStamp: null,
     sitePhotos: [], attachments: [], status: "draft", labNotes: "", labDecision: "", labReviewerName: "", labSignFileId: "",
     approvalDate: "", archiveNo: "", createdByName: me, createdById: (currentUser && currentUser.$id) || "", updatedByName: "",
     createdAt: "", updatedAt: "", history: [], _pending_photo: [], _pending_doc: [],
@@ -12876,7 +13065,7 @@ function lcFormHtml(d, mode) {
   const mapLink = coords ? ' <a class="lc-map-link lab-no-print" href="https://maps.google.com/?q=' + encodeURIComponent(coords) + '" target="_blank" rel="noopener">عرض على الخريطة</a>' : "";
   const reasonOpts = LC_REASONS.map((r) => '<option value="' + esc(r) + '"' + (d.cancelReason === r ? " selected" : "") + ">" + esc(r) + "</option>").join("");
   const reviewerDefault = review ? ((currentUser && currentUser.name) || "") : (d.labReviewerName || "");
-  return '<div class="lab-letter lc-form' + (mode === "print" ? "" : " lc-sheet") + '">' +
+  return '<div class="lab-letter lc-form lc-sheet">' +
     lcLetterhead(d, mode) +
     '<div class="lc-section">' +
       '<div class="lc-section-title">أولاً: بيانات الرخصة المراد إلغاؤها <span class="lc-auto">تُسحب تلقائياً من رخصك المسجلة في المنصة — لا حاجة لإعادة إدخالها</span></div>' +
@@ -12912,6 +13101,7 @@ function lcFormHtml(d, mode) {
           : lcField("اسم ممثل المقاول", d.contractorRep) + lcField("تاريخ تقديم الطلب", lcDateAr(d.submissionDate))) +
         '<div class="lc-in lc-wide lc-sign-row"><span>توقيع المقاول الإلكتروني' + (editC ? " *" : "") + "</span>" + lcSignSlot(d, "c", mode) +
           (editC ? '<span class="lc-muted">يضعه المقاول فقط — رسم بالإصبع أو لصق صورة التوقيع من جهازه أو اختيار ملف</span>' : "") + "</div>" +
+        (editC ? '<div class="lc-in lc-wide lc-stamp-tools lab-no-print">' + ((d.contractorStamp && d.contractorStamp.id) ? "" : '<button type="button" class="lr-att-add" id="lc-stamp-add-c">ختم المقاول — اختيار صورة الختم</button>') + '<span class="lc-stamp-hint">اسحب الختم إلى أي مكان داخل الورقة وغيّر حجمه من مقبض الزاوية — يُحفظ موضعه وحجمه ويظهر في PDF</span></div>' : "") +
         '<div class="lc-in lc-wide"><span>صور الموقع بعد انتهاء الأعمال' + (editC ? " *" : "") + "</span>" + lcUploadBox(d, "photo", mode) + "</div>" +
         '<div class="lc-in lc-wide"><span>الملفات والمستندات المؤيدة للإلغاء</span>' + lcUploadBox(d, "doc", mode) + "</div>" +
       "</div>" +
@@ -12924,7 +13114,8 @@ function lcFormHtml(d, mode) {
             '<label class="lc-in"><span>اسم المراجع * (لاعتماد الإلغاء)</span><input type="text" id="lc-reviewer" value="' + esc(reviewerDefault) + '"></label>' +
             '<label class="lc-in"><span>تاريخ الاعتماد</span><input type="date" id="lc-approvaldate" value="' + esc(d.approvalDate || lcToday()) + '"></label>' +
             '<div class="lc-in lc-wide lc-sign-row"><span>توقيع المراجع الإلكتروني * (لاعتماد الإلغاء)</span>' + lcSignSlot(d, "l", mode) +
-              '<span class="lc-muted">يضعه المراجع فقط — رسم أو لصق صورة التوقيع من جهازه أو اختيار ملف</span></div>'
+              '<span class="lc-muted">يضعه المراجع فقط — رسم أو لصق صورة التوقيع من جهازه أو اختيار ملف</span></div>' +
+            '<div class="lc-in lc-wide lc-stamp-tools lab-no-print">' + ((d.labStamp && d.labStamp.id) ? "" : '<button type="button" class="lr-att-add" id="lc-stamp-add-l">ختم المختبر — اختيار صورة الختم</button>') + '<span class="lc-stamp-hint">اسحب الختم إلى أي مكان داخل الورقة وغيّر حجمه قبل الاعتماد — يُحفظ موضعه وحجمه ويظهر في PDF</span></div>'
           : lcField("ملاحظات المختبر ونتيجة المراجعة", d.labNotes, "", "pre") +
             lcField("اسم المراجع", d.labReviewerName) +
             lcField("تاريخ الاعتماد", lcDateAr(d.approvalDate)) +
@@ -12933,6 +13124,8 @@ function lcFormHtml(d, mode) {
       "</div>" +
     "</div>" +
     '<div class="lc-section"><div class="lc-section-title">رابعاً: سجل الطلب <span class="lc-auto">كل عملية إرسال ورفض وتعديل واعتماد تُحفظ هنا ولا تُحذف</span></div>' + lcHistoryHtml(d) + "</div>" +
+    lcStampLayerHtml(d.contractorStamp, "c", editC) +
+    lcStampLayerHtml(d.labStamp, "l", review) +
   "</div>";
 }
 
@@ -12949,7 +13142,7 @@ function lcAlertHtml(d) {
     return '<div class="lr-alert bad"><b>الطلب مرفوض من المختبر — يحتاج إلى تعديل:</b><br>' + esc(d.labNotes || "راجع ملاحظات المختبر") +
       '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
       '<button type="button" class="btn-ghost" id="lc-btn-fix-rej" style="border-color:#9B2C2C;color:#9B2C2C">تعديل أسباب الإلغاء والمرفقات</button>' +
-      '<button type="button" class="btn-primary" id="lc-btn-resend-rej">إعادة الإرسال إلى المختبر</button>' +
+      '<button type="button" class="btn-primary" id="lc-btn-resend-rej"' + (lcResendAllowed() ? "" : " disabled") + '>إعادة الإرسال إلى المختبر</button>' +
       "</div></div>";
   }
   if (d.id) return '<div class="lr-alert warn">مسودة محفوظة — أكمل البيانات ثم «إرسال إلى المختبر» عند الجاهزية.</div>';
@@ -12970,7 +13163,7 @@ function lcActionButtons(d) {
   const isRej = d.status === "rejected";
   return '<div class="lr-form-actions lab-no-print">' +
     '<button type="button" class="btn-ghost" id="lc-btn-save">' + (isRej ? "حفظ التعديلات" : "حفظ الطلب") + "</button>" +
-    '<button type="button" class="btn-primary" id="lc-btn-send">' + (isRej ? "إعادة الإرسال إلى المختبر" : "إرسال إلى المختبر") + "</button>" +
+    '<button type="button" class="btn-primary" id="lc-btn-send"' + (lcResendAllowed() ? "" : " disabled") + '>' + (isRej ? "إعادة الإرسال إلى المختبر" : "إرسال إلى المختبر") + "</button>" +
     (d.id ? '<button type="button" class="mini-btn danger" id="lc-btn-delete" style="padding:9px 14px">حذف المسودة</button>' : "") +
     "</div>";
 }
@@ -12999,9 +13192,11 @@ function renderCancelPending() {
           "<td>" + lcDateAr(d.submissionDate || d.createdAt) + "</td>" +
           "<td>" + lcStatusChip(d.status) + "</td>" +
           '<td style="max-width:240px;font-size:12px;white-space:pre-wrap">' + esc(d.labNotes || "—") + "</td>" +
-          '<td><button type="button" class="mini-btn" data-lc-open="' + d.id + '">' +
+          '<td><div class="lab-arch-ops"><button type="button" class="mini-btn" data-lc-open="' + d.id + '">' +
             (d.status === "rejected" ? "تعديل وإعادة الإرسال" : d.status === "draft" ? "إكمال الورقة" : "عرض الورقة") +
-          "</button></td>" +
+          "</button>" +
+          (typeof isAccountsAdmin === "function" && isAccountsAdmin() ? '<button type="button" class="mini-btn danger" data-lc-del="' + d.id + '" title="حذف — لموضي وماجد فقط">حذف</button>' : "") +
+          "</div></td>" +
         "</tr>").join("") +
       "</tbody></table>"
     : "";
@@ -13019,6 +13214,7 @@ function renderCancelDraft(force) {
     lcDraft._pending_photo = [];
     lcDraft._pending_doc = [];
     lcDraftSignData = "";
+    lcRejectedHash = lcDraft.status === "rejected" ? lcDraftHash(lcDraft) : "";
   } else if (body.dataset.lcDraftId === String(d0.id || "new") && lcCanEdit(d0)) {
     // ثبات البيانات: تجميع ما كتبه المستخدم قبل أي إعادة بناء حتى لا يضيع شيئاً
     try { lcCollectDraft(); } catch (ePres) {}
@@ -13052,6 +13248,7 @@ function lcOpenDraft(id) {
   lcDraft._pending_photo = [];
   lcDraft._pending_doc = [];
   lcDraftSignData = "";
+  lcRejectedHash = lcDraft.status === "rejected" ? lcDraftHash(lcDraft) : "";
   // الورقة تُفتح داخل صفحة المقاول (تبويب طلب فحص الطبقات) — تُغلق ورقة الفحص إن كانت مفتوحة
   labDraft = null;
   labDraftStampData = "";
@@ -13077,6 +13274,8 @@ async function lcSaveDraft(andSend) {
   if (!lcDraft) return;
   lcCollectDraft();
   const d = lcDraft;
+  // الطلب المرفوض لا يُعاد إرساله قبل تعديل فعلي في الورقة
+  if (andSend && d.status === "rejected" && !lcResendAllowed()) { toast("عدّل الورقة أولاً (الأسباب أو المرفقات أو التوقيع أو الختم) ثم أعد الإرسال إلى المختبر", true); return; }
   if (!d.licenseNumber && !d.sourceRequestId) { toast("اختر الرخصة المراد إلغاؤها من رخصك المسجلة أولاً", true); return; }
   if (andSend) {
     if (!d.cancelReason) { toast("اختر سبب الإلغاء من القائمة", true); return; }
@@ -13135,6 +13334,7 @@ async function lcSaveDraft(andSend) {
         projectLocation: d.projectLocation || "", coordinates: d.coordinates || "",
         cancelReason: d.cancelReason || "", cancelDetails: d.cancelDetails || "", contractorRep: d.contractorRep || "",
         submissionDate: d.submissionDate || lcToday(), contractorSignFileId: d.contractorSignFileId || "",
+        contractorStamp: JSON.stringify(d.contractorStamp || null),
         sitePhotos: JSON.stringify(d.sitePhotos || []), attachments: JSON.stringify(d.attachments || []),
         status: d.status, labNotes: d.labNotes || "", labDecision: d.labDecision || "", labReviewerName: d.labReviewerName || "",
         labSignFileId: d.labSignFileId || "", approvalDate: d.approvalDate || "", archiveNo: d.archiveNo || "",
@@ -13198,7 +13398,9 @@ async function lcDeleteDraft() {
 
 // ========================= صفحة المختبر =========================
 function lcOverdueMs(d) { const t = Date.parse(d.updatedAt || d.createdAt || ""); return t ? (Date.now() - t) : 0; }
-function lcOverdue(d) { return d.status === "submitted" && lcOverdueMs(d) >= LC_OVERDUE_DAYS * 86400000; }
+function lcOpenedOverdue(d) { try { return localStorage.getItem("lc-ovd-open-" + d.id) === "1"; } catch (e) { return false; } }
+function lcMarkOpened(d) { try { localStorage.setItem("lc-ovd-open-" + d.id, "1"); } catch (e) {} }
+function lcOverdue(d) { return d.status === "submitted" && lcOverdueMs(d) >= LC_OVERDUE_DAYS * 86400000 && !lcOpenedOverdue(d); }
 function lcOverdueDays(d) { return Math.floor(lcOverdueMs(d) / 86400000); }
 function lcOverdueList() { return lcRequests.filter((d) => lcOverdue(d)); }
 function lcAlarmStopped(d) { try { return localStorage.getItem("lc-alarm-off-" + d.id) === "1"; } catch (e) { return false; } }
@@ -13302,6 +13504,8 @@ function lcOpenReview(id) {
   if (!d) { toast("لم يُعثر على الطلب — حدّث القائمة", true); return; }
   if (lcReviewId !== id) lcReviewSignData = "";
   lcReviewId = id;
+  // فتح الطلب المتأخّر يُنهي تنبيهه الأحمر — بقي حتى يفتحه المستلم للمراجعة
+  if (lcOverdue(d)) { lcMarkOpened(d); setTimeout(() => { try { renderCancelInbox(true); } catch (e) {} }, 300); }
   const det = $("lc-inbox-detail");
   if (!det) return;
   const canReview = (__labRole === "lab" || __labRole === "full");
@@ -13382,6 +13586,7 @@ async function lcSendDecision(decision) {
           labNotes: notes,
           labReviewerName: reviewer || me,
           labSignFileId: signFileId,
+          labStamp: JSON.stringify(d.labStamp || null),
           approvalDate: decision === "approve" ? (apDate || lcToday()) : "",
           archiveNo: archiveNo,
           updatedByName: me,
@@ -13445,6 +13650,7 @@ function lcArchTableHtml(rows) {
           '<button type="button" class="mini-btn" data-lc-pdf="' + d.id + '">PDF</button>' +
           '<button type="button" class="mini-btn" data-lc-print="' + d.id + '">طباعة</button>' +
           '<button type="button" class="mini-btn" data-lc-gallery="' + d.id + '">المرفقات</button>' +
+          (typeof isAccountsAdmin === "function" && isAccountsAdmin() ? '<button type="button" class="mini-btn danger" data-lc-del="' + d.id + '" title="حذف الطلب وملفاته — لموضي وماجد فقط">حذف</button>' : "") +
         "</div></td>" +
       "</tr>").join("") +
     "</tbody></table>";
@@ -13679,12 +13885,201 @@ async function lcPollSync() {
   lcUpdateBadges();
 }
 
+// ========================= الأختام الحرة داخل الورقة =========================
+// ختم كل جهة مستقل: { id: ملف الصورة، x/y: موضع الزاوية العليا اليسرى بنسبة أبعاد الورقة، w: العرض بنسبة عرض الورقة }
+// المقاول يحرّك ختمه فقط في وضع التحرير، والمراجع يحرّك ختم المختبر فقط في وضع المراجعة،
+// والموضع والحجم يُحفظان مع الطلب ويظهران في المكان نفسه عند الفتح وفي PDF
+function lcStampLayerHtml(stamp, which, editable) {
+  if (!stamp || !stamp.id) return "";
+  const url = lcFileUrl(stamp.id);
+  const x = (typeof stamp.x === "number" && isFinite(stamp.x)) ? stamp.x : 3;
+  const y = (typeof stamp.y === "number" && isFinite(stamp.y)) ? stamp.y : 60;
+  const w = (typeof stamp.w === "number" && isFinite(stamp.w)) ? stamp.w : 20;
+  return '<div class="lc-stamp' + (editable ? " lc-stamp-edit" : "") + '" data-stamp="' + which + '" style="left:' + x + "%;top:" + y + "%;width:" + w + '%">' +
+    '<img data-img="' + esc(url) + '" alt="' + (which === "c" ? "ختم المقاول" : "ختم المختبر") + '">' +
+    (editable ? '<span class="lc-stamp-rs" title="تغيير الحجم"></span><button type="button" class="lc-stamp-rm" title="إزالة الختم">✕</button>' : "") +
+    "</div>";
+}
+function lcStampToolsHtml(kind, d, mode) {
+  const canC = mode === "edit" && (!d || labCanEditContractor(d));
+  const canL = mode === "review";
+  if (!canC && !canL) return "";
+  return '<div class="lc-stamp-tools lab-no-print">' +
+    (canC && !(d && d.stampC && d.stampC.id) ? '<button type="button" class="lr-att-add" id="lr-stamp-add-c">ختم المقاول — اختيار صورة الختم</button>' : "") +
+    (canL && !(d && d.stampL && d.stampL.id) ? '<button type="button" class="lr-att-add" id="lr-stamp-add-l">ختم المختبر — اختيار صورة الختم</button>' : "") +
+    '<span class="lc-stamp-hint">اسحب الختم إلى أي مكان داخل الورقة وغيّر حجمه من مقبض الزاوية — يُحفظ موضعه وحجمه ويظهر في الطباعة وPDF</span></div>';
+}
+function lcStampTarget(kind, which) {
+  if (kind === "lab") return which === "c" ? labDraft : (labRequests.find((x) => x.id === labReviewId) || null);
+  return which === "c" ? lcDraft : (lcRequests.find((x) => x.id === lcReviewId) || null);
+}
+function lcStampKey(kind, which) { return kind === "lab" ? (which === "c" ? "stampC" : "stampL") : (which === "c" ? "contractorStamp" : "labStamp"); }
+function lcStampRerender(kind) {
+  // قبل إعادة بناء شاشة المراجعة تُحفظ القيم المكتوبة (الملاحظات/اسم المراجع/التاريخ) حتى لا تضيع
+  if (kind === "lab" && labReviewId) {
+    const d = labRequests.find((x) => x.id === labReviewId);
+    const n = document.querySelector("#labinbox-detail #lr-lab-notes");
+    if (d && n) d.labNotes = n.value;
+  }
+  if (kind === "lc" && lcReviewId) {
+    const d = lcRequests.find((x) => x.id === lcReviewId);
+    const n = document.querySelector("#lc-inbox-detail #lc-labnotes");
+    const rv = document.querySelector("#lc-inbox-detail #lc-reviewer");
+    const dt = document.querySelector("#lc-inbox-detail #lc-approvaldate");
+    if (d) { if (n) d.labNotes = n.value; if (rv) d.labReviewerName = rv.value; if (dt) d.approvalDate = dt.value; }
+  }
+  if (kind === "lab") { if (labDraft && (typeof labCurView !== "undefined" && labCurView === "labreq")) renderLabDraft(true); else if (labReviewId) labOpenReview(labReviewId); return; }
+  if (lcDraft && (typeof labCurView !== "undefined" && labCurView === "labreq")) renderCancelDraft(true); else if (lcReviewId) lcOpenReview(lcReviewId);
+}
+function lcStampBodyId(kind, which) {
+  if (kind === "lab") return which === "c" ? "labreq-form-body" : "labinbox-detail";
+  return which === "c" ? "lc-form-body" : "lc-inbox-detail";
+}
+function lcApplyStamp(kind, which, stamp, placeNearSlot) {
+  const t = lcStampTarget(kind, which);
+  if (!t) return;
+  t[lcStampKey(kind, which)] = stamp;
+  lcStampRerender(kind);
+  if (stamp && placeNearSlot) setTimeout(() => lcPlaceStampNear(kind, which, placeNearSlot), 200);
+}
+function lcPlaceStampNear(kind, which, slotSel) {
+  const body = $(lcStampBodyId(kind, which));
+  if (!body) return;
+  const el = body.querySelector('.lc-stamp[data-stamp="' + which + '"]');
+  const slot = body.querySelector(slotSel);
+  const sheet = body.querySelector(".lab-letter");
+  if (!el || !sheet) return;
+  const sr = sheet.getBoundingClientRect();
+  let x = 3, y = 60;
+  if (slot) {
+    const r = slot.getBoundingClientRect();
+    y = Math.max(1, Math.min(90, (r.top - sr.top) / sr.height * 100));
+    const wPct = parseFloat(el.style.width) || 20;
+    const xLeft = (r.left - sr.left) / sr.width * 100 - wPct - 2;
+    x = xLeft >= 1 ? xLeft : Math.min(99 - wPct, (r.right - sr.left) / sr.width * 100 + 2);
+  }
+  el.style.left = x + "%";
+  el.style.top = y + "%";
+  lcSaveStampPosition(el, sheet);
+}
+function lcSaveStampPosition(el, sheet) {
+  const sr = sheet.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  const img = el.querySelector("img");
+  const id = img ? ((img.getAttribute("data-img") || "").match(/\/files\/([^\/?]+)/) || [])[1] : "";
+  if (!id) return;
+  const kind = el.closest("#labreq-form-body, #labinbox-detail") ? "lab" : "lc";
+  const which = el.dataset.stamp;
+  const t = lcStampTarget(kind, which);
+  if (!t) return;
+  t[lcStampKey(kind, which)] = {
+    id: id,
+    x: Math.round((r.left - sr.left) / sr.width * 10000) / 100,
+    y: Math.round((r.top - sr.top) / sr.height * 10000) / 100,
+    w: Math.round(r.width / sr.width * 10000) / 100,
+  };
+}
+function lcBindStampGestures(container) {
+  if (!container || container.dataset.stampBound === "1") return;
+  container.dataset.stampBound = "1";
+  let drag = null;
+  container.addEventListener("pointerdown", (e) => {
+    const st = e.target.closest(".lc-stamp.lc-stamp-edit");
+    if (!st) return;
+    e.preventDefault();
+    const sheet = st.closest(".lab-letter");
+    const sr = sheet.getBoundingClientRect();
+    const r = st.getBoundingClientRect();
+    drag = { el: st, sheet: sheet, sw: sr.width, sh: sr.height, resize: !!e.target.closest(".lc-stamp-rs"), startX: e.clientX, startY: e.clientY, x: r.left - sr.left, y: r.top - sr.top, w: r.width };
+    try { st.setPointerCapture(e.pointerId); } catch (ig) {}
+  });
+  container.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    e.preventDefault();
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    if (drag.resize) {
+      const w = Math.max(36, Math.min(drag.sw * 0.7, drag.w + dx));
+      drag.el.style.width = (w / drag.sw * 100) + "%";
+    } else {
+      const x = Math.max(0, Math.min(drag.sw - 24, drag.x + dx));
+      const y = Math.max(0, Math.min(drag.sh - 24, drag.y + dy));
+      drag.el.style.left = (x / drag.sw * 100) + "%";
+      drag.el.style.top = (y / drag.sh * 100) + "%";
+    }
+  });
+  const end = () => { if (!drag) return; lcSaveStampPosition(drag.el, drag.sheet); drag = null; };
+  container.addEventListener("pointerup", end);
+  container.addEventListener("pointercancel", end);
+}
+function lcPickStamp(kind, which) {
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = "image/*"; inp.className = "visually-hidden";
+  document.body.appendChild(inp);
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0];
+    inp.remove();
+    if (!f) return;
+    syncBusy(true);
+    try {
+      const fid = await uploadImage(f);
+      const slot = kind === "lab" ? (which === "c" ? "#lr-stamp-slot" : "#lr-sign-slot") : (which === "c" ? "#lc-sign-c" : "#lc-sign-l");
+      lcApplyStamp(kind, which, { id: fid, x: 3, y: 60, w: 20 }, slot);
+      toast("أُضيف الختم — اسحبه إلى المكان المناسب وغيّر حجمه من مقبض الزاوية ثم احفظ");
+    } catch (e) { toast(e.message || "تعذر رفع صورة الختم", true); }
+    finally { syncBusy(false); }
+  };
+  inp.click();
+}
+function lcStampUiClick(e) {
+  const addC = e.target.closest("#lr-stamp-add-c");
+  const addL = e.target.closest("#lr-stamp-add-l");
+  const addCc = e.target.closest("#lc-stamp-add-c");
+  const addLl = e.target.closest("#lc-stamp-add-l");
+  if (addC) { lcPickStamp("lab", "c"); return; }
+  if (addL) { lcPickStamp("lab", "l"); return; }
+  if (addCc) { lcPickStamp("lc", "c"); return; }
+  if (addLl) { lcPickStamp("lc", "l"); return; }
+  const rm = e.target.closest(".lc-stamp-rm");
+  if (rm) {
+    const st = rm.closest(".lc-stamp");
+    const kind = st.closest("#labreq-form-body, #labinbox-detail") ? "lab" : "lc";
+    if (!confirm("إزالة هذا الختم من الورقة؟")) return;
+    lcApplyStamp(kind, st.dataset.stamp, null);
+    return;
+  }
+}
+
+// حذف طلب إلغاء رخصة وكل ملفاته — لموضي وماجد فقط
+async function lcDeleteRequest(id) {
+  if (!(typeof isAccountsAdmin === "function" && isAccountsAdmin())) { toast("حذف الطلبات لموضي وماجد فقط", true); return; }
+  const d = lcRequests.find((x) => x.id === id);
+  if (!d) return;
+  askConfirm("حذف طلب إلغاء الرخصة (ترخيص " + (d.licenseNumber || "—") + (d.archiveNo ? " — أرشيف " + d.archiveNo : "") + ") وكل ملفاته نهائياً؟", async () => {
+    try {
+      const files = [];
+      (d.sitePhotos || []).concat(d.attachments || []).forEach((a) => { const f = a.fileId || (String(a.url || "").match(/\/files\/([^\/?]+)/) || [])[1]; if (f) files.push(f); });
+      [d.contractorSignFileId, d.labSignFileId, d.contractorStamp && d.contractorStamp.id, d.labStamp && d.labStamp.id].forEach((f) => { if (f) files.push(f); });
+      for (const f of files) { try { await api("/storage/buckets/" + BUCKET_ID + "/files/" + f, { method: "DELETE" }); } catch (e) {} }
+      await api("/databases/" + DATABASE_ID + "/collections/" + LC_COL + "/documents/" + id, { method: "DELETE" });
+      if (lcDraft && lcDraft.id === id) { lcDraft = null; lcDraftSignData = ""; renderLabReqPage(); }
+      toast("حُذف طلب الإلغاء وملفاته");
+      await lcRefresh(true);
+      renderCancelArch("contractor"); renderCancelArch("lab"); renderCancelPending();
+    } catch (e) { toast(e.message || "تعذر الحذف", true); }
+  });
+}
+
 // ========================= الربط =========================
 function lcFormClick(e) {
   if (!lcDraft) return;
   const t = e.target;
   if (t.closest("#lc-sign-c") && lcCanEdit(lcDraft)) {
-    labOpenSignPad("توقيع المقاول — رسم أو لصق صورة التوقيع من جهازك", (dataUrl) => { lcDraftSignData = dataUrl; renderCancelDraft(true); });
+    labOpenSignPad("توقيع المقاول — رسم أو لصق صورة التوقيع من جهازك", (dataUrl) => {
+      lcDraftSignData = dataUrl;
+      if (!dataUrl && lcDraft) lcDraft.contractorSignFileId = "";
+      renderCancelDraft(true);
+    }, lcDraftSignData || ((lcDraft && lcDraft.contractorSignFileId) ? lcFileUrl(lcDraft.contractorSignFileId) : ""));
     return;
   }
   const pick = t.closest("[data-lc-pick]");
@@ -13738,12 +14133,18 @@ function lcBindAll() {
     body.dataset.lcBound = "1";
     body.addEventListener("click", lcFormClick);
     body.addEventListener("change", lcFormChange);
+    body.addEventListener("input", () => lcUpdateResendState());
   }
+  // الأختام: ربط السحب والتغيير والأزرار على الورقتين في صفحتي المقاول والمختبر
+  ["labreq-form-body", "labinbox-detail", "lc-form-body", "lc-inbox-detail"].forEach((id) => {
+    const el = $(id);
+    if (el && el.dataset.stampUi !== "1") { el.dataset.stampUi = "1"; el.addEventListener("click", lcStampUiClick); lcBindStampGestures(el); }
+  });
   // «طلباتي»: فتح ورقة طلب الإلغاء للتعديل/الإرسال/العرض
   const pend = $("cararch-cancel-pending");
   if (pend && pend.dataset.lcBound !== "1") {
     pend.dataset.lcBound = "1";
-    pend.addEventListener("click", (e) => { const it = e.target.closest("[data-lc-open]"); if (it) lcOpenDraft(it.dataset.lcOpen); });
+    pend.addEventListener("click", (e) => { const it = e.target.closest("[data-lc-open]"); if (it) lcOpenDraft(it.dataset.lcOpen); const dl = e.target.closest("[data-lc-del]"); if (dl) lcDeleteRequest(dl.dataset.lcDel); });
   }
   // إغلاق الورقة المفتوحة والعودة إلى شاشة البدء (زرّان)
   const sheetBar = $("lab-sheet-bar");
@@ -13796,11 +14197,18 @@ function lcBindAll() {
       if (e.target.closest("#lc-btn-reject")) { lcSendDecision("reject"); return; }
       const signSlot = e.target.closest("#lc-sign-l");
       if (signSlot) {
+        const dNowLc = lcRequests.find((x) => x.id === lcReviewId);
         labOpenSignPad("توقيع المراجع — رسم أو لصق صورة التوقيع من جهازك", (dataUrl) => {
           lcReviewSignData = dataUrl;
+          if (!dataUrl) {
+            if (dNowLc) dNowLc.labSignFileId = "";
+            signSlot.classList.remove("lc-sign-shown");
+            signSlot.innerHTML = '<span class="lc-sign-ph">— لا يوجد توقيع —</span>';
+            return;
+          }
           signSlot.classList.add("lc-sign-shown");
           signSlot.innerHTML = '<img src="' + dataUrl + '" alt="توقيع المراجع">';
-        });
+        }, lcReviewSignData || ((dNowLc && dNowLc.labSignFileId) ? lcFileUrl(dNowLc.labSignFileId) : ""));
         return;
       }
       const p = e.target.closest("[data-lc-pdf]");
@@ -13827,6 +14235,8 @@ function lcBindAll() {
         if (pr) { lcPrintDoc(lcRequests.find((x) => x.id === pr.dataset.lcPrint), "print"); return; }
         const g = e.target.closest("[data-lc-gallery]");
         if (g) { lcOpenGallery(g.dataset.lcGallery); return; }
+        const dl = e.target.closest("[data-lc-del]");
+        if (dl) { lcDeleteRequest(dl.dataset.lcDel); return; }
       });
     }
   });

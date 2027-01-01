@@ -3775,22 +3775,13 @@ async function doLogin(ev) {
       clearFallback();
       let logged = false;
       let lastErr = null;
-      for (let ai = 0; ai < attempts.length; ai++) {
-        try {
-          await api("/account/sessions/email", { method: "POST", pass401: true, body: { email, password: attempts[ai] } });
-          logged = true;
-          break;
-        } catch (e) {
-          lastErr = e;
-          // «الجلسة موجودة مسبقاً» = كلمة المرور صحيحة والجلسة باقية — نجاح وليس فشلاً
-          if (e.code === "user_session_already_exists") { logged = true; break; }
-          // 400 = كلمة مكتوبة أقصر من 8 أحرف — نتابع الصيغ الموسعة بدل التوقف
-          const badCreds = e.status === 401 || e.code === "user_invalid_credentials" || e.status === 400;
-          if (!badCreds) break;    // خطأ آخر (اتصال/معدل) — لا جدوى من المحاولة بكلمة أخرى
-        }
-      }
+      // الدخول عبر دالة السحابة: صيغ كلمة المرور تُجرَّب من جهة الخادم دفعة واحدة بلا قفل محاولات
+      try {
+        saveFallback(await labLoginViaGate(email, attempts));
+        logged = true;
+      } catch (e) { lastErr = e; }
       if (!logged) {
-        const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
+        const badCreds = lastErr && (lastErr.invalid || lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
         if (!badCreds) { fail((lastErr && lastErr.message) || "تعذر الدخول — أعد المحاولة"); return; }
         // الحساب غير موجود بعد → إنشاؤه تلقائياً بكلمة مرور الرقم الوظيفي ثم الدخول.
         // بعد أول رفض «الحساب موجود» نتذكر ذلك محلياً فلا يتكرر نداء الإنشاء
@@ -9792,6 +9783,25 @@ function labPushHistory(doc, act) {
   } catch (e) { /* لا يعطل الحفظ أبداً */ }
 }
 
+// دخول عبر دالة السحابة (lab-gate v3): الجلسة تُنشأ من جهة الخادم بالمفتاح فلا تخضع المحاولات
+// لقفل عدد المرات على جانب العميل — المستخدم يكرر الدخول والخطأ بلا حد، ويُعاد ملف الجلسة البديل
+async function labLoginViaGate(email, attempts) {
+  const res = await api("/functions/" + LAB_FN_ID + "/executions", {
+    method: "POST",
+    body: { async: false, body: JSON.stringify({ action: "login", email: email, passwords: attempts }) },
+  });
+  let out = null;
+  try { out = res && res.responseBody ? JSON.parse(res.responseBody) : null; } catch (e) { out = null; }
+  if (!out) throw new Error("تعذر تنفيذ الدخول — أعد المحاولة");
+  if (!out.ok) {
+    const err = new Error(out.message || "كلمة المرور غير صحيحة");
+    err.invalid = out.invalid !== false;
+    err.code = out.code || "";
+    throw err;
+  }
+  return out.fallback;
+}
+
 // نداء دالة الختم السحابية (lab-gate)
 async function labCallGate(action, requestId, collection) {
   const res = await api("/functions/" + LAB_FN_ID + "/executions", {
@@ -9898,23 +9908,13 @@ async function labDoLogin(ev, role) {
       clearFallback();
       let logged = false;
       let lastErr = null;
-      for (let ai = 0; ai < attempts.length; ai++) {
-        try {
-          await api("/account/sessions/email", { method: "POST", pass401: true, body: { email: email, password: attempts[ai] } });
-          logged = true;
-          break;
-        } catch (e) {
-          lastErr = e;
-          // «الجلسة موجودة مسبقاً» = كلمة المرور صحيحة والجلسة باقية — نجاح وليس فشلاً
-          if (e.code === "user_session_already_exists") { logged = true; break; }
-          // 400 = كلمة المرور المكتوبة أقصر من 8 أحرف (مثل الرقم الوظيفي المجرد) —
-          // نتابع المحاولات الأطول بدل التوقف (الصيغة الموسعة +wq هي المقبولة)
-          const badCreds = e.status === 401 || e.code === "user_invalid_credentials" || e.status === 400;
-          if (!badCreds) break;
-        }
-      }
+      // الدخول عبر دالة السحابة: صيغ كلمة المرور تُجرَّب من جهة الخادم دفعة واحدة بلا قفل محاولات
+      try {
+        saveFallback(await labLoginViaGate(email, attempts));
+        logged = true;
+      } catch (e) { lastErr = e; }
       if (!logged) {
-        const badCreds = lastErr && (lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
+        const badCreds = lastErr && (lastErr.invalid || lastErr.status === 401 || lastErr.code === "user_invalid_credentials" || lastErr.status === 400);
         if (!badCreds) { fail((lastErr && lastErr.message) || "تعذر الدخول — أعد المحاولة"); return; }
         // الحساب غير موجود بعد → إنشاؤه تلقائياً ثم الدخول — لأصحاب الصلاحية الكاملة
         // يُنشأ الحساب بكلمة المرور الوظيفية بدل الافتراضية.
@@ -10876,7 +10876,7 @@ function labLetterheadHtml(doc, mode) {
       '<div class="lc-grid lc-grid-form">' +
         '<label class="lc-in"><span>رقم الترخيص *</span><input type="text" id="lr-license" value="' + esc(d.licenseNumber || "") + '" placeholder="رقم الترخيص"' + cRO + "></label>" +
         '<label class="lc-in"><span>اسم المقاول *</span><input type="text" id="lr-contractor" value="' + esc(d.contractorName || "") + '" placeholder="اسم المقاول"' + cRO + "></label>" +
-        '<label class="lc-in"><span>اسم الجهة المالكة</span><input type="text" id="lr-owner" value="' + esc(d.ownerEntity || "") + '" placeholder="اسم الجهة المالكة"' + cRO + "></label>" +
+        '<label class="lc-in"><span>اسم الجهة المالكة *</span><input type="text" id="lr-owner" value="' + esc(d.ownerEntity || (d.licenseNumber ? labResolveOwner(d.licenseNumber, d.contractorName) : "")) + '" placeholder="اسم الجهة المالكة"' + cRO + "></label>" +
         '<div class="lc-in lc-wide"><span>رفع ملفات أو صور (إلزامي — حتى ' + LAB_MAX_ATTS + ')</span>' + labAttachBoxHtml(d, mode) + "</div>" +
       "</div>" +
     "</div>" +
@@ -11212,6 +11212,15 @@ function labBindReqEvents() {
         e.target.value = "";
         return;
       }
+      // كتابة رقم الترخيص تستكمل الجهة المالكة تلقائياً من سجلات الرخصة إن كانت فارغة
+      if (e.target && e.target.id === "lr-license" && labDraft) {
+        const ownerInp = formBody.querySelector("#lr-owner");
+        if (ownerInp && !ownerInp.value.trim()) {
+          const resolved = labResolveOwner(e.target.value, labDraft.contractorName || (currentUser && currentUser.name) || "");
+          if (resolved) { ownerInp.value = resolved; toast("استُكملت الجهة المالكة من سجلات الرخصة: " + resolved); }
+        }
+        return;
+      }
       const typ = e.target.closest("[data-lr-type]");
       if (typ && labDraft) {
         const row = typ.closest("tr");
@@ -11279,7 +11288,7 @@ function labCollectDraft() {
   const d = labDraft;
   d.licenseNumber = val("lr-license");
   d.contractorName = val("lr-contractor");
-  d.ownerEntity = val("lr-owner");
+  d.ownerEntity = val("lr-owner") || (d.licenseNumber ? labResolveOwner(d.licenseNumber, d.contractorName) : "");
   d.totalLength = val("lr-total");
   d.engineerName = val("lr-eng-name");
   const fin = d.finalSection || {};
@@ -11305,6 +11314,9 @@ async function labSaveDraft(andSend) {
   }
   if (!d.licenseNumber) { toast("اكتب رقم الترخيص أولاً", true); return; }
   if (!d.contractorName) { toast("اكتب اسم المقاول", true); return; }
+  // الجهة المالكة تُستكمل تلقائياً من سجلات الرخصة، وتبقى إلزامية قبل الإرسال حتى تظهر دائماً
+  if (!d.ownerEntity) d.ownerEntity = labResolveOwner(d.licenseNumber, d.contractorName);
+  if (andSend && !d.ownerEntity) { toast("اكتب اسم الجهة المالكة — إلزامي قبل الإرسال", true); return; }
   if (!d.tests.length) { toast("اختر نوع الفحص المطلوب واحداً على الأقل", true); return; }
   // خانة رفع الملفات أو الصور إلزامية قبل الإرسال للمختبر — ملف أو صورة واحدة على الأقل
   if (andSend && !labAttEntries(d).length) {
@@ -12055,6 +12067,23 @@ function labReqBelongsTo(d, name) {
 }
 function labReqCountOf(name) {
   return labRequests.filter((d) => labReqBelongsTo(d, name)).length;
+}
+
+// استكمال الجهة المالكة تلقائياً حتى تظهر دائماً: مشروع بنفس رقم الرخصة ← طلب سابق بنفس الرخصة
+// ← أحدث مشروع للمقاول ← أحدث طلب سابق للمقاول — والقيمة المستكملة تُحفظ مع الطلب
+function labResolveOwner(licNo, contractorName) {
+  const n = String(licNo || "").trim();
+  const projs = (typeof lcProjects !== "undefined" && lcProjects.length) ? lcProjects : ((typeof projects !== "undefined" && Array.isArray(projects)) ? projects : []);
+  const own = (p) => (p && p.license && p.license.owner) ? String(p.license.owner) : "";
+  let p = projs.find((x) => x && x.license && String(x.license.number || "").trim() === n && own(x));
+  if (p) return own(p);
+  let r = labRequests.find((d) => n && String(d.licenseNumber || "").trim() === n && d.ownerEntity);
+  if (r) return r.ownerEntity;
+  const mine = (x) => x && (labReqBelongsTo({ createdByName: "", contractorName: x.contractorName }, contractorName) || labReqBelongsTo(x, contractorName));
+  p = projs.filter((x) => mine(x) && own(x)).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))[0];
+  if (p) return own(p);
+  r = labRequests.filter((d) => d.ownerEntity && labReqBelongsTo(d, contractorName)).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))[0];
+  return r ? r.ownerEntity : "";
 }
 async function renderAccounts() {
   // إدارة المستخدمين لموضي وماجد فقط — أي مستخدم آخر على الصفحة يُعاد تلقائياً لصفحته الافتراضية
@@ -12950,7 +12979,7 @@ function lcApplyLicense(key) {
   lcDraft.licenseType = L.licenseType || "";
   lcDraft.licenseDate = L.licenseDate || "";
   lcDraft.consultant = L.consultant || "";
-  lcDraft.ownerEntity = L.ownerEntity || "";
+  lcDraft.ownerEntity = L.ownerEntity || labResolveOwner(L.number, lcDraft.contractorName || "");
   lcDraft.baladyLicenseNo = L.baladyLicenseNo || "";
   lcDraft.licenseHolder = L.licenseHolder || "";
   lcDraft.networkType = L.networkType || "";

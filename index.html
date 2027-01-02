@@ -2670,6 +2670,13 @@ input.lic-locked, textarea.lic-locked {
     .lab-print-page { background: #FFFFFF !important; padding: 18px !important; }
     .lab-print-page .lab-letter.lc-sheet { padding: 26px 28px 28px !important; border: 1px solid #E0D5BC !important; box-shadow: none !important; border-radius: 8px !important; background: #FFFFFF !important; }
     .lab-print-page .lc-stamp-rs, .lab-print-page .lc-stamp-rm, .lab-print-page .lc-stamp-tools { display: none !important; }
+    /* تقرير المخالفة: إحكام المسافات ليستوعب صفحتين بدل صفحة ثالثة شبه فارغة */
+    .lab-print-page .vio-form { padding: 18px 22px 18px !important; }
+    .lab-print-page .vio-form .lc-section { padding: 8px 0 3px; }
+    .lab-print-page .vio-form .lc-section-title { padding-bottom: 4px; margin-bottom: 8px; }
+    .lab-print-page .vio-form .lc-history-item { font-size: 11px; padding: 4px 8px; line-height: 1.6; }
+    .lab-print-page .vio-form .lr-head img.lr-logo-img { width: 64px; height: 64px; }
+    .lab-print-page .vio-form .lc-print-foot { break-inside: avoid; page-break-inside: avoid; }
     /* الطباعة وPDF: كل قيمة تُطبع داخل مربع مُحدَّد — رقم الترخيص واسم المقاول والجهة المالكة وبقية الحقول */
     .lab-print-page .lc-in > span.lr-tx { display: block; border: 1.5px solid #B89A5A; border-radius: 8px; padding: 8px 10px; min-height: 38px; background: #FFFFFF; color: var(--navy-dark); font-weight: 700; font-size: 13.5px; line-height: 1.6; }
     .lab-print-page .lc-in.lc-wide > span.lr-tx { min-height: 60px; white-space: pre-wrap; }
@@ -3051,6 +3058,13 @@ input.lic-locked, textarea.lic-locked {
         <h2 class="section-title">مخالفات المقاولين — التسجيل والمراجعة والإحصاءات</h2>
         <div class="lab-note">سجّل مخالفة على أي مقاول (النوع والدرجة والوصف والإجراء التصحيحي والمهلة والصور)، فتظهر له في «مخالفاتي» مع إشعار. يبدأ المعالجة ويرفع صورها وردّه ويرسلها للمراجعة، ثم تعتمد المعالجة فتُغلق المخالفة أو ترفضها مع السبب فتعود إليه. لا تُغلق المخالفة إلا باعتمادك، ولا تُحذف المغلقة بل تبقى في السجل. زر «تقرير PDF» لكل مخالفة و«سجل مخالفات المقاول».</div>
         <div id="violations-body"></div>
+      </section>
+
+      <!-- ===== أرشيف المخالفات (موضي وماجد) ===== -->
+      <section id="view-vioarchive" class="view hidden">
+        <h2 class="section-title">أرشيف المخالفات — المعالَجة وغير المعالَجة (سجل تاريخي)</h2>
+        <div class="lab-note">كل المخالفات محفوظة هنا: ما تمت معالجته واعتماده (مغلقة) وما لم تُعالج بعد، مع إمكانية التعديل والحذف وتقرير PDF وسجل المقاول. لا تُحذف المخالفات المغلقة تلقائياً — تبقى في السجل.</div>
+        <div id="vioarchive-body"></div>
       </section>
 
       <!-- ===== مخالفاتي (المقاول) ===== -->
@@ -9778,7 +9792,7 @@ const LAB_STATUS_CLS = { draft: "st-draft", submitted: "st-submitted", accepted:
 
 // الصفحات المسموحة لكل دور — المراقب يدخل صفحة المشاريع لإضافة المشاريع فقط
 const LAB_ROLE_VIEWS = {
-  full: ["dashboard", "projects", "tests", "reports", "labreq", "labinbox", "cancelinbox", "labarch", "cararch", "violations", "labstats", "accounts"],
+  full: ["dashboard", "projects", "tests", "reports", "labreq", "labinbox", "cancelinbox", "labarch", "cararch", "violations", "vioarchive", "labstats", "accounts"],
   contractor: ["labreq", "cararch", "myviolations"],
   monitor: ["projects"],
   lab: ["labinbox", "cancelinbox", "labarch", "labstats"],
@@ -10247,7 +10261,7 @@ function labAllowed(viewId) {
   // صفحة إدارة المستخدمين لموضي وماجد فقط — حتى لو كان الدور صلاحية كاملة
   if (viewId === "accounts") return typeof isAccountsAdmin === "function" ? isAccountsAdmin() : false;
   // صفحة المخالفات لموضي وماجد فقط (أصحاب الصلاحية الكاملة)
-  if (viewId === "violations") return __labRole === "full" && typeof isAccountsAdmin === "function" && isAccountsAdmin();
+  if (viewId === "violations" || viewId === "vioarchive") return __labRole === "full" && typeof isAccountsAdmin === "function" && isAccountsAdmin();
   const allowed = LAB_ROLE_VIEWS[__labRole] || [];
   return allowed.indexOf(viewId) !== -1;
 }
@@ -10271,6 +10285,7 @@ function buildLabNav() {
       ["labarch", "أرشيف المختبر"],
       ["cararch", "أرشيف المقاول"],
       ["violations", "المخالفات", "violations"],
+      ["vioarchive", "أرشيف المخالفات", "vioarchive"],
       ["labstats", "الإحصائيات"],
       ["accounts", "إدارة المستخدمين"],
     ],
@@ -10288,7 +10303,7 @@ function buildLabNav() {
   };
   // تبويب إدارة المستخدمين يُضاف لموضي وماجد فقط — الصلاحية بالاسم الصريح
   // تبويبا إدارة المستخدمين والمخالفات لموضي وماجد فقط
-  const list = (defs[__labRole] || []).filter((d) => (d[0] !== "accounts" && d[0] !== "violations") || (typeof isAccountsAdmin === "function" && isAccountsAdmin()));
+  const list = (defs[__labRole] || []).filter((d) => (d[0] !== "accounts" && d[0] !== "violations" && d[0] !== "vioarchive") || (typeof isAccountsAdmin === "function" && isAccountsAdmin()));
   list.forEach(([id, label, badge]) => {
     const b = document.createElement("button");
     b.className = "tab";
@@ -10336,6 +10351,7 @@ function switchLabView(viewId) {
   if (viewId === "accounts") renderAccounts();
   // مخالفات المقاولين: صفحة المدير (موضي/ماجد) وصفحة المقاول ومؤشرات لوحة المعلومات
   if (viewId === "violations") { if (typeof vioIsAdmin === "function" && vioIsAdmin()) { renderViolations(); vioEnsureLoaded().then(() => renderViolations()); } }
+  if (viewId === "vioarchive") { if (typeof vioIsAdmin === "function" && vioIsAdmin()) { renderVioArchive(); vioEnsureLoaded().then(() => renderVioArchive()); } }
   if (viewId === "myviolations") { if (typeof renderMyViolations === "function") { renderMyViolations(); vioEnsureLoaded().then(() => renderMyViolations()); } }
   if (viewId === "dashboard") { if (typeof vioEnsureLoaded === "function") vioEnsureLoaded().then(() => vioRenderDash()); }
   // خدمة إلغاء الرخص: صفحة المقاول وصفحة المختبر وصندوقا «الرخص الملغاة» في الأرشيفين
@@ -12528,7 +12544,7 @@ function labBindOnce() {
       return;
     }
     // التبديل يشمل الأقسام الجديدة أيضاً (المعالج الأصلي يتعامل مع الأربعة الأصلية فقط)
-    if (["labreq", "labinbox", "labarch", "cararch", "labstats", "accounts", "cancelinbox", "violations", "myviolations"].indexOf(v) !== -1) {
+    if (["labreq", "labinbox", "labarch", "cararch", "labstats", "accounts", "cancelinbox", "violations", "vioarchive", "myviolations"].indexOf(v) !== -1) {
       switchLabView(v);
     }
   }, true);
@@ -14053,11 +14069,19 @@ function lcStampToolsHtml(kind, d, mode) {
     (canL && !(d && d.stampL && d.stampL.id) ? '<button type="button" class="lr-att-add" id="lr-stamp-add-l">ختم المختبر — اختيار صورة الختم</button>' : "") +
     '<span class="lc-stamp-hint">اسحب الختم إلى أي مكان داخل الورقة وغيّر حجمه من مقبض الزاوية — يُحفظ موضعه وحجمه ويظهر في الطباعة وPDF</span></div>';
 }
+function lcVioFormActive() {
+  try { const b = vioFormBody(); return !!(typeof vioDraft !== "undefined" && vioDraft && b && b.querySelector(".vio-form")); } catch (e) { return false; }
+}
 function lcStampTarget(kind, which) {
+  if (kind === "vio") {
+    // استمارة المخالوة: المسودة أثناء التسجيل/التعديل — أو المخالفة المفتوحة في لوحة التفاصيل
+    if (lcVioFormActive()) return vioDraft;
+    return (typeof vioRequests !== "undefined" && vioRequests.find((x) => x.id === vioOpenId)) || null;
+  }
   if (kind === "lab") return which === "c" ? labDraft : (labRequests.find((x) => x.id === labReviewId) || null);
   return which === "c" ? lcDraft : (lcRequests.find((x) => x.id === lcReviewId) || null);
 }
-function lcStampKey(kind, which) { return kind === "lab" ? (which === "c" ? "stampC" : "stampL") : (which === "c" ? "contractorStamp" : "labStamp"); }
+function lcStampKey(kind, which) { if (kind === "vio") return "responsibleStamp"; return kind === "lab" ? (which === "c" ? "stampC" : "stampL") : (which === "c" ? "contractorStamp" : "labStamp"); }
 function lcStampRerender(kind) {
   // قبل إعادة بناء شاشة المراجعة تُحفظ القيم المكتوبة (الملاحظات/اسم المراجع/التاريخ) حتى لا تضيع
   if (kind === "lab" && labReviewId) {
@@ -14072,10 +14096,19 @@ function lcStampRerender(kind) {
     const dt = document.querySelector("#lc-inbox-detail #lc-approvaldate");
     if (d) { if (n) d.labNotes = n.value; if (rv) d.labReviewerName = rv.value; if (dt) d.approvalDate = dt.value; }
   }
+  if (kind === "vio") {
+    // لوحة مراجعة المخالدة: حفظ الملاحظات المكتوبة قبل إعادة البناء
+    const dv = (typeof vioRequests !== "undefined" && vioRequests.find((x) => x.id === vioOpenId)) || null;
+    const rn = document.querySelector((typeof vioDetailContainer === "string" && vioDetailContainer ? "#" + vioDetailContainer : "#vio-detail") + " #vio-review-notes");
+    if (dv && rn) dv.reviewNotes = rn.value;
+    if (lcVioFormActive()) renderVioDraft(true); else if (vioOpenId) vioOpenDetail(vioOpenId, true);
+    return;
+  }
   if (kind === "lab") { if (labDraft && (typeof labCurView !== "undefined" && labCurView === "labreq")) renderLabDraft(true); else if (labReviewId) labOpenReview(labReviewId); return; }
   if (lcDraft && (typeof labCurView !== "undefined" && labCurView === "labreq")) renderCancelDraft(true); else if (lcReviewId) lcOpenReview(lcReviewId);
 }
 function lcStampBodyId(kind, which) {
+  if (kind === "vio") return lcVioFormActive() ? "vio-new-form" : (typeof vioDetailContainer === "string" && vioDetailContainer ? vioDetailContainer : "vio-detail");
   if (kind === "lab") return which === "c" ? "labreq-form-body" : "labinbox-detail";
   return which === "c" ? "lc-form-body" : "lc-inbox-detail";
 }
@@ -14112,7 +14145,7 @@ function lcSaveStampPosition(el, sheet) {
   const img = el.querySelector("img");
   const id = img ? ((img.getAttribute("data-img") || "").match(/\/files\/([^\/?]+)/) || [])[1] : "";
   if (!id) return;
-  const kind = el.closest("#labreq-form-body, #labinbox-detail") ? "lab" : "lc";
+  const kind = el.closest("#vio-new-form, #vio-detail, #vioarchive-detail") ? "vio" : (el.closest("#labreq-form-body, #labinbox-detail") ? "lab" : "lc");
   const which = el.dataset.stamp;
   const t = lcStampTarget(kind, which);
   if (!t) return;
@@ -14167,7 +14200,7 @@ function lcPickStamp(kind, which) {
     syncBusy(true);
     try {
       const fid = await uploadImage(f);
-      const slot = kind === "lab" ? (which === "c" ? "#lr-stamp-slot" : "#lr-sign-slot") : (which === "c" ? "#lc-sign-c" : "#lc-sign-l");
+      const slot = kind === "vio" ? "#vio-sign-slot" : kind === "lab" ? (which === "c" ? "#lr-stamp-slot" : "#lr-sign-slot") : (which === "c" ? "#lc-sign-c" : "#lc-sign-l");
       lcApplyStamp(kind, which, { id: fid, x: 3, y: 60, w: 20 }, slot);
       toast("أُضيف الختم — اسحبه إلى المكان المناسب وغيّر حجمه من مقبض الزاوية ثم احفظ");
     } catch (e) { toast(e.message || "تعذر رفع صورة الختم", true); }
@@ -14184,10 +14217,11 @@ function lcStampUiClick(e) {
   if (addL) { lcPickStamp("lab", "l"); return; }
   if (addCc) { lcPickStamp("lc", "c"); return; }
   if (addLl) { lcPickStamp("lc", "l"); return; }
+  if (e.target.closest("#vio-stamp-add")) { lcPickStamp("vio", "l"); return; }
   const rm = e.target.closest(".lc-stamp-rm");
   if (rm) {
     const st = rm.closest(".lc-stamp");
-    const kind = st.closest("#labreq-form-body, #labinbox-detail") ? "lab" : "lc";
+    const kind = st.closest("#vio-new-form, #vio-detail, #vioarchive-detail") ? "vio" : (st.closest("#labreq-form-body, #labinbox-detail") ? "lab" : "lc");
     if (!confirm("إزالة هذا الختم من الورقة؟")) return;
     lcApplyStamp(kind, st.dataset.stamp, null);
     return;
@@ -14419,6 +14453,8 @@ let vioDraft = null;            // مخالفة جديدة تحت التسجيل
 let vioOpenId = null;           // المخالفة المعروضة في لوحة التفاصيل
 let vioTreatPending = [];       // صور معالجة معلقة لدى المقاول
 let vioTreatReply = "";         // رد المقاول المعلق
+let vioDraftSignData = "";      // توقيع المسؤول المرسوم بانتظار الحفظ (استمارة المخالفة)
+let vioDetailContainer = "vio-detail"; // حاوية لوحة التفاصيل المفتوحة (صفحة المخالفات أو الأرشيف)
 let __vioLoading = null;
 const __vioSigs = {};
 
@@ -14458,6 +14494,7 @@ function vioMap(d) {
     status: d.status || "open", contractorReply: d.contractorReply || "", treatmentPhotos: arr(d.treatmentPhotos), treatmentDate: d.treatmentDate || "",
     reviewNotes: d.reviewNotes || "", reviewedBy: d.reviewedBy || "", reviewedAt: d.reviewedAt || "", closedAt: d.closedAt || "",
     registeredBy: d.registeredBy || "", createdById: d.createdById || "", updatedBy: d.updatedBy || "",
+    responsibleSignFileId: d.responsibleSignFileId || "", responsibleStamp: vioParse(d.responsibleStamp, null),
     createdAt: d.$createdAt || "", updatedAt: d.$updatedAt || "", history: arr(d.history), _raw: d,
   };
 }
@@ -14477,6 +14514,7 @@ async function vioRefresh() {
   vioRequests = await vioFetch();
   const cur = (typeof labCurView !== "undefined") ? labCurView : "";
   if (cur === "violations") renderViolations();
+  if (cur === "vioarchive") renderVioArchive();
   if (cur === "myviolations") renderMyViolations(true);
   if (cur === "dashboard") vioRenderDash();
   vioUpdateBadges();
@@ -14656,7 +14694,7 @@ function renderViolations() {
           "<td>" + esc(VIO_SEVERITY[d.severity] || d.severity) + "</td>" +
           "<td>" + vioStatusChip(d.status) + (d.status === "rejected" && d.reviewNotes ? '<div class="vio-sub">سبب الرفض: ' + esc(d.reviewNotes).slice(0, 60) + "</div>" : "") + "</td>" +
           "<td>" + lcDateAr(d.deadlineDate) + (vioOverdue(d) ? '<br><span class="lc-overdue-tag">متأخرة</span>' : vioDueSoon(d) ? '<br><span class="vio-due-soon">تقترب المهلة</span>' : "") + "</td>" +
-          '<td><div class="lab-arch-ops"><button type="button" class="mini-btn" data-vio-open="' + d.id + '">' + (d.status === "pending_review" ? "مراجعة المعالجة" : "عرض") + '</button><button type="button" class="mini-btn" data-vio-pdf="' + d.id + '">PDF</button></div></td>' +
+          '<td><div class="lab-arch-ops"><button type="button" class="mini-btn" data-vio-open="' + d.id + '">' + (d.status === "pending_review" ? "مراجعة المعالجة" : "عرض") + '</button><button type="button" class="mini-btn" data-vio-edit="' + d.id + '">تعديل</button><button type="button" class="mini-btn danger" data-vio-del="' + d.id + '">حذف</button><button type="button" class="mini-btn" data-vio-pdf="' + d.id + '">PDF</button></div></td>' +
         "</tr>").join("") + "</tbody></table>" : '<div class="empty">لا توجد مخالفات مطابقة — سجّل مخالفة جديدة بزر «+ تسجيل مخالفة جديدة»</div>') + "</div>" +
       '<div id="vio-detail"></div>';
     if (vioDraft) renderVioDraft();
@@ -14667,8 +14705,37 @@ function renderViolations() {
 // ========================= نموذج تسجيل مخالفة (المدير) =========================
 function vioNewDraft() {
   const me = (currentUser && currentUser.name) || "";
-  vioDraft = { id: null, violationNo: "", contractorName: "", contractorAccountId: "", projectId: "", projectName: "", licenseNumber: "", violationType: "", description: "", location: "", violationDate: vioToday(), severity: "mid", correctiveAction: "", deadlineDate: "", photos: [], docs: [], status: "open", history: [], _pending_photo: [], _pending_doc: [] };
+  vioDraft = { id: null, violationNo: "", contractorName: "", contractorAccountId: "", projectId: "", projectName: "", licenseNumber: "", violationType: "", description: "", location: "", violationDate: vioToday(), severity: "mid", correctiveAction: "", deadlineDate: "", photos: [], docs: [], status: "open", history: [], responsibleSignFileId: "", responsibleStamp: null, _pending_photo: [], _pending_doc: [] };
+  vioDraftSignData = "";
   vioNextNo().then((n) => { if (vioDraft && !vioDraft.violationNo) { vioDraft.violationNo = n; const el = $("vio-no"); if (el) el.textContent = n; } });
+}
+// حاوية استمارة المخالفة حسب الصفحة الظاهرة (صفحة المخالفات أو الأرشيف)
+function vioFormBody() {
+  if (typeof labCurView !== "undefined" && labCurView === "vioarchive") return $("vioarchive-form");
+  return $("vio-new-form");
+}
+// فتح مخالفة محفوظة للتعديل (المدير) — تُحمَّل بياناتها في الاستمارة نفسها وتُحفظ بالتعديل
+function vioEditDraft(d) {
+  vioDraft = JSON.parse(JSON.stringify(d));
+  vioDraft._pending_photo = []; vioDraft._pending_doc = [];
+  vioDraftSignData = "";
+  vioOpenId = null;
+  const det = $(vioDetailContainer); if (det) det.innerHTML = "";
+  renderVioDraft(true);
+  try { const fb = vioFormBody(); if (fb) fb.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+}
+// خانة توقيع المسؤول (المدير) — توقيع حي بالرسم أو اللصق من الجهاز، ويُحفظ مع المخالفة ويظهر في الطباعة
+function vioSignSlot(d, editable) {
+  let inner;
+  if (editable && vioDraftSignData) inner = '<img src="' + vioDraftSignData + '" alt="توقيع المسؤول">';
+  else if (d && d.responsibleSignFileId) inner = '<img data-img="' + esc(lcFileUrl(d.responsibleSignFileId)) + '" alt="توقيع المسؤول">';
+  else inner = '<span class="lc-sign-ph">— لا يوجد توقيع —</span>';
+  return '<div class="lc-sign-slot' + ((editable && vioDraftSignData) || (d && d.responsibleSignFileId) ? " lc-sign-shown" : "") + '"' + (editable ? ' id="vio-sign-slot" title="اضغط للتوقيع الحي — رسم أو لصق صورة التوقيع من جهازك"' : "") + ">" + inner + "</div>";
+}
+function vioSignToolsHtml(d, editable) {
+  if (!editable) return "";
+  return '<div class="lc-stamp-tools lab-no-print">' + ((d && d.responsibleStamp && d.responsibleStamp.id) ? "" : '<button type="button" class="lr-att-add" id="vio-stamp-add">ختم المسؤول — اختيار صورة الختم</button>') +
+    '<span class="lc-stamp-hint">توقيع المسؤول يُرسم أو يُلصق من جهازه — والختم يُسحب لأي مكان داخل الورقة ويُغيَّر حجمه، ويُحفظ موضعه ويظهر في PDF</span></div>';
 }
 function vioDraftCollect() {
   const d = vioDraft; if (!d) return d;
@@ -14707,8 +14774,9 @@ function vioApplyLicense(v) {
   renderVioDraft(true);
 }
 function renderVioDraft(force) {
-  const body = $("vio-new-form"); if (!body || !vioDraft) return;
-  vioDraftCollect();
+  const body = vioFormBody(); if (!body || !vioDraft) return;
+  // جمع الحقول فقط إذا كانت الاستمارة مرسومة أصلاً — وإلا لَمُّت بيانات المخالفة المحمّلة عند أول رسم
+  if (body.querySelector(".vio-form")) vioDraftCollect();
   const d = vioDraft;
   const projects = vioProjectsFor(d.contractorName);
   const licenses = vioLicensesFor(d.contractorName);
@@ -14736,8 +14804,14 @@ function renderVioDraft(force) {
         vioUploadBox("photo", (d.photos || []).concat(d._pending_photo || []), VIO_MAX_PHOTOS, "صور المخالفة") +
         vioUploadBox("doc", (d.docs || []).concat(d._pending_doc || []), VIO_MAX_DOCS, "المستندات الداعمة") +
       "</div>") +
-    '<div class="lr-form-actions lab-no-print"><span class="li-meta">رقم المخالفة: <b id="vio-no">' + esc(d.violationNo || "...") + "</b> — سجّلها باسمك: " + esc((currentUser && currentUser.name) || "") + "</span>" +
-      '<button type="button" class="btn-ghost" id="vio-btn-cancel">إلغاء</button><button type="button" class="btn-primary" id="vio-btn-save">حفظ المخالفة</button><button type="button" class="btn-gold" id="vio-btn-save-pdf">حفظ وإصدار تقرير PDF</button></div>' +
+    vioSection("ثالثاً: توقيع المسؤول وختمه", "توقيع المسؤول وختمه على المخالفة — يُحفظان مع الاستمارة ويظهران في الطباعة",
+      '<div class="lc-grid lc-grid-form">' +
+        '<div class="lc-in lc-wide lc-sign-row"><span>توقيع المسؤول</span>' + vioSignSlot(d, true) + '<span class="lc-muted">يضعه المسؤول فقط — رسم بالإصبع أو لصق صورة التوقيع من جهازه</span></div>' +
+        '<div class="lc-in lc-wide">' + vioSignToolsHtml(d, true) + "</div>" +
+      "</div>") +
+    lcStampLayerHtml(d.responsibleStamp, "l", true) +
+    '<div class="lr-form-actions lab-no-print"><span class="li-meta">رقم المخالفة: <b id="vio-no">' + esc(d.violationNo || "...") + "</b> — " + (d.id ? "تعديل مخالفة — آخر تحديث بواسطة " + esc(d.updatedBy || "") : "سجّلها باسمك: " + esc((currentUser && currentUser.name) || "")) + "</span>" +
+      '<button type="button" class="btn-ghost" id="vio-btn-cancel">إلغاء</button><button type="button" class="btn-primary" id="vio-btn-save">' + (d.id ? "حفظ التعديلات" : "حفظ المخالفة") + '</button><button type="button" class="btn-gold" id="vio-btn-save-pdf">حفظ وإصدار تقرير PDF</button></div>' +
   "</div>";
   resolveImagesIn(body);
 }
@@ -14760,16 +14834,24 @@ async function vioSave(andPdf) {
     for (const pa of (d._pending_photo || [])) { const fid = await uploadImage(pa.file); d.photos = d.photos || []; d.photos.push({ fileId: fid, url: lcFileUrl(fid), name: pa.name || "صورة", mime: (pa.file && pa.file.type) || "image/*" }); }
     for (const pa of (d._pending_doc || [])) { const fid = await uploadImage(pa.file); d.docs = d.docs || []; d.docs.push({ fileId: fid, url: lcFileUrl(fid), name: pa.name || "ملف", mime: (pa.file && pa.file.type) || "" }); }
     d._pending_photo = []; d._pending_doc = [];
+    // توقيع المسؤول الحي: يُرفع كصورة ويُحفظ مع المخالفة
+    if (vioDraftSignData) {
+      const fsig = labDataUrlToFile(vioDraftSignData, "vio-sign-" + Date.now() + ".png");
+      if (fsig) d.responsibleSignFileId = await uploadImage(fsig);
+      vioDraftSignData = "";
+    }
     const me = (currentUser && currentUser.name) || "";
     d.registeredBy = d.registeredBy || me; d.createdById = d.createdById || (currentUser && currentUser.$id) || ""; d.updatedBy = me;
     if (!d.violationNo) d.violationNo = await vioNextNo();
-    labPushHistory(d, "تسجيل مخالفة جديدة على المقاول " + d.contractorName + " — الدرجة: " + VIO_SEVERITY[d.severity] + " — المهلة: " + lcDateAr(d.deadlineDate));
+    const isEdit = !!d.id;
+    labPushHistory(d, isEdit ? "تعديل بيانات المخالفة من قبل " + me : "تسجيل مخالفة جديدة على المقاول " + d.contractorName + " — الدرجة: " + VIO_SEVERITY[d.severity] + " — المهلة: " + lcDateAr(d.deadlineDate));
     const data = {
       violationNo: d.violationNo, contractorName: d.contractorName, contractorAccountId: d.contractorAccountId || "", projectId: d.projectId || "", projectName: d.projectName || "",
       licenseNumber: d.licenseNumber || "", violationType: d.violationType, description: d.description, location: d.location || "", violationDate: d.violationDate,
       severity: d.severity, correctiveAction: d.correctiveAction, deadlineDate: d.deadlineDate, photos: JSON.stringify(d.photos || []), docs: JSON.stringify(d.docs || []),
       status: d.status || "open", contractorReply: "", treatmentPhotos: "[]", treatmentDate: "", reviewNotes: "", reviewedBy: "", reviewedAt: "", closedAt: "",
       registeredBy: d.registeredBy, createdById: d.createdById, updatedBy: me, history: d.history || "[]",
+      responsibleSignFileId: d.responsibleSignFileId || "", responsibleStamp: JSON.stringify(d.responsibleStamp || null),
     };
     // المنصة تسمح للمنشئ بمنح صلاحيات لنفسه فقط عند الإنشاء — صلاحيات المديرين والمقاول
     // (قراءة فقط للمقاول) تُمنح عبر دالة السحابة بالمفتاح مباشرة بعد الحفظ
@@ -14782,16 +14864,21 @@ async function vioSave(andPdf) {
       saved = await api("/databases/" + DATABASE_ID + "/collections/" + VIO_COL + "/documents", { method: "POST", body: { documentId: uid(), data: data, permissions: perms } });
     }
     d.id = saved.$id;
-    // ختم الصلاحيات: مديرا المخالفات كامل الصلاحية + المقاول المعني يقرأ مخالفته (معالجته عبر الدالة)
-    try {
-      await labCallGate("resync", "", VIO_COL);
-      toast("حُفظت المخالفة " + d.violationNo + " — أُشعر المقاول بها في صفحة «مخالفاتي»");
-    } catch (eG) {
-      toast("حُفظت المخالفة لكن تعذر تفعيل صلاحية المقاول تلقائياً — أعد الحفظ بعد لحظات أو استخدم «مزامنة صلاحيات الطلبات»", true);
+    // ختم الصلاحيات (عند الإنشاء): مديرا المخالفات كامل الصلاحية + المقاول المعني يقرأ مخالفته (معالجته عبر الدالة)
+    if (!isEdit) {
+      try {
+        await labCallGate("resync", "", VIO_COL);
+        toast("حُفظت المخالفة " + d.violationNo + " — أُشعر المقاول بها في صفحة «مخالفاتي»");
+      } catch (eG) {
+        toast("حُفظت المخالفة لكن تعذر تفعيل صلاحية المقاول تلقائياً — أعد الحفظ بعد لحظات أو استخدم «مزامنة صلاحيات الطلبات»", true);
+      }
+    } else {
+      toast("حُفظت تعديلات المخالفة " + d.violationNo);
     }
     const savedDoc = vioMap(saved);
-    if (andPdf) { vioDraft = null; $("vio-new-form").innerHTML = ""; await vioRefresh(); vioOpenDetail(d.id); vioPrintOne(savedDoc); }
-    else { vioDraft = null; $("vio-new-form").innerHTML = ""; await vioRefresh(); vioOpenDetail(d.id); }
+    vioDraft = null; const nf = vioFormBody(); if (nf) nf.innerHTML = "";
+    await vioRefresh();
+    if (andPdf) { vioOpenDetail(d.id, true); vioPrintOne(savedDoc); } else { vioOpenDetail(d.id, true); }
   } catch (e) {
     toast(e.message || "تعذر حفظ المخالفة", true);
   } finally { syncBusy(false); if (btn) { btn.disabled = false; btn.textContent = old; } }
@@ -14799,9 +14886,10 @@ async function vioSave(andPdf) {
 
 // ========================= لوحة التفاصيل والمراجعة (المدير) =========================
 let __vioOpenStamp = "";
-function vioOpenDetail(id, force) {
+function vioOpenDetail(id, force, container) {
+  vioDetailContainer = container || "vio-detail";
   const d = vioRequests.find((x) => x.id === id);
-  const det = $("vio-detail");
+  const det = $(vioDetailContainer);
   if (!d || !det) return;
   // لا يُعاد بناء التفاصيل إن لم تتغير المخالفة — حتى لا تضيع ملاحظات المراجعة المكتوبة مع المزامنة
   if (!force && vioOpenId === id && __vioOpenStamp === (d.updatedAt || "") + "|" + d.status && det.innerHTML) return;
@@ -14809,7 +14897,7 @@ function vioOpenDetail(id, force) {
   __vioOpenStamp = (d.updatedAt || "") + "|" + d.status;
   const pending = d.status === "pending_review";
   const closed = d.status === "closed";
-  det.innerHTML = '<div class="lab-actions-bar lab-no-print"><button type="button" class="btn-ghost" id="vio-btn-close">إغلاق التفاصيل</button><span class="li-spacer"></span>' + vioStatusChip(d.status) +
+  det.innerHTML = '<div class="lab-actions-bar lab-no-print"><button type="button" class="btn-ghost" id="vio-btn-close">إغلاق التفاصيل</button><button type="button" class="mini-btn" id="vio-btn-edit">تعديل المخالفة</button><button type="button" class="mini-btn danger" id="vio-btn-del">حذف المخالفة</button><span class="li-spacer"></span>' + vioStatusChip(d.status) +
       (vioOverdue(d) ? '<span class="lc-overdue-tag">متأخرة عن المهلة</span>' : "") + "</div>" +
     '<div class="lab-letter lc-sheet vio-form">' + vioLetterhead(d, "view") +
       vioSection("أولاً: المقاول والمشروع والرخصة", "بيانات المخالفة الأصلية — لا تُعدّل",
@@ -14825,7 +14913,11 @@ function vioOpenDetail(id, force) {
         '<div class="lc-grid lc-grid-form">' + lcField("رد المقاول / توضيحه", d.contractorReply, "", "pre") +
         '<div class="lc-in lc-wide"><span>صور المعالجة (' + d.treatmentPhotos.length + ')</span>' + vioPhotosHtml(d.treatmentPhotos, "treat", false, "لا صور معالجة") + "</div></div>") +
       (closed || d.reviewNotes ? vioSection("خامساً: المراجعة والاعتماد", d.reviewedAt ? "بواسطة " + d.reviewedBy + " — " + lcDateAr(d.reviewedAt) : "", '<div class="lc-grid lc-grid-form">' + lcField("ملاحظات المراجعة", d.reviewNotes, "", "pre") + lcField("تاريخ الإغلاق", closed ? lcDateAr(d.closedAt) : "—") + "</div>") : "") +
+      vioSection("سادساً: توقيع المسؤول وختمه", "توقيع المسؤول وختمه على المخالفة — يظهران في الطباعة وPDF",
+        '<div class="lc-grid lc-grid-form"><div class="lc-in lc-wide lc-sign-row"><span>توقيع المسؤول</span>' + vioSignSlot(d, true) + '<span class="lc-muted">اضغط لإضافة أو تغيير توقيع المسؤول</span></div>' +
+        '<div class="lc-in lc-wide">' + vioSignToolsHtml(d, true) + "</div></div>") +
       vioSection("سجل الإجراءات", "كل تغيير في الحالة يُحفظ ولا يُحذف", vioHistoryHtml(d)) +
+      lcStampLayerHtml(d.responsibleStamp, "l", true) +
     "</div>" +
     (pending
       ? '<div class="vio-review-box lab-no-print"><h4>مراجعة المعالجة المرفوعة</h4>' +
@@ -14833,6 +14925,8 @@ function vioOpenDetail(id, force) {
         '<div class="lr-form-actions"><button type="button" class="lc-btn-approve" id="vio-btn-approve">اعتماد المعالجة وإغلاق المخالفة</button><button type="button" class="lc-btn-reject" id="vio-btn-reject">رفض المعالجة وإعادتها للمقاول</button>' +
         '<button type="button" class="btn-ghost" id="vio-btn-pdf2">تقرير PDF</button></div></div>'
       : '<div class="lr-form-actions lab-no-print"><button type="button" class="btn-primary" id="vio-btn-pdf2">تقرير PDF للمخالفة</button><button type="button" class="btn-ghost" id="vio-btn-record">سجل مخالفات المقاول PDF</button></div>');
+  // إعادة ربط أزرار التفاصيل (تعديل/حذف/توقيع) بالحاوية الحالية
+  try { vioBindDetailActions(det); } catch (eB) {}
   resolveImagesIn(det);
   try { det.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
 }
@@ -14858,6 +14952,102 @@ async function vioDecide(decision) {
     await vioRefresh();
     vioOpenDetail(d.id, true);
   } catch (e) { toast(e.message || "تعذر إرسال القرار", true); } finally { syncBusy(false); }
+}
+
+// حذف مخالفة وكل ملفاتها (المدير) — مع تأكيد
+async function vioDelete(id) {
+  if (!vioIsAdmin()) { toast("حذف المخالفات لموضي وماجد فقط", true); return; }
+  const d = vioRequests.find((x) => x.id === id);
+  if (!d) return;
+  askConfirm("حذف المخالفة " + (d.violationNo || "") + " (المقاول: " + d.contractorName + ") وكل صورها وملفاتها نهائياً؟", async () => {
+    try {
+      const files = [];
+      ["photos", "treatmentPhotos", "docs"].forEach((k) => (d[k] || []).forEach((a) => { const f = a.fileId || (String(a.url || "").match(/\/files\/([^\/?]+)/) || [])[1]; if (f) files.push(f); }));
+      if (d.responsibleSignFileId) files.push(d.responsibleSignFileId);
+      if (d.responsibleStamp && d.responsibleStamp.id) files.push(d.responsibleStamp.id);
+      for (const f of files) { try { await api("/storage/buckets/" + BUCKET_ID + "/files/" + f, { method: "DELETE" }); } catch (e) {} }
+      await api("/databases/" + DATABASE_ID + "/collections/" + VIO_COL + "/documents/" + id, { method: "DELETE" });
+      toast("حُذفت المخالفة " + (d.violationNo || "") + " وملفاتها");
+      if (vioOpenId === id) { vioOpenId = null; const det = $(vioDetailContainer); if (det) det.innerHTML = ""; }
+      if (vioDraft && vioDraft.id === id) { vioDraft = null; const nf = vioFormBody(); if (nf) nf.innerHTML = ""; }
+      await vioRefresh();
+      if ((typeof labCurView !== "undefined") && labCurView === "vioarchive") renderVioArchive();
+    } catch (e) { toast(e.message || "تعذر الحذف", true); }
+  });
+}
+// ربط أزرار لوحة التفاصيل (تعديل/حذف/توقيع المسؤول) بالحاوية الحالية
+function vioBindDetailActions(det) {
+  if (!det || det.dataset.detailBound === "1") return;
+  det.dataset.detailBound = "1";
+  det.addEventListener("click", (e) => {
+    const d = vioRequests.find((x) => x.id === vioOpenId);
+    if (!d) return;
+    if (e.target.closest("#vio-btn-edit")) { vioEditDraft(d); return; }
+    if (e.target.closest("#vio-btn-del")) { vioDelete(d.id); return; }
+    const s = e.target.closest("#vio-sign-slot");
+    if (s) {
+      labOpenSignPad("توقيع المسؤول على المخالفة", async (dataUrl) => {
+        try {
+          if (!dataUrl) {
+            // المسح يزيل التوقيع المحفوظ
+            d.responsibleSignFileId = "";
+            labPushHistory(d, "إزالة توقيع المسؤول");
+            await api("/databases/" + DATABASE_ID + "/collections/" + VIO_COL + "/documents/" + d.id, { method: "PATCH", body: { data: { responsibleSignFileId: "", updatedBy: (currentUser && currentUser.name) || "", history: d.history || "[]" } } });
+            toast("أُزيل توقيع المسؤول");
+          } else {
+            const f = labDataUrlToFile(dataUrl, "vio-sign-" + Date.now() + ".png");
+            const fid = f ? await uploadImage(f) : "";
+            if (!fid) { toast("تعذر رفع صورة التوقيع", true); return; }
+            d.responsibleSignFileId = fid;
+            labPushHistory(d, "توقيع المسؤول على المخالفة");
+            await api("/databases/" + DATABASE_ID + "/collections/" + VIO_COL + "/documents/" + d.id, { method: "PATCH", body: { data: { responsibleSignFileId: fid, updatedBy: (currentUser && currentUser.name) || "", history: d.history || "[]" } } });
+            toast("حُفظ توقيع المسؤول");
+          }
+          await vioRefresh();
+          vioOpenDetail(d.id, true);
+        } catch (err) { toast(err.message || "تعذر حفظ التوقيع", true); }
+      }, d.responsibleSignFileId ? lcFileUrl(d.responsibleSignFileId) : "");
+      return;
+    }
+  });
+}
+
+// ========================= أرشيف المخالفات (المعالَجة وغير المعالَجة) =========================
+function renderVioArchive() {
+  if (!vioIsAdmin()) return;
+  const wrap = $("vioarchive-body");
+  if (!wrap) return;
+  const kind = ($("vioa-kind") && $("vioa-kind").value) || "all";
+  const q = ($("vioa-q") && $("vioa-q").value.trim()) || "";
+  const con = ($("vioa-contractor") && $("vioa-contractor").value) || "";
+  let rows = vioRequests.slice();
+  if (kind === "treated") rows = rows.filter((d) => d.status === "closed");
+  else if (kind === "untreated") rows = rows.filter((d) => d.status !== "closed");
+  if (con) rows = rows.filter((d) => normLabName(d.contractorName) === normLabName(con));
+  if (q) rows = rows.filter((d) => (d.violationNo || "").indexOf(q) !== -1 || (d.contractorName || "").indexOf(q) !== -1 || (d.licenseNumber || "").indexOf(q) !== -1 || (d.projectName || "").indexOf(q) !== -1);
+  const st = vioStats(vioRequests);
+  const sig = JSON.stringify([kind, q, con, rows.map((d) => [d.id, d.status, d.updatedAt, d.deadlineDate])]);
+  if (!vioListChanged("vioa", sig)) { if (vioOpenId) vioOpenDetail(vioOpenId, false, "vioarchive-detail"); return; }
+  wrap.innerHTML =
+    '<div class="vio-kpis">' + vioKpi("إجمالي المخالفات", st.total, "k-navy") + vioKpi("تمت المعالجة والإغلاق", st.closed, "k-green") + vioKpi("لم تُعالج بعد", st.total - st.closed, "k-gold") + vioKpi("متأخرة عن المهلة", st.overdue, "k-burg") + "</div>" +
+    '<div class="vio-filters">' +
+      '<select id="vioa-kind"><option value="all"' + (kind === "all" ? " selected" : "") + '>الكل — المعالَجة وغير المعالَجة</option><option value="treated"' + (kind === "treated" ? " selected" : "") + '>تمت المعالجة والإغلاق</option><option value="untreated"' + (kind === "untreated" ? " selected" : "") + '>لم تتم المعالجة بعد</option></select>' +
+      '<select id="vioa-contractor"><option value="">كل المقاولين</option>' + vioContractors().map((c) => '<option value="' + esc(c) + '"' + (normLabName(con) === normLabName(c) ? " selected" : "") + ">" + esc(c) + "</option>").join("") + "</select>" +
+      '<input type="search" id="vioa-q" value="' + esc(q) + '" placeholder="بحث برقم المخالفة أو المقاول أو الرخصة...">' +
+    "</div>" +
+    '<div class="lab-arch-table-wrap">' + (rows.length ?
+      '<table class="lab-arch vio-table"><thead><tr><th>رقم المخالفة</th><th>المقاول</th><th>المشروع</th><th>الرخصة</th><th>النوع</th><th>الدرجة</th><th>الحالة</th><th>المهلة</th><th>إجراء</th></tr></thead><tbody>' +
+      rows.map((d) => '<tr class="' + (vioOverdue(d) ? "vio-overdue-row" : "") + '">' +
+        '<td class="lab-arch-no">' + esc(d.violationNo || "—") + "</td><td>" + esc(d.contractorName || "") + "</td><td>" + esc(d.projectName || "—") + "</td><td>" + esc(d.licenseNumber || "—") + "</td>" +
+        "<td>" + esc(d.violationType || "—") + "</td><td>" + esc(VIO_SEVERITY[d.severity] || d.severity) + "</td><td>" + vioStatusChip(d.status) + "</td>" +
+        "<td>" + lcDateAr(d.deadlineDate) + (vioOverdue(d) ? '<br><span class="lc-overdue-tag">متأخرة</span>' : "") + "</td>" +
+        '<td><div class="lab-arch-ops"><button type="button" class="mini-btn" data-vio-open="' + d.id + '">عرض</button><button type="button" class="mini-btn" data-vio-edit="' + d.id + '">تعديل</button><button type="button" class="mini-btn danger" data-vio-del="' + d.id + '">حذف</button><button type="button" class="mini-btn" data-vio-pdf="' + d.id + '">PDF</button></div></td>' +
+      "</tr>").join("") + "</tbody></table>" : '<div class="empty">لا توجد مخالفات مطابقة في الأرشيف</div>') + "</div>" +
+    '<div class="lab-actions-bar lab-no-print" style="margin-top:10px"><button type="button" class="btn-primary" id="vio-btn-new-arc">+ تسجيل مخالفة جديدة</button></div>' +
+    '<div id="vioarchive-form"></div><div id="vioarchive-detail"></div>';
+  // عند التعديل من الأرشيف تُعرض الاستمارة داخل صفحة الأرشيف
+  if (vioDraft) renderVioDraft(true);
+  if (vioOpenId) vioOpenDetail(vioOpenId, false, "vioarchive-detail");
 }
 
 // ========================= صفحة المقاول: مخالفاتي =========================
@@ -14971,7 +15161,9 @@ function vioBuildPrintPage(d) {
         (d.docs.length ? '<div class="lc-in lc-wide"><span>المستندات الداعمة</span>' + vioPhotosHtml(d.docs, "doc", false, "") + "</div>" : "") + "</div>") +
       (d.treatmentDate || d.treatmentPhotos.length || d.contractorReply ? vioSection("رابعاً: معالجة المقاول", d.treatmentDate ? "رفعها في " + lcDateAr(d.treatmentDate) : "", '<div class="lc-grid lc-grid-form">' + lcField("رد المقاول", d.contractorReply, "", "pre") + '<div class="lc-in lc-wide"><span>صور المعالجة</span>' + vioPhotosHtml(d.treatmentPhotos, "treat", false, "") + "</div></div>") : "") +
       (d.reviewNotes || d.status === "closed" ? vioSection("خامساً: المراجعة والاعتماد", d.reviewedAt ? "بواسطة " + d.reviewedBy + " — " + lcDateAr(d.reviewedAt) : "", '<div class="lc-grid lc-grid-form">' + lcField("ملاحظات المراجعة", d.reviewNotes, "", "pre") + lcField("تاريخ الإغلاق", d.status === "closed" ? lcDateAr(d.closedAt) : "—") + "</div>") : "") +
+      vioSection("توقيع المسؤول وختمه", "", '<div class="lc-grid lc-grid-form"><div class="lc-in lc-wide lc-sign-row"><span>توقيع المسؤول</span>' + vioSignSlot(d, false) + "</div></div>") +
       vioSection("سجل الإجراءات", "", vioHistoryHtml(d)) +
+      lcStampLayerHtml(d.responsibleStamp, "l", false) +
     "</div>" +
     '<div class="lc-print-foot">متابعة جودة المشاريع — أمانة الأحساء — نموذج مخالفة مقاول' + " — " + esc(d.violationNo || "") + " — حالة المخالفة: " + esc(VIO_STATUS_AR[d.status] || d.status) + "</div></div>";
   area.querySelectorAll("input, textarea, select").forEach((inp) => { const span = document.createElement("span"); span.className = "lr-tx"; span.textContent = inp.value || "\u00A0"; inp.replaceWith(span); });
@@ -15027,6 +15219,7 @@ async function vioPollSync() {
   vioRequests = await vioFetch();
   const cur = (typeof labCurView !== "undefined") ? labCurView : "";
   if (cur === "violations") renderViolations();
+  if (cur === "vioarchive") renderVioArchive();
   if (cur === "myviolations") renderMyViolations(true);
   if (cur === "dashboard" && vioIsAdmin()) vioRenderDash();
   const key = (typeof labSeenKey === "string" ? labSeenKey : "lab-seen") + "-vio";
@@ -15110,9 +15303,10 @@ function vioBindAll() {
   const body = $("violations-body");
   if (body && body.dataset.vioBound !== "1") {
     body.dataset.vioBound = "1";
-    body.addEventListener("click", (e) => {
+    body.addEventListener("click", vioAdminClick);
+    function vioAdminClick(e) {
       const t = e.target;
-      if (t.closest("#vio-btn-new")) { vioNewDraft(); vioOpenId = null; const det = $("vio-detail"); if (det) det.innerHTML = ""; renderVioDraft(true); try { $("vio-new-form").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (er) {} return; }
+      if (t.closest("#vio-btn-new") || t.closest("#vio-btn-new-arc")) { vioNewDraft(); vioOpenId = null; const det = $(vioDetailContainer); if (det) det.innerHTML = ""; renderVioDraft(true); try { const fb = vioFormBody(); if (fb) fb.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (er) {} return; }
       if (t.closest("#vio-btn-cancel")) { vioDraft = null; $("vio-new-form").innerHTML = ""; return; }
       if (t.closest("#vio-btn-save")) { vioSave(false); return; }
       if (t.closest("#vio-btn-save-pdf")) { vioSave(true); return; }
@@ -15126,15 +15320,21 @@ function vioBindAll() {
         if (i < savedCount) vioDraft[key] = vioDraft[key].filter((a, j) => j !== i); else vioDraft[pkey] = (vioDraft[pkey] || []).filter((a, j) => j !== (i - savedCount));
         renderVioDraft(true); return;
       }
-      const op = t.closest("[data-vio-open]"); if (op) { vioOpenDetail(op.dataset.vioOpen); return; }
+      const op = t.closest("[data-vio-open]"); if (op) { vioOpenDetail(op.dataset.vioOpen, true); return; }
+      const ed = t.closest("[data-vio-edit]"); if (ed) { vioEditDraft(vioRequests.find((x) => x.id === ed.dataset.vioEdit)); return; }
+      const de = t.closest("[data-vio-del]"); if (de) { vioDelete(de.dataset.vioDel); return; }
+      const sg = t.closest("#vio-sign-slot"); if (sg && vioDraft) {
+        labOpenSignPad("توقيع المسؤول على المخالفة", (dataUrl) => { vioDraftSignData = dataUrl; if (!dataUrl && vioDraft) vioDraft.responsibleSignFileId = ""; renderVioDraft(true); }, vioDraftSignData || (vioDraft && vioDraft.responsibleSignFileId ? lcFileUrl(vioDraft.responsibleSignFileId) : ""));
+        return;
+      }
       const pdf = t.closest("[data-vio-pdf]"); if (pdf) { vioPrintOne(vioRequests.find((x) => x.id === pdf.dataset.vioPdf)); return; }
-      if (t.closest("#vio-btn-close")) { vioOpenId = null; const det = $("vio-detail"); if (det) det.innerHTML = ""; return; }
+      if (t.closest("#vio-btn-close")) { vioOpenId = null; const det = $(vioDetailContainer); if (det) det.innerHTML = ""; return; }
       if (t.closest("#vio-btn-approve")) { vioDecide("approve"); return; }
       if (t.closest("#vio-btn-reject")) { vioDecide("reject"); return; }
       if (t.closest("#vio-btn-pdf2")) { vioPrintOne(vioRequests.find((x) => x.id === vioOpenId)); return; }
       if (t.closest("#vio-btn-record")) { const d = vioRequests.find((x) => x.id === vioOpenId); if (d) vioPrintRecord(d.contractorName); return; }
       const vf = t.closest("[data-vio-file]"); if (vf) { const d = vioRequests.find((x) => x.id === vioOpenId); if (d) vioOpenFile(d, vf.dataset.vioFile, parseInt(vf.dataset.i, 10) || 0); return; }
-    });
+    }
     body.addEventListener("change", (e) => {
       const t = e.target;
       if (t.id === "vio-contractor") { if (t.value) vioApplyContractor(t.value); return; }
@@ -15145,6 +15345,25 @@ function vioBindAll() {
       if (t.id === "vio-d-contractor" || t.id === "vio-d-project" || t.id === "vio-d-from" || t.id === "vio-d-to") { vioRenderDash(); return; }
     });
     body.addEventListener("input", (e) => { if (e.target && e.target.id === "vio-f-q") renderViolations(); });
+    body.addEventListener("click", lcStampUiClick);
+    lcBindStampGestures(body);
+  }
+  // صفحة الأرشيف: نفس معالجات النقر والتغيير والسحب
+  const abody = $("vioarchive-body");
+  if (abody && abody.dataset.vioBound !== "1") {
+    abody.dataset.vioBound = "1";
+    abody.addEventListener("click", vioAdminClick);
+    abody.addEventListener("change", (e) => {
+      const t = e.target;
+      if (t.id === "vioa-kind" || t.id === "vioa-contractor") { renderVioArchive(); return; }
+      if (t.id === "vio-photo-input" || t.id === "vio-doc-input") { if (vioDraft) vioAddPending(t.id === "vio-photo-input" ? "photo" : "doc", t.files, vioDraft); t.value = ""; renderVioDraft(true); return; }
+      if (t.id === "vio-contractor") { if (t.value) vioApplyContractor(t.value); return; }
+      if (t.id === "vio-project") { vioApplyProject(t.value); return; }
+      if (t.id === "vio-license") { vioApplyLicense(t.value); return; }
+    });
+    abody.addEventListener("input", (e) => { if (e.target && e.target.id === "vioa-q") renderVioArchive(); });
+    abody.addEventListener("click", lcStampUiClick);
+    lcBindStampGestures(abody);
   }
   // صفحة المقاول
   const mbody = $("myviolations-body");

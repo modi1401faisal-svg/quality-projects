@@ -276,27 +276,28 @@ textarea { resize: vertical; }
   border-top: 1px solid rgba(201, 169, 97, .35);
   border-bottom: 2px solid var(--gold);
 }
+/* أزرار التنقل: كحلية بإطار ذهبي — والصفحة النشطة كحلية أعمق بإطار ذهبي أبرز */
 .tab {
-  background: linear-gradient(135deg, #F1E6C6 0%, #E0C98C 45%, #C9A961 100%);
-  border: 1.5px solid #B8964A;
-  color: var(--navy-dark);
+  background: linear-gradient(135deg, #2A3C66 0%, #1B2A4E 60%, #16264A 100%);
+  border: 1.5px solid var(--gold);
+  color: #FAF5E9;
   padding: 10px 18px;
   font-size: 14.5px;
   font-weight: 800;
   border-radius: 12px;
   cursor: pointer;
   font-family: inherit;
-  box-shadow: 0 2px 0 #A8863E, 0 3px 8px rgba(0, 0, 0, .22);
+  box-shadow: 0 2px 0 #0E1A33, 0 3px 8px rgba(0, 0, 0, .28);
   transition: transform .12s, box-shadow .12s, filter .12s;
   line-height: 1.4;
 }
-.tab:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 3px 0 #A8863E, 0 5px 12px rgba(0, 0, 0, .28); color: var(--navy-dark); }
-.tab:active { transform: translateY(1px); box-shadow: 0 1px 0 #A8863E; }
+.tab:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 3px 0 #0E1A33, 0 5px 12px rgba(0, 0, 0, .32); color: #FFFFFF; }
+.tab:active { transform: translateY(1px); box-shadow: 0 1px 0 #0E1A33; }
 .tab.active {
-  background: linear-gradient(135deg, #2A3C66 0%, #1B2A4E 60%, #14213C 100%);
-  color: #FAF5E9;
+  background: linear-gradient(135deg, #14213C 0%, #1B2A4E 60%, #223354 100%);
+  color: #FFFFFF;
   border-color: #E7D9B4;
-  box-shadow: 0 0 0 2px rgba(201, 169, 97, .45), 0 3px 10px rgba(0, 0, 0, .35);
+  box-shadow: 0 0 0 2px rgba(201, 169, 97, .5), 0 3px 10px rgba(0, 0, 0, .4);
 }
 .tab .tab-badge { margin-inline-start: 6px; }
 
@@ -2899,6 +2900,7 @@ input.lic-locked, textarea.lic-locked {
             <datalist id="contractors-dl"></datalist>
           </div>
           <button id="btn-contractor-report" class="btn-primary">تقرير شامل للمقاول — طباعة / PDF</button>
+          <button type="button" id="btn-export-xlsx-tests" class="btn-gold xls-btn" title="ملف Excel بكل بيانات المنصة والصور">تنزيل كل البيانات والصور — Excel</button>
         </div>
         <div class="stats-grid tests-stats">
           <div class="stat-card stat-total">
@@ -3022,6 +3024,7 @@ input.lic-locked, textarea.lic-locked {
           </select>
           <input type="search" id="labarch-search" placeholder="البحث برقم الترخيص أو رقم الأرشيف أو اسم المقاول...">
           <button type="button" id="btn-labarch-refresh" class="btn-ghost">تحديث</button>
+          <button type="button" id="btn-export-xlsx-labarch" class="btn-gold xls-btn" title="ملف Excel بكل بيانات المنصة والصور">تنزيل كل البيانات والصور — Excel</button>
         </div>
         <div id="labarch-cancel-box"></div>
         <div id="labarch-list" class="lab-arch-table-wrap"></div>
@@ -3038,6 +3041,7 @@ input.lic-locked, textarea.lic-locked {
           </select>
           <input type="search" id="cararch-search" placeholder="البحث برقم الترخيص أو رقم الأرشيف...">
           <button type="button" id="btn-cararch-refresh" class="btn-ghost">تحديث</button>
+          <button type="button" id="btn-export-xlsx-cararch" class="btn-gold xls-btn" title="ملف Excel بكل بيانات المنصة والصور">تنزيل كل البيانات والصور — Excel</button>
         </div>
         <div id="cararch-cancel-pending"></div>
         <div id="cararch-cancel-box"></div>
@@ -10360,6 +10364,7 @@ function switchLabView(viewId) {
   if (viewId === "cararch") renderCarArch();
   if (viewId === "labstats") renderLabStats();
   if (viewId === "accounts") renderAccounts();
+  if (typeof xlsUpdateVisibility === "function") xlsUpdateVisibility();
   // مخالفات المقاولين: صفحة المدير (موضي/ماجد) وصفحة المقاول ومؤشرات لوحة المعلومات
   if (viewId === "violations") { if (typeof vioIsAdmin === "function" && vioIsAdmin()) { renderViolations(); vioEnsureLoaded().then(() => renderViolations()); } }
   if (viewId === "vioarchive") { if (typeof vioIsAdmin === "function" && vioIsAdmin()) { renderVioArchive(); vioEnsureLoaded().then(() => renderVioArchive()); } }
@@ -14703,7 +14708,7 @@ function renderViolations() {
     try { const od = vioRequests.find((x) => x.id === vioOpenId); const rn = $("vio-review-notes"); if (od && rn) od.reviewNotes = rn.value; } catch (eN) {}
     const pendingBtn = rows.some((d) => d.status === "pending_review") ? '<button type="button" class="btn-gold" id="vio-btn-review-queue">مراجعة المعالجات المرفوعة (' + rows.filter((d) => d.status === "pending_review").length + ")</button>" : "";
     wrap.innerHTML =
-      '<div class="lab-actions-bar lab-no-print"><button type="button" class="btn-primary" id="vio-btn-new">+ تسجيل مخالفة جديدة</button>' + pendingBtn + '<span class="li-spacer"></span><span class="li-meta">المخالفات: ' + vioRequests.length + " — متأخرة: " + vioStats(vioRequests).overdue + "</span></div>" +
+      '<div class="lab-actions-bar lab-no-print"><button type="button" class="btn-primary" id="vio-btn-new">+ تسجيل مخالفة جديدة</button>' + pendingBtn + '<button type="button" class="btn-gold xls-btn" id="btn-export-xlsx-violations" title="ملف Excel بكل بيانات المنصة والصور">تنزيل كل البيانات والصور — Excel</button>' + '<span class="li-spacer"></span><span class="li-meta">المخالفات: ' + vioRequests.length + " — متأخرة: " + vioStats(vioRequests).overdue + "</span></div>" +
       '<div id="vio-new-form"></div>' +
       vioChips(st) + vioFilterHtml("vio-f", true, f) + vioBreakdownHtml(rows) +
       '<div class="lab-arch-table-wrap">' + (rows.length ?
@@ -14722,6 +14727,7 @@ function renderViolations() {
       '<div id="vio-detail"></div>';
     if (vioDraft) renderVioDraft();
     if (vioOpenId) vioOpenDetail(vioOpenId);
+    if (typeof xlsUpdateVisibility === "function") xlsUpdateVisibility();
   }
 }
 
@@ -15090,11 +15096,12 @@ function renderVioArchive() {
         "<td>" + lcDateAr(d.deadlineDate) + (vioOverdue(d) ? '<br><span class="lc-overdue-tag">متأخرة</span>' : "") + "</td>" +
         '<td><div class="lab-arch-ops"><button type="button" class="mini-btn" data-vio-open="' + d.id + '">عرض</button><button type="button" class="mini-btn" data-vio-edit="' + d.id + '">تعديل</button><button type="button" class="mini-btn danger" data-vio-del="' + d.id + '">حذف</button><button type="button" class="mini-btn" data-vio-pdf="' + d.id + '">PDF</button></div></td>' +
       "</tr>").join("") + "</tbody></table>" : '<div class="empty">لا توجد مخالفات مطابقة في الأرشيف</div>') + "</div>" +
-    '<div class="lab-actions-bar lab-no-print" style="margin-top:10px"><button type="button" class="btn-primary" id="vio-btn-new-arc">+ تسجيل مخالفة جديدة</button></div>' +
+    '<div class="lab-actions-bar lab-no-print" style="margin-top:10px"><button type="button" class="btn-primary" id="vio-btn-new-arc">+ تسجيل مخالفة جديدة</button><button type="button" class="btn-gold xls-btn" id="btn-export-xlsx-vioarchive" title="ملف Excel بكل بيانات المنصة والصور">تنزيل كل البيانات والصور — Excel</button></div>' +
     '<div id="vioarchive-form"></div><div id="vioarchive-detail"></div>';
   // عند التعديل من الأرشيف تُعرض الاستمارة داخل صفحة الأرشيف
   if (vioDraft) renderVioDraft(true);
   if (vioOpenId) vioOpenDetail(vioOpenId, false, "vioarchive-detail");
+  if (typeof xlsUpdateVisibility === "function") xlsUpdateVisibility();
 }
 
 // ========================= صفحة المقاول: مخالفاتي =========================
@@ -15700,13 +15707,21 @@ async function xlsExportAll(btn) {
     if (btn) { btn.disabled = false; btn.textContent = old; }
   }
 }
+// كل أزرار Excel في المنصة (إدارة المستخدمين، التقارير، الاختبارات، أرشيف المختبر، أرشيف المقاول، المخالفات، أرشيف المخالفات)
 function xlsBind() {
-  const b1 = $("btn-export-xlsx");
-  if (b1 && b1.dataset.xlsBound !== "1") { b1.dataset.xlsBound = "1"; b1.addEventListener("click", () => xlsExportAll(b1)); }
-  const b2 = $("btn-export-xlsx-reports");
-  if (b2 && b2.dataset.xlsBound !== "1") { b2.dataset.xlsBound = "1"; b2.addEventListener("click", () => xlsExportAll(b2)); }
+  document.querySelectorAll(".xls-btn, #btn-export-xlsx, #btn-export-xlsx-reports").forEach((b) => {
+    if (b.dataset.xlsBound === "1") return;
+    b.dataset.xlsBound = "1";
+    b.addEventListener("click", () => xlsExportAll(b));
+  });
+  // الظهور للصلاحية الكاملة فقط — الصفحات التي يدخلها المقاول أو المختبر لا يظهر فيها الزر
+  document.querySelectorAll(".xls-btn, #btn-export-xlsx, #btn-export-xlsx-reports").forEach((b) => {
+    b.style.display = (__labRole === "full") ? "" : "none";
+  });
 }
 xlsBind();
+// إعادة تقييم الظهور بعد الدخول وبعد كل تنقل (الأزرار المرسومة ديناميكياً في صفحتي المخالفات)
+function xlsUpdateVisibility() { try { xlsBind(); } catch (e) {} }
 </script>
 
 </body>

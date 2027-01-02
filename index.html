@@ -2864,8 +2864,6 @@ input.lic-locked, textarea.lic-locked {
         <div id="contractors-stats"></div>
         <h2 class="section-title">أحدث المشاريع</h2>
         <div id="recent-grid" class="cards-grid"></div>
-        <!-- مؤشرات مخالفات المقاولين — لموضي وماجد -->
-        <div id="vio-dash" class="hidden"></div>
       </section>
 
       <!-- ===== المشاريع ===== -->
@@ -2926,6 +2924,7 @@ input.lic-locked, textarea.lic-locked {
       <section id="view-reports" class="view hidden">
         <div class="report-tools">
           <h2 class="section-title">إنشاء تقرير</h2>
+          <button type="button" id="btn-export-xlsx-reports" class="btn-gold" style="margin:0 0 12px">تنزيل كل بيانات المنصة والصور — ملف Excel (xlsx)</button>
           <label for="report-title">عنوان التقرير</label>
           <input type="text" id="report-title" value="تقرير مشاريع أمانة الأحساء">
           <label for="report-subtitle">عنوان فرعي</label>
@@ -3107,6 +3106,7 @@ input.lic-locked, textarea.lic-locked {
           <div class="lab-export-actions">
             <button type="button" id="btn-export-zip" class="btn-primary">تنزيل كل البيانات مع الصور — ملف ZIP واحد</button>
             <button type="button" id="btn-export-json" class="btn-ghost">تنزيل البيانات فقط — JSON (بدون الصور)</button>
+            <button type="button" id="btn-export-xlsx" class="btn-gold">تنزيل كل البيانات والصور — ملف Excel (xlsx)</button>
           </div>
           <div id="export-progress" class="hidden">
             <div class="lab-export-bar"><i id="export-bar-fill"></i></div>
@@ -10353,7 +10353,7 @@ function switchLabView(viewId) {
   if (viewId === "violations") { if (typeof vioIsAdmin === "function" && vioIsAdmin()) { renderViolations(); vioEnsureLoaded().then(() => renderViolations()); } }
   if (viewId === "vioarchive") { if (typeof vioIsAdmin === "function" && vioIsAdmin()) { renderVioArchive(); vioEnsureLoaded().then(() => renderVioArchive()); } }
   if (viewId === "myviolations") { if (typeof renderMyViolations === "function") { renderMyViolations(); vioEnsureLoaded().then(() => renderMyViolations()); } }
-  if (viewId === "dashboard") { if (typeof vioEnsureLoaded === "function") vioEnsureLoaded().then(() => vioRenderDash()); }
+
   // خدمة إلغاء الرخص: صفحة المقاول وصفحة المختبر وصندوقا «الرخص الملغاة» في الأرشيفين
   if (viewId === "cancelinbox") { renderCancelInbox(); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); try { if (typeof lcCheckAlarm === "function") lcCheckAlarm(); } catch (eA) {} }
   if (viewId === "cararch") { if (typeof renderCancelArch === "function") renderCancelArch("contractor"); if (typeof renderCancelPending === "function") renderCancelPending(); if (typeof lcEnsureLoaded === "function") lcEnsureLoaded(); }
@@ -12418,25 +12418,28 @@ async function labExportAll(withImages) {
   if (btnJson) btnJson.disabled = true;
   if (prog) prog.classList.remove("hidden");
   try {
-    setP("جارٍ جمع جدول المشاريع من السحابة...", 0, 0);
-    const projects = await labExportFetchDocs(COLLECTION_ID);
-    setP("جُمعت المشاريع (" + projects.length + ") — جارٍ جمع اختبارات المقاولين...", 0, 0);
-    const tests = await labExportFetchDocs(TESTS_COLLECTION_ID);
-    setP("جُمعت الاختبارات (" + tests.length + ") — جارٍ جمع طلبات فحص الطبقات...", 0, 0);
-    const labReqs = await labExportFetchDocs(LAB_REQ_COL);
-    setP("جُمعت الطلبات (" + labReqs.length + ") — جارٍ جمع طلبات إلغاء الرخص...", 0, 0);
-    // خدمة إلغاء الرخص: مجموعتها جزء من النسخة الاحتياطية الشاملة
-    let cancelReqs = [];
-    try { cancelReqs = await labExportFetchDocs("license_cancellations"); } catch (eLc) { cancelReqs = []; }
-    let vioReqs = [];
-    try { vioReqs = await labExportFetchDocs("contractor_violations"); } catch (eVio) { vioReqs = []; }
-    setP("جُمعت طلبات الإلغاء (" + cancelReqs.length + ") — جارٍ جمع سجل الحسابات والأدوار...", 0, 0);
-    const accounts = await labExportFetchDocs(ACC_COL);
+    // جمع كل المستندات من السحابة عبر دالة lab-gate (بالمفتاح) ليشتمل التصدير على كل السجلات
+    // بما فيها مسودات المستخدمين الآخرين التي لا تظهر بجلسة المدير — وإلا فمسار احتياطي بجلسة المستخدم
+    setP("جارٍ جمع كل جداول المنصة من السحابة...", 0, 0);
+    let exAll = null;
+    try { exAll = await vioGate({ action: "exportall", collection: VIO_COL }); } catch (eEx) { exAll = null; }
+    let projects = [], tests = [], labReqs = [], cancelReqs = [], vioReqs = [], accounts = [];
+    if (exAll && exAll.collections) {
+      const g = (k) => ((exAll.collections[k] || {}).documents) || [];
+      projects = g(COLLECTION_ID); tests = g(TESTS_COLLECTION_ID); labReqs = g(LAB_REQ_COL); cancelReqs = g("license_cancellations"); vioReqs = g(VIO_COL); accounts = g(ACC_COL);
+    } else {
+      projects = await labExportFetchDocs(COLLECTION_ID);
+      tests = await labExportFetchDocs(TESTS_COLLECTION_ID);
+      labReqs = await labExportFetchDocs(LAB_REQ_COL);
+      try { cancelReqs = await labExportFetchDocs("license_cancellations"); } catch (eLc) { cancelReqs = []; }
+      try { vioReqs = await labExportFetchDocs("contractor_violations"); } catch (eVio) { vioReqs = []; }
+      accounts = await labExportFetchDocs(ACC_COL);
+    }
+    setP("جُمعت كل الجداول (مشاريع " + projects.length + "، اختبارات " + tests.length + "، طلبات فحص " + labReqs.length + "، طلبات إلغاء " + cancelReqs.length + "، مخالفات " + vioReqs.length + "، حسابات " + accounts.length + ") — جارٍ حصر ملفات المستودع...", 0, 0);
 
     let storageFiles = [];
     if (withImages) {
-      setP("جُمعت الحسابات (" + accounts.length + ") — جارٍ حصر ملفات مستودع الصور...", 0, 0);
-      storageFiles = await labExportListFiles();
+      storageFiles = (exAll && exAll.files) ? exAll.files.map((f) => ({ $id: f.id, name: f.name, sizeOriginal: f.size, mimeType: f.mime })) : await labExportListFiles();
     }
 
     const meName = (currentUser && currentUser.name) || "";
@@ -14516,7 +14519,6 @@ async function vioRefresh() {
   if (cur === "violations") renderViolations();
   if (cur === "vioarchive") renderVioArchive();
   if (cur === "myviolations") renderMyViolations(true);
-  if (cur === "dashboard") vioRenderDash();
   vioUpdateBadges();
 }
 function vioEnsureLoaded() {
@@ -14681,8 +14683,13 @@ function renderViolations() {
   const f = vioReadFilters("vio-f", true);
   const rows = vioFilterRows(vioRequests, f);
   const st = vioStats(rows);
+  // ثبات الكتابة: لا يُعاد بناء الصفحة والمقاول يكتب في الاستمارة أو في ملاحظات المراجعة — حتى لا تختفي القيم
+  const ae = document.activeElement;
+  const typing = !!(ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT") && wrap.contains(ae) && (ae.type !== "search" || ae.dataset.live !== "1"));
   const sig = JSON.stringify([f, rows.map((d) => [d.id, d.status, d.updatedAt, d.deadlineDate])]);
-  if (vioListChanged("vio-list", sig)) {
+  if (vioListChanged("vio-list", sig) && !typing) {
+    // حفظ ملاحظات المراجعة المكتوبة قبل إعادة بناء اللوحة
+    try { const od = vioRequests.find((x) => x.id === vioOpenId); const rn = $("vio-review-notes"); if (od && rn) od.reviewNotes = rn.value; } catch (eN) {}
     const pendingBtn = rows.some((d) => d.status === "pending_review") ? '<button type="button" class="btn-gold" id="vio-btn-review-queue">مراجعة المعالجات المرفوعة (' + rows.filter((d) => d.status === "pending_review").length + ")</button>" : "";
     wrap.innerHTML =
       '<div class="lab-actions-bar lab-no-print"><button type="button" class="btn-primary" id="vio-btn-new">+ تسجيل مخالفة جديدة</button>' + pendingBtn + '<span class="li-spacer"></span><span class="li-meta">المخالفات: ' + vioRequests.length + " — متأخرة: " + vioStats(vioRequests).overdue + "</span></div>" +
@@ -15054,7 +15061,9 @@ function renderVioArchive() {
   if (q) rows = rows.filter((d) => (d.violationNo || "").indexOf(q) !== -1 || (d.contractorName || "").indexOf(q) !== -1 || (d.licenseNumber || "").indexOf(q) !== -1 || (d.projectName || "").indexOf(q) !== -1);
   const st = vioStats(vioRequests);
   const sig = JSON.stringify([kind, q, con, rows.map((d) => [d.id, d.status, d.updatedAt, d.deadlineDate])]);
-  if (!vioListChanged("vioa", sig)) { if (vioOpenId) vioOpenDetail(vioOpenId, false, "vioarchive-detail"); return; }
+  const aeA = document.activeElement;
+  const typingA = !!(aeA && (aeA.tagName === "INPUT" || aeA.tagName === "TEXTAREA" || aeA.tagName === "SELECT") && wrap.contains(aeA) && aeA.id !== "vioa-q");
+  if (!vioListChanged("vioa", sig) || typingA) { if (vioOpenId && !typingA) vioOpenDetail(vioOpenId, false, "vioarchive-detail"); return; }
   wrap.innerHTML =
     '<div class="vio-kpis">' + vioKpi("إجمالي المخالفات", st.total, "k-navy") + vioKpi("تمت المعالجة والإغلاق", st.closed, "k-green") + vioKpi("لم تُعالج بعد", st.total - st.closed, "k-gold") + vioKpi("متأخرة عن المهلة", st.overdue, "k-burg") + "</div>" +
     '<div class="vio-filters">' +
@@ -15248,7 +15257,7 @@ async function vioPollSync() {
   if (cur === "violations") renderViolations();
   if (cur === "vioarchive") renderVioArchive();
   if (cur === "myviolations") renderMyViolations(true);
-  if (cur === "dashboard" && vioIsAdmin()) vioRenderDash();
+
   const key = (typeof labSeenKey === "string" ? labSeenKey : "lab-seen") + "-vio";
   const seen = {};
   try { Object.assign(seen, JSON.parse(localStorage.getItem(key) || "{}")); } catch (e) {}
@@ -15428,6 +15437,265 @@ function vioBindAll() {
   }
 }
 vioBindAll();
+</script>
+
+<script>
+/* ============================================================
+   الأقسام الجديدة — الجزء السادس: تصدير Excel (xlsx) لكل بيانات المنصة مع الصور
+   ملف xlsx حقيقي يُبنى داخل المتصفح (بلا مكتبات): ورقة لكل جدول مع ترويسة كحلية
+   وتجميد الرأس، والصور مُدرجة كمصغّرات داخل صفوف سجلاتها (المشاريع، مرفقات الطلبات،
+   صور الإلغاء، صور المخالفات ومعالجاتها). تُجلب البيانات كاملة من السحابة عبر دالة
+   lab-gate (exportall) ليشمل التصدير كل السجلات بما فيها المسودات.
+   ============================================================ */
+const XLS_THUMB_W = 96, XLS_THUMB_H = 72;          // مقاس المصغّر بالبكسل
+const XLS_EMU = 9525;                              // 1 بكسل = 9525 وحدة EMU
+const XLS_MAX_IMAGES_PER_ROW = 5;
+const XLS_IMG_FETCH_LIMIT = 120;
+
+function xlsColName(i) { let s = ""; i = parseInt(i, 10) + 1; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+function xlsEsc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ""); }
+function xlsCell(ref, v, style) {
+  if (v === null || v === undefined || v === "") return '<c r="' + ref + '" s="' + style + '"/>';
+  if (typeof v === "number" && isFinite(v)) return '<c r="' + ref + '" s="' + style + '"><v>' + v + "</v></c>";
+  return '<c r="' + ref + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' + xlsEsc(v) + "</t></is></c>";
+}
+function xlsSheetXml(cols, rows, rowHeights, hasDrawing) {
+  let xml = '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
+    '<sheetViews><sheetView workbookViewId="0" rightToLeft="1"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+    '<sheetFormatPr defaultRowHeight="15"/>' +
+    "<cols>" + cols.map((c, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (c.w || 18) + '" customWidth="1"/>').join("") + "</cols>" +
+    "<sheetData>";
+  rows.forEach((r, ri) => {
+    const ht = rowHeights && rowHeights[ri] ? ' ht="' + rowHeights[ri] + '" customHeight="1"' : "";
+    xml += '<row r="' + (ri + 1) + '"' + ht + ">";
+    r.forEach((v, ci) => { xml += xlsCell(xlsColName(ci) + (ri + 1), v, ri === 0 ? 1 : 2); });
+    xml += "</row>";
+  });
+  xml += "</sheetData>" +
+    '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>' +
+    (hasDrawing ? '<drawing r:id="rId1"/>' : "") +
+    "</worksheet>";
+  return xml;
+}
+function xlsDrawingXml(items) {
+  // items: [{ row (0-based), col (0-based), rId }] — كل صورة في خلية واحدة بمقاس مصغّر ثابت
+  let xml = '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+  items.forEach((it, i) => {
+    const cx = XLS_THUMB_W * XLS_EMU, cy = XLS_THUMB_H * XLS_EMU;
+    xml += '<xdr:oneCellAnchor><xdr:from><xdr:col>' + it.col + "</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>" + it.row + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>' +
+      '<xdr:ext cx="' + cx + '" cy="' + cy + '"/>' +
+      '<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="' + (i + 2) + '" name="Picture ' + (i + 2) + '"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>' +
+      '<xdr:blipFill><a:blip r:embed="' + it.rId + '"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>' +
+      '<xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic>' +
+      "<xdr:clientData/></xdr:oneCellAnchor>";
+  });
+  return xml + "</xdr:wsDr>";
+}
+function xlsBuild(sheets, media) {
+  // sheets: [{ name, cols:[{h,w}], rows:[[...]], images:[{row,col,media:idx}] }] — media: [{bytes(Uint8Array), ext}]
+  const entries = [];
+  const ct = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
+    '<Default Extension="xml" ContentType="application/xml"/>',
+    '<Default Extension="jpeg" ContentType="image/jpeg"/>',
+    '<Default Extension="jpg" ContentType="image/jpeg"/>',
+    '<Default Extension="png" ContentType="image/png"/>',
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'];
+  const wbRels = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'];
+  const wbSheets = [];
+  entries.push({ name: "[Content_Types].xml", data: null, parts: ct });
+  entries.push({ name: "_rels/.rels", data: strBytes('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') });
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><sz val="10"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1B2A4E"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD8CDB4"/></left><right style="thin"><color rgb="FFD8CDB4"/></right><top style="thin"><color rgb="FFD8CDB4"/></top><bottom style="thin"><color rgb="FFD8CDB4"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    "</cellXfs>" +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+    "</styleSheet>";
+  entries.push({ name: "xl/styles.xml", data: strBytes(styles) });
+  sheets.forEach((sh, si) => {
+    const n = si + 1;
+    const hasDrawing = !!(sh.images && sh.images.length);
+    const heights = sh.rows.map((r, ri) => (ri > 0 && sh.rowHasImage && sh.rowHasImage[ri]) ? 60 : (ri === 0 ? 32 : undefined));
+    entries.push({ name: "xl/worksheets/sheet" + n + ".xml", data: strBytes('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + xlsSheetXml(sh.cols, sh.rows, heights, hasDrawing)) });
+    ct.push('<Override PartName="/xl/worksheets/sheet' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');
+    wbRels.push('<Relationship Id="rId' + n + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + n + '.xml"/>');
+    wbSheets.push('<sheet name="' + xlsEsc(sh.name).slice(0, 31) + '" sheetId="' + n + '" r:id="rId' + n + '"/>');
+    if (hasDrawing) {
+      const dRels = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'];
+      const items = sh.images.map((im, k) => { dRels.push('<Relationship Id="rId' + (k + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image' + (im.media + 1) + "." + media[im.media].ext + '"/>'); return { row: im.row, col: im.col, rId: "rId" + (k + 1) }; });
+      dRels.push("</Relationships>");
+      // علاقات الورقة تشير إلى الرسم فقط — وعلاقات الرسم تشير إلى الصور
+      const sRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing' + n + '.xml"/></Relationships>';
+      entries.push({ name: "xl/worksheets/_rels/sheet" + n + ".xml.rels", data: strBytes(sRels) });
+      entries.push({ name: "xl/drawings/drawing" + n + ".xml", data: strBytes('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + xlsDrawingXml(items)) });
+      entries.push({ name: "xl/drawings/_rels/drawing" + n + ".xml.rels", data: strBytes(dRels.join("")) });
+      ct.push('<Override PartName="/xl/drawings/drawing' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>');
+    }
+  });
+  media.forEach((m, i) => { entries.push({ name: "xl/media/image" + (i + 1) + "." + m.ext, data: m.bytes }); });
+  ct.push("</Types>");
+  entries[0].data = strBytes(ct.join(""));
+  wbRels.push("</Relationships>");
+  entries.push({ name: "xl/_rels/workbook.xml.rels", data: strBytes(wbRels.join("")) });
+  entries.push({ name: "xl/workbook.xml", data: strBytes('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + wbSheets.join("") + "</sheets></workbook>") });
+  // ضبط حاوية ZIP: كل مدخل بايتات
+  return zipMake(entries.map((e) => ({ name: e.name, data: e.data })));
+}
+function xlsB64Bytes(dataUrl) {
+  try { const b = atob(String(dataUrl).split(",")[1]); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; } catch (e) { return null; }
+}
+async function xlsThumbBytes(blob) {
+  // تصغير الصورة إلى مصغّر خفيف قبل إدراجها في الملف (حجم ملف معقول)
+  try {
+    const url = URL.createObjectURL(blob);
+    const img = await new Promise((ok, er) => { const im = new Image(); im.onload = () => ok(im); im.onerror = er; im.src = url; });
+    const maxW = 360;
+    const sc = Math.min(1, maxW / (img.width || maxW));
+    const w = Math.max(1, Math.round((img.width || maxW) * sc)), h = Math.max(1, Math.round((img.height || maxW) * sc));
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    cv.getContext("2d").drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    const isPng = /png/i.test(blob.type || "");
+    const dataUrl = cv.toDataURL(isPng ? "image/png" : "image/jpeg", 0.82);
+    const bytes = xlsB64Bytes(dataUrl);
+    return bytes ? { bytes: bytes, ext: isPng ? "png" : "jpeg" } : null;
+  } catch (e) { return null; }
+}
+function xlsImgList(d, keys) {
+  const out = [];
+  keys.forEach((k) => { let arr = []; try { arr = JSON.parse(d[k] || "[]"); } catch (e) {} (arr || []).forEach((a) => { if (a && a.fileId && /image/i.test(String(a.mime || "")) ) out.push(a.fileId); else if (a && a.fileId && !a.mime && /\.(png|jpe?g|gif|webp|bmp)$/i.test(String(a.name || ""))) out.push(a.fileId); }); });
+  return out.filter((v, i, arr) => arr.indexOf(v) === i).slice(0, XLS_MAX_IMAGES_PER_ROW);
+}
+function xlsDate(v) { return v ? lcDateAr(String(v).slice(0, 10)) : ""; }
+function xlsJ(d, k, fb) { try { const v = JSON.parse(d[k] || "null"); return v == null ? fb : v; } catch (e) { return fb; } }
+
+async function xlsExportAll(btn) {
+  if (!(__labRole === "full")) { toast("تصدير كل البيانات للصلاحية الكاملة فقط", true); return; }
+  const old = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "جارٍ تجهيز ملف Excel..."; }
+  syncBusy(true);
+  try {
+    toast("جارٍ جمع كل بيانات المنصة من السحابة...");
+    let ex = null;
+    try { ex = await vioGate({ action: "exportall", collection: VIO_COL }); } catch (e) { ex = null; }
+    let docs = {};
+    if (ex && ex.collections) {
+      Object.keys(ex.collections).forEach((k) => { docs[k] = ex.collections[k].documents || []; });
+    } else {
+      // مسار احتياطي: جمع كل مجموعة بجلسة المستخدم
+      const pairs = [[COLLECTION_ID, "projects"], [TESTS_COLLECTION_ID, "tests"], [ACC_COL, "accounts"], [LAB_REQ_COL, "lab_requests"], ["license_cancellations", "license_cancellations"], [VIO_COL, "contractor_violations"]];
+      for (const [cid, key] of pairs) { try { docs[key] = await labExportFetchDocs(cid); } catch (e) { docs[key] = []; } }
+    }
+    const P = docs[COLLECTION_ID] || [], T = docs[TESTS_COLLECTION_ID] || [], A = docs[ACC_COL] || [], LR = docs[LAB_REQ_COL] || [], LCc = docs["license_cancellations"] || [], VI = docs[VIO_COL] || [];
+    const media = []; const mediaIdx = {};
+    const thumbCache = {};
+    async function mediaFor(fileId) {
+      if (mediaIdx[fileId] !== undefined) return mediaIdx[fileId];
+      if (Object.keys(thumbCache).length >= XLS_IMG_FETCH_LIMIT) return -1;
+      try {
+        const blob = await apiBlob("/storage/buckets/" + BUCKET_ID + "/files/" + fileId + "/view");
+        const th = await xlsThumbBytes(blob);
+        if (!th) { mediaIdx[fileId] = -1; return -1; }
+        mediaIdx[fileId] = media.length; media.push(th); return mediaIdx[fileId];
+      } catch (e) { mediaIdx[fileId] = -1; return -1; }
+    }
+    // ---------- ورقة المشاريع ----------
+    const projCols = ["اسم المشروع", "المقاول", "الموقع", "تاريخ المشروع", "التصنيف", "ملاحظات", "رقم الرخصة", "نوع الرخصة", "تاريخ الرخصة", "الاستشاري", "الجهة المالكة", "صاحب الرخصة", "حالة الرخصة", "أدخله", "تاريخ الإدخال", "عدد الصور", "الصور"].map((h, i) => ({ h: h, w: i === 0 ? 36 : (i === 2 ? 34 : (i === 16 ? 14 : 16)) }));
+    const projRows = [projCols.map((c) => c.h)]; const projImgs = []; const projHas = [];
+    const projImgStart = 16;
+    for (let i = 0; i < P.length; i++) {
+      const d = P[i];
+      let imgs = []; try { imgs = JSON.parse(d.images || "[]"); } catch (e) {}
+      const row = [d.projectName || "", d.contractorName || "", String(d.location || "").replace(/<[^>]+>/g, " ").replace(/\[GEO:[^\]]*\]/g, "").replace(/\s+/g, " ").trim(), xlsDate(d.projectDate), d.category || "", d.notes || "", d.licenseNumber || "", d.licenseType || "", xlsDate(d.licenseDate), d.consultant || "", d.ownerEntity || "", d.recipient || "", d.licenseStatus || "", d.enteredBy || "", lcDateTimeAr(d.$createdAt), (imgs || []).length];
+      for (let k = 0; k < XLS_MAX_IMAGES_PER_ROW; k++) row.push("");
+      projRows.push(row);
+      let has = false;
+      const list = (imgs || []).filter((im) => im && im.fileId).slice(0, XLS_MAX_IMAGES_PER_ROW);
+      for (let k = 0; k < list.length; k++) {
+        const mi = await mediaFor(list[k].fileId);
+        if (mi >= 0) { projImgs.push({ row: projRows.length - 1, col: projImgStart + k, media: mi }); has = true; }
+      }
+      projHas.push(has);
+    }
+    // أعمدة الصور الإضافية (حتى 5) تُضاف للعنوان
+    for (let k = 1; k < XLS_MAX_IMAGES_PER_ROW; k++) projCols.push({ h: "صورة " + (k + 1), w: 14 });
+    const sheets = [{ name: "المشاريع", cols: projCols, rows: projRows, images: projImgs, rowHasImage: projHas }];
+    // ---------- ورقة الاختبارات ----------
+    sheets.push({ name: "اختبارات المقاولين", cols: ["المقاول", "تاريخ الاختبار", "نوع الاختبار", "النتيجة", "الملاحظات", "أدخله", "تاريخ الإدخال"].map((h) => ({ h: h, w: h === "الملاحظات" ? 40 : 18 })),
+      rows: [["المقاول", "تاريخ الاختبار", "نوع الاختبار", "النتيجة", "الملاحظات", "أدخله", "تاريخ الإدخال"]].concat(T.map((d) => [d.contractorName || "", xlsDate(d.testDate), d.testName || "", d.result || "", d.notes || "", d.enteredBy || "", lcDateTimeAr(d.$createdAt)])) });
+    // ---------- ورقة طلبات فحص الطبقات ----------
+    const lrCols = ["رقم الترخيص", "المقاول", "الجهة المالكة", "الحالة", "رقم الأرشيف", "أنواع الفحص", "الطول الكلي", "وقت التسليم للاستشاري", "مهندس المشروع", "ملاحظات المختبر", "أنشأه", "تاريخ الإنشاء", "آخر تحديث", "آخر تحديث بواسطة", "المرفقات"].map((h, i) => ({ h: h, w: i === 5 ? 34 : (i === 9 ? 34 : 16) }));
+    const lrRows = [lrCols.map((c) => c.h)]; const lrImgs = []; const lrHas = []; const lrImgStart = 14;
+    for (const d of LR) {
+      let tests = []; try { tests = JSON.parse(d.tests || "[]"); } catch (e) {}
+      let fin = {}; try { fin = JSON.parse(d.finalSection || "{}"); } catch (e) {}
+      const row = [d.licenseNumber || "", d.contractorName || "", d.ownerEntity || "", LAB_STATUS_AR[d.status] || d.status || "", d.archiveNo || "", (tests || []).map((t) => t.type + ": " + (t.length || "0") + "×" + (t.depth || "0") + (t.decision ? " (" + t.decision + ")" : "")).join(" | "), d.totalLength || "", fin.consultantTime || "", d.engineerName || "", d.labNotes || "", d.createdByName || "", lcDateTimeAr(d.$createdAt), lcDateTimeAr(d.$updatedAt), d.updatedByName || ""];
+      for (let k = 0; k < XLS_MAX_IMAGES_PER_ROW; k++) row.push("");
+      lrRows.push(row);
+      let has = false; let atts = []; try { atts = JSON.parse(d.attachments || "[]"); } catch (e) {}
+      const list = (atts || []).filter((a) => a && a.fileId && (/^image\//.test(String(a.mime || "")) || /\.(png|jpe?g|gif|webp|bmp)$/i.test(String(a.name || "")))).slice(0, XLS_MAX_IMAGES_PER_ROW);
+      for (let k = 0; k < list.length; k++) { const mi = await mediaFor(list[k].fileId); if (mi >= 0) { lrImgs.push({ row: lrRows.length - 1, col: lrImgStart + k, media: mi }); has = true; } }
+      lrHas.push(has);
+    }
+    for (let k = 1; k < XLS_MAX_IMAGES_PER_ROW; k++) lrCols.push({ h: "مرفق " + (k + 1), w: 14 });
+    sheets.push({ name: "طلبات فحص الطبقات", cols: lrCols, rows: lrRows, images: lrImgs, rowHasImage: lrHas });
+    // ---------- ورقة طلبات إلغاء الرخص ----------
+    const lcCols = ["رقم الطلب", "رقم الرخصة", "المقاول", "نوع الرخصة", "الجهة المالكة", "صاحب الرخصة", "سبب الإلغاء", "تفاصيل الإلغاء", "الحالة", "رقم الأرشيف", "المراجع", "تاريخ الاعتماد", "ملاحظات المختبر", "رد المقاول", "تاريخ التقديم", "صور الموقع والمرفقات"].map((h, i) => ({ h: h, w: i === 7 ? 40 : (i === 12 ? 30 : 16) }));
+    const lcRows = [lcCols.map((c) => c.h)]; const lcImgs = []; const lcHas = []; const lcImgStart = 15;
+    for (const d of LCc) {
+      const row = [d.requestNo || "", d.licenseNumber || "", d.contractorName || "", d.licenseType || "", d.ownerEntity || "", d.licenseHolder || "", d.cancelReason || "", d.cancelDetails || "", LC_STATUS_AR[d.status] || d.status || "", d.archiveNo || "", d.labReviewerName || "", xlsDate(d.approvalDate), d.labNotes || "", d.contractorReply || "", xlsDate(d.submissionDate)];
+      for (let k = 0; k < XLS_MAX_IMAGES_PER_ROW; k++) row.push("");
+      lcRows.push(row);
+      let has = false; const ids = xlsImgList(d, ["sitePhotos", "attachments"]);
+      for (let k = 0; k < ids.length; k++) { const mi = await mediaFor(ids[k]); if (mi >= 0) { lcImgs.push({ row: lcRows.length - 1, col: lcImgStart + k, media: mi }); has = true; } }
+      lcHas.push(has);
+    }
+    for (let k = 1; k < XLS_MAX_IMAGES_PER_ROW; k++) lcCols.push({ h: "صورة " + (k + 1), w: 14 });
+    sheets.push({ name: "طلبات إلغاء الرخص", cols: lcCols, rows: lcRows, images: lcImgs, rowHasImage: lcHas });
+    // ---------- ورقة مخالفات المقاولين ----------
+    const viCols = ["رقم المخالفة", "المقاول", "المشروع", "رقم الرخصة", "نوع المخالفة", "الدرجة", "وصف المخالفة", "الموقع", "الإجراء التصحيحي", "المهلة", "الحالة", "رد المقاول", "ملاحظات المراجعة", "سجّلها", "تاريخ التسجيل", "صور المخالفة والمعالجة"].map((h, i) => ({ h: h, w: i === 6 ? 40 : (i === 8 ? 34 : 16) }));
+    const viRows = [viCols.map((c) => c.h)]; const viImgs = []; const viHas = []; const viImgStart = 15;
+    for (const d of VI) {
+      const row = [d.violationNo || "", d.contractorName || "", d.projectName || "", d.licenseNumber || "", d.violationType || "", VIO_SEVERITY[d.severity] || d.severity || "", d.description || "", d.location || "", d.correctiveAction || "", xlsDate(d.deadlineDate), VIO_STATUS_AR[d.status] || d.status || "", d.contractorReply || "", d.reviewNotes || "", d.registeredBy || "", xlsDate(d.violationDate)];
+      for (let k = 0; k < XLS_MAX_IMAGES_PER_ROW; k++) row.push("");
+      viRows.push(row);
+      let has = false; const ids = xlsImgList(d, ["photos", "treatmentPhotos"]);
+      for (let k = 0; k < ids.length; k++) { const mi = await mediaFor(ids[k]); if (mi >= 0) { viImgs.push({ row: viRows.length - 1, col: viImgStart + k, media: mi }); has = true; } }
+      viHas.push(has);
+    }
+    for (let k = 1; k < XLS_MAX_IMAGES_PER_ROW; k++) viCols.push({ h: "صورة " + (k + 1), w: 14 });
+    sheets.push({ name: "مخالفات المقاولين", cols: viCols, rows: viRows, images: viImgs, rowHasImage: viHas });
+    // ---------- ورقة الحسابات ----------
+    const roleAr = { contractor: "مقاول", monitor: "مراقب", lab: "مشرف مختبر", full: "صلاحية كاملة" };
+    sheets.push({ name: "الحسابات والأدوار", cols: ["الاسم", "الدور", "نشط", "ملاحظة", "تاريخ الإنشاء"].map((h) => ({ h: h, w: h === "الاسم" ? 32 : 18 })),
+      rows: [["الاسم", "الدور", "نشط", "ملاحظة", "تاريخ الإنشاء"]].concat(A.map((d) => [d.name || "", roleAr[d.role] || d.role || "", d.active === "no" ? "لا" : "نعم", d.note || "", lcDateTimeAr(d.$createdAt)])) });
+    toast("جارٍ بناء ملف Excel (" + sheets.length + " أوراق، " + media.length + " صورة)...");
+    const blob = xlsBuild(sheets, media);
+    labDownloadBlob(new Blob([blob], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), "بيانات-المنصة-كاملة-" + exportStamp() + ".xlsx");
+    toast("تم تنزيل ملف Excel بكل البيانات والصور — افتحه مباشرة في Excel");
+  } catch (e) {
+    toast(e.message || "تعذر إنشاء ملف Excel", true);
+  } finally {
+    syncBusy(false);
+    if (btn) { btn.disabled = false; btn.textContent = old; }
+  }
+}
+function xlsBind() {
+  const b1 = $("btn-export-xlsx");
+  if (b1 && b1.dataset.xlsBound !== "1") { b1.dataset.xlsBound = "1"; b1.addEventListener("click", () => xlsExportAll(b1)); }
+  const b2 = $("btn-export-xlsx-reports");
+  if (b2 && b2.dataset.xlsBound !== "1") { b2.dataset.xlsBound = "1"; b2.addEventListener("click", () => xlsExportAll(b2)); }
+}
+xlsBind();
 </script>
 
 </body>

@@ -266,28 +266,39 @@ textarea { resize: vertical; }
 /* ============================================================
    التبويبات
    ============================================================ */
+/* أزرار التنقل بين الصفحات: إطار ذهبي وتدرّج ذهبي — والصفحة النشطة كحلية بإطار ذهبي */
 #tabs {
   display: flex;
-  gap: 4px;
+  gap: 8px;
   background: var(--navy-dark);
-  padding: 0 18px;
+  padding: 12px 18px;
   flex-wrap: wrap;
+  border-top: 1px solid rgba(201, 169, 97, .35);
+  border-bottom: 2px solid var(--gold);
 }
 .tab {
-  background: transparent;
-  border: none;
-  color: #B9C2D8;
-  padding: 13px 20px;
-  font-size: 15px;
-  font-weight: 700;
-  border-bottom: 3px solid transparent;
-  border-radius: 0;
+  background: linear-gradient(135deg, #F1E6C6 0%, #E0C98C 45%, #C9A961 100%);
+  border: 1.5px solid #B8964A;
+  color: var(--navy-dark);
+  padding: 10px 18px;
+  font-size: 14.5px;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 2px 0 #A8863E, 0 3px 8px rgba(0, 0, 0, .22);
+  transition: transform .12s, box-shadow .12s, filter .12s;
+  line-height: 1.4;
 }
-.tab:hover { color: var(--cream); }
+.tab:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 3px 0 #A8863E, 0 5px 12px rgba(0, 0, 0, .28); color: var(--navy-dark); }
+.tab:active { transform: translateY(1px); box-shadow: 0 1px 0 #A8863E; }
 .tab.active {
-  color: var(--cream);
-  border-bottom-color: var(--gold);
+  background: linear-gradient(135deg, #2A3C66 0%, #1B2A4E 60%, #14213C 100%);
+  color: #FAF5E9;
+  border-color: #E7D9B4;
+  box-shadow: 0 0 0 2px rgba(201, 169, 97, .45), 0 3px 10px rgba(0, 0, 0, .35);
 }
+.tab .tab-badge { margin-inline-start: 6px; }
 
 /* ============================================================
    المحتوى العام
@@ -673,8 +684,8 @@ textarea { resize: vertical; }
   .brand-text span { font-size: 10.5px; }
   #user-name { display: none; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  #tabs { padding: 0 10px; }
-  .tab { padding: 12px 13px; font-size: 13.5px; }
+  #tabs { padding: 10px; gap: 6px; }
+  .tab { padding: 9px 12px; font-size: 13px; border-radius: 10px; }
   .toolbar { flex-direction: column; }
   .toolbar .btn-primary { width: 100%; }
   #main { padding: 14px 12px 50px; }

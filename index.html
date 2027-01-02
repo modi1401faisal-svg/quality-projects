@@ -14547,7 +14547,12 @@ function vioContractors() {
 function vioProjectsFor(name) {
   const projs = (typeof lcProjects !== "undefined" && lcProjects.length ? lcProjects : (typeof projects !== "undefined" && Array.isArray(projects) ? projects : []));
   // مطابقة اسم المقاول بما يشمل الاسم الكامل للمنشأة («شركة مستورة» ↔ «شركة مستورة للمقاولات المحدودة»)
-  return projs.filter((p) => p && (lcNameClose(p.contractorName, name) || labReqBelongsTo({ createdByName: "", contractorName: p.contractorName }, name))).map((p) => ({ id: p.id, name: p.projectName || "", location: p.location || "", lic: (p.license && p.license.number) || "", owner: (p.license && p.license.owner) || "" }));
+  // بيانات المشروع الكاملة للاستكمال التلقائي: الموقع (بدون وسوم HTML) والإحداثيات وصور المشروع كما هي محفوظة في صفحة المشاريع
+  return projs.filter((p) => p && (lcNameClose(p.contractorName, name) || labReqBelongsTo({ createdByName: "", contractorName: p.contractorName }, name))).map((p) => {
+    const loc = String(p.location || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const coords = (p.latitude && p.longitude) ? (" — الإحداثيات: " + p.latitude + ", " + p.longitude) : "";
+    return { id: p.id, name: p.projectName || "", location: loc + coords, lic: (p.license && p.license.number) || "", owner: (p.license && p.license.owner) || "", images: Array.isArray(p.images) ? p.images.filter((im) => im && im.url) : [] };
+  });
 }
 function vioLicensesFor(name) {
   const nums = {};
@@ -14766,6 +14771,27 @@ function vioApplyProject(name) {
     const lz = $("vio-license");
     if (lz) lz.value = p.lic;
   }
+  // استكمال تلقائي من صفحة المشاريع: الموقع وصور المشروع تظهر في استمارة المخالفة بمجرد اختيار المشروع
+  const locInp = $("vio-location");
+  const currentLoc = locInp ? locInp.value.trim() : (d.location || "");
+  if (p && p.location && (!currentLoc || currentLoc === d._autoLocation)) {
+    d.location = p.location; d._autoLocation = p.location;
+    if (locInp) locInp.value = p.location;
+  }
+  if (p) {
+    // صور المشروع تُضاف كمرفقات المخالفة (تُستبدل عند تغيير المشروع) — مع احترام الحد الأقصى والصور المرفوعة يدوياً
+    d.photos = (d.photos || []).filter((a) => !a.auto);
+    const manual = d.photos.length + (d._pending_photo || []).length;
+    let added = 0;
+    (p.images || []).slice(0, Math.max(0, VIO_MAX_PHOTOS - manual)).forEach((im) => {
+      const fid = im.fileId || (String(im.url || "").match(/\/files\/([^\/?]+)/) || [])[1] || "";
+      d.photos.push({ fileId: fid, url: im.url, name: im.label || im.fileName || "صورة المشروع", mime: "image/*", auto: true });
+      added++;
+    });
+    if (added && p.location) toast("استُكمل موقع المخالفة وصور المشروع (" + added + ") تلقائياً من صفحة المشاريع");
+    else if (added) toast("أُضيفت صور المشروع (" + added + ") تلقائياً من صفحة المشاريع");
+    else if (p.location && currentLoc !== p.location) toast("استُكمل موقع المخالفة تلقائياً من صفحة المشاريع");
+  }
   renderVioDraft(true);
 }
 function vioApplyLicense(v) {
@@ -14962,7 +14988,8 @@ async function vioDelete(id) {
   askConfirm("حذف المخالفة " + (d.violationNo || "") + " (المقاول: " + d.contractorName + ") وكل صورها وملفاتها نهائياً؟", async () => {
     try {
       const files = [];
-      ["photos", "treatmentPhotos", "docs"].forEach((k) => (d[k] || []).forEach((a) => { const f = a.fileId || (String(a.url || "").match(/\/files\/([^\/?]+)/) || [])[1]; if (f) files.push(f); }));
+      // صور المشروع المستكملة تلقائياً (auto) ملك لصفحة المشاريع — لا تُحذف من المستودع عند حذف المخالفة
+      ["photos", "treatmentPhotos", "docs"].forEach((k) => (d[k] || []).forEach((a) => { if (a.auto) return; const f = a.fileId || (String(a.url || "").match(/\/files\/([^\/?]+)/) || [])[1]; if (f) files.push(f); }));
       if (d.responsibleSignFileId) files.push(d.responsibleSignFileId);
       if (d.responsibleStamp && d.responsibleStamp.id) files.push(d.responsibleStamp.id);
       for (const f of files) { try { await api("/storage/buckets/" + BUCKET_ID + "/files/" + f, { method: "DELETE" }); } catch (e) {} }
